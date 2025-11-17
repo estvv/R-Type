@@ -1,0 +1,63 @@
+name: Mirror main and develop
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+env:
+  MIRROR_REPO: "EpitechPGE3-2025/G-CPP-500-LYN-5-2-rtype-2"
+  SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+
+jobs:
+  abort_if_mirror:
+    name: Abort if this is the mirror repo
+    runs-on: self-hosted
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+
+    steps:
+      - id: check
+        run: |
+          if [ "${GITHUB_REPOSITORY}" = "${MIRROR_REPO}" ]; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+            echo "Aborting workflow: this is the mirror repo."
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
+  push_to_mirror:
+    name: Push to mirror
+    needs: abort_if_mirror
+    if: ${{ needs.abort_if_mirror.outputs.skip == 'false' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref }}
+          fetch-tags: true
+          ssh-key: ${{ env.SSH_PRIVATE_KEY }}
+
+      - name: Fetch all branches
+        run: git fetch --all
+
+      - name: Configure Git for mirroring
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Push main and develop to mirror
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+          git remote add mirror "git@github.com:${MIRROR_REPO}.git"
+          BRANCH_NAME="${GITHUB_REF##*/}"
+          git push mirror "HEAD:${BRANCH_NAME}" --force
