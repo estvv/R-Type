@@ -1,0 +1,13 @@
+# IDE
+.vscode/
+
+# Objects
+*.o
+*.a
+
+# Build
+/build/
+/*.exe
+
+# Compilations
+Makefile

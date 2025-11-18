@@ -1,0 +1,53 @@
+BasedOnStyle: LLVM
+
+---
+Language: Cpp
+Standard: c++20
+IndentWidth: 4
+
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: 0
+IndentAccessModifiers: true
+
+IndentCaseLabels: true
+NamespaceIndentation: All
+
+ColumnLimit: 200
+
+# Alignement des '&' à droite, donc coller aux variables
+PointerAlignment: Right
+QualifierAlignment: Left
+
+# Permets de sort les include et donner un ordre précis
+IncludeBlocks: Preserve
+SortIncludes: true
+
+IncludeCategories:
+  - Regex: '^<.*>$'
+    Priority: 1
+  - Regex: '^".*"$'
+    Priority: 2
+
+# Permets d'ouvrire les accolades de façon custom en utilisant BraceWrapping
+BreakBeforeBraces: Custom
+
+BraceWrapping:
+  AfterClass:      true
+  AfterControlStatement: false
+  AfterEnum:       true
+  AfterFunction:   true
+  AfterNamespace:  true
+  AfterObjCDeclaration: true
+  AfterStruct:     true
+  AfterUnion:      true
+  BeforeElse:      false
+  BeforeCatch:     false
+  IndentBraces:    false
+
+AllowShortFunctionsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: true
+
+FixNamespaceComments: false
+
+InsertNewlineAtEOF: true
