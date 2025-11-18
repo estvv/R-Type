@@ -1,3 +1,9 @@
+compile_commands.json
+
+# Binaries
+r-type_client
+r-type_server
+
 # IDE
 .vscode/
 
@@ -11,3 +17,6 @@
 
 # Compilations
 Makefile
+CMakeCache.txt
+*.cmake
+CMakeFiles/
