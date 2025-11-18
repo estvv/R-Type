@@ -12,7 +12,7 @@
 
 namespace renderer::raylib
 {
-    class RaylibAudio : public IAudio
+    class RaylibAudio : public virtual IAudio
     {
         public:
             /**

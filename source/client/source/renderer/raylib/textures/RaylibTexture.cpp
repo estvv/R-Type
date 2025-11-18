@@ -9,9 +9,9 @@
 
 namespace renderer::raylib::textures
 {
-    RaylibTexture::RaylibTexture(const std::string &file)
+    RaylibTexture::RaylibTexture(const std::string &file) :
+        _texture(LoadTexture(file.c_str()))
     {
-        this->_texture = LoadTexture(file.c_str());
     }
 
     RaylibTexture::~RaylibTexture()
@@ -24,6 +24,6 @@ namespace renderer::raylib::textures
         Rectangle src = {0, 0, (float)_texture.width, (float)_texture.height};
         Rectangle dest = {(float)x, (float)y, (float)w, (float)h};
 
-        DrawTexturePro(_texture, src, dest, {0, 0}, 0.0f, WHITE);
+        DrawTexturePro(_texture, src, dest, {0, 0}, 0.0F, WHITE);
     }
 }

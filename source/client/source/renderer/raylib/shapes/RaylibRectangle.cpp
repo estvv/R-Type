@@ -16,7 +16,9 @@ namespace renderer::raylib::shapes
 
     auto RaylibRectangle::draw(utils::ColorRGBA color) -> void
     {
-        DrawRectangleRec(this->_rectangle, Color({static_cast<unsigned char>(color.getR() * 255), static_cast<unsigned char>(color.getG() * 255), static_cast<unsigned char>(color.getB() * 255),
-                                                  static_cast<unsigned char>(color.getA() * 255)}));
+        DrawRectangleRec(this->_rectangle, Color({.r = static_cast<unsigned char>(color.getR() * COLOR_MAX),
+                                                  .g = static_cast<unsigned char>(color.getG() * COLOR_MAX),
+                                                  .b = static_cast<unsigned char>(color.getB() * COLOR_MAX),
+                                                  .a = static_cast<unsigned char>(color.getA() * COLOR_MAX)}));
     }
 }

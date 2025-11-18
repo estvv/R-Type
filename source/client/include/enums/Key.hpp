@@ -1,10 +1,17 @@
-
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** Key
+*/
 
 #pragma once
 
+#include <cstdint>
+
 namespace enums
 {
-    enum class Key
+    enum class Key : std::uint16_t
     {
         A = 65,
         B = 66,

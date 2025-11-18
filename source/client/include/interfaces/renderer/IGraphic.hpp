@@ -39,7 +39,7 @@ namespace renderer
              * @return true if the window is open
              * @return false if the window is closed
              */
-            virtual auto windowIsOpen(void) const -> bool = 0;
+            [[nodiscard]] virtual auto windowIsOpen(void) const -> bool = 0;
 
             /**
              * @brief Close the window

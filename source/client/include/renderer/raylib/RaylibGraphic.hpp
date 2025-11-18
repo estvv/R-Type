@@ -17,7 +17,7 @@
 
 namespace renderer::raylib
 {
-    class RaylibGraphic : public IGraphic
+    class RaylibGraphic : public virtual IGraphic
     {
         public:
             /**
@@ -52,7 +52,7 @@ namespace renderer::raylib
              * @return true if the window is open
              * @return false if the window is closed
              */
-            auto windowIsOpen(void) const -> bool override;
+            [[nodiscard]] auto windowIsOpen(void) const -> bool override;
 
             /**
              * @brief Close the window

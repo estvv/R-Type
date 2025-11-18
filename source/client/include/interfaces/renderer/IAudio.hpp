@@ -15,7 +15,7 @@ namespace renderer
             /**
              * @brief Destroy the IAudio object
              */
-            ~IAudio() = default;
+            virtual ~IAudio() = default;
 
             /**
              * @brief Init the audio device

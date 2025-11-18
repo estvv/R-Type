@@ -14,7 +14,7 @@
 
 namespace renderer::raylib::textures
 {
-    class RaylibTexture : public renderer::textures::ITexture
+    class RaylibTexture : public virtual renderer::textures::ITexture
     {
         public:
             /**
