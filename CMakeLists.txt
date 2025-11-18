@@ -48,6 +48,13 @@ if(CLANG_FORMAT_EXE)
     add_custom_target(
         format
         COMMAND ${CLANG_FORMAT_EXE} -i ${FORMAT_FILES}
+        COMMENT "Applying clang-format to source files..."
+    )
+
+    add_custom_target(
+        check-format
+        COMMAND ${CLANG_FORMAT_EXE} --dry-run --Werror ${FORMAT_FILES}
+        COMMENT "Checking code formatting..."
     )
 endif()
 
