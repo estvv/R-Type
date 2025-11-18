@@ -8,4 +8,5 @@ target_include_directories(r-type_client PRIVATE
 
 target_link_libraries(r-type_client PRIVATE
     engine
+    common
 )

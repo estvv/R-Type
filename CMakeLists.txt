@@ -26,7 +26,7 @@ find_program(CLANG_TIDY_EXE NAMES clang-tidy)
 if(CLANG_TIDY_EXE)
     add_custom_target(
         linter
-        COMMAND ${CLANG_TIDY_EXE} -p ${CMAKE_BINARY_DIR} ${LINTER_FILES}
+        COMMAND ${CLANG_TIDY_EXE} -p ${CMAKE_BINARY_DIR} --warnings-as-errors='*' ${LINTER_FILES}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     )
 endif()
@@ -51,6 +51,7 @@ if(CLANG_FORMAT_EXE)
     )
 endif()
 
+add_subdirectory(source/common)
 add_subdirectory(source/engine)
 add_subdirectory(source/client)
 add_subdirectory(source/server)
