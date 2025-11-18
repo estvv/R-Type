@@ -15,6 +15,12 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 
+constexpr int MAX_TICK = 5;
+constexpr int EXIT_ERROR = 84;
+constexpr double VY = 0.5;
+constexpr double PX = 5.0;
+constexpr double PY = 5.0;
+
 static auto movementSystem([[maybe_unused]] Registry &r, SparseArray<Position> &positions, SparseArray<Velocity> &velocities) -> void
 {
     const auto N = std::min(positions.size(), velocities.size());
@@ -60,7 +66,7 @@ auto main() -> int
         r.registerComponent<Velocity>();
     } catch (const std::exception &e) {
         std::cerr << "Error registering component: " << e.what() << "\n";
-        return 84;
+        return EXIT_ERROR;
     }
 
     auto e1 = r.spawnEntity();
@@ -68,18 +74,18 @@ auto main() -> int
 
     try {
         r.addComponent<Position>(e1, Position(0.0, 0.0));
-        r.addComponent<Velocity>(e1, Velocity(1.0, 0.5));
-        r.addComponent<Position>(e2, Position(5.0, 5.0));
+        r.addComponent<Velocity>(e1, Velocity(1.0, VY));
+        r.addComponent<Position>(e2, Position(PX, PY));
     } catch (const std::exception &e) {
         std::cerr << "Error adding component: " << e.what() << "\n";
-        return 84;
+        return EXIT_ERROR;
     }
 
     r.addSystem<Position, Velocity>(movementSystem);
     r.addSystem<Position, Velocity>(zipperLoggingSystem);
     r.addSystem<Position, Velocity>(simpleLoggingSystem);
 
-    for (int tick = 0; tick < 5; tick++) {
+    for (int tick = 0; tick < MAX_TICK; tick++) {
         std::cout << "--- tick " << tick << " ---\n";
         r.runSystems();
     }
