@@ -20,48 +20,48 @@ namespace renderer::raylib
         }
     }
 
-    void RaylibGraphic::initWindow(int width, int height, const char *title)
+    auto RaylibGraphic::initWindow(int width, int height, const char *title) -> void
     {
         SetTraceLogLevel(LOG_WARNING);
         InitWindow(width, height, title);
     }
 
-    void RaylibGraphic::setFPS(int fps)
+    auto RaylibGraphic::setFPS(int fps) -> void
     {
         SetTargetFPS(fps);
     }
 
-    bool RaylibGraphic::windowIsOpen(void) const
+    auto RaylibGraphic::windowIsOpen(void) const -> bool
     {
         return !WindowShouldClose();
     }
 
-    void RaylibGraphic::closeWindow(void)
+    auto RaylibGraphic::closeWindow(void) -> void
     {
         CloseWindow();
     }
 
-    std::unique_ptr<renderer::shapes::IRectangle> RaylibGraphic::createRectangle(float x, float y, float w, float h)
+    auto RaylibGraphic::createRectangle(float x, float y, float w, float h) -> std::unique_ptr<renderer::shapes::IRectangle>
     {
         return std::make_unique<shapes::RaylibRectangle>(x, y, w, h);
     }
 
-    void RaylibGraphic::drawTexture(renderer::textures::ITexture &texture, int x, int y, int w, int h)
+    auto RaylibGraphic::drawTexture(renderer::textures::ITexture &texture, int x, int y, int w, int h) -> void
     {
         texture.draw(x, y, w, h);
     }
 
-    void RaylibGraphic::clearBackground(int color)
+    auto RaylibGraphic::clearBackground(int color) -> void
     {
         ClearBackground(WHITE);
     }
 
-    void RaylibGraphic::beginDrawing()
+    auto RaylibGraphic::beginDrawing(void) -> void
     {
         BeginDrawing();
     }
 
-    void RaylibGraphic::endDrawing()
+    auto RaylibGraphic::endDrawing(void) -> void
     {
         EndDrawing();
     }

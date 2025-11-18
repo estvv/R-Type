@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** RaylibInput
+*/
+
 #pragma once
 
 #include <iostream>
@@ -10,27 +17,84 @@ namespace renderer::raylib
     class RaylibInput : public virtual IInput
     {
         public:
-            // Constructors
+            /**
+             * @brief Construct a new Raylib Input object
+             */
             RaylibInput();
 
-            // Destructors
+            /**
+             * @brief Destroy the Raylib Input object
+             */
             ~RaylibInput() override = default;
 
-            // Publics methods
+            /**
+             * @brief Update the input states
+             */
             void update(void) override;
 
-            // Keyboard
-            bool isKeyPressed(enums::inputs::Key key) const override;
-            bool isKeyDown(enums::inputs::Key key) const override;
-            bool isKeyReleased(enums::inputs::Key key) const override;
+            /**
+             * @brief Check if a key is pressed
+             *
+             * @param key The key to check
+             * @return true if the key is pressed
+             * @return false if the key is not pressed
+             */
+            auto isKeyPressed(enums::inputs::Key key) const -> bool override;
 
-            // Mouse
-            bool isMouseButtonPressed(int button) const override;
-            bool isMouseButtonReleased(int button) const override;
-            int getMouseX(void) const override;
-            int getMouseY(void) const override;
+            /**
+             * @brief Check if a key is down
+             *
+             * @param key The key to check
+             * @return true if the key is down
+             * @return false if the key is not down
+             */
+            auto isKeyDown(enums::inputs::Key key) const -> bool override;
+
+            /**
+             * @brief Check if a key is released
+             *
+             * @param key The key to check
+             * @return true if the key is released
+             * @return false if the key is not released
+             */
+            auto isKeyReleased(enums::inputs::Key key) const -> bool override;
+
+            /**
+             * @brief Check if a mouse button is pressed
+             *
+             * @param button The mouse button to check
+             * @return true if the mouse button is pressed
+             * @return false if the mouse button is not pressed
+             */
+            auto isMouseButtonPressed(int button) const -> bool override;
+
+            /**
+             * @brief Check if a mouse button is released
+             *
+             * @param button The mouse button to check
+             * @return true if the mouse button is released
+             * @return false if the mouse button is not released
+             */
+            auto isMouseButtonReleased(int button) const -> bool override;
+
+            /**
+             * @brief Get the mouse X position
+             *
+             * @return The mouse X position
+             */
+            auto getMouseX(void) const -> int override;
+
+            /**
+             * @brief Get the mouse Y position
+             *
+             * @return The mouse Y position
+             */
+            auto getMouseY(void) const -> int override;
 
         private:
+            /**
+             * @brief Map of keys and their corresponding Raylib key codes
+             */
             std::unordered_map<enums::inputs::Key, int> _keyMap;
     };
 };

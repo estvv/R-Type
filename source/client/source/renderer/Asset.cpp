@@ -13,24 +13,22 @@ namespace renderer
     {
     }
 
-    // Getters
-    const std::string &Asset::getKey(void) const
+    auto Asset::getKey(void) const -> const std::string &
     {
         return this->_key;
     }
 
-    const std::string &Asset::getFilepath(void) const
+    auto Asset::getFilepath(void) const -> const std::string &
     {
         return this->_filepath;
     }
 
-    // Setters
-    void Asset::setKey(const std::string &key)
+    auto Asset::setKey(const std::string &key) -> void
     {
         this->_key = key;
     }
 
-    void Asset::setFilepath(const std::string &filepath)
+    auto Asset::setFilepath(const std::string &filepath) -> void
     {
         this->_filepath = filepath;
     }

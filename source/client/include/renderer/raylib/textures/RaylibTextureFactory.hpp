@@ -15,13 +15,17 @@ namespace renderer::raylib::textures
     class RaylibTextureFactory : public virtual renderer::textures::ITextureFactory
     {
         public:
-            // Constructors
+            /**
+             * @brief Construct a new Raylib Texture Factory object
+             */
             RaylibTextureFactory() = default;
 
-            // Publics methods
-            std::shared_ptr<renderer::textures::ITexture> createTexture(const renderer::Asset &asset)
-            {
-                return std::make_shared<renderer::raylib::textures::RaylibTexture>(asset.getFilepath());
-            }
+            /**
+             * @brief Create a Texture object
+             *
+             * @param asset The asset to create the texture from
+             * @return The created texture
+             */
+            auto createTexture(const renderer::Asset &asset) -> std::shared_ptr<renderer::textures::ITexture> override;
     };
 };

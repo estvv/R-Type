@@ -16,14 +16,22 @@ namespace renderer::raylib::audio
     class RaylibSound : public renderer::audio::ISound
     {
         public:
-            // Constructors
+            /**
+             * @brief Construct a new Raylib Sound object
+             *
+             * @param file The sound file path
+             */
             RaylibSound(const std::string &file);
 
-            // Destructors
+            /**
+             * @brief Destroy the Raylib Sound object
+             */
             ~RaylibSound() override = default;
 
         private:
-            // Privates attributes
+            /**
+             * @brief The Raylib Sound instance
+             */
             Sound _sound;
     };
 };
