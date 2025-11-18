@@ -32,14 +32,14 @@ namespace renderer
              *
              * @return the asset key
              */
-            auto getKey(void) const -> const std::string &;
+            [[nodiscard]] auto getKey(void) const -> const std::string &;
 
             /**
              * @brief Get the Filepath object
              *
              * @return the asset filepath
              */
-            auto getFilepath(void) const -> const std::string &;
+            [[nodiscard]] auto getFilepath(void) const -> const std::string &;
 
             /**
              * @brief Set the Key object

@@ -15,6 +15,16 @@
 #include "renderer/raylib/RaylibInput.hpp"
 #include "renderer/raylib/textures/RaylibTextureFactory.hpp"
 
+#define W_WIDTH 1280
+#define W_HEIGHT 720
+
+#define T_X 100
+#define T_Y 100
+#define T_WIDTH 64
+#define T_HEIGHT 64
+
+#define MAX_FPS 60
+
 auto main(int ac, char **av) -> int
 {
     (void)ac;
@@ -25,8 +35,8 @@ auto main(int ac, char **av) -> int
         auto input = std::make_unique<renderer::raylib::RaylibInput>();
         auto textures = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
 
-        graphic->initWindow(1280, 720, "R-Type - Client");
-        graphic->setFPS(60);
+        graphic->initWindow(W_WIDTH, W_HEIGHT, "R-Type - Client");
+        graphic->setFPS(MAX_FPS);
 
         renderer::Asset playerAsset("PLAYER", "./assets/r-typesheet1.gif");
 
@@ -41,13 +51,13 @@ auto main(int ac, char **av) -> int
             graphic->clearBackground(0);
 
             if (playerTexture) {
-                graphic->drawTexture(*playerTexture, 100, 100, 64, 64);
+                graphic->drawTexture(*playerTexture, T_X, T_Y, T_WIDTH, T_HEIGHT);
             }
 
             graphic->endDrawing();
         }
     } catch (const std::exception &e) {
-        return 84;
+        return EXIT_FAILURE;
     }
-    return 0;
+    return EXIT_SUCCESS;
 }

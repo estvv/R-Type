@@ -12,7 +12,7 @@
 
 namespace renderer::raylib::shapes
 {
-    class RaylibRectangle : public renderer::shapes::IRectangle
+    class RaylibRectangle : public virtual renderer::shapes::IRectangle
     {
         public:
             /**

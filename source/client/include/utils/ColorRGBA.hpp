@@ -7,6 +7,8 @@
 
 #pragma once
 
+#define COLOR_MAX 255
+
 namespace utils
 {
     class ColorRGBA
@@ -51,7 +53,7 @@ namespace utils
              * @param other other ColorRGBA
              * @return result of addition
              */
-            ColorRGBA operator+(const ColorRGBA &other) const;
+            auto operator+(const ColorRGBA &other) const -> ColorRGBA;
 
             /**
              * @brief Operator overloads
@@ -59,7 +61,7 @@ namespace utils
              * @param other other ColorRGBA
              * @return result of subtraction
              */
-            ColorRGBA operator-(const ColorRGBA &other) const;
+            auto operator-(const ColorRGBA &other) const -> ColorRGBA;
 
             /**
              * @brief Operator overloads
@@ -67,7 +69,7 @@ namespace utils
              * @param coeff value to multiply
              * @return result of multiplication
              */
-            ColorRGBA operator*(float coeff) const;
+            auto operator*(float coeff) const -> ColorRGBA;
 
             /**
              * @brief Operator overloads
@@ -75,35 +77,35 @@ namespace utils
              * @param coeff value to divide
              * @return result of division
              */
-            ColorRGBA operator/(float coeff) const;
+            auto operator/(float coeff) const -> ColorRGBA;
 
             /**
              * @brief Get the red value
              *
              * @return red value
              */
-            auto getR(void) const -> float;
+            [[nodiscard]] auto getR(void) const -> float;
 
             /**
              * @brief Get the green value
              *
              * @return green value
              */
-            auto getG(void) const -> float;
+            [[nodiscard]] auto getG(void) const -> float;
 
             /**
              * @brief Get the blue value
              *
              * @return blue value
              */
-            auto getB(void) const -> float;
+            [[nodiscard]] auto getB(void) const -> float;
 
             /**
              * @brief Get the alpha value
              *
              * @return alpha value
              */
-            auto getA(void) const -> float;
+            [[nodiscard]] auto getA(void) const -> float;
 
             /**
              * @brief Set the red value

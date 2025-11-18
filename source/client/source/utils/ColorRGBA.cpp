@@ -26,60 +26,60 @@ namespace utils
 
     auto ColorRGBA::operator+(const ColorRGBA &other) const -> ColorRGBA
     {
-        return ColorRGBA(this->_r + other._r, this->_g + other._g, this->_b + other._b, this->_a + other._a);
+        return {this->_r + other._r, this->_g + other._g, this->_b + other._b, this->_a + other._a};
     }
 
     auto ColorRGBA::operator-(const ColorRGBA &other) const -> ColorRGBA
     {
-        return ColorRGBA(this->_r - other._r, this->_g - other._g, this->_b - other._b, this->_a - other._a);
+        return {this->_r - other._r, this->_g - other._g, this->_b - other._b, this->_a - other._a};
     }
 
     auto ColorRGBA::operator*(float coeff) const -> ColorRGBA
     {
-        return ColorRGBA(this->_r * coeff, this->_g * coeff, this->_b * coeff, this->_a * coeff);
+        return {this->_r * coeff, this->_g * coeff, this->_b * coeff, this->_a * coeff};
     }
 
     auto ColorRGBA::operator/(float coeff) const -> ColorRGBA
     {
-        return ColorRGBA(this->_r / coeff, this->_g / coeff, this->_b / coeff, this->_a / coeff);
+        return {this->_r / coeff, this->_g / coeff, this->_b / coeff, this->_a / coeff};
     }
 
-    float ColorRGBA::getR(void) const
+    auto ColorRGBA::getR(void) const -> float
     {
         return this->_r;
     }
 
-    float ColorRGBA::getG(void) const
+    auto ColorRGBA::getG(void) const -> float
     {
         return this->_g;
     }
 
-    float ColorRGBA::getB(void) const
+    auto ColorRGBA::getB(void) const -> float
     {
         return this->_b;
     }
 
-    float ColorRGBA::getA(void) const
+    auto ColorRGBA::getA(void) const -> float
     {
         return this->_a;
     }
 
-    void ColorRGBA::setR(float r)
+    auto ColorRGBA::setR(float r) -> void
     {
         this->_r = r;
     }
 
-    void ColorRGBA::setG(float g)
+    auto ColorRGBA::setG(float g) -> void
     {
         this->_g = g;
     }
 
-    void ColorRGBA::setB(float b)
+    auto ColorRGBA::setB(float b) -> void
     {
         this->_b = b;
     }
 
-    void ColorRGBA::setA(float a)
+    auto ColorRGBA::setA(float a) -> void
     {
         this->_a = a;
     }
