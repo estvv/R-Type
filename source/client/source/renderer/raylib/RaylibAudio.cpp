@@ -1,21 +1,21 @@
-// /*
-// ** EPITECH PROJECT, 2025
-// ** r-type
-// ** File description:
-// ** RaylibAudio
-// */
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** RaylibAudio
+*/
 
-// #include "renderer/raylib/RaylibAudio.hpp"
+#include "renderer/raylib/RaylibAudio.hpp"
 
-// namespace renderer::raylib
-// {
-//     void RaylibAudio::initAudioDevice()
-//     {
-//         initAudioDevice();
-//     }
+namespace renderer::raylib
+{
+    auto RaylibAudio::initAudioDevice(void) -> void
+    {
+        InitAudioDevice();
+    }
 
-//     void RaylibAudio::closeAudioDevice()
-//     {
-//         ::CloseAudioDevice();
-//     }
-// }
+    auto RaylibAudio::closeAudioDevice(void) -> void
+    {
+        CloseAudioDevice();
+    }
+}

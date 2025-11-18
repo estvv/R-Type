@@ -17,16 +17,16 @@ namespace renderer::raylib
         this->_keyMap[enums::inputs::Key::RIGHT] = KEY_D;
     }
 
-    void RaylibInput::update()
+    auto RaylibInput::update(void) -> void
     {
     }
 
-    bool RaylibInput::isKeyPressed(enums::inputs::Key key) const
+    auto RaylibInput::isKeyPressed(enums::inputs::Key key) const -> bool
     {
         return IsKeyPressed(static_cast<int>(key));
     }
 
-    bool RaylibInput::isKeyDown(enums::inputs::Key key) const
+    auto RaylibInput::isKeyDown(enums::inputs::Key key) const -> bool
     {
         auto it = this->_keyMap.find(key);
 
@@ -36,28 +36,27 @@ namespace renderer::raylib
         return IsKeyDown(it->second);
     }
 
-    bool RaylibInput::isKeyReleased(enums::inputs::Key key) const
+    auto RaylibInput::isKeyReleased(enums::inputs::Key key) const -> bool
     {
         return IsKeyReleased(static_cast<int>(key));
     }
 
-    // Mouse
-    bool RaylibInput::isMouseButtonPressed(int button) const
+    auto RaylibInput::isMouseButtonPressed(int button) const -> bool
     {
         return IsMouseButtonPressed(button);
     }
 
-    bool RaylibInput::isMouseButtonReleased(int button) const
+    auto RaylibInput::isMouseButtonReleased(int button) const -> bool
     {
         return IsMouseButtonReleased(button);
     }
 
-    int RaylibInput::getMouseX(void) const
+    auto RaylibInput::getMouseX(void) const -> int
     {
         return GetMouseX();
     }
 
-    int RaylibInput::getMouseY(void) const
+    auto RaylibInput::getMouseY(void) const -> int
     {
         return GetMouseY();
     }

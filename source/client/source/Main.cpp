@@ -47,7 +47,6 @@ auto main(int ac, char **av) -> int
             graphic->endDrawing();
         }
     } catch (const std::exception &e) {
-        std::cerr << "Erreur fatale : " << e.what() << std::endl;
         return 84;
     }
     return 0;

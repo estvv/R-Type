@@ -15,17 +15,32 @@ namespace renderer::raylib::shapes
     class RaylibRectangle : public renderer::shapes::IRectangle
     {
         public:
-            // Constructors
+            /**
+             * @brief Construct a new Raylib Rectangle object
+             *
+             * @param x x value
+             * @param y y value
+             * @param w width value
+             * @param h height value
+             */
             RaylibRectangle(float x, float y, float w, float h);
 
-            // Destructors
+            /**
+             * @brief Destroy the Raylib Rectangle object
+             */
             ~RaylibRectangle() override = default;
 
-            // Publics methods
-            void draw(utils::ColorRGBA color) override;
+            /**
+             * @brief Draw the rectangle
+             *
+             * @param color color to draw
+             */
+            auto draw(utils::ColorRGBA color) -> void override;
 
         private:
-            // Privates attributes
+            /**
+             * @brief The Raylib Rectangle instance
+             */
             Rectangle _rectangle;
     };
 };

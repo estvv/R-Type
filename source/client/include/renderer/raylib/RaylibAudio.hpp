@@ -1,23 +1,33 @@
-// /*
-// ** EPITECH PROJECT, 2025
-// ** r-type
-// ** File description:
-// ** RaylibAudio
-// */
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** RaylibAudio
+*/
 
-// #pragma once
+#pragma once
 
-// #include "raylib.h"
-// #include "interfaces/renderer/IAudio.hpp"
+#include "interfaces/renderer/IAudio.hpp"
+#include "raylib.h"
 
-// namespace renderer::raylib
-// {
-//     class RaylibAudio : public IAudio
-//     {
-//         public:
-//             RaylibAudio() = default;
+namespace renderer::raylib
+{
+    class RaylibAudio : public IAudio
+    {
+        public:
+            /**
+             * @brief Construct a new Raylib Audio object
+             */
+            RaylibAudio() = default;
 
-//             void initAudioDevice() override;
-//             void closeAudioDevice() override;
-//     };
-// };
+            /**
+             * @brief Init the audio device
+             */
+            auto initAudioDevice(void) -> void override;
+
+            /**
+             * @brief Close the audio device
+             */
+            auto closeAudioDevice(void) -> void override;
+    };
+};

@@ -17,23 +17,27 @@ namespace renderer::raylib::textures
     class RaylibTexture : public renderer::textures::ITexture
     {
         public:
-            RaylibTexture(const std::string &file)
-            {
-                this->_texture = LoadTexture(file.c_str());
-            }
+            /**
+             * @brief Construct a new Raylib Texture object
+             *
+             * @param file The texture file path
+             */
+            RaylibTexture(const std::string &file);
 
-            ~RaylibTexture() override
-            {
-                UnloadTexture(this->_texture);
-            }
+            /**
+             * @brief Destroy the Raylib Texture object
+             */
+            ~RaylibTexture() override;
 
-            void draw(int x, int y, int w, int h) override
-            {
-                Rectangle src = {0, 0, (float)_texture.width, (float)_texture.height};
-                Rectangle dest = {(float)x, (float)y, (float)w, (float)h};
-
-                DrawTexturePro(_texture, src, dest, {0, 0}, 0.0f, WHITE);
-            }
+            /**
+             * @brief Draw the texture
+             *
+             * @param x The x position
+             * @param y The y position
+             * @param w The width
+             * @param h The height
+             */
+            auto draw(int x, int y, int w, int h) -> void override;
 
         private:
             Texture2D _texture;
