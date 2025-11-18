@@ -1,0 +1,14 @@
+{
+    "problemMatcher": [
+        {
+            "owner": "clang-format",
+            "pattern": [
+                {
+                    "regexp": "^(.*\\.(cpp|hpp|tpp|h|c))$",
+                    "file": 1,
+                    "message": "Code formatting is incorrect. Please run 'make format'."
+                }
+            ]
+        }
+    ]
+}
