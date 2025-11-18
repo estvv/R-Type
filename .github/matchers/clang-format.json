@@ -4,9 +4,12 @@
             "owner": "clang-format",
             "pattern": [
                 {
-                    "regexp": "^(.*\\.(cpp|hpp|tpp|h|c))$",
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s+(error):\\s+(.*)$",
                     "file": 1,
-                    "message": "Code formatting is incorrect. Please run 'make format'."
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
                 }
             ]
         }

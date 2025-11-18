@@ -39,7 +39,10 @@ jobs:
       - name: Check code formatting
         id: format
         continue-on-error: true
-        run: "cmake --build build --target check-format"
+        run: |
+          set -o pipefail
+
+          cmake --build build --target check-format 2>&1 | sed -E 's/^(.*\.(cpp|hpp|tpp|h|c))$/\1:1:1: error: Code formatting is incorrect. Please run "make format"./'
 
       - name: Fail if any check failed
         if: steps.lint.outcome == 'failure' || steps.format.outcome == 'failure'
