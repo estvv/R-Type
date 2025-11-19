@@ -1,0 +1,51 @@
+name: Project Build & Quality Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  format-linting-checks:
+    name: "Project Code Quality Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y build-essential cmake clang-format clang-tidy
+
+      - name: Setup CMake
+        run: |
+          mkdir -p build
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Register Problem Matchers
+        run: |
+          echo "::add-matcher::.github/matchers/clang-tidy.json"
+          echo "::add-matcher::.github/matchers/clang-format.json"
+
+      - name: Check code linting
+        id: lint
+        continue-on-error: true
+        run: "cmake --build build --target linter"
+
+      - name: Check code formatting
+        id: format
+        continue-on-error: true
+        run: |
+          set -o pipefail
+
+          cmake --build build --target check-format 2>&1 | sed -E 's/^(.*\.(cpp|hpp|tpp|h|c))$/\1:1:1: error: Code formatting is incorrect. Please run "make format"./'
+
+      - name: Fail if any check failed
+        if: steps.lint.outcome == 'failure' || steps.format.outcome == 'failure'
+        run: |
+          echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
+          exit 1
