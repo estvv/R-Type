@@ -43,4 +43,4 @@ namespace renderer::raylib::shapes
              */
             Rectangle _rectangle;
     };
-};
+}

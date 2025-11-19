@@ -12,7 +12,9 @@ namespace renderer::audio
     class IMusic
     {
         public:
-            // Destructors
+            /**
+             * @brief Destroy the IMusic object
+             */
             virtual ~IMusic() = default;
     };
-};
+}

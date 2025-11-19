@@ -17,7 +17,17 @@ namespace renderer::textures
     class ITextureFactory
     {
         public:
+            /**
+             * @brief Destroy the ITextureFactory object
+             */
             virtual ~ITextureFactory() = default;
-            virtual std::shared_ptr<renderer::textures::ITexture> createTexture(const renderer::Asset &asset) = 0;
+
+            /**
+             * @brief Create a Texture object
+             *
+             * @param asset The asset to create the texture from
+             * @return The created texture
+             */
+            virtual auto createTexture(const renderer::Asset &asset) -> std::shared_ptr<renderer::textures::ITexture> = 0;
     };
-};
+}

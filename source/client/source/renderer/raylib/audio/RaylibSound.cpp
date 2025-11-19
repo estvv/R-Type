@@ -9,7 +9,8 @@
 
 namespace renderer::raylib::audio
 {
-    RaylibSound::RaylibSound(const std::string &file) : _sound{LoadSound(file.c_str())}
+    RaylibSound::RaylibSound(const std::string &file) :
+        _sound{LoadSound(file.c_str())}
     {
     }
 }

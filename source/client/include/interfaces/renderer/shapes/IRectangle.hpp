@@ -14,7 +14,16 @@ namespace renderer::shapes
     class IRectangle
     {
         public:
+            /**
+             * @brief Destroy the IRectangle object
+             */
             virtual ~IRectangle() = default;
-            virtual void draw(utils::ColorRGBA color) = 0;
+
+            /**
+             * @brief Draw the rectangle with a color
+             *
+             * @param color Color to use
+             */
+            virtual auto draw(utils::ColorRGBA color) -> void = 0;
     };
-};
+}

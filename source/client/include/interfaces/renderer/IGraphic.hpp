@@ -31,7 +31,7 @@ namespace renderer
              * @param height height value of the window
              * @param title title of the window
              */
-            virtual void initWindow(int width, int height, const char *title) = 0;
+            virtual auto initWindow(int width, int height, const char *title) -> void = 0;
 
             /**
              * @brief Check if the window is open
@@ -39,19 +39,19 @@ namespace renderer
              * @return true if the window is open
              * @return false if the window is closed
              */
-            virtual bool windowIsOpen(void) const = 0;
+            virtual auto windowIsOpen(void) const -> bool = 0;
 
             /**
              * @brief Close the window
              */
-            virtual void closeWindow(void) = 0;
+            virtual auto closeWindow(void) -> void = 0;
 
             /**
              * @brief Set the FPS value
              *
              * @param fps FPS value to set
              */
-            virtual void setFPS(int fps) = 0;
+            virtual auto setFPS(int fps) -> void = 0;
 
             /**
              * @brief Create a Rectangle object
@@ -62,11 +62,7 @@ namespace renderer
              * @param h height of the rectangle
              * @return the created Rectangle object
              */
-            virtual std::unique_ptr<shapes::IRectangle> createRectangle(float x, float y, float w, float h) = 0;
-
-            // virtual std::unique_ptr<textures::ITexture> loadTexture(const std::string &path) = 0;
-            // virtual std::unique_ptr<audio::IMusic> loadMusic(const std::string &file) = 0;
-            // virtual std::unique_ptr<audio::ISound> loadSound(const std::string &file) = 0;
+            virtual auto createRectangle(float x, float y, float w, float h) -> std::unique_ptr<shapes::IRectangle> = 0;
 
             /**
              * @brief Draw a texture on the window
@@ -77,23 +73,23 @@ namespace renderer
              * @param w texture width
              * @param h texture height
              */
-            virtual void drawTexture(textures::ITexture &tex, int x, int y, int w, int h) = 0;
+            virtual auto drawTexture(textures::ITexture &tex, int x, int y, int w, int h) -> void = 0;
 
             /**
              * @brief Clear the window background with a color
              *
              * @param color Color to use
              */
-            virtual void clearBackground(int color) = 0;
+            virtual auto clearBackground(int color) -> void = 0;
 
             /**
              * @brief Begin the drawing process
              */
-            virtual void beginDrawing(void) = 0;
+            virtual auto beginDrawing(void) -> void = 0;
 
             /**
              * @brief End the drawing process
              */
-            virtual void endDrawing(void) = 0;
+            virtual auto endDrawing(void) -> void = 0;
     };
-};
+}

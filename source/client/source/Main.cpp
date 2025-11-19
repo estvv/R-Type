@@ -33,7 +33,7 @@ auto main(int ac, char **av) -> int
         auto playerTexture = textures->createTexture(playerAsset);
 
         while (graphic->windowIsOpen()) {
-            if (input->isKeyPressed(enums::inputs::Key::ESCAPE)) {
+            if (input->isKeyPressed(enums::Key::ESCAPE)) {
                 graphic->closeWindow();
             }
 

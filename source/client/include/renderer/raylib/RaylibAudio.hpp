@@ -30,4 +30,4 @@ namespace renderer::raylib
              */
             auto closeAudioDevice(void) -> void override;
     };
-};
+}

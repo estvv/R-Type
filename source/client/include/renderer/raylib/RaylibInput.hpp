@@ -39,7 +39,7 @@ namespace renderer::raylib
              * @return true if the key is pressed
              * @return false if the key is not pressed
              */
-            auto isKeyPressed(enums::inputs::Key key) const -> bool override;
+            auto isKeyPressed(enums::Key key) const -> bool override;
 
             /**
              * @brief Check if a key is down
@@ -48,7 +48,7 @@ namespace renderer::raylib
              * @return true if the key is down
              * @return false if the key is not down
              */
-            auto isKeyDown(enums::inputs::Key key) const -> bool override;
+            auto isKeyDown(enums::Key key) const -> bool override;
 
             /**
              * @brief Check if a key is released
@@ -57,7 +57,7 @@ namespace renderer::raylib
              * @return true if the key is released
              * @return false if the key is not released
              */
-            auto isKeyReleased(enums::inputs::Key key) const -> bool override;
+            auto isKeyReleased(enums::Key key) const -> bool override;
 
             /**
              * @brief Check if a mouse button is pressed
@@ -95,6 +95,6 @@ namespace renderer::raylib
             /**
              * @brief Map of keys and their corresponding Raylib key codes
              */
-            std::unordered_map<enums::inputs::Key, int> _keyMap;
+            std::unordered_map<enums::Key, int> _keyMap;
     };
-};
+}
