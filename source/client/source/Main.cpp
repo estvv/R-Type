@@ -8,6 +8,7 @@
 #include <iostream>
 #include <memory>
 
+#include "arguments/ArgumentParser.hpp"
 #include "enums/Key.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibAudio.hpp"
@@ -25,8 +26,29 @@
 
 #define MAX_FPS 60
 
+using namespace common::arguments;
+using namespace common::errors;
+
 auto main(int ac, char **av) -> int
 {
+    // ArgumentParser parser("raytracer");
+
+    // parser.addArgument("-i", "--input", "Filepath to the input cfg file.", std::string(""))
+    //       .addArgument("-o", "--output", "Filepath output to the input cfg file.", std::string(""))
+    //       .addArgument("-g", "--graph", "Boolean to graphical mode.", std::string("true"));
+
+    // try {
+    //     parser.parseArguments(ac, av);
+    // } catch (MissingAttributeError &e) {
+    //     parser.printHelp();
+    //     return 84;
+    // }
+
+    // if (parser.getHelp()) {
+    //     parser.printHelp();
+    //     return 0;
+    // }
+
     (void)ac;
     (void)av;
 

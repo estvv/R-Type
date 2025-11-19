@@ -5,7 +5,7 @@
 ** Entity
 */
 
-#include "Entity.hpp"
+#include "ecs/Entity.hpp"
 
 namespace ecs
 {

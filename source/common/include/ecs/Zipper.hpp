@@ -9,7 +9,7 @@
 
 #include <cstddef>
 #include <tuple>
-#include "ZipperIterator.hpp"
+#include "ecs/ZipperIterator.hpp"
 
 namespace ecs
 {
@@ -93,4 +93,4 @@ namespace ecs
     };
 }
 
-#include "Zipper.tpp"
+#include "ecs/Zipper.tpp"
