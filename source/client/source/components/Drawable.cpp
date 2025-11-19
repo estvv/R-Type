@@ -10,12 +10,7 @@
 namespace components
 {
     Drawable::Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height)
-        : _texture(texture), _width(width), _height(height)
-    {
-    }
-
-    Drawable::Drawable(const Drawable &other)
-        : _texture(other._texture), _width(other._width), _height(other._height)
+        : _texture(std::move(texture)), _width(width), _height(height)
     {
     }
 
@@ -83,6 +78,6 @@ namespace components
 
     auto Drawable::setTexture(std::shared_ptr<renderer::textures::ITexture> texture) -> void
     {
-        this->_texture = texture;
+        this->_texture = std::move(texture);
     }
 }

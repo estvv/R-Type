@@ -17,7 +17,5 @@ namespace renderer::raylib
     {
         public:
             RaylibWrapper() = default;
-
-            ~RaylibWrapper() = default;
     };
 }

@@ -19,11 +19,11 @@ namespace systems
     class RenderingSystem
     {
         public:
-            RenderingSystem(renderer::IGraphic &graphics);
+            RenderingSystem(std::shared_ptr<renderer::IGraphic> graphics);
 
             void operator()(ecs::Registry &r, ecs::SparseArray<common::components::Position> &positions, ecs::SparseArray<components::Drawable> &sprites);
 
         private:
-            renderer::IGraphic &_graphics;
+            std::shared_ptr<renderer::IGraphic> _graphics;
     };
 }

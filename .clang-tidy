@@ -24,6 +24,8 @@ Checks: >
   -modernize-macro-to-enum,
   -cppcoreguidelines-macro-usage,
   -cppcoreguidelines-special-member-functions,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-magic-numbers,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

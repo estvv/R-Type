@@ -36,7 +36,7 @@ namespace components
              *
              * @param other The other Drawable to copy from
              */
-            Drawable(const Drawable &other);
+            Drawable(const Drawable &other) = default;
 
             /**
              * @brief Move constructor
@@ -84,21 +84,21 @@ namespace components
              *
              * @return float The width of the drawable
              */
-            auto getWidth(void) const -> float;
+            [[nodiscard]] auto getWidth(void) const -> float;
 
             /**
              * @brief Get the Height object
              *
              * @return float The height of the drawable
              */
-            auto getHeight(void) const -> float;
+            [[nodiscard]] auto getHeight(void) const -> float;
 
             /**
              * @brief Get the Texture object
              *
              * @return std::shared_ptr<renderer::textures::ITexture> The texture of the drawable
              */
-            auto getTexture(void) const -> std::shared_ptr<renderer::textures::ITexture>;
+            [[nodiscard]] auto getTexture(void) const -> std::shared_ptr<renderer::textures::ITexture>;
 
             /**
              * @brief Set the Width object

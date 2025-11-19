@@ -38,7 +38,7 @@ namespace core
 
     void Application::_registerSystems(void)
     {
-        this->_registry.addSystem<common::components::Position, components::Drawable>(systems::RenderingSystem(*this->_wrapper));
+        this->_registry.addSystem<common::components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
     }
 
     void Application::_loadAssets(void)
@@ -49,8 +49,8 @@ namespace core
 
         auto texture = this->_textureFactory->createTexture(playerAsset);
 
-        this->_registry.addComponent(player, common::components::Position{100.0f, 100.0f});
-        this->_registry.addComponent(player, components::Drawable{texture, 64.0f, 64.0f});
+        this->_registry.addComponent(player, common::components::Position{100.0F, 100.0F});
+        this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
     }
 
     auto Application::run(void) -> void
