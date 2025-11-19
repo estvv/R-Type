@@ -8,10 +8,7 @@
 #include <iostream>
 #include <memory>
 
-<<<<<<< HEAD
 #include "arguments/ArgumentParser.hpp"
-=======
->>>>>>> develop
 #include "enums/Key.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibAudio.hpp"
@@ -28,7 +25,6 @@
 #define T_HEIGHT 64
 
 #define MAX_FPS 60
-<<<<<<< HEAD
 
 using namespace common::arguments;
 using namespace common::errors;
@@ -56,14 +52,6 @@ auto main(int ac, char **av) -> int
     (void)ac;
     (void)av;
 
-=======
-
-auto main(int ac, char **av) -> int
-{
-    (void)ac;
-    (void)av;
-
->>>>>>> develop
     try {
         auto graphic = std::make_unique<renderer::raylib::RaylibGraphic>();
         auto input = std::make_unique<renderer::raylib::RaylibInput>();

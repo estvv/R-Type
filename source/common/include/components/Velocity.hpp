@@ -8,11 +8,7 @@
 #pragma once
 
 namespace common::components
-<<<<<<< HEAD
 {
-=======
-    {
->>>>>>> develop
     class Velocity
     {
         public:
