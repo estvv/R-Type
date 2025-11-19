@@ -19,7 +19,19 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           apt-get update -y
-          apt-get install -y build-essential cmake clang-format clang-tidy
+          apt-get install -y \
+            build-essential \
+            cmake \
+            clang-format \
+            clang-tidy \
+            git \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev
 
       - name: Setup CMake
         run: |
