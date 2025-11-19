@@ -9,11 +9,11 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include "Registry.hpp"
-#include "SparseArray.hpp"
-#include "Zipper.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "ecs/Registry.hpp"
+#include "ecs/SparseArray.hpp"
+#include "ecs/Zipper.hpp"
 
 using namespace common::components;
 using namespace ecs;

@@ -5,7 +5,7 @@
 ** Registry
 */
 
-#include "Registry.hpp"
+#include "ecs/Registry.hpp"
 
 namespace ecs
 {

@@ -8,7 +8,7 @@
 #pragma once
 
 namespace common::components
-    {
+{
     class Velocity
     {
         public:

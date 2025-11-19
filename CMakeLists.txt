@@ -59,6 +59,6 @@ if(CLANG_FORMAT_EXE)
 endif()
 
 add_subdirectory(source/common)
-add_subdirectory(source/engine)
+# add_subdirectory(source/engine)
 add_subdirectory(source/client)
 add_subdirectory(source/server)
