@@ -15,6 +15,9 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 
+using namespace common::components;
+using namespace ecs;
+
 constexpr int MAX_TICK = 5;
 constexpr int EXIT_ERROR = 84;
 constexpr double VY = 0.5;
@@ -57,7 +60,7 @@ static auto zipperLoggingSystem([[maybe_unused]] Registry &r, SparseArray<Positi
     }
 }
 
-auto main() -> int
+auto main(void) -> int
 {
     Registry r;
 

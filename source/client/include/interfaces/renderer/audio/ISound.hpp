@@ -12,6 +12,9 @@ namespace renderer::audio
     class ISound
     {
         public:
+            /**
+             * @brief Destroy the ISound object
+             */
             virtual ~ISound() = default;
     };
-};
+}

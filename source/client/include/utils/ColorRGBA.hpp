@@ -154,4 +154,4 @@ namespace utils
              */
             float _a;
     };
-};
+}

@@ -2,7 +2,7 @@
 
 #pragma once
 
-namespace enums::inputs
+namespace enums
 {
     enum class Key
     {
@@ -40,4 +40,4 @@ namespace enums::inputs
         ENTER = 257,
         ESCAPE = 256
     };
-};
+}

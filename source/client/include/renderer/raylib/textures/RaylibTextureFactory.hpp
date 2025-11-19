@@ -28,4 +28,4 @@ namespace renderer::raylib::textures
              */
             auto createTexture(const renderer::Asset &asset) -> std::shared_ptr<renderer::textures::ITexture> override;
     };
-};
+}

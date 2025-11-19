@@ -51,3 +51,8 @@ AlwaysBreakTemplateDeclarations: true
 FixNamespaceComments: false
 
 InsertNewlineAtEOF: true
+
+# Gère l'init des constructeurs
+BreakConstructorInitializers: AfterColon
+PackConstructorInitializers: NextLineOnly
+ConstructorInitializerIndentWidth: 4

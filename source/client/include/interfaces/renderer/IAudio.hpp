@@ -20,11 +20,11 @@ namespace renderer
             /**
              * @brief Init the audio device
              */
-            virtual void initAudioDevice(void) = 0;
+            virtual auto initAudioDevice(void) -> void = 0;
 
             /**
              * @brief Close the audio device
              */
-            virtual void closeAudioDevice(void) = 0;
+            virtual auto closeAudioDevice(void) -> void = 0;
     };
-};
+}

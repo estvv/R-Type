@@ -66,4 +66,4 @@ namespace renderer
              */
             std::string _filepath;
     };
-};
+}

@@ -9,7 +9,8 @@
 
 namespace renderer
 {
-    Asset::Asset(const std::string &key, const std::string &filepath) : _key(key), _filepath(filepath)
+    Asset::Asset(const std::string &key, const std::string &filepath) :
+        _key(key), _filepath(filepath)
     {
     }
 

@@ -9,7 +9,8 @@
 
 namespace utils
 {
-    ColorRGBA::ColorRGBA(float r, float g, float b, float a) : _r(r), _g(g), _b(b), _a(a)
+    ColorRGBA::ColorRGBA(float r, float g, float b, float a) :
+        _r(r), _g(g), _b(b), _a(a)
     {
     }
 

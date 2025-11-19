@@ -42,4 +42,4 @@ namespace renderer::raylib::textures
         private:
             Texture2D _texture;
     };
-};
+}

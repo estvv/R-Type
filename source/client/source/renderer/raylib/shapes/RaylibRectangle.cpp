@@ -9,7 +9,8 @@
 
 namespace renderer::raylib::shapes
 {
-    RaylibRectangle::RaylibRectangle(float x, float y, float w, float h) : _rectangle{x, y, w, h}
+    RaylibRectangle::RaylibRectangle(float x, float y, float w, float h) :
+        _rectangle{x, y, w, h}
     {
     }
 

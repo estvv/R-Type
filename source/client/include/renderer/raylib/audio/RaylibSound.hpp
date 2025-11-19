@@ -34,4 +34,4 @@ namespace renderer::raylib::audio
              */
             Sound _sound;
     };
-};
+}

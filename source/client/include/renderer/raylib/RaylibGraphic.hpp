@@ -98,4 +98,4 @@ namespace renderer::raylib
              */
             auto endDrawing(void) -> void override;
     };
-};
+}

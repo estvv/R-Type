@@ -12,7 +12,19 @@ namespace renderer::textures
     class ITexture
     {
         public:
+            /**
+             * @brief Destroy the ITexture object
+             */
             virtual ~ITexture() = default;
-            virtual void draw(int x, int y, int w, int h) = 0;
+
+            /**
+             * @brief Draw the texture at given position and size
+             *
+             * @param x x position to draw the texture
+             * @param y y position to draw the texture
+             * @param w width to draw the texture
+             * @param h height to draw the texture
+             */
+            virtual auto draw(int x, int y, int w, int h) -> void = 0;
     };
-};
+}
