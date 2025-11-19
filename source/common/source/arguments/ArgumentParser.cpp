@@ -5,9 +5,9 @@
 ** ArgumentsParser
 */
 
-#include "arguments/ArgumentsParser.hpp"
+#include "arguments/ArgumentParser.hpp"
 
-namespace utils
+namespace common::arguments
 {
     ArgumentParser::ArgumentParser(const std::string &progName, const std::string &description) :
         _help(false), _progName(progName), _description(description)
@@ -20,7 +20,7 @@ namespace utils
             if (arg.getIndex() == index)
                 return arg;
         }
-        throw Errors::MissingArgumentError(std::to_string(index));
+        throw errors::MissingArgumentError(std::to_string(index));
     }
 
     auto ArgumentParser::getArgument(const std::string &flag) -> Argument &
@@ -29,7 +29,7 @@ namespace utils
             if (arg.getShortFlag() == flag || arg.getLongFlag() == flag)
                 return arg;
         }
-        throw Errors::UnknownArgument(flag);
+        throw errors::UnknownArgument(flag);
     }
 
     auto ArgumentParser::isArgument(int index) -> bool
@@ -47,7 +47,7 @@ namespace utils
             if (arg.getShortFlag() == flag || arg.getLongFlag() == flag)
                 return arg.getValue();
         }
-        throw Errors::UnknownArgument(flag);
+        throw errors::UnknownArgument(flag);
     }
 
     auto ArgumentParser::getHelp(void) const -> bool
@@ -60,7 +60,7 @@ namespace utils
         if (!this->getArgument(shortFlag).isFill())
             this->getArgument(shortFlag).setValue(value);
         else
-            throw Errors::DuplicateArgumentError(shortFlag);
+            throw errors::DuplicateArgumentError(shortFlag);
     }
 
     auto ArgumentParser::setArgumentValue(int index, const std::any &value) -> void
@@ -68,7 +68,7 @@ namespace utils
         if (!this->getArgument(index).isFill())
             this->getArgument(index).setValue(value);
         else
-            throw Errors::DuplicateArgumentError(std::to_string(index));
+            throw errors::DuplicateArgumentError(std::to_string(index));
     }
 
     auto ArgumentParser::isFlag(const std::string &flag) -> bool
@@ -105,7 +105,7 @@ namespace utils
                 break;
             }
             if (this->isFlag(av[i]) && i + 1 >= ac)
-                throw Errors::MissingArgumentValueError(av[i]);
+                throw errors::MissingArgumentValueError(av[i]);
             if (this->isFlag(av[i]) && i + 1 < ac) {
                 this->setArgumentValue(std::string(av[i]), std::string(av[i + 1]));
             }
@@ -115,7 +115,7 @@ namespace utils
         }
         for (auto arg : this->_arguments) {
             if (!arg.isFill() && !arg.getValue().has_value())
-                throw Errors::MissingArgumentError(arg.getShortFlag());
+                throw errors::MissingArgumentError(arg.getShortFlag());
         }
     }
 }

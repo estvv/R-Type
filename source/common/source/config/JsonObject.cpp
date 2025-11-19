@@ -55,16 +55,6 @@ namespace common::config
         return this->_json != other._json;
     }
 
-    JsonObject JsonObject::operator[](const std::string &key) const
-    {
-        return JsonObject(this->_json.at(key));
-    }
-
-    JsonObject JsonObject::operator[](const char *key) const
-    {
-        return JsonObject(this->_json.at(key));
-    }
-
     JsonObject::operator std::string(void) const
     {
         return this->_json.get<std::string>();
