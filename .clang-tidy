@@ -20,6 +20,10 @@ Checks: >
   -altera-unroll-loops,
   -altera-id-dependent-backward-branch,
   -portability-avoid-pragma-once,
+  -cppcoreguidelines-macro-to-enum,
+  -modernize-macro-to-enum,
+  -cppcoreguidelines-macro-usage,
+  -cppcoreguidelines-special-member-functions,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'
