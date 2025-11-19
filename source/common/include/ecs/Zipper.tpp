@@ -5,6 +5,8 @@
 ** Zipper
 */
 
+#include <algorithm>
+
 namespace ecs
 {
     //! ici en gros on mets en lien tout les tuples

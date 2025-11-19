@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** r-type
 ** File description:
 ** ArgumentsParser
 */
