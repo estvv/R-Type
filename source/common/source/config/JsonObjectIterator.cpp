@@ -1,28 +1,36 @@
-#include "utils/config/JsonObjectIterator.hpp"
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** JsonObjectIterator
+*/
 
-// Constructors
-utils::config::JsonObjectIterator::JsonObjectIterator(nlohmann::json::const_iterator it)
-{
-    this->_it = it;
-}
+#include "config/JsonObjectIterator.hpp"
 
-// Operators
-bool utils::config::JsonObjectIterator::operator==(const JsonObjectIterator &other) const
+namespace common::config
 {
-    return this->_it == other._it;
-}
+    JsonObjectIterator::JsonObjectIterator(nlohmann::json::const_iterator it) :
+        _it(it)
+    {
+    }
 
-bool utils::config::JsonObjectIterator::operator!=(const JsonObjectIterator &other) const
-{
-    return this->_it != other._it;
-}
+    auto JsonObjectIterator::operator==(const JsonObjectIterator &other) const -> bool
+    {
+        return this->_it == other._it;
+    }
 
-void utils::config::JsonObjectIterator::operator++(void)
-{
-    this->_it++;
-}
+    auto JsonObjectIterator::operator!=(const JsonObjectIterator &other) const -> bool
+    {
+        return this->_it != other._it;
+    }
 
-std::pair<std::string, utils::config::JsonObject> utils::config::JsonObjectIterator::operator*(void) const
-{
-    return {this->_it.key(), JsonObject(this->_it.value())};
+    auto JsonObjectIterator::operator++(void) -> void
+    {
+        this->_it++;
+    }
+
+    auto JsonObjectIterator::operator*(void) const -> std::pair<std::string, JsonObject>
+    {
+        return {this->_it.key(), JsonObject(this->_it.value())};
+    }
 }

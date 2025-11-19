@@ -45,7 +45,7 @@ namespace common::config
             /**
              * @brief Increment the iterator
              */
-            auto operator++(void) -> JsonObjectIterator&;
+            auto operator++(void) -> void;
 
             /**
              * @brief Dereference the iterator
