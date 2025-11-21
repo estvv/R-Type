@@ -10,12 +10,12 @@
 namespace components
 {
     Drawable::Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height) :
-        _texture(std::move(texture)), _width(width), _height(height)
+        _width(width), _height(height), _texture(std::move(texture))
     {
     }
 
     Drawable::Drawable(Drawable &&other) noexcept :
-        _texture(std::move(other._texture)), _width(other._width), _height(other._height)
+        _width(other._width), _height(other._height), _texture(std::move(other._texture))
     {
     }
 

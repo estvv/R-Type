@@ -13,7 +13,7 @@ namespace ecs
     //! tout le début / fin des containers, la taille minimale, et les containers eux mêmes
     template <class... Containers>
     Zipper<Containers...>::Zipper(Containers &...cs) :
-        _containers(cs...), _size(this->_computeSize(cs...)), _begin(this->_computeBegin(cs...)), _end(this->_computeEnd(cs...))
+        _size(this->_computeSize(cs...)), _containers(cs...), _begin(this->_computeBegin(cs...)), _end(this->_computeEnd(cs...))
     {
     }
 

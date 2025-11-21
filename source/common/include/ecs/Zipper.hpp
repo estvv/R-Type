@@ -72,6 +72,11 @@ namespace ecs
             static auto _computeEnd(Containers &...cs) -> iterator_tuple;
 
             /**
+             * @brief Minimum size among all containers
+             */
+            std::size_t _size;
+
+            /**
              * @brief Tuple of containers
              */
             std::tuple<Containers &...> _containers;
@@ -85,11 +90,6 @@ namespace ecs
              * @brief Tuple of end iterators
              */
             iterator_tuple _end;
-
-            /**
-             * @brief Minimum size among all containers
-             */
-            std::size_t _size;
     };
 }
 

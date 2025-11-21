@@ -9,7 +9,7 @@
 
 namespace systems
 {
-    void ClientCollisionSystem::operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Collider> &colliders,
+    void ClientCollisionSystem::operator()(ecs::Registry &, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Collider> &colliders,
                                            ecs::SparseArray<components::Controllable> &controllers)
     {
         for (auto [playerIdx, playerPos, playerCol, _] : ecs::Zipper(positions, colliders, controllers)) {

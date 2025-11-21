@@ -133,9 +133,9 @@ namespace arguments
             auto addArgument(int index, const std::string &flag, const std::string &help = "", const std::any &defaultValue = std::any()) -> ArgumentParser &;
 
         private:
+        bool _help;
             std::string _progName;
             std::string _description;
             std::vector<Argument> _arguments;
-            bool _help;
     };
 };

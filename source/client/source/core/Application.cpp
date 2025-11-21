@@ -22,14 +22,14 @@ namespace core
         this->_loadAssets();
     }
 
-    void Application::_initLibs(void)
+    auto Application::_initLibs(void) -> void
     {
         this->_wrapper->initWindow(W_WIDTH, W_HEIGHT, "R-Type - Client");
         this->_wrapper->setFPS(MAX_FPS);
         this->_wrapper->initAudioDevice();
     }
 
-    void Application::_registerComponents(void)
+    auto Application::_registerComponents(void) -> void
     {
         this->_registry.registerComponent<components::Position>();
         this->_registry.registerComponent<components::Velocity>();
@@ -38,7 +38,7 @@ namespace core
         this->_registry.registerComponent<components::Controllable>();
     }
 
-    void Application::_registerSystems(void)
+    auto Application::_registerSystems(void) -> void
     {
         this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
@@ -46,7 +46,7 @@ namespace core
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
     }
 
-    void Application::_loadAssets(void)
+    auto Application::_loadAssets(void) -> void
     {
         auto player = this->_registry.spawnEntity();
 

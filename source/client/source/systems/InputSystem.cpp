@@ -15,7 +15,7 @@ namespace systems
     {
     }
 
-    void InputSystem::operator()(ecs::Registry &r, ecs::SparseArray<components::Controllable> &ctrls, ecs::SparseArray<components::Velocity> &vels)
+    void InputSystem::operator()(ecs::Registry &, ecs::SparseArray<components::Controllable> &ctrls, ecs::SparseArray<components::Velocity> &vels)
     {
         for (auto &&[i, ctrl, vel] : ecs::Zipper(ctrls, vels)) {
             vel.setVx(0.0F);

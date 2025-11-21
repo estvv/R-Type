@@ -9,7 +9,7 @@
 
 namespace systems
 {
-    void MovementSystem::operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Velocity> &velocities)
+    void MovementSystem::operator()(ecs::Registry &, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Velocity> &velocities)
     {
         for (auto [i, pos, vel] : ecs::Zipper(positions, velocities)) {
             float newX = pos.getX() + vel.getVx(); // * static_cast<float>(dt);

@@ -133,11 +133,11 @@ namespace arguments
 
         private:
             int _index;
-            bool _fill;
-            std::any _value;
-            std::string _help;
-            std::string _longFlag;
             std::string _shortFlag;
+            std::string _longFlag;
+            std::string _help;
+            std::any _value;
+            bool _fill;
     };
 };
 
