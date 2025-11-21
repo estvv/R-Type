@@ -14,6 +14,9 @@ namespace config
 {
     class JsonObject;
 
+    /**
+     * @brief Iterator for JsonObject
+     */
     class JsonObjectIterator
     {
         public:

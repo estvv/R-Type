@@ -14,6 +14,9 @@
 
 namespace arguments
 {
+    /**
+     * @brief Parses command-line arguments
+     */
     class ArgumentParser
     {
         public:
@@ -133,9 +136,24 @@ namespace arguments
             auto addArgument(int index, const std::string &flag, const std::string &help = "", const std::any &defaultValue = std::any()) -> ArgumentParser &;
 
         private:
-        bool _help;
+            /**
+             * @brief Help requested
+             */
+            bool _help;
+
+            /**
+             * @brief The program name
+             */
             std::string _progName;
+
+            /**
+             * @brief The program description
+             */
             std::string _description;
+
+            /**
+             * @brief The list of arguments
+             */
             std::vector<Argument> _arguments;
     };
-};
+}

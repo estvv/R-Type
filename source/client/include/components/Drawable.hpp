@@ -119,11 +119,22 @@ namespace components
              *
              * @param texture The new texture of the drawable
              */
-            auto setTexture(std::shared_ptr<renderer::textures::ITexture> texture) -> void;
+            auto setTexture(std::shared_ptr<renderer::textures::ITexture> texture) -> void = delete;
 
         private:
+            /**
+             * @brief The width of the drawable
+             */
             float _width;
+
+            /**
+             * @brief The height of the drawable
+             */
             float _height;
+
+            /**
+             * @brief The texture of the drawable
+             */
             std::shared_ptr<renderer::textures::ITexture> _texture;
     };
 }

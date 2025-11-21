@@ -22,6 +22,9 @@
 
 namespace logger
 {
+    /**
+     * @brief Logger class for logging messages with different severity levels
+     */
     class Logger
     {
         public:

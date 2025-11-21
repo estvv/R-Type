@@ -13,6 +13,9 @@
 
 namespace arguments
 {
+    /**
+     * @brief Represents a command-line argument
+     */
     class Argument
     {
         public:
@@ -132,13 +135,36 @@ namespace arguments
             T as(void) const;
 
         private:
+            /**
+             * @brief The index of the argument
+             */
             int _index;
+
+            /**
+             * @brief The short flag of the argument
+             */
             std::string _shortFlag;
+
+            /**
+             * @brief The long flag of the argument
+             */
             std::string _longFlag;
+
+            /**
+             * @brief The help message of the argument
+             */
             std::string _help;
+
+            /**
+             * @brief The value of the argument
+             */
             std::any _value;
+
+            /**
+             * @brief Whether the argument is given as a positional argument
+             */
             bool _fill;
     };
-};
+}
 
 #include "arguments/Argument.tpp"

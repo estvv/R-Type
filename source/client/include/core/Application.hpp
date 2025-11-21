@@ -67,8 +67,19 @@ namespace core
              */
             auto _loadAssets(void) -> void;
 
+            /**
+             * @brief The ECS registry
+             */
             ecs::Registry _registry;
+
+            /**
+             * @brief Shared pointer to the Raylib wrapper
+             */
             std::shared_ptr<renderer::raylib::RaylibWrapper> _wrapper;
+
+            /**
+             * @brief Unique pointer to the Raylib texture factory
+             */
             std::unique_ptr<renderer::raylib::textures::RaylibTextureFactory> _textureFactory;
     };
 }

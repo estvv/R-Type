@@ -13,9 +13,15 @@
 
 namespace renderer::raylib
 {
+    /**
+     * @brief Wrapper class that combines RaylibGraphic, RaylibAudio, and RaylibInput
+     */
     class RaylibWrapper : public RaylibGraphic, public RaylibAudio, public RaylibInput
     {
         public:
+            /**
+             * @brief Construct a new Raylib Wrapper object
+             */
             RaylibWrapper() = default;
     };
 }

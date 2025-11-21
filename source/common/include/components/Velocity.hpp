@@ -9,6 +9,9 @@
 
 namespace components
 {
+    /**
+     * @brief Represents the velocity of a game entity
+     */
     class Velocity
     {
         public:

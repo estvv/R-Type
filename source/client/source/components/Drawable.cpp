@@ -73,9 +73,4 @@ namespace components
     {
         this->_height = height;
     }
-
-    auto Drawable::setTexture(std::shared_ptr<renderer::textures::ITexture> texture) -> void
-    {
-        this->_texture = std::move(texture);
-    }
 }
