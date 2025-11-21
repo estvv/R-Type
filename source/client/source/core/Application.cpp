@@ -6,7 +6,6 @@
 */
 
 #include "core/Application.hpp"
-#include "systems/RenderingSystem.hpp"
 
 namespace core
 {
@@ -32,13 +31,19 @@ namespace core
 
     void Application::_registerComponents(void)
     {
-        this->_registry.registerComponent<common::components::Position>();
+        this->_registry.registerComponent<components::Position>();
+        this->_registry.registerComponent<components::Velocity>();
         this->_registry.registerComponent<components::Drawable>();
+        this->_registry.registerComponent<components::Collider>();
+        this->_registry.registerComponent<components::Controllable>();
     }
 
     void Application::_registerSystems(void)
     {
-        this->_registry.addSystem<common::components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
+        this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
+        this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
+        this->_registry.addSystem<components::Position, components::Velocity>(systems::MovementSystem());
+        this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
     }
 
     void Application::_loadAssets(void)
@@ -49,7 +54,9 @@ namespace core
 
         auto texture = this->_textureFactory->createTexture(playerAsset);
 
-        this->_registry.addComponent(player, common::components::Position{100.0F, 100.0F});
+        this->_registry.addComponent(player, components::Position{100.0F, 100.0F});
+        this->_registry.addComponent(player, components::Velocity{50.0F, 50.0F});
+        this->_registry.addComponent(player, components::Controllable{5.0F});
         this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
     }
 

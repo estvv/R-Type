@@ -7,7 +7,7 @@
 
 #include "components/Position.hpp"
 
-namespace common::components
+namespace components
 {
     Position::Position(float x, float y) : _x(x), _y(y)
     {

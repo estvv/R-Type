@@ -7,7 +7,7 @@
 
 #include "components/Velocity.hpp"
 
-namespace common::components
+namespace components
 {
     Velocity::Velocity(float vx, float vy) : _vx(vx), _vy(vy)
     {

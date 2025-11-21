@@ -20,7 +20,7 @@
 #define MY_BLUE    "\033[34m"
 #define MY_GRAY    "\033[90m"
 
-namespace common::logger
+namespace logger
 {
     class Logger
     {

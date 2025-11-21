@@ -8,16 +8,19 @@
 #pragma once
 
 #include "arguments/ArgumentParser.hpp"
-#include "enums/Key.hpp"
-#include "renderer/Asset.hpp"
-#include "renderer/raylib/textures/RaylibTextureFactory.hpp"
-#include "renderer/raylib/RaylibWrapper.hpp"
-#include "systems/RenderingSystem.hpp"
 #include "ecs/Registry.hpp"
+#include "enums/Key.hpp"
 #include "logger/Logger.hpp"
+#include "renderer/Asset.hpp"
+#include "renderer/raylib/RaylibWrapper.hpp"
+#include "renderer/raylib/textures/RaylibTextureFactory.hpp"
+#include "systems/ClientCollisionSystem.hpp"
+#include "systems/InputSystem.hpp"
+#include "systems/MovementSystem.hpp"
+#include "systems/RenderingSystem.hpp"
 
-#define W_WIDTH 1920
-#define W_HEIGHT 1080
+#define W_WIDTH 768
+#define W_HEIGHT 512
 #define MAX_FPS 60
 
 namespace core

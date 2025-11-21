@@ -7,7 +7,7 @@
 
 #include "arguments/Argument.hpp"
 
-namespace common::arguments
+namespace arguments
 {
     Argument::Argument(const std::string &shortFlag, const std::string &longFlag, const std::string &help, const std::any &defaultValue, bool fill) :
         _shortFlag(shortFlag), _longFlag(longFlag), _help(help), _value(defaultValue), _fill(fill), _index(INT_MAX)

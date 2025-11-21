@@ -14,7 +14,7 @@ namespace systems
     {
     }
 
-    void RenderingSystem::operator()(ecs::Registry &r, ecs::SparseArray<common::components::Position> &positions, ecs::SparseArray<components::Drawable> &sprites)
+    void RenderingSystem::operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Drawable> &sprites)
     {
         this->_graphics->clearBackground(0);
         this->_graphics->beginDrawing();

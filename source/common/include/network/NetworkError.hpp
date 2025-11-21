@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace common::network
+namespace network
 {
     class NetworkError : public std::runtime_error
     {

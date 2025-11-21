@@ -7,7 +7,7 @@
 
 #include "config/JsonObject.hpp"
 
-namespace common::config
+namespace config
 {
     JsonObject::JsonObject()
     {

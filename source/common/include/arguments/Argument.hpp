@@ -11,7 +11,7 @@
 #include <iostream>
 #include <limits.h>
 
-namespace common::arguments
+namespace arguments
 {
     class Argument
     {

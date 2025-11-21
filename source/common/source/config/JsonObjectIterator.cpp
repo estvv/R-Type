@@ -7,7 +7,7 @@
 
 #include "config/JsonObjectIterator.hpp"
 
-namespace common::config
+namespace config
 {
     JsonObjectIterator::JsonObjectIterator(nlohmann::json::const_iterator it) :
         _it(it)

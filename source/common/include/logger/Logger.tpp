@@ -9,7 +9,7 @@
 #include <sstream>
 #include <string>
 
-namespace common::logger
+namespace logger
 {
     template <typename T>
     static std::string toString(const T &value)

@@ -10,7 +10,7 @@
 #include <memory>
 #include "config/JsonObject.hpp"
 
-namespace common::config
+namespace config
 {
     class JsonObject;
 

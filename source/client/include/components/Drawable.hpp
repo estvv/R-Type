@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "interfaces/renderer/textures/ITexture.hpp"
 #include <memory>
+#include "interfaces/renderer/textures/ITexture.hpp"
 
 namespace components
 {

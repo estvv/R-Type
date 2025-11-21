@@ -7,7 +7,7 @@
 
 #include "network/Packet.hpp"
 
-namespace common::network
+namespace network
 {
     Packet::Packet() : _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(Opcode::NONE)), _payloadSize(0)
     {

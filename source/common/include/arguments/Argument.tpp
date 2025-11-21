@@ -9,7 +9,7 @@
 #include <sstream>
 #include "errors/Errors.hpp"
 
-namespace common::arguments
+namespace arguments
 {
     template <>
     inline bool Argument::as<bool>() const

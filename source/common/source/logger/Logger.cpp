@@ -7,7 +7,7 @@
 
 #include "logger/Logger.hpp"
 
-namespace common::logger
+namespace logger
 {
     std::ofstream Logger::_ofs;
 

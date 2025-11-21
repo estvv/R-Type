@@ -12,7 +12,7 @@
 #include "arguments/Argument.hpp"
 #include "errors/Errors.hpp"
 
-namespace common::arguments
+namespace arguments
 {
     class ArgumentParser
     {

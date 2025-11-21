@@ -7,7 +7,7 @@
 
 #include "errors/Errors.hpp"
 
-namespace common::errors
+namespace errors
 {
     ArgumentError::ArgumentError(const std::string &msg) :
         std::runtime_error("Argument Error: " + msg)

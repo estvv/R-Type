@@ -13,7 +13,7 @@
 #include <vector>
 #include "network/NetworkError.hpp"
 
-namespace common::network
+namespace network
 {
     /**
      * @brief Constant Magic Byte to validate packets

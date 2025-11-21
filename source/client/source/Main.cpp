@@ -15,7 +15,7 @@ auto main(int ac, char **av) -> int
 
         app.run();
     } catch (const std::exception &e) {
-        common::logger::Logger::error("Error: " + common::logger::Logger::coloring(e.what(), MY_RED));
+        logger::Logger::error("Error: " + logger::Logger::coloring(e.what(), MY_RED));
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;

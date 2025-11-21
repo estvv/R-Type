@@ -9,13 +9,13 @@
 
 namespace components
 {
-    Drawable::Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height)
-        : _texture(std::move(texture)), _width(width), _height(height)
+    Drawable::Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height) :
+        _texture(std::move(texture)), _width(width), _height(height)
     {
     }
 
-    Drawable::Drawable(Drawable &&other) noexcept
-        : _texture(std::move(other._texture)), _width(other._width), _height(other._height)
+    Drawable::Drawable(Drawable &&other) noexcept :
+        _texture(std::move(other._texture)), _width(other._width), _height(other._height)
     {
     }
 
@@ -41,9 +41,7 @@ namespace components
 
     auto Drawable::operator==(const Drawable &other) const noexcept -> bool
     {
-        return this->_texture == other._texture &&
-               this->_width == other._width &&
-               this->_height == other._height;
+        return this->_texture == other._texture && this->_width == other._width && this->_height == other._height;
     }
 
     auto Drawable::operator!=(const Drawable &other) const noexcept -> bool
