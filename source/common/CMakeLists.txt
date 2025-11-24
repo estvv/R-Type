@@ -10,7 +10,6 @@ target_compile_options(common PRIVATE
     -W -Wall -Wextra -Werror
 )
 
-# Includes internes de common
 target_include_directories(common PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
