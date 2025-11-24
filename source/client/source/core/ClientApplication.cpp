@@ -5,31 +5,30 @@
 ** Application
 */
 
-#include "core/Application.hpp"
+#include "core/ClientApplication.hpp"
 
 namespace core
 {
-    Application::Application(int ac, char **av)
+    ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
-        (void)ac;
-        (void)av;
-
+        this->_client = std::make_shared<network::Client>(host, port);
         this->_wrapper = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
+
         this->_initLibs();
         this->_registerComponents();
         this->_registerSystems();
         this->_loadAssets();
     }
 
-    auto Application::_initLibs(void) -> void
+    auto ClientApplication::_initLibs(void) -> void
     {
         this->_wrapper->initWindow(W_WIDTH, W_HEIGHT, "R-Type - Client");
         this->_wrapper->setFPS(MAX_FPS);
         this->_wrapper->initAudioDevice();
     }
 
-    auto Application::_registerComponents(void) -> void
+    auto ClientApplication::_registerComponents(void) -> void
     {
         this->_registry.registerComponent<components::Position>();
         this->_registry.registerComponent<components::Velocity>();
@@ -38,7 +37,7 @@ namespace core
         this->_registry.registerComponent<components::Controllable>();
     }
 
-    auto Application::_registerSystems(void) -> void
+    auto ClientApplication::_registerSystems(void) -> void
     {
         this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
@@ -46,7 +45,7 @@ namespace core
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
     }
 
-    auto Application::_loadAssets(void) -> void
+    auto ClientApplication::_loadAssets(void) -> void
     {
         auto player = this->_registry.spawnEntity();
 
@@ -60,13 +59,21 @@ namespace core
         this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
     }
 
-    auto Application::run(void) -> void
+    auto ClientApplication::run(void) -> void
     {
+        network::Packet p(network::Opcode::PING);
+        p << std::string("Hello Server!");
+        this->_client->send(p);
+
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(enums::Key::ESCAPE)) {
                 this->_wrapper->closeWindow();
             }
             this->_registry.runSystems();
+            if (this->_client->hasMessages()) {
+                auto msg = this->_client->popMessage();
+                std::cout << "Received Opcode: " << (int)msg.getOpcode() << "\n";
+            }
         }
         this->_wrapper->closeAudioDevice();
     }
