@@ -12,10 +12,13 @@
 #include <unordered_map>
 #include "config/JsonObjectIterator.hpp"
 
-namespace common::config
+namespace config
 {
     class JsonObjectIterator;
 
+    /**
+     * @brief Represents a JSON object
+     */
     class JsonObject
     {
         public:

@@ -7,8 +7,11 @@
 
 #pragma once
 
-namespace common::components
+namespace components
 {
+    /**
+     * @brief Represents the position of a game entity
+     */
     class Position
     {
         public:

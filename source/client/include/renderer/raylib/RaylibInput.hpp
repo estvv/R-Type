@@ -30,7 +30,7 @@ namespace renderer::raylib
             /**
              * @brief Update the input states
              */
-            void update(void) override;
+            auto update(void) -> void override;
 
             /**
              * @brief Check if a key is pressed

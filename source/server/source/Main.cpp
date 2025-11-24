@@ -15,7 +15,7 @@
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 
-using namespace common::components;
+using namespace components;
 using namespace ecs;
 
 constexpr int MAX_TICK = 5;

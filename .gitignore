@@ -10,6 +10,7 @@ r-type_server
 # Objects
 *.o
 *.a
+vgcore.*
 
 # Build
 /build/

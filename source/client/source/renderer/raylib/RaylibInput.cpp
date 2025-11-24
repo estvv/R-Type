@@ -11,10 +11,12 @@ namespace renderer::raylib
 {
     RaylibInput::RaylibInput()
     {
-        this->_keyMap[enums::Key::UP] = KEY_W;
-        this->_keyMap[enums::Key::DOWN] = KEY_S;
-        this->_keyMap[enums::Key::LEFT] = KEY_A;
-        this->_keyMap[enums::Key::RIGHT] = KEY_D;
+        this->_keyMap[enums::Key::UP] = KEY_UP;
+        this->_keyMap[enums::Key::DOWN] = KEY_DOWN;
+        this->_keyMap[enums::Key::LEFT] = KEY_LEFT;
+        this->_keyMap[enums::Key::RIGHT] = KEY_RIGHT;
+        this->_keyMap[enums::Key::SPACE] = KEY_SPACE;
+        this->_keyMap[enums::Key::ESCAPE] = KEY_ESCAPE;
     }
 
     auto RaylibInput::update(void) -> void

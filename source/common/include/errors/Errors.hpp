@@ -9,7 +9,7 @@
 
 #include <stdexcept>
 
-namespace common::errors
+namespace errors
 {
     class ArgumentError : public std::runtime_error
     {

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** r-type
 ** File description:
 ** Argument
 */
@@ -11,8 +11,11 @@
 #include <iostream>
 #include <limits.h>
 
-namespace common::arguments
+namespace arguments
 {
+    /**
+     * @brief Represents a command-line argument
+     */
     class Argument
     {
         public:
@@ -132,13 +135,36 @@ namespace common::arguments
             T as(void) const;
 
         private:
+            /**
+             * @brief The index of the argument
+             */
             int _index;
-            bool _fill;
-            std::any _value;
-            std::string _help;
-            std::string _longFlag;
+
+            /**
+             * @brief The short flag of the argument
+             */
             std::string _shortFlag;
+
+            /**
+             * @brief The long flag of the argument
+             */
+            std::string _longFlag;
+
+            /**
+             * @brief The help message of the argument
+             */
+            std::string _help;
+
+            /**
+             * @brief The value of the argument
+             */
+            std::any _value;
+
+            /**
+             * @brief Whether the argument is given as a positional argument
+             */
+            bool _fill;
     };
-};
+}
 
 #include "arguments/Argument.tpp"

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** r-type
 ** File description:
 ** JsonObjectIterator
 */
@@ -10,10 +10,13 @@
 #include <memory>
 #include "config/JsonObject.hpp"
 
-namespace common::config
+namespace config
 {
     class JsonObject;
 
+    /**
+     * @brief Iterator for JsonObject
+     */
     class JsonObjectIterator
     {
         public:

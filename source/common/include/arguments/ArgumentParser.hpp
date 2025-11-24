@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** r-type
 ** File description:
 ** ArgumentsParser
 */
@@ -12,8 +12,11 @@
 #include "arguments/Argument.hpp"
 #include "errors/Errors.hpp"
 
-namespace common::arguments
+namespace arguments
 {
+    /**
+     * @brief Parses command-line arguments
+     */
     class ArgumentParser
     {
         public:
@@ -133,9 +136,24 @@ namespace common::arguments
             auto addArgument(int index, const std::string &flag, const std::string &help = "", const std::any &defaultValue = std::any()) -> ArgumentParser &;
 
         private:
-            std::string _progName;
-            std::string _description;
-            std::vector<Argument> _arguments;
+            /**
+             * @brief Help requested
+             */
             bool _help;
+
+            /**
+             * @brief The program name
+             */
+            std::string _progName;
+
+            /**
+             * @brief The program description
+             */
+            std::string _description;
+
+            /**
+             * @brief The list of arguments
+             */
+            std::vector<Argument> _arguments;
     };
-};
+}

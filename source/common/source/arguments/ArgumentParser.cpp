@@ -1,13 +1,13 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** r-type
 ** File description:
 ** ArgumentsParser
 */
 
 #include "arguments/ArgumentParser.hpp"
 
-namespace common::arguments
+namespace arguments
 {
     ArgumentParser::ArgumentParser(const std::string &progName, const std::string &description) :
         _help(false), _progName(progName), _description(description)

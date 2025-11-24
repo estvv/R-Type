@@ -51,7 +51,7 @@ namespace renderer::raylib
         texture.draw(x, y, w, h);
     }
 
-    auto RaylibGraphic::clearBackground(int color) -> void
+    auto RaylibGraphic::clearBackground([[maybe_unused]] int color) -> void
     {
         ClearBackground(WHITE);
     }
