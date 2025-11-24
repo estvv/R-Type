@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install dependencies
         env:
@@ -25,6 +27,9 @@ jobs:
             clang-format \
             clang-tidy \
             git \
+            curl \
+            zip \
+            pkg-config \
             libx11-dev \
             libxcursor-dev \
             libxrandr-dev \
@@ -33,10 +38,13 @@ jobs:
             libgl1-mesa-dev \
             libglu1-mesa-dev
 
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
       - name: Setup CMake
         run: |
           mkdir -p build
-          cmake -B build -S . -DCMAKE_BUILD_TYPE=Debug
+          cmake --preset default
 
       - name: Register Problem Matchers
         run: |
@@ -61,3 +69,6 @@ jobs:
         run: |
           echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
           exit 1
+
+      - name: Build the project
+        run: "cmake --build build -j$(nproc)"
