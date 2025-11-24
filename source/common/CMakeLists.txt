@@ -11,6 +11,11 @@ target_compile_options(common PRIVATE
 
 target_include_directories(common PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    "${asio_SOURCE_DIR}/include"
+)
+
+target_compile_definitions(common PUBLIC
+    ASIO_STANDALONE
 )
 
 target_link_libraries(common PUBLIC asio::asio)
