@@ -2,15 +2,18 @@
 ** EPITECH PROJECT, 2025
 ** r-type
 ** File description:
-** Application
+** ClientApplication
 */
 
 #pragma once
 
+#include <iostream>
 #include "arguments/ArgumentParser.hpp"
 #include "ecs/Registry.hpp"
 #include "enums/Key.hpp"
 #include "logger/Logger.hpp"
+#include "network/Client.hpp"
+#include "network/Packet.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibWrapper.hpp"
 #include "renderer/raylib/textures/RaylibTextureFactory.hpp"
@@ -25,24 +28,24 @@
 
 namespace core
 {
-    class Application
+    class ClientApplication
     {
         public:
             /**
-             * @brief Construct a new Application object
+             * @brief Construct a new ClientApplication object
              *
              * @param ac Argument count
              * @param av Argument vector
              */
-            Application(int ac, char **av);
+            ClientApplication(const std::string &host, const std::string &port);
 
             /**
-             * @brief Destroy the Application object
+             * @brief Destroy the ClientApplication object
              */
-            ~Application() = default;
+            ~ClientApplication() = default;
 
             /**
-             * @brief Run the application
+             * @brief Run the ClientApplication
              */
             auto run(void) -> void;
 
@@ -81,5 +84,10 @@ namespace core
              * @brief Unique pointer to the Raylib texture factory
              */
             std::unique_ptr<renderer::raylib::textures::RaylibTextureFactory> _textureFactory;
+
+            /**
+             * @brief Shared pointer to the network client
+             */
+            std::shared_ptr<network::Client> _client;
     };
 }
