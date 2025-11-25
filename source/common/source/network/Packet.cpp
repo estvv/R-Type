@@ -35,19 +35,19 @@ namespace network
     auto Packet::deserialize(const std::vector<uint8_t> &data) -> Packet
     {
         if (data.size() < 3) {
-            throw PacketError("Packet too small to contain header.");
+            throw errors::PacketError("Packet too small to contain header.");
         }
 
         uint8_t magic = data[0];
         if (magic != PACKET_MAGIC_BYTE) {
-            throw PacketError("Invalid Magic Byte.");
+            throw errors::PacketError("Invalid Magic Byte.");
         }
 
         uint8_t opcode = data[1];
         uint8_t size   = data[2];
 
         if (data.size() - 3 != size) {
-            throw PacketError("Payload size mismatch.");
+            throw errors::PacketError("Payload size mismatch.");
         }
 
         Packet packet;
