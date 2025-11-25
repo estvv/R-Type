@@ -43,6 +43,7 @@ namespace core
         this->_registry.registerComponent<components::Controllable>();
         this->_registry.registerComponent<ClientDriver>();
         this->_registry.registerComponent<components::Life>();
+        this->_registry.registerComponent<components::Drop>();
     }
 
     auto ClientApplication::_registerSystems(void) -> void
