@@ -163,16 +163,16 @@ namespace components
             /**
              * @brief invincible time element
              */
-            float _invincibleTime = -1;
+            float _invincibleTime;
 
             /**
              * @brief life time element
              */
-            float _lifeTime = -1;
+            float _lifeTime;
 
             /**
              * @brief is dead element
              */
-            bool _isDead = false;
+            bool _isDead;
     };
 }

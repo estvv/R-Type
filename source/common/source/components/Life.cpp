@@ -15,7 +15,7 @@ namespace components
     }
 
     Life::Life(float health, float maxHealth) :
-        _health(health), _maxHealth(maxHealth)
+        _health(health), _maxHealth(maxHealth), _invincibleTime(-1), _lifeTime(-1), _isDead(false)
     {
     }
 
