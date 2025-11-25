@@ -144,4 +144,26 @@ namespace errors
              */
             BadTypeError(const std::string &attribute, const std::string &expectedType);
     };
+
+    class NetworkError : public std::runtime_error
+    {
+        public:
+            /**
+             * @brief Construct a new Network Error object
+             *
+             * @param msg Error message
+             */
+            NetworkError(const std::string &msg);
+    };
+
+    class PacketError : public NetworkError
+    {
+        public:
+            /**
+             * @brief Construct a new Packet Error object
+             *
+             * @param msg Error message
+             */
+            PacketError(const std::string &msg);
+    };
 }

@@ -9,7 +9,8 @@
 
 namespace components
 {
-    Position::Position(float x, float y) : _x(x), _y(y)
+    Position::Position(float x, float y) :
+        _x(x), _y(y)
     {
     }
 

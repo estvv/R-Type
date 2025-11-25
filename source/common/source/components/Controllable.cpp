@@ -17,7 +17,7 @@ namespace components
     auto Controllable::operator=(const Controllable &other) -> Controllable &
     {
         if (this != &other) {
-            this->_speed = other._speed;
+            this->_speed    = other._speed;
             this->_isFrozen = other._isFrozen;
         }
         return *this;
@@ -26,7 +26,7 @@ namespace components
     auto Controllable::operator=(Controllable &&other) noexcept -> Controllable &
     {
         if (this != &other) {
-            this->_speed = other._speed;
+            this->_speed    = other._speed;
             this->_isFrozen = other._isFrozen;
         }
         return *this;

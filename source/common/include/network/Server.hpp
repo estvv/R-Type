@@ -21,7 +21,7 @@ namespace network
      */
     struct ClientMessage
     {
-            Packet packet;
+            Packet                  packet;
             asio::ip::udp::endpoint endpoint;
     };
 
@@ -70,10 +70,10 @@ namespace network
         private:
             auto _startReceive(void) -> void;
 
-            asio::io_context _ioContext;
-            asio::ip::udp::socket _socket;
-            asio::ip::udp::endpoint _remoteEndpoint;
-            std::thread _ioThread;
+            asio::io_context                             _ioContext;
+            asio::ip::udp::socket                        _socket;
+            asio::ip::udp::endpoint                      _remoteEndpoint;
+            std::thread                                  _ioThread;
             std::array<uint8_t, SERVER_RECV_BUFFER_SIZE> _recvBuffer;
 
             // Set of known clients (simplified connection handling)
@@ -81,6 +81,6 @@ namespace network
 
             // Thread-safe incoming queue
             std::deque<ClientMessage> _incomingPackets;
-            std::mutex _queueMutex;
+            std::mutex                _queueMutex;
     };
 }

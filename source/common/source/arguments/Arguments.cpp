@@ -22,42 +22,42 @@ namespace arguments
     Argument::Argument(const Argument &argument)
     {
         this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
+        this->_longFlag  = argument._longFlag;
+        this->_help      = argument._help;
+        this->_value     = argument._value;
+        this->_fill      = argument._fill;
+        this->_index     = argument._index;
     }
 
     Argument::Argument(Argument &&argument)
     {
         this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
+        this->_longFlag  = argument._longFlag;
+        this->_help      = argument._help;
+        this->_value     = argument._value;
+        this->_fill      = argument._fill;
+        this->_index     = argument._index;
     }
 
     auto Argument::operator=(const Argument &argument) -> Argument &
     {
         this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
+        this->_longFlag  = argument._longFlag;
+        this->_help      = argument._help;
+        this->_value     = argument._value;
+        this->_fill      = argument._fill;
+        this->_index     = argument._index;
         return *this;
     }
 
     auto Argument::operator=(Argument &&argument) -> Argument &
     {
         this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
+        this->_longFlag  = argument._longFlag;
+        this->_help      = argument._help;
+        this->_value     = argument._value;
+        this->_fill      = argument._fill;
+        this->_index     = argument._index;
         return *this;
     }
 

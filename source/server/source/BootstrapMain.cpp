@@ -18,11 +18,11 @@
 using namespace components;
 using namespace ecs;
 
-constexpr int MAX_TICK = 5;
-constexpr int EXIT_ERROR = 84;
-constexpr double VY = 0.5;
-constexpr double PX = 5.0;
-constexpr double PY = 5.0;
+constexpr int    MAX_TICK   = 5;
+constexpr int    EXIT_ERROR = 84;
+constexpr double VY         = 0.5;
+constexpr double PX         = 5.0;
+constexpr double PY         = 5.0;
 
 static auto movementSystem([[maybe_unused]] Registry &r, SparseArray<Position> &positions, SparseArray<Velocity> &velocities) -> void
 {

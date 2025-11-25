@@ -9,11 +9,13 @@
 
 namespace network
 {
-    Packet::Packet() : _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(Opcode::NONE)), _payloadSize(0)
+    Packet::Packet() :
+        _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(Opcode::NONE)), _payloadSize(0)
     {
     }
 
-    Packet::Packet(Opcode op) : _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(op)), _payloadSize(0)
+    Packet::Packet(Opcode op) :
+        _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(op)), _payloadSize(0)
     {
     }
 
@@ -42,15 +44,15 @@ namespace network
         }
 
         uint8_t opcode = data[1];
-        uint8_t size = data[2];
+        uint8_t size   = data[2];
 
         if (data.size() - 3 != size) {
             throw PacketError("Payload size mismatch.");
         }
 
         Packet packet;
-        packet._magic = magic;
-        packet._opcode = opcode;
+        packet._magic       = magic;
+        packet._opcode      = opcode;
         packet._payloadSize = size;
         packet._payload.assign(data.begin() + 3, data.end());
 

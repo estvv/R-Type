@@ -59,16 +59,16 @@ namespace network
              */
             auto _startReceive(void) -> void;
 
-            asio::io_context _ioContext;
-            asio::ip::udp::socket _socket;
+            asio::io_context        _ioContext;
+            asio::ip::udp::socket   _socket;
             asio::ip::udp::endpoint _serverEndpoint;
             asio::ip::udp::endpoint _senderEndpoint; // Temp storage for receive
 
-            std::thread _ioThread;
+            std::thread                                  _ioThread;
             std::array<uint8_t, CLIENT_RECV_BUFFER_SIZE> _recvBuffer;
 
             // Thread-safe queue for received packets
             std::deque<Packet> _incomingPackets;
-            std::mutex _queueMutex;
+            std::mutex         _queueMutex;
     };
 }

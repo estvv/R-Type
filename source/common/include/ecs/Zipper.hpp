@@ -22,7 +22,7 @@ namespace ecs
     class Zipper
     {
         public:
-            using iterator = ZipperIterator<Containers...>;
+            using iterator       = ZipperIterator<Containers...>;
             using iterator_tuple = typename iterator::iterator_tuple;
 
             /**

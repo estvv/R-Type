@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include <vector>
 #include <string>
+#include <vector>
 #include "arguments/Argument.hpp"
 #include "errors/Errors.hpp"
 

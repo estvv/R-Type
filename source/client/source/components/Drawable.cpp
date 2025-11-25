@@ -23,8 +23,8 @@ namespace components
     {
         if (this != &other) {
             this->_texture = other._texture;
-            this->_width = other._width;
-            this->_height = other._height;
+            this->_width   = other._width;
+            this->_height  = other._height;
         }
         return *this;
     }
@@ -33,8 +33,8 @@ namespace components
     {
         if (this != &other) {
             this->_texture = std::move(other._texture);
-            this->_width = other._width;
-            this->_height = other._height;
+            this->_width   = other._width;
+            this->_height  = other._height;
         }
         return *this;
     }

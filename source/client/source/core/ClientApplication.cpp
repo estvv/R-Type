@@ -11,8 +11,8 @@ namespace core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
-        this->_client = std::make_shared<network::Client>(host, port);
-        this->_wrapper = std::make_shared<renderer::raylib::RaylibWrapper>();
+        this->_client         = std::make_shared<network::Client>(host, port);
+        this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
 
         this->_initLibs();

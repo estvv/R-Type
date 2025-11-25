@@ -11,7 +11,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
-#include "network/NetworkError.hpp"
+#include "errors/Errors.hpp"
 
 namespace network
 {
@@ -104,9 +104,9 @@ namespace network
             }
 
         private:
-            uint8_t _magic;
-            uint8_t _opcode;
-            uint8_t _payloadSize;
+            uint8_t              _magic;
+            uint8_t              _opcode;
+            uint8_t              _payloadSize;
             std::vector<uint8_t> _payload;
 
             // Helper for extraction

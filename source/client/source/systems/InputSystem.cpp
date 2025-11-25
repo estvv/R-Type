@@ -21,9 +21,9 @@ namespace systems
             vel.setVx(0.0F);
             vel.setVy(0.0F);
 
-            bool up = false;
-            bool down = false;
-            bool left = false;
+            bool up    = false;
+            bool down  = false;
+            bool left  = false;
             bool right = false;
 
             for (const auto &[key, action] : ctrl.getKeyMap()) {

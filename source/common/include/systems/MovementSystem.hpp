@@ -7,10 +7,10 @@
 
 #pragma once
 
-#include "ecs/Registry.hpp"
-#include "ecs/Zipper.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "ecs/Registry.hpp"
+#include "ecs/Zipper.hpp"
 
 namespace systems
 {

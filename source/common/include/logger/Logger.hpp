@@ -7,18 +7,18 @@
 
 #pragma once
 
-#include <iostream>
 #include <chrono>
-#include <iomanip>
 #include <ctime>
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 
-#define MY_RESET   "\033[0m"
-#define MY_RED     "\033[31m"
-#define MY_GREEN   "\033[32m"
-#define MY_ORANGE  "\033[33m"
-#define MY_BLUE    "\033[34m"
-#define MY_GRAY    "\033[90m"
+#define MY_RESET "\033[0m"
+#define MY_RED "\033[31m"
+#define MY_GREEN "\033[32m"
+#define MY_ORANGE "\033[33m"
+#define MY_BLUE "\033[34m"
+#define MY_GRAY "\033[90m"
 
 namespace logger
 {

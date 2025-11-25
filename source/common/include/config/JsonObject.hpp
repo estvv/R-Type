@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include <nlohmann/json.hpp>
 #include <fstream>
+#include <nlohmann/json.hpp>
 #include <unordered_map>
 #include "config/JsonObjectIterator.hpp"
 
@@ -125,14 +125,20 @@ namespace config
              *
              * @return JsonObjectIterator begin
              */
-            auto begin(void) const { return this->_json.begin(); }
+            auto begin(void) const
+            {
+                return this->_json.begin();
+            }
 
             /**
              * @brief Get the end iterators
              *
              * @return JsonObjectIterator end
              */
-            auto end(void) const { return this->_json.end(); }
+            auto end(void) const
+            {
+                return this->_json.end();
+            }
 
         private:
             /**

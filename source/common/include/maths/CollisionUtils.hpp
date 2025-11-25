@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "components/Position.hpp"
 #include "components/Collider.hpp"
+#include "components/Position.hpp"
 
 namespace maths
 {
