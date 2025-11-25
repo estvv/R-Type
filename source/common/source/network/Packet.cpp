@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Packet
 */
@@ -10,11 +10,11 @@
 namespace network
 {
     Packet::Packet() :
-        _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(Opcode::NONE)), _payloadSize(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(enums::OpCode::NONE)), _payloadSize(0)
     {
     }
 
-    Packet::Packet(Opcode op) :
+    Packet::Packet(enums::OpCode op) :
         _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(op)), _payloadSize(0)
     {
     }
@@ -59,9 +59,9 @@ namespace network
         return packet;
     }
 
-    auto Packet::getOpcode(void) const -> Opcode
+    auto Packet::getOpcode(void) const -> enums::OpCode
     {
-        return static_cast<Opcode>(_opcode);
+        return static_cast<enums::OpCode>(_opcode);
     }
 
     auto Packet::getPayload(void) const -> const std::vector<uint8_t> &

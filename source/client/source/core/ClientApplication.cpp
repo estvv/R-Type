@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Application
 */
@@ -11,14 +11,13 @@ namespace core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
+        this->_registry = ecs::Registry();
         this->_client         = std::make_shared<network::Client>(host, port);
         this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
 
-        this->_initLibs();
         this->_registerComponents();
         this->_registerSystems();
-        this->_loadAssets();
     }
 
     auto ClientApplication::_initLibs(void) -> void
@@ -61,9 +60,23 @@ namespace core
 
     auto ClientApplication::run(void) -> void
     {
-        network::Packet p(network::Opcode::PING);
-        p << std::string("Hello Server!");
+        network::Packet p(enums::OpCode::CONNECT);
+
         this->_client->send(p);
+
+        while (1) {
+            while (this->_client->hasMessages()) {
+                auto msg = this->_client->popMessage();
+                std::cout << "Received Opcode: " << (int)msg.getOpcode() << "\n";
+
+                if (msg.getOpcode() == enums::OpCode::CONNECT_ACK) {
+                    break;
+                }
+            }
+        }
+
+        this->_initLibs();
+        this->_loadAssets();
 
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(enums::Key::ESCAPE)) {

@@ -1,34 +1,34 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Server
 */
 
 #include "network/Server.hpp"
-#include <iostream>
 
 namespace network
 {
     Server::Server(unsigned short port) :
-        _socket(_ioContext, asio::ip::udp::endpoint(asio::ip::udp::v4(), port)), _recvBuffer{}
+        _socket(_ioContext, Endpoint(asio::ip::udp::v4(), port)), _recvBuffer{}
     {
-        _startReceive();
-        _ioThread = std::thread([this]() { _ioContext.run(); });
+        this->_startReceive();
+        this->_ioThread.start([this]() {
+            this->_ioContext.run();
+        });
     }
 
     Server::~Server()
     {
-        _ioContext.stop();
-        if (_ioThread.joinable()) {
-            _ioThread.join();
-        }
+        this->_ioContext.stop();
+        this->_ioThread.stop();
     }
 
-    auto Server::sendTo(const Packet &packet, const asio::ip::udp::endpoint &endpoint) -> void
+    auto Server::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
         auto buffer = packet.serialize();
-        _socket.async_send_to(asio::buffer(buffer), endpoint, [](const std::error_code &error, std::size_t) {
+
+        this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) {
             if (error) {
                 std::cerr << "Server send error: " << error.message() << "\n";
             }
@@ -37,47 +37,52 @@ namespace network
 
     auto Server::broadcast(const Packet &packet) -> void
     {
-        for (const auto &client : _clients) {
+        for (const auto &client : this->_clients) {
             sendTo(packet, client);
         }
     }
 
     auto Server::_startReceive(void) -> void
     {
-        _socket.async_receive_from(asio::buffer(_recvBuffer), _remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
+        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
             if (!error) {
                 try {
                     // Register client if new (Simple connection handling)
-                    _clients.insert(_remoteEndpoint);
+                    this->_clients.insert(this->_remoteEndpoint);
 
                     std::vector<uint8_t> data(bytes_transferred);
-                    std::copy_n(_recvBuffer.begin(), bytes_transferred, data.begin());
+                    std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
 
-                    std::lock_guard<std::mutex> lock(_queueMutex);
-                    _incomingPackets.push_back({packet, _remoteEndpoint});
+                    std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+
+                    this->_incomingPackets.push_back(ClientMessage(packet, this->_remoteEndpoint));
                 } catch (const std::exception &e) {
-                    std::cerr << "Server receive invalid packet: " << e.what() << "\n";
+                    logger::Logger::error("Server receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
                 }
-                _startReceive();
+                this->_startReceive();
             }
         });
     }
 
     auto Server::hasMessages(void) -> bool
     {
-        std::lock_guard<std::mutex> lock(_queueMutex);
-        return !_incomingPackets.empty();
+        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+
+        return !this->_incomingPackets.empty();
     }
 
     auto Server::popMessage(void) -> ClientMessage
     {
-        std::lock_guard<std::mutex> lock(_queueMutex);
-        if (_incomingPackets.empty()) {
+        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+
+        if (this->_incomingPackets.empty()) {
             throw std::runtime_error("Queue empty");
         }
-        ClientMessage msg = _incomingPackets.front();
-        _incomingPackets.pop_front();
+
+        ClientMessage msg = this->_incomingPackets.front();
+
+        this->_incomingPackets.pop_front();
         return msg;
     }
 }

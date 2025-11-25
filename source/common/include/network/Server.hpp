@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Server
 */
@@ -9,22 +9,22 @@
 
 #include <asio.hpp>
 #include <deque>
-#include <mutex>
 #include <set>
-#include <thread>
+#include <cstdint>
+#include <array>
+#include <iostream>
+
+#include "utils/Mutex.hpp"
+#include "utils/Thread.hpp"
 #include "network/Packet.hpp"
+#include "network/Endpoint.hpp"
+#include "network/Context.hpp"
+#include "network/UDPSocket.hpp"
+#include "network/ClientMessage.hpp"
+#include "logger/Logger.hpp"
 
 namespace network
 {
-    /**
-     * @brief Structure holding a packet and its source
-     */
-    struct ClientMessage
-    {
-            Packet                  packet;
-            asio::ip::udp::endpoint endpoint;
-    };
-
     /**
      * @brief Size of the server recv buffer
      */
@@ -40,7 +40,7 @@ namespace network
              * @brief Construct a new Server object
              * @param port Port to listen on
              */
-            explicit Server(unsigned short port);
+            Server(unsigned short port);
 
             ~Server();
 
@@ -49,7 +49,7 @@ namespace network
              * @param packet Packet to send
              * @param endpoint Target client
              */
-            auto sendTo(const Packet &packet, const asio::ip::udp::endpoint &endpoint) -> void;
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
 
             /**
              * @brief Broadcast a packet to all known clients
@@ -70,17 +70,15 @@ namespace network
         private:
             auto _startReceive(void) -> void;
 
-            asio::io_context                             _ioContext;
-            asio::ip::udp::socket                        _socket;
-            asio::ip::udp::endpoint                      _remoteEndpoint;
-            std::thread                                  _ioThread;
+            Context _ioContext;
+            UDPSocket _socket;
+            Endpoint _remoteEndpoint;
+            utils::Thread _ioThread;
             std::array<uint8_t, SERVER_RECV_BUFFER_SIZE> _recvBuffer;
 
-            // Set of known clients (simplified connection handling)
-            std::set<asio::ip::udp::endpoint> _clients;
+            std::set<Endpoint> _clients;
 
-            // Thread-safe incoming queue
             std::deque<ClientMessage> _incomingPackets;
-            std::mutex                _queueMutex;
+            utils::Mutex _queueMutex;
     };
 }

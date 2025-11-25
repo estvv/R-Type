@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Packet
 */
@@ -11,6 +11,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include "enums/OpCode.hpp"
 #include "errors/Errors.hpp"
 
 namespace network
@@ -25,15 +26,15 @@ namespace network
      */
     constexpr uint16_t PACKET_MAX_SIZE = 512;
 
-    /**
-     * @brief Opcode representing the type of message
-     */
-    enum class Opcode : uint8_t
-    {
-        NONE = 0,
-        PING = 1,
-        PONG = 2, // Fake opcodes for demonstration
-    };
+    // /**
+    //  * @brief Opcode representing the type of message
+    //  */
+    // enum class Opcode : uint8_t
+    // {
+    //     NONE = 0,
+    //     PING = 1,
+    //     PONG = 2, // Fake opcodes for demonstration
+    // };
 
     /**
      * @brief Strict Network Packet structure implementation
@@ -50,7 +51,7 @@ namespace network
              * @brief Construct a Packet with a specific opcode
              * @param op The operation code
              */
-            explicit Packet(Opcode op);
+            explicit Packet(enums::OpCode op);
 
             /**
              * @brief Serialize the packet into a byte buffer
@@ -67,7 +68,7 @@ namespace network
             static auto deserialize(const std::vector<uint8_t> &data) -> Packet;
 
             // Getters
-            [[nodiscard]] auto getOpcode(void) const -> Opcode;
+            [[nodiscard]] auto getOpcode(void) const -> enums::OpCode;
             [[nodiscard]] auto getPayload(void) const -> const std::vector<uint8_t> &;
 
             /**
