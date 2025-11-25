@@ -18,6 +18,7 @@ namespace core
 
         this->_initComponents();
         this->_initSystems();
+        this->_initEntities();
     }
 
     auto ServerApplication::_initComponents(void) -> void
@@ -30,9 +31,7 @@ namespace core
 
     auto ServerApplication::_initSystems(void) -> void
     {
-        // this->_registry.addSystem<components::Position, components::Velocity>(systems::MovementSystem());
         this->_registry.addSystem<components::NetworkServer>(systems::NetworkReceiveSystem(this->_server));
-        // this->_registry.addSystem<network::Packet>(systems::NetworkSendSystem(this->_server));
     }
 
     auto ServerApplication::_initEntities(void) -> void
@@ -46,10 +45,6 @@ namespace core
     {
         while (this->_isRunning) {
             this->_registry.runSystems();
-            // while (this->_server->hasMessages()) {
-            //     auto msg = this->_server->popMessage();
-            //     std::cout << "Received Opcode: " << (int)msg.getPacket().getOpcode() << "\n";
-            // }
         }
     }
 }
