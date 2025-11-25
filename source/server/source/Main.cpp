@@ -32,7 +32,7 @@ auto main(int ac, char **av) -> int
 
         app.run();
     } catch (const std::exception &e) {
-        std::cerr << "Exception: " << e.what() << "\n";
+        logger::Logger::error(e.what());
         return 84;
     }
     return 0;

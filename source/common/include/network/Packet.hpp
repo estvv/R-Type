@@ -106,7 +106,8 @@ namespace network
         private:
             uint8_t              _magic;
             uint8_t              _opcode;
-            uint8_t              _payloadSize;
+            uint32_t             _sequenceID;
+            uint16_t             _payloadSize;
             std::vector<uint8_t> _payload;
 
             // Helper for extraction
