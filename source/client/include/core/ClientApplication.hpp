@@ -9,6 +9,7 @@
 
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
+#include "components/Life.hpp"
 #include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
