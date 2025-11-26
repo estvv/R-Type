@@ -44,6 +44,7 @@ namespace core
         this->_registry.registerComponent<ClientDriver>();
         this->_registry.registerComponent<components::Life>();
         this->_registry.registerComponent<components::Drop>();
+        this->_registry.registerComponent<components::Hitbox>();
     }
 
     auto ClientApplication::_registerSystems(void) -> void

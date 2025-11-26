@@ -10,6 +10,7 @@
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
 #include "components/Drop.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
