@@ -16,6 +16,9 @@ namespace components
              * @brief Construct a new Life object
              *
              * @param health heath
+             * @param maxHealth max health
+             * @param invincibleTime invincible time
+             * @param isDead is dead
              */
             Life(float health, float maxHealth, float invincibleTime, float lifeTime, bool isDead);
 
@@ -23,6 +26,7 @@ namespace components
              * @brief Construct a new Life object with require values
              *
              * @param health heath
+             * @param maxHealth max health
              */
             Life(float health, float maxHealth);
 
