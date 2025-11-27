@@ -21,6 +21,21 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &registry, std::shared_ptr<network::handlers::ClientHandler> server, network::NetworkData &data) -> void;
-    auto commandPong(ecs::Registry &registry, std::shared_ptr<network::handlers::ClientHandler> server, network::NetworkData &data) -> void;
+    /**
+     * @brief Handle the PING command
+     *
+     * @param registry The ECS registry
+     * @param server The client handler
+     * @param data The network data
+     */
+    auto commandPing(ecs::Registry &registry, const std::shared_ptr<network::handlers::ClientHandler> &server, network::NetworkData &data) -> void;
+
+    /**
+     * @brief Handle the PONG command
+     *
+     * @param registry The ECS registry
+     * @param server The client handler
+     * @param data The network data
+     */
+    auto commandPong(ecs::Registry &registry, const std::shared_ptr<network::handlers::ClientHandler> &server, network::NetworkData &data) -> void;
 }

@@ -35,7 +35,7 @@ namespace systems
             /**
              * @brief Type definition for packet handler functions
              */
-            using PacketHandler = std::function<void(ecs::Registry &, std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>>, network::NetworkData &)>;
+            using PacketHandler = std::function<void(ecs::Registry &, const std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> &, network::NetworkData &)>;
 
             /**
              * @brief Construct a new Network Receive System object

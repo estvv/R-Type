@@ -9,9 +9,9 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &, std::shared_ptr<network::handlers::ServerHandler> server, network::NetworkData &data) -> void
+    auto commandPing(ecs::Registry &, const std::shared_ptr<network::handlers::ServerHandler> &server, network::NetworkData &data) -> void
     {
-        network::Packet pingPacket = data.getPacket();
+        const network::Packet &pingPacket = data.getPacket();
 
         logger::Logger::info("Received PING command: ");
 
@@ -29,9 +29,9 @@ namespace protocol
         server->sendTo(pongPacket, data.getEndpoint());
     }
 
-    auto commandPong(ecs::Registry &, std::shared_ptr<network::handlers::ServerHandler>, network::NetworkData &data) -> void
+    auto commandPong(ecs::Registry &, const std::shared_ptr<network::handlers::ServerHandler> &, network::NetworkData &data) -> void
     {
-        network::Packet pongPacket = data.getPacket();
+        const network::Packet &pongPacket = data.getPacket();
 
         logger::Logger::info("Received PONG command: ");
 

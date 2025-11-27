@@ -11,7 +11,7 @@ namespace managers::factories
 {
     ServerEntityFactory::ServerEntityFactory(void)
     {
-        this->_factories[enums::EntityType::PLAYER] = [](managers::builders::EntityBuilder &builder) { builder.with<components::Position>(0, 0).with<components::Velocity>(0, 0); };
+        this->_factories[enums::EntityType::PLAYER] = [](managers::builders::EntityBuilder &builder) -> void { builder.with<components::Position>(0, 0).with<components::Velocity>(0, 0); };
     }
 
     auto ServerEntityFactory::create(ecs::Registry &r, enums::EntityType type) -> builders::EntityBuilder

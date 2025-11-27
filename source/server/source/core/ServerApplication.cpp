@@ -31,12 +31,12 @@ namespace core
     {
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
-        receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, auto server, network::NetworkData &data) {
+        receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, const auto &server, network::NetworkData &data) -> void {
             auto serverHandler = std::static_pointer_cast<network::handlers::ServerHandler>(server);
             protocol::commandPing(r, serverHandler, data);
         });
 
-        receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, auto server, network::NetworkData &data) {
+        receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, const auto &server, network::NetworkData &data) -> void {
             auto serverHandler = std::static_pointer_cast<network::handlers::ServerHandler>(server);
             protocol::commandPong(r, serverHandler, data);
         });
