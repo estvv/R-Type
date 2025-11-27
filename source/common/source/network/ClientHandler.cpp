@@ -1,0 +1,61 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Client
+*/
+
+#include "network/ClientHandler.hpp"
+#include <iostream>
+
+namespace network
+{
+    ClientHandler::ClientHandler(const std::string &host, const std::string &port) :
+        ANetworkHandler(host, port)
+    {
+        Resolver resolver(_ioContext);
+
+        this->_serverEndpoint = *resolver.resolve(asio::ip::udp::v4(), host, port).begin();
+
+        this->_socket.open(asio::ip::udp::v4());
+
+        this->_startReceive();
+        this->_ioThread.start([this]() { this->_ioContext.run(); });
+    }
+
+    ClientHandler::~ClientHandler()
+    {
+        this->_socket.close();
+        this->_ioContext.stop();
+        this->_ioThread.stop();
+    }
+
+    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &) -> void
+    {
+        this->_socket.asyncSendTo(packet, this->_serverEndpoint, [](const std::error_code &error, std::size_t /*bytes_transferred*/) {
+            if (error) {
+                logger::Logger::error("Client send error: " + logger::Logger::coloring(error.message(), MY_RED));
+            }
+        });
+    }
+
+    auto ClientHandler::_startReceive(void) -> void
+    {
+        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
+            if (!error) {
+                try {
+                    std::vector<uint8_t> data(bytes_transferred);
+                    std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
+                    Packet packet = Packet::deserialize(data);
+
+                    std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+
+                    this->_incomingPackets.push_back(NetworkData(packet, this->_senderEndpoint));
+                } catch (const std::exception &e) {
+                    logger::Logger::error("Client receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
+                }
+                this->_startReceive();
+            }
+        });
+    }
+}

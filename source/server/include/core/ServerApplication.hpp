@@ -9,12 +9,14 @@
 
 #include <iostream>
 #include <string>
-#include "network/Server.hpp"
-#include "ecs/Registry.hpp"
+#include "components/NetworkClient.hpp"
+#include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
-#include "components/NetworkServer.hpp"
-#include "components/NetworkClient.hpp"
+#include "ecs/Registry.hpp"
+#include "network/ClientHandler.hpp"
+#include "network/ServerHandler.hpp"
+#include "protocol/ServerProtocol.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
@@ -22,6 +24,9 @@ namespace core
 {
     class ServerApplication
     {
+            using ServerDriver        = components::NetworkDriver<network::SERVER_RECV_BUFFER_SIZE>;
+            using ServerReceiveSystem = systems::NetworkReceiveSystem<network::SERVER_RECV_BUFFER_SIZE>;
+
         public:
             ServerApplication(const std::string &port);
 
@@ -30,13 +35,13 @@ namespace core
             auto run(void) -> void;
 
         private:
-            auto _initComponents(void) -> void;
-            auto _initSystems(void) -> void;
-            auto _initEntities(void) -> void;
+            auto _registerComponents(void) -> void;
+            auto _registerSystems(void) -> void;
+            auto _spawnEntities(void) -> void;
 
             ecs::Registry _registry;
 
-            std::shared_ptr<network::Server> _server;
+            std::shared_ptr<network::ServerHandler> _server;
 
             bool _isRunning;
     };

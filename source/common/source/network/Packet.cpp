@@ -45,8 +45,8 @@ namespace network
             throw errors::PacketError("Invalid Magic Byte.");
         }
 
-        uint8_t opcode = data[1];
-        uint16_t size = data[2] | (static_cast<uint16_t>(data[3]) << 8);
+        uint8_t  opcode = data[1];
+        uint16_t size   = data[2] | (static_cast<uint16_t>(data[3]) << 8);
 
         if (data.size() - 4 != size) {
             throw errors::PacketError("Payload size mismatch.");

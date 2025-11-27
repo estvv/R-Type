@@ -1,22 +1,22 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
-** ClientMessage
+** NetworkData
 */
 
 #pragma once
 
-#include "network/Packet.hpp"
 #include "network/Endpoint.hpp"
+#include "network/Packet.hpp"
 
 namespace network
 {
-    class ClientMessage
+    class NetworkData
     {
         public:
-            ClientMessage(const Packet &packet, const Endpoint &endpoint);
-            ~ClientMessage(void) = default;
+            NetworkData(const Packet &packet, const Endpoint &endpoint);
+            ~NetworkData() = default;
 
             auto getPacket(void) const -> const Packet &;
             auto getEndpoint(void) const -> const Endpoint &;

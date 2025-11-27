@@ -166,4 +166,15 @@ namespace errors
              */
             PacketError(const std::string &msg);
     };
+
+    class EntityCreationError : public std::runtime_error
+    {
+        public:
+            /**
+             * @brief Construct a new Entity Creation Error object
+             *
+             * @param msg Error message
+             */
+            EntityCreationError(const std::string &msg);
+    };
 }

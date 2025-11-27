@@ -9,17 +9,34 @@
 
 namespace network
 {
+    UDPSocket::UDPSocket(Context &context) :
+        _socket(context.getInstance())
+    {
+    }
+
     UDPSocket::UDPSocket(Context &context, const Endpoint &endpoint) :
         _socket(context.getInstance(), endpoint.getInstance())
     {
     }
 
+    auto UDPSocket::open(asio::ip::udp protocol) -> void
+    {
+        this->_socket.open(protocol);
+    }
+
     auto UDPSocket::bind(unsigned short port) -> void
     {
-        asio::ip::udp::endpoint endpoint(asio::ip::udp::v4(), port);
+        Endpoint endpoint(asio::ip::udp::v4(), port);
 
         this->_socket.open(asio::ip::udp::v4());
-        this->_socket.bind(endpoint);
+        this->_socket.bind(endpoint.getInstance());
+    }
+
+    auto UDPSocket::close(void) -> void
+    {
+        if (this->_socket.is_open()) {
+            this->_socket.close();
+        }
     }
 
     auto UDPSocket::asyncSendTo(const Packet &packet, const Endpoint &recipient, std::function<void(const std::error_code &, std::size_t)> callback) -> void

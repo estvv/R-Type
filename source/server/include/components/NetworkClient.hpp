@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** NetworkClient
 */
@@ -28,6 +28,6 @@ namespace components
 
         private:
             network::Endpoint _endpoint;
-            uint32_t _id;
+            uint32_t          _id;
     };
 }

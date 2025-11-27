@@ -1,0 +1,62 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Client
+*/
+
+#pragma once
+
+#include <asio.hpp>
+#include <deque>
+#include <mutex>
+#include <thread>
+
+#include "logger/Logger.hpp"
+
+#include "network/Context.hpp"
+#include "network/Endpoint.hpp"
+#include "network/Packet.hpp"
+#include "network/Resolver.hpp"
+#include "network/UDPSocket.hpp"
+
+#include "network/ANetworkHandler.hpp"
+
+namespace network
+{
+    /**
+     * @brief Size of the client recv buffer
+     */
+    constexpr uint16_t CLIENT_RECV_BUFFER_SIZE = 1024;
+
+    /**
+     * @brief UDP Client for R-Type
+     */
+    class ClientHandler : public network::ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
+    {
+        public:
+            /**
+             * @brief Construct a new Client object
+             * @param host Host address (e.g. "127.0.0.1")
+             * @param port Port number (e.g. "4242")
+             */
+            ClientHandler(const std::string &host, const std::string &port);
+
+            ~ClientHandler();
+
+            /**
+             * @brief Send a packet to the server
+             * @param packet Packet to send
+             */
+            auto sendTo(const Packet &packet, const Endpoint &e = Endpoint()) -> void;
+
+        private:
+            /**
+             * @brief Asynchronous receive loop
+             */
+            auto _startReceive(void) -> void;
+
+            Endpoint _senderEndpoint;
+            Endpoint _serverEndpoint;
+    };
+}

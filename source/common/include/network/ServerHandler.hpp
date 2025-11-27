@@ -2,26 +2,27 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** Server
+** ServerHandler
 */
 
 #pragma once
 
-#include <asio.hpp>
-#include <deque>
-#include <set>
-#include <cstdint>
 #include <array>
+#include <asio.hpp>
+#include <cstdint>
+#include <deque>
 #include <iostream>
+#include <set>
 
+#include "logger/Logger.hpp"
+#include "network/Context.hpp"
+#include "network/Endpoint.hpp"
+#include "network/Packet.hpp"
+#include "network/UDPSocket.hpp"
 #include "utils/Mutex.hpp"
 #include "utils/Thread.hpp"
-#include "network/Packet.hpp"
-#include "network/Endpoint.hpp"
-#include "network/Context.hpp"
-#include "network/UDPSocket.hpp"
-#include "network/ClientMessage.hpp"
-#include "logger/Logger.hpp"
+
+#include "network/ANetworkHandler.hpp"
 
 namespace network
 {
@@ -33,16 +34,16 @@ namespace network
     /**
      * @brief UDP Server for R-Type
      */
-    class Server
+    class ServerHandler : public network::ANetworkHandler<SERVER_RECV_BUFFER_SIZE>
     {
         public:
             /**
              * @brief Construct a new Server object
              * @param port Port to listen on
              */
-            Server(unsigned short port);
+            ServerHandler(unsigned short port);
 
-            ~Server();
+            ~ServerHandler();
 
             /**
              * @brief Send a packet to a specific client
@@ -57,28 +58,10 @@ namespace network
              */
             auto broadcast(const Packet &packet) -> void;
 
-            /**
-             * @brief Check if messages are available
-             */
-            [[nodiscard]] auto hasMessages(void) -> bool;
-
-            /**
-             * @brief Pop the oldest message
-             */
-            auto popMessage(void) -> ClientMessage;
-
         private:
             auto _startReceive(void) -> void;
 
-            Context _ioContext;
-            UDPSocket _socket;
-            Endpoint _remoteEndpoint;
-            utils::Thread _ioThread;
-            std::array<uint8_t, SERVER_RECV_BUFFER_SIZE> _recvBuffer;
-
+            Endpoint           _remoteEndpoint;
             std::set<Endpoint> _clients;
-
-            std::deque<ClientMessage> _incomingPackets;
-            utils::Mutex _queueMutex;
     };
 }

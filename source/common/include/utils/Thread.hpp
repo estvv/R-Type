@@ -1,14 +1,14 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Thread
 */
 
 #pragma once
 
-#include <thread>
 #include <functional>
+#include <thread>
 #include <utility>
 
 namespace utils
@@ -20,14 +20,14 @@ namespace utils
 
             ~Thread(void);
 
-            Thread(const Thread &) = delete;
+            Thread(const Thread &)            = delete;
             Thread &operator=(const Thread &) = delete;
 
-            Thread(Thread &&) = default;
+            Thread(Thread &&)            = default;
             Thread &operator=(Thread &&) = default;
 
             template <typename Function, typename... Args>
-            auto start(Function &&func, Args &&... args) -> void;
+            auto start(Function &&func, Args &&...args) -> void;
 
             void stop(void);
 

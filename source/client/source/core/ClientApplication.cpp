@@ -12,12 +12,18 @@ namespace core
     ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
         this->_registry = ecs::Registry();
-        this->_client         = std::make_shared<network::Client>(host, port);
+        this->_client   = std::make_shared<network::ClientHandler>(host, port);
+
         this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
 
+        this->_initLibs();
+
         this->_registerComponents();
         this->_registerSystems();
+        this->_spawnEntities();
+
+        this->_loadAssets();
     }
 
     auto ClientApplication::_initLibs(void) -> void
@@ -34,6 +40,7 @@ namespace core
         this->_registry.registerComponent<components::Drawable>();
         this->_registry.registerComponent<components::Collider>();
         this->_registry.registerComponent<components::Controllable>();
+        this->_registry.registerComponent<ClientDriver>();
     }
 
     auto ClientApplication::_registerSystems(void) -> void
@@ -42,41 +49,51 @@ namespace core
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
         this->_registry.addSystem<components::Position, components::Velocity>(systems::MovementSystem());
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
+
+        auto receiveSystem = ClientReceiveSystem(this->_client);
+
+        receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, auto client, network::NetworkData &data) {
+            auto clientHandler = std::static_pointer_cast<network::ClientHandler>(client);
+            protocol::commandPing(r, clientHandler, data);
+        });
+
+        receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, auto client, network::NetworkData &data) {
+            auto clientHandler = std::static_pointer_cast<network::ClientHandler>(client);
+            protocol::commandPong(r, clientHandler, data);
+        });
+        this->_registry.addSystem<ClientDriver>(receiveSystem);
     }
 
-    auto ClientApplication::_loadAssets(void) -> void
+    auto ClientApplication::_spawnEntities(void) -> void
     {
-        auto player = this->_registry.spawnEntity();
-
         renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
 
         auto texture = this->_textureFactory->createTexture(playerAsset);
+
+        auto player = this->_registry.spawnEntity();
 
         this->_registry.addComponent(player, components::Position{100.0F, 100.0F});
         this->_registry.addComponent(player, components::Velocity{50.0F, 50.0F});
         this->_registry.addComponent(player, components::Controllable{5.0F});
         this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
+
+        auto client = this->_registry.spawnEntity();
+
+        this->_registry.addComponent(client, ClientDriver{this->_client});
+    }
+
+    auto ClientApplication::_loadAssets(void) -> void
+    {
+        // renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
+
+        // auto texture = this->_textureFactory->createTexture(playerAsset);
     }
 
     auto ClientApplication::run(void) -> void
     {
-        network::Packet p(enums::OpCode::CONNECT);
-
-        this->_client->send(p);
-
-        while (1) {
-            while (this->_client->hasMessages()) {
-                auto msg = this->_client->popMessage();
-                std::cout << "Received Opcode: " << (int)msg.getOpcode() << "\n";
-
-                if (msg.getOpcode() == enums::OpCode::CONNECT_ACK) {
-                    break;
-                }
-            }
-        }
-
-        this->_initLibs();
-        this->_loadAssets();
+        network::Packet ping(enums::OpCode::PING);
+        ping << "Hello, Server!";
+        this->_client->sendTo(ping);
 
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(enums::Key::ESCAPE)) {
@@ -85,7 +102,7 @@ namespace core
             this->_registry.runSystems();
             if (this->_client->hasMessages()) {
                 auto msg = this->_client->popMessage();
-                std::cout << "Received Opcode: " << (int)msg.getOpcode() << "\n";
+                std::cout << "Received Opcode: " << (int)msg.getPacket().getOpcode() << "\n";
             }
         }
         this->_wrapper->closeAudioDevice();

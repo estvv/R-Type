@@ -14,6 +14,16 @@ namespace network
     {
     }
 
+    Endpoint::Endpoint(const asio::ip::udp::endpoint &endpoint) :
+        _endpoint(endpoint)
+    {
+    }
+
+    Endpoint::Endpoint(asio::ip::basic_resolver_entry<asio::ip::udp> resolverEntry) :
+        _endpoint(resolverEntry.endpoint())
+    {
+    }
+
     auto Endpoint::operator<(const Endpoint &other) const -> bool
     {
         return this->_endpoint < other._endpoint;

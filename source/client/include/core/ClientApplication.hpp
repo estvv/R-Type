@@ -9,17 +9,19 @@
 
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
+#include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
-#include "enums/Key.hpp"
 #include "logger/Logger.hpp"
-#include "network/Client.hpp"
+#include "network/ClientHandler.hpp"
 #include "network/Packet.hpp"
+#include "protocol/ClientProtocol.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibWrapper.hpp"
 #include "renderer/raylib/textures/RaylibTextureFactory.hpp"
 #include "systems/ClientCollisionSystem.hpp"
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
+#include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
 #define W_WIDTH 768
@@ -30,6 +32,9 @@ namespace core
 {
     class ClientApplication
     {
+            using ClientDriver        = components::NetworkDriver<network::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = systems::NetworkReceiveSystem<network::CLIENT_RECV_BUFFER_SIZE>;
+
         public:
             /**
              * @brief Construct a new ClientApplication object
@@ -65,6 +70,8 @@ namespace core
              */
             auto _registerSystems(void) -> void;
 
+            auto _spawnEntities(void) -> void;
+
             /**
              * @brief Load initial assets (Menu, Player, etc.)
              */
@@ -88,6 +95,6 @@ namespace core
             /**
              * @brief Shared pointer to the network client
              */
-            std::shared_ptr<network::Client> _client;
+            std::shared_ptr<network::ClientHandler> _client;
     };
 }

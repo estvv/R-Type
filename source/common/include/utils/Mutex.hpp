@@ -15,7 +15,7 @@ namespace utils
     {
         public:
             Mutex(void) = default;
-            ~Mutex() = default;
+            ~Mutex()    = default;
 
             auto lock(void) -> void;
             auto unlock(void) -> void;

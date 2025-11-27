@@ -5,44 +5,41 @@
 ** Server
 */
 
-#include "network/Server.hpp"
+#include "network/ServerHandler.hpp"
 
 namespace network
 {
-    Server::Server(unsigned short port) :
-        _socket(_ioContext, Endpoint(asio::ip::udp::v4(), port)), _recvBuffer{}
+    ServerHandler::ServerHandler(unsigned short port) :
+        ANetworkHandler(port)
     {
         this->_startReceive();
-        this->_ioThread.start([this]() {
-            this->_ioContext.run();
-        });
+        this->_ioThread.start([this]() { this->_ioContext.run(); });
     }
 
-    Server::~Server()
+    ServerHandler::~ServerHandler()
     {
+        this->_socket.close();
         this->_ioContext.stop();
         this->_ioThread.stop();
     }
 
-    auto Server::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
+    auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
-        auto buffer = packet.serialize();
-
         this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) {
             if (error) {
-                std::cerr << "Server send error: " << error.message() << "\n";
+                logger::Logger::error("Server send error: " + logger::Logger::coloring(error.message(), MY_RED));
             }
         });
     }
 
-    auto Server::broadcast(const Packet &packet) -> void
+    auto ServerHandler::broadcast(const Packet &packet) -> void
     {
         for (const auto &client : this->_clients) {
             sendTo(packet, client);
         }
     }
 
-    auto Server::_startReceive(void) -> void
+    auto ServerHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
             if (!error) {
@@ -56,33 +53,12 @@ namespace network
 
                     std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
 
-                    this->_incomingPackets.push_back(ClientMessage(packet, this->_remoteEndpoint));
+                    this->_incomingPackets.push_back(NetworkData(packet, this->_remoteEndpoint));
                 } catch (const std::exception &e) {
                     logger::Logger::error("Server receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
                 }
                 this->_startReceive();
             }
         });
-    }
-
-    auto Server::hasMessages(void) -> bool
-    {
-        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
-
-        return !this->_incomingPackets.empty();
-    }
-
-    auto Server::popMessage(void) -> ClientMessage
-    {
-        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
-
-        if (this->_incomingPackets.empty()) {
-            throw std::runtime_error("Queue empty");
-        }
-
-        ClientMessage msg = this->_incomingPackets.front();
-
-        this->_incomingPackets.pop_front();
-        return msg;
     }
 }

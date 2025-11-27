@@ -29,6 +29,15 @@ namespace network
             Endpoint(asio::ip::udp udp, unsigned short port);
 
             /**
+             * @brief Construct a new Endpoint object
+             *
+             * @param endpoint The asio UDP endpoint
+             */
+            Endpoint(const asio::ip::udp::endpoint &endpoint);
+
+            Endpoint(asio::ip::basic_resolver_entry<asio::ip::udp> resolverEntry);
+
+            /**
              * @brief Destroy the Endpoint object
              */
             ~Endpoint() = default;

@@ -78,4 +78,9 @@ namespace errors
         NetworkError("Packet Error: " + msg)
     {
     }
+
+    EntityCreationError::EntityCreationError(const std::string &msg) :
+        std::runtime_error("Entity Creation Error: " + msg)
+    {
+    }
 }

@@ -19,6 +19,8 @@ namespace enums
         DISCONNECT  = 0x03,
         PING        = 0x04,
         PONG        = 0x05,
+
+        NEW_ENTITY = 0x06,
         // MOVE_UP     = 0x10,
         // MOVE_DOWN   = 0x11,
         // MOVE_LEFT   = 0x12,

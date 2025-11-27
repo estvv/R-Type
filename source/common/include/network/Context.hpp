@@ -14,9 +14,9 @@ namespace network
     class Context
     {
         public:
-            Context(void) = default;
-            ~Context(void) = default;
-            Context(const Context &) = delete;
+            Context(void)                       = default;
+            ~Context(void)                      = default;
+            Context(const Context &)            = delete;
             Context &operator=(const Context &) = delete;
 
             void run(void);

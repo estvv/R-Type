@@ -1,16 +1,15 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** NetworkClient
 */
 
 #include "components/NetworkClient.hpp"
 
-
 namespace components
 {
-    NetworkClient::NetworkClient(const network::Endpoint &endpoint, uint32_t id):
+    NetworkClient::NetworkClient(const network::Endpoint &endpoint, uint32_t id) :
         _endpoint(endpoint), _id(id)
     {
     }
