@@ -12,15 +12,14 @@
 #include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
-#include "network/handlers/ClientHandler.hpp"
 #include "network/Packet.hpp"
+#include "network/handlers/ClientHandler.hpp"
 #include "protocol/ClientProtocol.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibWrapper.hpp"
 #include "renderer/raylib/textures/RaylibTextureFactory.hpp"
 #include "systems/ClientCollisionSystem.hpp"
 #include "systems/InputSystem.hpp"
-#include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
@@ -33,7 +32,6 @@ namespace core
     class ClientApplication
     {
         public:
-
             using ClientDriver        = components::NetworkDriver<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
             using ClientReceiveSystem = systems::NetworkReceiveSystem<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
 

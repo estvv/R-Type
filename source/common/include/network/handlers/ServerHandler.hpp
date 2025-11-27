@@ -43,6 +43,9 @@ namespace network::handlers
              */
             ServerHandler(unsigned short port);
 
+            /**
+             * @brief Destroy the Server object
+             */
             ~ServerHandler();
 
             /**
@@ -59,9 +62,19 @@ namespace network::handlers
             auto broadcast(const Packet &packet) -> void;
 
         private:
+            /**
+             * @brief Asynchronous receive loop
+             */
             auto _startReceive(void) -> void;
 
-            Endpoint           _remoteEndpoint;
+            /**
+             * @brief Endpoint of the remote client
+             */
+            Endpoint _remoteEndpoint;
+
+            /**
+             * @brief Set of known clients
+             */
             std::set<Endpoint> _clients;
     };
 }

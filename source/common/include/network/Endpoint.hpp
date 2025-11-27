@@ -12,6 +12,9 @@
 
 namespace network
 {
+    /**
+     * @brief Class representing a network endpoint
+     */
     class Endpoint
     {
         public:
@@ -35,14 +38,54 @@ namespace network
              */
             Endpoint(const asio::ip::udp::endpoint &endpoint);
 
+            /**
+             * @brief Construct a new Endpoint object
+             *
+             * @param resolverEntry The resolver entry
+             */
             Endpoint(asio::ip::basic_resolver_entry<asio::ip::udp> resolverEntry);
+
+            /**
+             * @brief Construct a new Endpoint object
+             */
+            Endpoint(const Endpoint &) = default;
+
+            /**
+             * @brief Move construct a new Endpoint object
+             */
+            Endpoint(Endpoint &&) = default;
 
             /**
              * @brief Destroy the Endpoint object
              */
             ~Endpoint() = default;
 
+            /**
+             * @brief Assign an Endpoint object
+             */
+            auto operator=(const Endpoint &) -> Endpoint & = default;
+
+            /**
+             * @brief Move assign an Endpoint object
+             */
+            auto operator=(Endpoint &&) -> Endpoint & = default;
+
+            /**
+             * @brief Compare two Endpoint objects
+             *
+             * @param other The other Endpoint object
+             * @return true if this Endpoint is less than the other
+             * @return false otherwise
+             */
             auto operator<(const Endpoint &other) const -> bool;
+
+            /**
+             * @brief Compare two Endpoint objects for equality
+             *
+             * @param other The other Endpoint object
+             * @return true if both Endpoints are equal
+             * @return false otherwise
+             */
             auto operator==(const Endpoint &other) const -> bool;
 
             /**

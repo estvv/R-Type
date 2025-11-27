@@ -11,21 +11,53 @@
 
 namespace network
 {
+    /**
+     * @brief Class managing the ASIO io_context
+     */
     class Context
     {
         public:
-            Context(void)                       = default;
-            ~Context(void)                      = default;
-            Context(const Context &)            = delete;
+            /**
+             * @brief Construct a new Context object
+             */
+            Context(void) = default;
+
+            /**
+             * @brief Construct a new Context object
+             */
+            Context(const Context &) = delete;
+
+            /**
+             * @brief Assign a Context object
+             */
             Context &operator=(const Context &) = delete;
 
-            void run(void);
+            /**
+             * @brief Destroy the Context object
+             */
+            ~Context() = default;
 
-            void stop(void);
+            /**
+             * @brief Run the io_context event loop
+             */
+            auto run(void) -> void;
 
+            /**
+             * @brief Stop the io_context event loop
+             */
+            auto stop(void) -> void;
+
+            /**
+             * @brief Get the Instance object
+             *
+             * @return The instance of asio::io_context
+             */
             auto getInstance(void) -> asio::io_context &;
 
         private:
+            /**
+             * @brief The ASIO io_context instance
+             */
             asio::io_context _io_context;
     };
 }

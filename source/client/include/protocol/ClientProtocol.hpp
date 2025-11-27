@@ -12,10 +12,10 @@
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
 
-#include "network/handlers/ClientHandler.hpp"
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
+#include "network/handlers/ClientHandler.hpp"
 
 #include "components/Position.hpp"
 

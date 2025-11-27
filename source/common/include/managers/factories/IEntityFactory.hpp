@@ -11,7 +11,7 @@
 #include "enums/EntityType.hpp"
 #include "managers/builders/EntityBuilder.hpp"
 
-namespace interfaces::factories
+namespace managers::factories
 {
     class IEntityFactory
     {

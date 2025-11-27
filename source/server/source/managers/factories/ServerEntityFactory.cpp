@@ -9,7 +9,7 @@
 
 namespace managers::factories
 {
-    ServerEntityFactory::ServerEntityFactory()
+    ServerEntityFactory::ServerEntityFactory(void)
     {
         this->_factories[enums::EntityType::PLAYER] = [](managers::builders::EntityBuilder &builder) { builder.with<components::Position>(0, 0).with<components::Velocity>(0, 0); };
     }

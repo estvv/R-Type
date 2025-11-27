@@ -9,13 +9,16 @@
 
 #include <map>
 
-#include "components/NetworkDriver.hpp"
+#include "enums/OpCode.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
-#include "enums/OpCode.hpp"
-#include "network/handlers/ANetworkHandler.hpp"
+
+#include "components/NetworkDriver.hpp"
+
 #include "network/NetworkData.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 
 namespace systems
 {
@@ -29,19 +32,48 @@ namespace systems
     class NetworkReceiveSystem
     {
         public:
+            /**
+             * @brief Type definition for packet handler functions
+             */
             using PacketHandler = std::function<void(ecs::Registry &, std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>>, network::NetworkData &)>;
 
+            /**
+             * @brief Construct a new Network Receive System object
+             *
+             * @param server The network handler instance
+             */
             NetworkReceiveSystem(std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> server);
 
+            /**
+             * @brief Destroy the Network Receive System object
+             */
             ~NetworkReceiveSystem() = default;
 
+            /**
+             * @brief Process incoming network packets
+             *
+             * @param registry The ECS registry
+             * @param drivers NetworkDriver components
+             */
             auto operator()(ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &drivers) -> void;
 
+            /**
+             * @brief Set a packet handler for a specific OpCode
+             *
+             * @param op The OpCode
+             * @param handler The packet handler function
+             */
             auto setHandler(enums::OpCode op, PacketHandler handler) -> void;
 
         private:
+            /**
+             * @brief The network handler instance
+             */
             std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> _server;
 
+            /**
+             * @brief Map of OpCodes to their corresponding packet handlers
+             */
             std::map<enums::OpCode, PacketHandler> _handlers;
     };
 }

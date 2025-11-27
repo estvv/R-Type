@@ -11,23 +11,60 @@
 
 namespace managers::builders
 {
+    /**
+     * @brief Entity Builder class
+     */
     class EntityBuilder
     {
         public:
+            /**
+             * @brief Construct a new Entity Builder object
+             *
+             * @param r The ECS registry
+             * @param e The entity to build
+             */
             EntityBuilder(ecs::Registry &r, ecs::Entity e);
 
+            /**
+             * @brief Destroy the Entity Builder object
+             */
             ~EntityBuilder() = default;
 
+            /**
+             * @brief Get the Entity object
+             *
+             * @return The entity being built
+             */
             auto getEntity(void) const -> ecs::Entity;
 
+            /**
+             * @brief Add a component to the entity being built
+             *
+             * @tparam Component The type of the component
+             * @tparam Args The types of the constructor arguments for the component
+             * @param args The constructor arguments for the component
+             * @return Reference to the current EntityBuilder for chaining
+             */
             template <typename Component, typename... Args>
             auto with(Args &&...args) -> EntityBuilder &;
 
+            /**
+             * @brief Finalize the entity building process
+             *
+             * @return The built entity
+             */
             auto build(void) -> ecs::Entity;
 
         private:
+            /**
+             * @brief Reference to the ECS registry
+             */
             ecs::Registry &_registry;
-            ecs::Entity    _entity;
+
+            /**
+             * @brief The entity being built
+             */
+            ecs::Entity _entity;
     };
 }
 

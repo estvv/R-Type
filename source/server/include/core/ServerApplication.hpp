@@ -17,7 +17,6 @@
 #include "network/handlers/ClientHandler.hpp"
 #include "network/handlers/ServerHandler.hpp"
 #include "protocol/ServerProtocol.hpp"
-#include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
 namespace core

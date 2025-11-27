@@ -16,10 +16,10 @@
 
 #include "network/Context.hpp"
 #include "network/Endpoint.hpp"
+#include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
-#include "network/NetworkData.hpp"
 
 #include "network/handlers/ANetworkHandler.hpp"
 
@@ -43,6 +43,9 @@ namespace network::handlers
              */
             ClientHandler(const std::string &host, const std::string &port);
 
+            /**
+             * @brief Destroy the Client object
+             */
             ~ClientHandler();
 
             /**
@@ -57,7 +60,14 @@ namespace network::handlers
              */
             auto _startReceive(void) -> void;
 
+            /**
+             * @brief Endpoint of the server
+             */
             Endpoint _senderEndpoint;
+
+            /**
+             * @brief Endpoint of the server
+             */
             Endpoint _serverEndpoint;
     };
 }

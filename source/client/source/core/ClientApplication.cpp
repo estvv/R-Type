@@ -47,7 +47,6 @@ namespace core
     {
         this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
-        this->_registry.addSystem<components::Position, components::Velocity>(systems::MovementSystem());
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
 
         auto receiveSystem = ClientReceiveSystem(this->_client);
