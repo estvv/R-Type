@@ -22,9 +22,9 @@ namespace protocol
             i++;
         }
 
-        const network::Packet &pongPacket = data.getPacket();
+        network::Packet pongPacket = data.getPacket();
 
-        pongPacket << "PONG response";
+        pongPacket << 1;
 
         server->sendTo(pongPacket, data.getEndpoint());
     }

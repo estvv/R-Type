@@ -21,27 +21,68 @@
 
 namespace core
 {
+    /**
+     * @brief ServerApplication class
+     */
     class ServerApplication
     {
-            using ServerDriver        = components::NetworkDriver<network::handlers::SERVER_RECV_BUFFER_SIZE>;
+        public:
+            /**
+             * @brief Type aliases for better readability
+             */
+            using ServerDriver = components::NetworkDriver<network::handlers::SERVER_RECV_BUFFER_SIZE>;
+
+            /**
+             * @brief Type alias for the server receive system
+             */
             using ServerReceiveSystem = systems::NetworkReceiveSystem<network::handlers::SERVER_RECV_BUFFER_SIZE>;
 
-        public:
+            /**
+             * @brief Construct a new Server Application object
+             *
+             * @param port The port to listen on
+             */
             ServerApplication(const std::string &port);
 
+            /**
+             * @brief Destroy the Server Application object
+             */
             ~ServerApplication() = default;
 
+            /**
+             * @brief Run the server application
+             */
             auto run(void) -> void;
 
         private:
+            /**
+             * @brief Register all components
+             */
             auto _registerComponents(void) -> void;
+
+            /**
+             * @brief Register all systems
+             */
             auto _registerSystems(void) -> void;
+
+            /**
+             * @brief Spawn initial entities
+             */
             auto _spawnEntities(void) -> void;
 
+            /**
+             * @brief The ECS registry
+             */
             ecs::Registry _registry;
 
+            /**
+             * @brief The server handler
+             */
             std::shared_ptr<network::handlers::ServerHandler> _server;
 
+            /**
+             * @brief Is the server running
+             */
             bool _isRunning;
     };
 }

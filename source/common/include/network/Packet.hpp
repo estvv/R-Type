@@ -63,8 +63,10 @@ namespace network
 
             /**
              * @brief Append data to the payload
+             *
              * @tparam T Data type
              * @param data Data to append
+             * @return Packet& Reference to the modified Packet
              */
             template <typename T>
             auto operator<<(const T &data) -> Packet &;
