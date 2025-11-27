@@ -12,7 +12,7 @@
 #include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
-#include "network/ClientHandler.hpp"
+#include "network/handlers/ClientHandler.hpp"
 #include "network/Packet.hpp"
 #include "protocol/ClientProtocol.hpp"
 #include "renderer/Asset.hpp"
@@ -32,10 +32,11 @@ namespace core
 {
     class ClientApplication
     {
-            using ClientDriver        = components::NetworkDriver<network::CLIENT_RECV_BUFFER_SIZE>;
-            using ClientReceiveSystem = systems::NetworkReceiveSystem<network::CLIENT_RECV_BUFFER_SIZE>;
-
         public:
+
+            using ClientDriver        = components::NetworkDriver<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = systems::NetworkReceiveSystem<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+
             /**
              * @brief Construct a new ClientApplication object
              *
@@ -95,6 +96,6 @@ namespace core
             /**
              * @brief Shared pointer to the network client
              */
-            std::shared_ptr<network::ClientHandler> _client;
+            std::shared_ptr<network::handlers::ClientHandler> _client;
     };
 }

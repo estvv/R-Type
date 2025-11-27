@@ -14,15 +14,12 @@
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
-#include "network/ServerHandler.hpp"
-
-#include "components/NetworkClient.hpp"
-#include "components/Position.hpp"
+#include "network/handlers/ServerHandler.hpp"
 
 #include "managers/factories/ServerEntityFactory.hpp"
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &registry, std::shared_ptr<network::ServerHandler> server, network::NetworkData &data) -> void;
-    auto commandPong(ecs::Registry &registry, std::shared_ptr<network::ServerHandler> server, network::NetworkData &data) -> void;
+    auto commandPing(ecs::Registry &registry, std::shared_ptr<network::handlers::ServerHandler> server, network::NetworkData &data) -> void;
+    auto commandPong(ecs::Registry &registry, std::shared_ptr<network::handlers::ServerHandler> server, network::NetworkData &data) -> void;
 }

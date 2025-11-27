@@ -14,7 +14,7 @@
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 #include "enums/OpCode.hpp"
-#include "network/ANetworkHandler.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 #include "network/NetworkData.hpp"
 
 namespace systems
@@ -29,9 +29,9 @@ namespace systems
     class NetworkReceiveSystem
     {
         public:
-            using PacketHandler = std::function<void(ecs::Registry &, std::shared_ptr<network::ANetworkHandler<BufferSize>>, network::NetworkData &)>;
+            using PacketHandler = std::function<void(ecs::Registry &, std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>>, network::NetworkData &)>;
 
-            NetworkReceiveSystem(std::shared_ptr<network::ANetworkHandler<BufferSize>> server);
+            NetworkReceiveSystem(std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> server);
 
             ~NetworkReceiveSystem() = default;
 
@@ -40,7 +40,7 @@ namespace systems
             auto setHandler(enums::OpCode op, PacketHandler handler) -> void;
 
         private:
-            std::shared_ptr<network::ANetworkHandler<BufferSize>> _server;
+            std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> _server;
 
             std::map<enums::OpCode, PacketHandler> _handlers;
     };

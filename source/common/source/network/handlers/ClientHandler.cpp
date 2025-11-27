@@ -5,10 +5,9 @@
 ** Client
 */
 
-#include "network/ClientHandler.hpp"
-#include <iostream>
+#include "network/handlers/ClientHandler.hpp"
 
-namespace network
+namespace network::handlers
 {
     ClientHandler::ClientHandler(const std::string &host, const std::string &port) :
         ANetworkHandler(host, port)

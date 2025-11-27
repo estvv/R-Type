@@ -19,10 +19,11 @@
 #include "network/Packet.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
+#include "network/NetworkData.hpp"
 
-#include "network/ANetworkHandler.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 
-namespace network
+namespace network::handlers
 {
     /**
      * @brief Size of the client recv buffer
@@ -32,7 +33,7 @@ namespace network
     /**
      * @brief UDP Client for R-Type
      */
-    class ClientHandler : public network::ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
+    class ClientHandler : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
     {
         public:
             /**

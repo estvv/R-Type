@@ -8,7 +8,7 @@
 #pragma once
 
 #include <memory>
-#include "network/ANetworkHandler.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 
 namespace components
 {
@@ -16,16 +16,16 @@ namespace components
     class NetworkDriver
     {
         public:
-            NetworkDriver(std::shared_ptr<network::ANetworkHandler<BufferSize>> instance);
+            NetworkDriver(std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> instance);
 
             ~NetworkDriver() = default;
 
-            auto getNetworkInstance(void) const -> std::shared_ptr<network::ANetworkHandler<BufferSize>>;
+            auto getNetworkInstance(void) const -> std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>>;
 
-            auto setNetworkInstance(std::shared_ptr<network::ANetworkHandler<BufferSize>> instance) -> void = delete;
+            auto setNetworkInstance(std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> instance) -> void = delete;
 
         private:
-            std::shared_ptr<network::ANetworkHandler<BufferSize>> _instance;
+            std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> _instance;
     };
 }
 

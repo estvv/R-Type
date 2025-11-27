@@ -22,9 +22,9 @@
 #include "utils/Mutex.hpp"
 #include "utils/Thread.hpp"
 
-#include "network/ANetworkHandler.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 
-namespace network
+namespace network::handlers
 {
     /**
      * @brief Size of the server recv buffer
@@ -34,7 +34,7 @@ namespace network
     /**
      * @brief UDP Server for R-Type
      */
-    class ServerHandler : public network::ANetworkHandler<SERVER_RECV_BUFFER_SIZE>
+    class ServerHandler : public ANetworkHandler<SERVER_RECV_BUFFER_SIZE>
     {
         public:
             /**

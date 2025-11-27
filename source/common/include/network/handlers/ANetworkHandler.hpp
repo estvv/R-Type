@@ -16,13 +16,12 @@
 #include "network/Packet.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
+#include "network/NetworkData.hpp"
 
-#include "network/INetworkHandler.hpp"
-
-namespace network
+namespace network::handlers
 {
     template <uint16_t BufferSize>
-    class ANetworkHandler : public network::INetworkHandler
+    class ANetworkHandler
     {
         public:
             ANetworkHandler(unsigned short port);
@@ -42,4 +41,4 @@ namespace network
     };
 }
 
-#include "network/ANetworkHandler.tpp"
+#include "network/handlers/ANetworkHandler.tpp"

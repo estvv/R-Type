@@ -14,8 +14,8 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
-#include "network/ClientHandler.hpp"
-#include "network/ServerHandler.hpp"
+#include "network/handlers/ClientHandler.hpp"
+#include "network/handlers/ServerHandler.hpp"
 #include "protocol/ServerProtocol.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
@@ -24,8 +24,8 @@ namespace core
 {
     class ServerApplication
     {
-            using ServerDriver        = components::NetworkDriver<network::SERVER_RECV_BUFFER_SIZE>;
-            using ServerReceiveSystem = systems::NetworkReceiveSystem<network::SERVER_RECV_BUFFER_SIZE>;
+            using ServerDriver        = components::NetworkDriver<network::handlers::SERVER_RECV_BUFFER_SIZE>;
+            using ServerReceiveSystem = systems::NetworkReceiveSystem<network::handlers::SERVER_RECV_BUFFER_SIZE>;
 
         public:
             ServerApplication(const std::string &port);
@@ -41,7 +41,7 @@ namespace core
 
             ecs::Registry _registry;
 
-            std::shared_ptr<network::ServerHandler> _server;
+            std::shared_ptr<network::handlers::ServerHandler> _server;
 
             bool _isRunning;
     };

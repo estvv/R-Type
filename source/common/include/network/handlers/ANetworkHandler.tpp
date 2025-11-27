@@ -5,9 +5,9 @@
 ** ANetworkHandler
 */
 
-#include "network/ANetworkHandler.hpp"
+#include "network/handlers/ANetworkHandler.hpp"
 
-namespace network
+namespace network::handlers
 {
     template <uint16_t BufferSize>
     ANetworkHandler<BufferSize>::ANetworkHandler(unsigned short port) :

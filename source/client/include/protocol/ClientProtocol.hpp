@@ -12,7 +12,7 @@
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
 
-#include "network/ClientHandler.hpp"
+#include "network/handlers/ClientHandler.hpp"
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
@@ -21,6 +21,6 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &registry, std::shared_ptr<network::ClientHandler> server, network::NetworkData &data) -> void;
-    auto commandPong(ecs::Registry &registry, std::shared_ptr<network::ClientHandler> server, network::NetworkData &data) -> void;
+    auto commandPing(ecs::Registry &registry, std::shared_ptr<network::handlers::ClientHandler> server, network::NetworkData &data) -> void;
+    auto commandPong(ecs::Registry &registry, std::shared_ptr<network::handlers::ClientHandler> server, network::NetworkData &data) -> void;
 }

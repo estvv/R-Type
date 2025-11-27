@@ -10,7 +10,7 @@
 namespace systems
 {
     template <uint16_t BufferSize>
-    NetworkReceiveSystem<BufferSize>::NetworkReceiveSystem(std::shared_ptr<network::ANetworkHandler<BufferSize>> server) :
+    NetworkReceiveSystem<BufferSize>::NetworkReceiveSystem(std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> server) :
         _server(server)
     {
     }

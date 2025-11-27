@@ -9,7 +9,7 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &, std::shared_ptr<network::ClientHandler> server, network::NetworkData &data) -> void
+    auto commandPing(ecs::Registry &, std::shared_ptr<network::handlers::ClientHandler> server, network::NetworkData &data) -> void
     {
         network::Packet pingPacket = data.getPacket();
 
@@ -29,7 +29,7 @@ namespace protocol
         server->sendTo(pongPacket, data.getEndpoint());
     }
 
-    auto commandPong(ecs::Registry &, std::shared_ptr<network::ClientHandler>, network::NetworkData &data) -> void
+    auto commandPong(ecs::Registry &, std::shared_ptr<network::handlers::ClientHandler>, network::NetworkData &data) -> void
     {
         network::Packet pongPacket = data.getPacket();
 

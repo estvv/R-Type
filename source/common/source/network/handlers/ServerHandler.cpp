@@ -5,9 +5,9 @@
 ** Server
 */
 
-#include "network/ServerHandler.hpp"
+#include "network/handlers/ServerHandler.hpp"
 
-namespace network
+namespace network::handlers
 {
     ServerHandler::ServerHandler(unsigned short port) :
         ANetworkHandler(port)

@@ -12,7 +12,7 @@ namespace core
     ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
         this->_registry = ecs::Registry();
-        this->_client   = std::make_shared<network::ClientHandler>(host, port);
+        this->_client   = std::make_shared<network::handlers::ClientHandler>(host, port);
 
         this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
@@ -53,12 +53,12 @@ namespace core
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
         receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, auto client, network::NetworkData &data) {
-            auto clientHandler = std::static_pointer_cast<network::ClientHandler>(client);
+            auto clientHandler = std::static_pointer_cast<network::handlers::ClientHandler>(client);
             protocol::commandPing(r, clientHandler, data);
         });
 
         receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, auto client, network::NetworkData &data) {
-            auto clientHandler = std::static_pointer_cast<network::ClientHandler>(client);
+            auto clientHandler = std::static_pointer_cast<network::handlers::ClientHandler>(client);
             protocol::commandPong(r, clientHandler, data);
         });
         this->_registry.addSystem<ClientDriver>(receiveSystem);
