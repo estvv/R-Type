@@ -11,16 +11,16 @@ namespace network
 {
     auto Context::run(void) -> void
     {
-        this->_io_context.run();
+        this->_ioContext.run();
     }
 
     auto Context::stop(void) -> void
     {
-        this->_io_context.stop();
+        this->_ioContext.stop();
     }
 
     auto Context::getInstance(void) -> asio::io_context &
     {
-        return this->_io_context;
+        return this->_ioContext;
     }
 }

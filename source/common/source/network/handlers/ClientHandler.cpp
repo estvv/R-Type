@@ -19,7 +19,7 @@ namespace network::handlers
         this->_socket.open(asio::ip::udp::v4());
 
         this->_startReceive();
-        this->_ioThread.start([this]() {
+        this->_ioThread.start([this]() -> void {
             this->_ioContext.run();
         });
     }
@@ -43,7 +43,7 @@ namespace network::handlers
 
     auto ClientHandler::sendTo(const Packet &packet, const Endpoint &) -> void
     {
-        this->_socket.asyncSendTo(packet, this->_serverEndpoint, [](const std::error_code &error, std::size_t /*bytes_transferred*/) {
+        this->_socket.asyncSendTo(packet, this->_serverEndpoint, [](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
             if (error) {
                 logger::Logger::error("Client send error: " + logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -52,16 +52,16 @@ namespace network::handlers
 
     auto ClientHandler::_startReceive(void) -> void
     {
-        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
+        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
             if (!error) {
                 try {
                     std::vector<uint8_t> data(bytes_transferred);
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
 
-                    std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
 
-                    this->_incomingPackets.push_back(NetworkData(packet, this->_senderEndpoint));
+                    this->_incomingPackets.emplace_back(packet, this->_senderEndpoint);
                 } catch (const std::exception &e) {
                     logger::Logger::error("Client receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
                 }

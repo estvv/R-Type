@@ -28,6 +28,8 @@ Checks: >
   -readability-magic-numbers,
   -modernize-use-std-numbers,
   -readability-named-parameter,
+  -readability-use-anyofallof,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

@@ -44,14 +44,14 @@ namespace utils
              *
              * @return Thread& reference to the assigned Thread object
              */
-            Thread &operator=(const Thread &) = delete;
+            auto operator=(const Thread &) -> Thread & = delete;
 
             /**
              * @brief Move assignment operator
              *
              * @return Thread& reference to the assigned Thread object
              */
-            Thread &operator=(Thread &&) = default;
+            auto operator=(Thread &&) -> Thread & = default;
 
             /**
              * @brief Start the thread with the given function and arguments

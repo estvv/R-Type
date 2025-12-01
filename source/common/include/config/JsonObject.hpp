@@ -125,7 +125,7 @@ namespace config
              *
              * @return JsonObjectIterator begin
              */
-            auto begin(void) const
+            [[nodiscard]] auto begin(void) const
             {
                 return this->_json.begin();
             }
@@ -135,7 +135,7 @@ namespace config
              *
              * @return JsonObjectIterator end
              */
-            auto end(void) const
+            [[nodiscard]] auto end(void) const
             {
                 return this->_json.end();
             }

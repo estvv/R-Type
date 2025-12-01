@@ -10,7 +10,7 @@
 namespace managers::builders
 {
     EntityBuilder::EntityBuilder(ecs::Registry &r, ecs::Entity e) :
-        _registry(r), _entity(e)
+        _registry(&r), _entity(e)
     {
     }
 

@@ -20,6 +20,8 @@
 #include "network/NetworkData.hpp"
 #include "network/handlers/ANetworkHandler.hpp"
 
+#include "logger/Logger.hpp"
+
 namespace systems
 {
     /**
@@ -55,7 +57,7 @@ namespace systems
              * @param registry The ECS registry
              * @param drivers NetworkDriver components
              */
-            auto operator()(ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &drivers) -> void;
+            auto operator()(ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &handlers) -> void;
 
             /**
              * @brief Set a packet handler for a specific OpCode

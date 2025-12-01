@@ -10,27 +10,27 @@
 namespace network
 {
     NetworkData::NetworkData(const Packet &packet, const Endpoint &endpoint) :
-        packet(packet), endpoint(endpoint)
+        _packet(packet), _endpoint(endpoint)
     {
     }
 
-    auto NetworkData::getPacket(void) const -> const Packet &
+    [[nodiscard]] auto NetworkData::getPacket(void) const -> const Packet &
     {
-        return this->packet;
+        return this->_packet;
     }
 
-    auto NetworkData::getEndpoint(void) const -> const Endpoint &
+    [[nodiscard]] auto NetworkData::getEndpoint(void) const -> const Endpoint &
     {
-        return this->endpoint;
+        return this->_endpoint;
     }
 
     auto NetworkData::setPacket(const Packet &packet) -> void
     {
-        this->packet = packet;
+        this->_packet = packet;
     }
 
     auto NetworkData::setEndpoint(const Endpoint &endpoint) -> void
     {
-        this->endpoint = endpoint;
+        this->_endpoint = endpoint;
     }
 }

@@ -54,7 +54,7 @@ namespace components
 
     auto Controllable::getKeyMap(void) const noexcept -> const std::unordered_map<enums::Key, enums::GameAction> &
     {
-        return this->keyMap;
+        return this->_keyMap;
     }
 
     auto Controllable::setSpeed(float speed) -> void

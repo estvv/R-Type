@@ -25,7 +25,7 @@ namespace events
             /**
              * @brief Destroy the Callback Event object
              */
-            ~CallbackEvent() = default;
+            ~CallbackEvent() override = default;
 
             /**
              * @brief Get the Callbacks object

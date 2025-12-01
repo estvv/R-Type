@@ -35,7 +35,7 @@ namespace managers::builders
              *
              * @return The entity being built
              */
-            auto getEntity(void) const -> ecs::Entity;
+            [[nodiscard]] auto getEntity(void) const -> ecs::Entity;
 
             /**
              * @brief Add a component to the entity being built
@@ -59,7 +59,7 @@ namespace managers::builders
             /**
              * @brief Reference to the ECS registry
              */
-            ecs::Registry &_registry;
+            ecs::Registry *_registry;
 
             /**
              * @brief The entity being built

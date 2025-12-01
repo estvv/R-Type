@@ -25,7 +25,7 @@ namespace config
              *
              * @param it nlohmann::json::const_iterator
              */
-            JsonObjectIterator(nlohmann::json::const_iterator it);
+            JsonObjectIterator(const nlohmann::json::const_iterator &it);
 
             /**
              * @brief Compare two JsonObjectIterators for equality

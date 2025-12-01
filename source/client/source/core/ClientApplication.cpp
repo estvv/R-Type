@@ -50,10 +50,10 @@ namespace core
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
 
-        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) {
+        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) -> void {
             protocol::commandSendPing(this->_client, event.getData());
         });
-        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) {
+        this->_eventManager->subscribe<events::types::PongEventType>([](const events::types::PongEventType &event) -> void {
             protocol::commandReceivedPong(event.getData());
         });
 

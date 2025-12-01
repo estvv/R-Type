@@ -19,7 +19,7 @@ namespace network
     {
     }
 
-    Endpoint::Endpoint(asio::ip::basic_resolver_entry<asio::ip::udp> resolverEntry) :
+    Endpoint::Endpoint(const asio::ip::basic_resolver_entry<asio::ip::udp> &resolverEntry) :
         _endpoint(resolverEntry.endpoint())
     {
     }
@@ -34,22 +34,22 @@ namespace network
         return this->_endpoint == other._endpoint;
     }
 
-    auto Endpoint::getAddress(void) const -> std::string
+    [[nodiscard]] auto Endpoint::getAddress(void) const -> std::string
     {
         return this->_endpoint.address().to_string();
     }
 
-    auto Endpoint::getPort(void) const -> unsigned short
+    [[nodiscard]] auto Endpoint::getPort(void) const -> unsigned short
     {
         return this->_endpoint.port();
     }
 
-    auto Endpoint::getInstance(void) -> asio::ip::udp::endpoint &
+    [[nodiscard]] auto Endpoint::getInstance(void) -> asio::ip::udp::endpoint &
     {
         return this->_endpoint;
     }
 
-    auto Endpoint::getInstance(void) const -> const asio::ip::udp::endpoint &
+    [[nodiscard]] auto Endpoint::getInstance(void) const -> const asio::ip::udp::endpoint &
     {
         return this->_endpoint;
     }

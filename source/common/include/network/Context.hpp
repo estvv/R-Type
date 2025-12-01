@@ -30,7 +30,7 @@ namespace network
             /**
              * @brief Assign a Context object
              */
-            Context &operator=(const Context &) = delete;
+            auto operator=(const Context &) -> Context & = delete;
 
             /**
              * @brief Destroy the Context object
@@ -58,6 +58,6 @@ namespace network
             /**
              * @brief The ASIO io_context instance
              */
-            asio::io_context _io_context;
+            asio::io_context _ioContext;
     };
 }
