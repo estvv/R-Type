@@ -6,13 +6,15 @@
 */
 
 #include "game/EntityFactory.hpp"
-#include "components/Position.hpp"
 #include "components/Collider.hpp"
+#include "components/Position.hpp"
 #include "components/Velocity.hpp"
 
 namespace game
 {
-    EntityFactory::EntityFactory() {}
+    EntityFactory::EntityFactory()
+    {
+    }
 
     auto EntityFactory::createPlayer(ecs::Registry &r, float x, float y) -> void
     {

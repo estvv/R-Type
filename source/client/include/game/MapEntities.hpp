@@ -15,7 +15,8 @@ namespace game
      * @brief Entities types enumeration
      *
      */
-    enum class EntityType {
+    enum class EntityType
+    {
         PLAYER,
         ENEMY,
         OBSTACLE,
@@ -26,40 +27,47 @@ namespace game
      * @brief Map Entities structure
      *
      */
-    struct MapEntities {
-        float x;
-        float y;
-        EntityType type;
+    struct MapEntities
+    {
+            float      x;
+            float      y;
+            EntityType type;
 
-        auto operator<(const MapEntities& other) const { return x == other.x && y == other.y && type == other.type; }
+            auto operator<(const MapEntities &other) const
+            {
+                return x == other.x && y == other.y && type == other.type;
+            }
     };
 
     /**
      * @brief Screen size structure
      *
      */
-    struct ScreenSize {
-        int width;
-        int height;
+    struct ScreenSize
+    {
+            int width;
+            int height;
     };
 
     /**
      * @brief Background layer structure
      *
      */
-    struct BackgroundLayer {
-        float speed;
-        std::string sprite;
+    struct BackgroundLayer
+    {
+            float       speed;
+            std::string sprite;
     };
 
     /**
      * @brief Background global structure
      *
      */
-    struct Background {
-        std::string type;
-        std::vector<BackgroundLayer> layers;
-        double scrolling_speed;
-        std::string scrolling_direction;
+    struct Background
+    {
+            std::string                  type;
+            std::vector<BackgroundLayer> layers;
+            double                       scrolling_speed;
+            std::string                  scrolling_direction;
     };
 }

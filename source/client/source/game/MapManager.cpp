@@ -10,7 +10,9 @@
 
 namespace game
 {
-    MapManager::MapManager() {}
+    MapManager::MapManager()
+    {
+    }
 
     auto MapManager::spawnEntitiesFromMap(ecs::Registry &registry, const std::vector<game::MapEntities> &entity) -> void
     {

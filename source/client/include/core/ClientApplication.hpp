@@ -26,12 +26,12 @@
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
+#include "components/ParallaxLayer.hpp"
 #include "events/types/PingEventType.hpp"
 #include "events/types/PongEventType.hpp"
+#include "game/MapManager.hpp"
 #include "managers/EventManager.hpp"
 #include "systems/ParallaxSystem.hpp"
-#include "game/MapManager.hpp"
-#include "components/ParallaxLayer.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512

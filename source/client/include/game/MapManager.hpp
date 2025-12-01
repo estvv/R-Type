@@ -6,12 +6,13 @@
 */
 
 #pragma once
-#include "ecs/Registry.hpp"
 #include "MapEntities.hpp"
+#include "ecs/Registry.hpp"
 
 namespace game
 {
-    class MapManager {
+    class MapManager
+    {
         public:
             /**
              * @brief Construct a new Map Manager object

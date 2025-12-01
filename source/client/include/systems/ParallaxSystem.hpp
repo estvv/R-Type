@@ -6,13 +6,14 @@
 */
 
 #pragma once
-#include "ecs/Registry.hpp"
-#include "components/Position.hpp"
 #include "components/ParallaxLayer.hpp"
+#include "components/Position.hpp"
+#include "ecs/Registry.hpp"
 
 namespace systems
 {
-    class ParallaxSystem {
+    class ParallaxSystem
+    {
         public:
             /**
              * @brief Construct a new Parallax System object

@@ -10,13 +10,16 @@
 
 namespace game
 {
-    MapParser::MapParser(std::string const &filepath): _mapJson(filepath) {}
+    MapParser::MapParser(const std::string &filepath) :
+        _mapJson(filepath)
+    {
+    }
 
     auto MapParser::parseScreenSize() const -> ScreenSize
     {
         ScreenSize screen;
 
-        screen.width = static_cast<int>(this->_mapJson["map"]["screen"]["width"]);
+        screen.width  = static_cast<int>(this->_mapJson["map"]["screen"]["width"]);
         screen.height = static_cast<int>(this->_mapJson["map"]["screen"]["height"]);
 
         return screen;
@@ -24,17 +27,17 @@ namespace game
 
     auto MapParser::parseBackground() const -> Background
     {
-        Background bg;
+        Background      bg;
         BackgroundLayer layer;
 
         auto jsonParser = this->_mapJson["map"]["background"];
 
-        bg.type = static_cast<std::string>(jsonParser["type"]);
-        bg.scrolling_speed= static_cast<float>(jsonParser["scrolling_speed"]);
+        bg.type                = static_cast<std::string>(jsonParser["type"]);
+        bg.scrolling_speed     = static_cast<float>(jsonParser["scrolling_speed"]);
         bg.scrolling_direction = static_cast<std::string>(jsonParser["scrolling_direction"]);
 
-        for (const auto& layerJson : jsonParser["layers"]) {
-            layer.speed = static_cast<double>(layerJson["speed"]);
+        for (const auto &layerJson : jsonParser["layers"]) {
+            layer.speed  = static_cast<double>(layerJson["speed"]);
             layer.sprite = static_cast<std::string>(layerJson["sprite"]);
             bg.layers.push_back(layer);
         }
@@ -47,10 +50,10 @@ namespace game
 
         auto jsonParser = this->_mapJson["map"]["entities"];
 
-        for (const auto& elementJson : jsonParser) {
+        for (const auto &elementJson : jsonParser) {
             MapEntities entity;
-            entity.x = static_cast<float>(elementJson["position"]["x"]);
-            entity.y = static_cast<float>(elementJson["position"]["y"]);
+            entity.x            = static_cast<float>(elementJson["position"]["x"]);
+            entity.y            = static_cast<float>(elementJson["position"]["y"]);
             std::string typeStr = static_cast<std::string>(elementJson["type"]);
 
             if (typeStr == "player") {

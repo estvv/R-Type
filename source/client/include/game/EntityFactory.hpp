@@ -10,7 +10,8 @@
 
 namespace game
 {
-    class EntityFactory {
+    class EntityFactory
+    {
         public:
             /**
              * @brief Construct a new Entity Factory object

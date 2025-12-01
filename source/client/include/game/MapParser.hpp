@@ -6,20 +6,21 @@
 */
 
 #pragma once
-#include "game/MapEntities.hpp"
-#include "config/JsonObject.hpp"
 #include <vector>
+#include "config/JsonObject.hpp"
+#include "game/MapEntities.hpp"
 
 namespace game
 {
-    class MapParser {
+    class MapParser
+    {
         public:
             /**
              * @brief Construct a new Map Parser object
              *
              * @param filepath Path to the map JSON file
              */
-            MapParser(std::string const &filepath);
+            MapParser(const std::string &filepath);
 
             /**
              * @brief Parse the screen size from the map JSON
@@ -43,7 +44,7 @@ namespace game
             auto parseMapEntities() const -> std::vector<MapEntities>;
 
         private:
-            std::string _filepath;
+            std::string        _filepath;
             config::JsonObject _mapJson;
     };
 
