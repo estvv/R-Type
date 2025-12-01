@@ -19,8 +19,8 @@ file(GLOB_RECURSE LINTER_FILES
     "${CMAKE_SOURCE_DIR}/source/client/source/*.cpp"
     "${CMAKE_SOURCE_DIR}/source/server/include/*.hpp"
     "${CMAKE_SOURCE_DIR}/source/server/source/*.cpp"
-    # "${CMAKE_SOURCE_DIR}/source/common/include/*.hpp"
-    # "${CMAKE_SOURCE_DIR}/source/common/source/*.cpp"
+    "${CMAKE_SOURCE_DIR}/source/common/include/*.hpp"
+    "${CMAKE_SOURCE_DIR}/source/common/source/*.cpp"
 )
 
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)

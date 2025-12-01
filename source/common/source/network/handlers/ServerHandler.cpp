@@ -13,7 +13,7 @@ namespace network::handlers
         ANetworkHandler(port)
     {
         this->_startReceive();
-        this->_ioThread.start([this]() {
+        this->_ioThread.start([this]() -> void {
             this->_ioContext.run();
         });
     }
@@ -27,7 +27,7 @@ namespace network::handlers
 
     auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
-        this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) {
+        this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) -> void {
             if (error) {
                 logger::Logger::error("Server send error: " + logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -43,7 +43,7 @@ namespace network::handlers
 
     auto ServerHandler::_startReceive(void) -> void
     {
-        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) {
+        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
             if (!error) {
                 try {
                     // Register client if new (Simple connection handling)
@@ -53,9 +53,9 @@ namespace network::handlers
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
 
-                    std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
 
-                    this->_incomingPackets.push_back(NetworkData(packet, this->_remoteEndpoint));
+                    this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
                 } catch (const std::exception &e) {
                     logger::Logger::error("Server receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
                 }

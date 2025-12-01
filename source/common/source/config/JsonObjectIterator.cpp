@@ -9,7 +9,7 @@
 
 namespace config
 {
-    JsonObjectIterator::JsonObjectIterator(nlohmann::json::const_iterator it) :
+    JsonObjectIterator::JsonObjectIterator(const nlohmann::json::const_iterator &it) :
         _it(it)
     {
     }

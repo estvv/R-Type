@@ -36,7 +36,7 @@ namespace config
 
     auto JsonObject::operator[](const std::string &key) const -> JsonObject
     {
-        return JsonObject(this->_json.at(key));
+        return {this->_json.at(key)};
     }
 
     auto JsonObject::operator[](const char *key) const -> JsonObject

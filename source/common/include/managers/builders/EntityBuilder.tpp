@@ -10,6 +10,6 @@
 template <typename Component, typename... Args>
 auto managers::builders::EntityBuilder::with(Args &&...args) -> EntityBuilder &
 {
-    this->_registry.emplaceComponent<Component>(this->_entity, std::forward<Args>(args)...);
+    this->_registry->emplaceComponent<Component>(this->_entity, std::forward<Args>(args)...);
     return *this;
 }

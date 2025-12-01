@@ -32,7 +32,7 @@ namespace events::types
              *
              * @return network::NetworkData The NetworkData object
              */
-            auto getData(void) const -> network::NetworkData;
+            [[nodiscard]] auto getData(void) const -> network::NetworkData;
 
             /**
              * @brief Set the Data object

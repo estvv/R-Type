@@ -43,7 +43,7 @@ namespace network
              *
              * @param resolverEntry The resolver entry
              */
-            Endpoint(asio::ip::basic_resolver_entry<asio::ip::udp> resolverEntry);
+            Endpoint(const asio::ip::basic_resolver_entry<asio::ip::udp> &resolverEntry);
 
             /**
              * @brief Construct a new Endpoint object
@@ -114,7 +114,7 @@ namespace network
              *
              * @return the asio object instance
              */
-            auto getInstance(void) const -> const asio::ip::udp::endpoint &;
+            [[nodiscard]] auto getInstance(void) const -> const asio::ip::udp::endpoint &;
 
         private:
             /**

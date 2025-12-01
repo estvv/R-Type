@@ -36,14 +36,14 @@ namespace network
              *
              * @return The Packet object
              */
-            auto getPacket(void) const -> const Packet &;
+            [[nodiscard]] auto getPacket(void) const -> const Packet &;
 
             /**
              * @brief Get the Endpoint object
              *
              * @return The Endpoint object
              */
-            auto getEndpoint(void) const -> const Endpoint &;
+            [[nodiscard]] auto getEndpoint(void) const -> const Endpoint &;
 
             /**
              * @brief Set the Packet object
@@ -63,11 +63,11 @@ namespace network
             /**
              * @brief The Packet object
              */
-            Packet packet;
+            Packet _packet;
 
             /**
              * @brief The Endpoint object
              */
-            Endpoint endpoint;
+            Endpoint _endpoint;
     };
 }

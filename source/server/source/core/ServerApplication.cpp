@@ -30,13 +30,13 @@ namespace core
 
     auto ServerApplication::_registerSystems(void) -> void
     {
-        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) {
+        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) -> void {
             protocol::commandReceivedPing(event.getData());
 
             this->_eventManager->publish<events::types::PongEventType>({event.getData()});
         });
 
-        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) {
+        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) -> void {
             network::Packet pong;
             pong << "Pong from server to client";
 

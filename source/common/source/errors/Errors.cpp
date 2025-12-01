@@ -34,13 +34,13 @@ namespace errors
     {
     }
 
-    UnknownArgument::UnknownArgument(const std::string &flag) :
-        std::runtime_error("Unknown argument: " + flag)
+    UnknownArgument::UnknownArgument(const std::string &msg) :
+        std::runtime_error("Unknown argument: " + msg)
     {
     }
 
-    ServerError::ServerError(const std::string &flag) :
-        std::runtime_error("Server error: " + flag)
+    ServerError::ServerError(const std::string &msg) :
+        std::runtime_error("Server error: " + msg)
     {
     }
 

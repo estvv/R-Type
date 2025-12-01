@@ -79,28 +79,28 @@ namespace components
              *
              * @return The width of the collider
              */
-            auto getWidth(void) const noexcept -> float;
+            [[nodiscard]] auto getWidth(void) const noexcept -> float;
 
             /**
              * @brief Get the Height of the collider
              *
              * @return The height of the collider
              */
-            auto getHeight(void) const noexcept -> float;
+            [[nodiscard]] auto getHeight(void) const noexcept -> float;
 
             /**
              * @brief Get the Tag of the collider
              *
              * @return The tag of the collider
              */
-            auto getTag(void) const noexcept -> int;
+            [[nodiscard]] auto getTag(void) const noexcept -> int;
 
             /**
              * @brief Check if the collider is active
              *
              * @return true if active, false otherwise
              */
-            auto isActive(void) const noexcept -> bool;
+            [[nodiscard]] auto isActive(void) const noexcept -> bool;
 
             /**
              * @brief Set the Width of the collider
