@@ -32,15 +32,19 @@
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
+#include "systems/ParallaxSystem.hpp"
 
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "components/ParallaxLayer.hpp"
 
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
+
+#include "game/MapManager.hpp"
 
 #include "core/Engine.hpp"
 
@@ -91,6 +95,13 @@ namespace client::core
             auto _setupNetwork(void) -> void;
 
             /**
+             * @brief Load the background from the map data
+             *
+             * @param bg Background data
+             */
+            auto _loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void;
+
+            /**
              * @brief Game engine instance
              */
             std::unique_ptr<engine::core::Engine> _engine;
@@ -109,5 +120,11 @@ namespace client::core
              * @brief Shared pointer to the network client
              */
             std::shared_ptr<engine::network::handlers::ClientHandler> _client;
+
+            /**
+             * @brief The Map Manager
+             *
+             */
+            game::MapManager _mapManager;
     };
 }
