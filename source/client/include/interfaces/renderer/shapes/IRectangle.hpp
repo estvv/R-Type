@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** IRectangle
 */

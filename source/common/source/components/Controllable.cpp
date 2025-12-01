@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Controllable
 */
@@ -17,7 +17,7 @@ namespace components
     auto Controllable::operator=(const Controllable &other) -> Controllable &
     {
         if (this != &other) {
-            this->_speed = other._speed;
+            this->_speed    = other._speed;
             this->_isFrozen = other._isFrozen;
         }
         return *this;
@@ -26,7 +26,7 @@ namespace components
     auto Controllable::operator=(Controllable &&other) noexcept -> Controllable &
     {
         if (this != &other) {
-            this->_speed = other._speed;
+            this->_speed    = other._speed;
             this->_isFrozen = other._isFrozen;
         }
         return *this;
@@ -54,7 +54,7 @@ namespace components
 
     auto Controllable::getKeyMap(void) const noexcept -> const std::unordered_map<enums::Key, enums::GameAction> &
     {
-        return this->keyMap;
+        return this->_keyMap;
     }
 
     auto Controllable::setSpeed(float speed) -> void

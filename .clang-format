@@ -56,3 +56,8 @@ InsertNewlineAtEOF: true
 BreakConstructorInitializers: AfterColon
 PackConstructorInitializers: NextLineOnly
 ConstructorInitializerIndentWidth: 4
+
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+
+AllowShortLambdasOnASingleLine: false

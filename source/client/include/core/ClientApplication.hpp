@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** ClientApplication
 */
@@ -9,18 +9,23 @@
 
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
+#include "components/NetworkDriver.hpp"
 #include "ecs/Registry.hpp"
-#include "enums/Key.hpp"
 #include "logger/Logger.hpp"
-#include "network/Client.hpp"
 #include "network/Packet.hpp"
+#include "network/handlers/ClientHandler.hpp"
+#include "protocol/ClientProtocol.hpp"
 #include "renderer/Asset.hpp"
 #include "renderer/raylib/RaylibWrapper.hpp"
 #include "renderer/raylib/textures/RaylibTextureFactory.hpp"
 #include "systems/ClientCollisionSystem.hpp"
 #include "systems/InputSystem.hpp"
-#include "systems/MovementSystem.hpp"
+#include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
+
+#include "events/types/PingEventType.hpp"
+#include "events/types/PongEventType.hpp"
+#include "managers/EventManager.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
@@ -31,6 +36,9 @@ namespace core
     class ClientApplication
     {
         public:
+            using ClientDriver        = components::NetworkDriver<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = systems::NetworkReceiveSystem<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+
             /**
              * @brief Construct a new ClientApplication object
              *
@@ -65,6 +73,8 @@ namespace core
              */
             auto _registerSystems(void) -> void;
 
+            auto _spawnEntities(void) -> void;
+
             /**
              * @brief Load initial assets (Menu, Player, etc.)
              */
@@ -88,6 +98,11 @@ namespace core
             /**
              * @brief Shared pointer to the network client
              */
-            std::shared_ptr<network::Client> _client;
+            std::shared_ptr<network::handlers::ClientHandler> _client;
+
+            /**
+             * @brief Shared pointer to the event manager
+             */
+            std::shared_ptr<managers::EventManager> _eventManager;
     };
 }

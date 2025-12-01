@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Velocity
 */
@@ -9,7 +9,8 @@
 
 namespace components
 {
-    Velocity::Velocity(float vx, float vy) : _vx(vx), _vy(vy)
+    Velocity::Velocity(float vx, float vy) :
+        _vx(vx), _vy(vy)
     {
     }
 

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Controllable
 */
@@ -8,8 +8,8 @@
 #pragma once
 
 #include <unordered_map>
-#include "enums/Key.hpp"
 #include "enums/GameAction.hpp"
+#include "enums/Key.hpp"
 
 namespace components
 {
@@ -131,12 +131,10 @@ namespace components
              */
             bool _isFrozen;
 
-            std::unordered_map<enums::Key, enums::GameAction> keyMap = {
-                {enums::Key::UP, enums::GameAction::MOVE_UP},
-                {enums::Key::DOWN, enums::GameAction::MOVE_DOWN},
-                {enums::Key::LEFT, enums::GameAction::MOVE_LEFT},
-                {enums::Key::RIGHT, enums::GameAction::MOVE_RIGHT},
-                {enums::Key::SPACE, enums::GameAction::SHOOT}
-            };
+            std::unordered_map<enums::Key, enums::GameAction> _keyMap = {{enums::Key::UP, enums::GameAction::MOVE_UP},
+                                                                         {enums::Key::DOWN, enums::GameAction::MOVE_DOWN},
+                                                                         {enums::Key::LEFT, enums::GameAction::MOVE_LEFT},
+                                                                         {enums::Key::RIGHT, enums::GameAction::MOVE_RIGHT},
+                                                                         {enums::Key::SPACE, enums::GameAction::SHOOT}};
     };
 }

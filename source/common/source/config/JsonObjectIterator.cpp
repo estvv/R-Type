@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** JsonObjectIterator
 */
@@ -9,7 +9,7 @@
 
 namespace config
 {
-    JsonObjectIterator::JsonObjectIterator(nlohmann::json::const_iterator it) :
+    JsonObjectIterator::JsonObjectIterator(const nlohmann::json::const_iterator &it) :
         _it(it)
     {
     }

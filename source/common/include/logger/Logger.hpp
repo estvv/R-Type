@@ -1,24 +1,24 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Logger
 */
 
 #pragma once
 
-#include <iostream>
 #include <chrono>
-#include <iomanip>
 #include <ctime>
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 
-#define MY_RESET   "\033[0m"
-#define MY_RED     "\033[31m"
-#define MY_GREEN   "\033[32m"
-#define MY_ORANGE  "\033[33m"
-#define MY_BLUE    "\033[34m"
-#define MY_GRAY    "\033[90m"
+#define MY_RESET "\033[0m"
+#define MY_RED "\033[31m"
+#define MY_GREEN "\033[32m"
+#define MY_ORANGE "\033[33m"
+#define MY_BLUE "\033[34m"
+#define MY_GRAY "\033[90m"
 
 namespace logger
 {
@@ -35,7 +35,7 @@ namespace logger
              * @param COLOR Color code
              * @return The colorized message
              */
-            static auto coloring(const std::string &msg, const char *COLOR) -> const std::string;
+            static auto coloring(const std::string &msg, const char *COLOR) -> std::string;
 
             /**
              * @brief Log a message with default level
@@ -85,7 +85,7 @@ namespace logger
              *
              * @return Current timestamp as string
              */
-            static auto getTimestamp(void) -> std::string;
+            static auto _getTimestamp(void) -> std::string;
 
             /**
              * @brief Write a log message to console and file
@@ -94,7 +94,7 @@ namespace logger
              * @param color Color code
              * @param msg Message to log
              */
-            static auto writeLog(const std::string &level, const char *color, const std::string &msg) -> void;
+            static auto _writeLog(const std::string &level, const char *color, const std::string &msg) -> void;
 
             /**
              * @brief Output file stream for logging
@@ -106,11 +106,11 @@ namespace logger
      * @brief Convert a class to string using stream operator
      *
      * @tparam T
-     * @param myclass Class instance
+     * @param value Class instance
      * @return String representation of the class
      */
     template <typename T>
-    static std::string toString(const T &myclass);
+    static auto toString(const T &value) -> std::string;
 };
 
 #include "Logger.tpp"

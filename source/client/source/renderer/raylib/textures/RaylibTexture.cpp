@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** RaylibTexture
 */
@@ -21,7 +21,7 @@ namespace renderer::raylib::textures
 
     void RaylibTexture::draw(int x, int y, int w, int h)
     {
-        Rectangle src = {0, 0, (float)this->_texture.width, (float)this->_texture.height};
+        Rectangle src  = {0, 0, (float)this->_texture.width, (float)this->_texture.height};
         Rectangle dest = {(float)x, (float)y, (float)w, (float)h};
 
         DrawTexturePro(this->_texture, src, dest, {0, 0}, 0.0F, WHITE);

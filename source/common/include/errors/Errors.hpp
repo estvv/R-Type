@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Errors
 */
@@ -143,5 +143,38 @@ namespace errors
              * @param expectedType Expected type name
              */
             BadTypeError(const std::string &attribute, const std::string &expectedType);
+    };
+
+    class NetworkError : public std::runtime_error
+    {
+        public:
+            /**
+             * @brief Construct a new Network Error object
+             *
+             * @param msg Error message
+             */
+            NetworkError(const std::string &msg);
+    };
+
+    class PacketError : public NetworkError
+    {
+        public:
+            /**
+             * @brief Construct a new Packet Error object
+             *
+             * @param msg Error message
+             */
+            PacketError(const std::string &msg);
+    };
+
+    class EntityCreationError : public std::runtime_error
+    {
+        public:
+            /**
+             * @brief Construct a new Entity Creation Error object
+             *
+             * @param msg Error message
+             */
+            EntityCreationError(const std::string &msg);
     };
 }

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Registery
 */
@@ -12,7 +12,7 @@ namespace ecs
     {
         //! on chope l'id du type via typeid
         auto type = std::type_index(typeid(Component));
-        auto it = this->_components.find(type);
+        auto it   = this->_components.find(type);
 
         //! si type pas trouvé, on l'ajoute
         if (it == this->_components.end()) {
@@ -26,7 +26,7 @@ namespace ecs
             //! regarder la fonction erase dans SparseArray
             this->_erasers.push_back([this, type](const Entity &e) {
                 auto &any_arr = this->_components.at(type);
-                auto &arr = std::any_cast<SparseArray<Component> &>(any_arr);
+                auto &arr     = std::any_cast<SparseArray<Component> &>(any_arr);
 
                 arr.erase(static_cast<std::size_t>(e));
             });
@@ -75,7 +75,9 @@ namespace ecs
     {
         //! ici on utilise une lambda car f est elle même une fonction
         //! donc on crée une fonction lambda qui appelle f avec les bons arguments
-        this->_systems.push_back([this, f]() { f(*this, this->getComponents<Components>()...); });
+        this->_systems.push_back([this, f]() {
+            f(*this, this->getComponents<Components>()...);
+        });
     }
 
     template <class... Components, typename Function>
@@ -87,6 +89,8 @@ namespace ecs
         //! par défaut dans une lambda jvous invite à regarder ça :
         //! https://stackoverflow.com/questions/5501959/why-does-c11s-lambda-require-mutable-keyword-for-capture-by-value-by-defau
 
-        this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable { newF(*this, this->getComponents<Components>()...); });
+        this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+            newF(*this, this->getComponents<Components>()...);
+        });
     }
 }

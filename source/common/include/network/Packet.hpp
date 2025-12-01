@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Packet
 */
@@ -11,7 +11,8 @@
 #include <cstring>
 #include <string>
 #include <vector>
-#include "network/NetworkError.hpp"
+#include "enums/OpCode.hpp"
+#include "errors/Errors.hpp"
 
 namespace network
 {
@@ -24,16 +25,6 @@ namespace network
      * @brief Maximum size of a packet in bytes
      */
     constexpr uint16_t PACKET_MAX_SIZE = 512;
-
-    /**
-     * @brief Opcode representing the type of message
-     */
-    enum class Opcode : uint8_t
-    {
-        NONE = 0,
-        PING = 1,
-        PONG = 2, // Fake opcodes for demonstration
-    };
 
     /**
      * @brief Strict Network Packet structure implementation
@@ -50,7 +41,7 @@ namespace network
              * @brief Construct a Packet with a specific opcode
              * @param op The operation code
              */
-            explicit Packet(Opcode op);
+            explicit Packet(enums::OpCode op);
 
             /**
              * @brief Serialize the packet into a byte buffer
@@ -67,25 +58,18 @@ namespace network
             static auto deserialize(const std::vector<uint8_t> &data) -> Packet;
 
             // Getters
-            [[nodiscard]] auto getOpcode(void) const -> Opcode;
+            [[nodiscard]] auto getOpcode(void) const -> enums::OpCode;
             [[nodiscard]] auto getPayload(void) const -> const std::vector<uint8_t> &;
 
             /**
              * @brief Append data to the payload
+             *
              * @tparam T Data type
              * @param data Data to append
+             * @return Packet& Reference to the modified Packet
              */
             template <typename T>
-            auto operator<<(const T &data) -> Packet &
-            {
-                if (this->_payload.size() + sizeof(T) > PACKET_MAX_SIZE) {
-                    throw PacketError("Payload size limit exceeded (max 255 bytes).");
-                }
-                const auto *bytes = reinterpret_cast<const uint8_t *>(&data);
-                this->_payload.insert(this->_payload.end(), bytes, std::next(bytes, sizeof(T)));
-                this->_payloadSize = static_cast<uint8_t>(this->_payload.size());
-                return *this;
-            }
+            auto operator<<(const T &data) -> Packet &;
 
             /**
              * @brief Extract data from the payload
@@ -93,23 +77,39 @@ namespace network
              * @param data Reference to store the extracted data
              */
             template <typename T>
-            auto operator>>(T &data) -> Packet &
-            {
-                if (this->_extractOffset + sizeof(T) > this->_payload.size()) {
-                    throw PacketError("Not enough data in payload to extract.");
-                }
-                std::memcpy(&data, std::next(this->_payload.data(), static_cast<std::ptrdiff_t>(this->_extractOffset)), sizeof(T));
-                this->_extractOffset += sizeof(T);
-                return *this;
-            }
+            auto operator>>(T &data) -> Packet &;
 
         private:
+            /**
+             * @brief Magic byte to identify valid packets
+             */
             uint8_t _magic;
+
+            /**
+             * @brief Operation code of the packet
+             */
             uint8_t _opcode;
-            uint8_t _payloadSize;
+
+            /**
+             * @brief Sequence ID for ordering packets
+             */
+            uint32_t _sequenceID;
+
+            /**
+             * @brief Size of the payload
+             */
+            uint16_t _payloadSize;
+
+            /**
+             * @brief Payload data
+             */
             std::vector<uint8_t> _payload;
 
-            // Helper for extraction
-            size_t _extractOffset = 0;
+            /**
+             * @brief Offset for data extraction
+             */
+            std::size_t _extractOffset;
     };
 }
+
+#include "network/Packet.tpp"

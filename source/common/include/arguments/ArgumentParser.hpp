@@ -1,14 +1,14 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** ArgumentsParser
 */
 
 #pragma once
 
-#include <vector>
 #include <string>
+#include <vector>
 #include "arguments/Argument.hpp"
 #include "errors/Errors.hpp"
 
@@ -73,7 +73,7 @@ namespace arguments
              * @return true if help is requested
              * @return false otherwise
              */
-            auto getHelp(void) const -> bool;
+            [[nodiscard]] auto getHelp(void) const -> bool;
 
             /**
              * @brief Set the Argument Value object
@@ -98,7 +98,7 @@ namespace arguments
              * @return true if the flag is an argument
              * @return false otherwise
              */
-            auto isFlag(const std::string &flag) -> bool;
+            static auto isFlag(const std::string &flag) -> bool;
 
             /**
              * @brief Print the help message
@@ -111,7 +111,7 @@ namespace arguments
              * @param ac Argument count
              * @param argv Argument values
              */
-            auto parseArguments(int ac, char *argv[]) -> void;
+            auto parseArguments(int ac, char **av) -> void;
 
             /**
              * @brief Add an argument

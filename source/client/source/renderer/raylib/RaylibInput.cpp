@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** RaylibInput
 */
@@ -11,11 +11,11 @@ namespace renderer::raylib
 {
     RaylibInput::RaylibInput()
     {
-        this->_keyMap[enums::Key::UP] = KEY_UP;
-        this->_keyMap[enums::Key::DOWN] = KEY_DOWN;
-        this->_keyMap[enums::Key::LEFT] = KEY_LEFT;
-        this->_keyMap[enums::Key::RIGHT] = KEY_RIGHT;
-        this->_keyMap[enums::Key::SPACE] = KEY_SPACE;
+        this->_keyMap[enums::Key::UP]     = KEY_UP;
+        this->_keyMap[enums::Key::DOWN]   = KEY_DOWN;
+        this->_keyMap[enums::Key::LEFT]   = KEY_LEFT;
+        this->_keyMap[enums::Key::RIGHT]  = KEY_RIGHT;
+        this->_keyMap[enums::Key::SPACE]  = KEY_SPACE;
         this->_keyMap[enums::Key::ESCAPE] = KEY_ESCAPE;
     }
 

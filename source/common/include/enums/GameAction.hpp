@@ -1,15 +1,17 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** GameAction
 */
 
 #pragma once
 
+#include <cstdint>
+
 namespace enums
 {
-    enum class GameAction
+    enum class GameAction : std::uint8_t
     {
         MOVE_UP,
         MOVE_DOWN,

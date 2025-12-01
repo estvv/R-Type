@@ -1,14 +1,14 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** JsonObject
 */
 
 #pragma once
 
-#include <nlohmann/json.hpp>
 #include <fstream>
+#include <nlohmann/json.hpp>
 #include <unordered_map>
 #include "config/JsonObjectIterator.hpp"
 
@@ -125,14 +125,20 @@ namespace config
              *
              * @return JsonObjectIterator begin
              */
-            auto begin(void) const { return this->_json.begin(); }
+            [[nodiscard]] auto begin(void) const
+            {
+                return this->_json.begin();
+            }
 
             /**
              * @brief Get the end iterators
              *
              * @return JsonObjectIterator end
              */
-            auto end(void) const { return this->_json.end(); }
+            [[nodiscard]] auto end(void) const
+            {
+                return this->_json.end();
+            }
 
         private:
             /**

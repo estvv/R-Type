@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Errors
 */
@@ -34,33 +34,53 @@ namespace errors
     {
     }
 
-    UnknownArgument::UnknownArgument(const std::string &flag) :
-        std::runtime_error("Unknown argument: " + flag)
+    UnknownArgument::UnknownArgument(const std::string &msg) :
+        std::runtime_error("Unknown argument: " + msg)
     {
     }
 
-    ServerError::ServerError(const std::string &flag) :
-        std::runtime_error("Server error: " + flag)
+    ServerError::ServerError(const std::string &msg) :
+        std::runtime_error("Server error: " + msg)
     {
     }
 
-    ParsingError::ParsingError(const std::string &msg): std::runtime_error("ParsingError: " + msg)
+    ParsingError::ParsingError(const std::string &msg) :
+        std::runtime_error("ParsingError: " + msg)
     {
     }
 
-    FileNotFound::FileNotFound(const std::string &filepath) : ParsingError("File Not Found: " + filepath)
+    FileNotFound::FileNotFound(const std::string &filepath) :
+        ParsingError("File Not Found: " + filepath)
     {
     }
 
-    ConfigError::ConfigError(const std::string &msg): std::runtime_error("ConfigError: " + msg)
+    ConfigError::ConfigError(const std::string &msg) :
+        std::runtime_error("Config Error: " + msg)
     {
     }
 
-    MissingAttributeError::MissingAttributeError(const std::string &attribute) : ParsingError("Missing attribute: '" + attribute + "'.")
+    MissingAttributeError::MissingAttributeError(const std::string &attribute) :
+        ParsingError("Missing attribute: " + attribute)
     {
     }
 
-    BadTypeError::BadTypeError(const std::string &attribute, const std::string &expectedType) : ParsingError("Bad type for attribute '" + attribute + "' (expected: " + expectedType + ").")
+    BadTypeError::BadTypeError(const std::string &attribute, const std::string &expectedType) :
+        ParsingError("Bad type for attribute '" + attribute + "' (expected: " + expectedType + ").")
+    {
+    }
+
+    NetworkError::NetworkError(const std::string &msg) :
+        std::runtime_error("Network Error: " + msg)
+    {
+    }
+
+    PacketError::PacketError(const std::string &msg) :
+        NetworkError("Packet Error: " + msg)
+    {
+    }
+
+    EntityCreationError::EntityCreationError(const std::string &msg) :
+        std::runtime_error("Entity Creation Error: " + msg)
     {
     }
 }

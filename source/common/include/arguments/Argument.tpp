@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Argument
 */
@@ -34,7 +34,7 @@ namespace arguments
         throw errors::ArgumentTypeError(this->_shortFlag, "bool");
     }
 
-    template<typename T>
+    template <typename T>
     T Argument::as(void) const
     {
         try {
@@ -42,7 +42,7 @@ namespace arguments
         } catch (const std::bad_any_cast &) {
             if (this->_value.type() == typeid(std::string)) {
                 std::istringstream iss(std::any_cast<std::string>(this->_value));
-                T result;
+                T                  result;
                 if (!(iss >> result))
                     throw errors::ArgumentTypeError(this->_shortFlag, typeid(T).name());
                 return result;

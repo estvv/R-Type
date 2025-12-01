@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Main
 */
@@ -32,7 +32,7 @@ auto main(int ac, char **av) -> int
 
         app.run();
     } catch (const std::exception &e) {
-        std::cerr << "Exception: " << e.what() << "\n";
+        logger::Logger::error("Error: " + logger::Logger::coloring(e.what(), MY_RED));
         return 84;
     }
     return 0;

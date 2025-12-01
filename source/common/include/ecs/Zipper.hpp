@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Zipper
 */
@@ -22,7 +22,7 @@ namespace ecs
     class Zipper
     {
         public:
-            using iterator = ZipperIterator<Containers...>;
+            using iterator       = ZipperIterator<Containers...>;
             using iterator_tuple = typename iterator::iterator_tuple;
 
             /**

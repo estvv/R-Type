@@ -1,0 +1,66 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Server
+*/
+
+#include "network/handlers/ServerHandler.hpp"
+
+namespace network::handlers
+{
+    ServerHandler::ServerHandler(unsigned short port) :
+        ANetworkHandler(port)
+    {
+        this->_startReceive();
+        this->_ioThread.start([this]() -> void {
+            this->_ioContext.run();
+        });
+    }
+
+    ServerHandler::~ServerHandler()
+    {
+        this->_socket.close();
+        this->_ioContext.stop();
+        this->_ioThread.stop();
+    }
+
+    auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
+    {
+        this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) -> void {
+            if (error) {
+                logger::Logger::error("Server send error: " + logger::Logger::coloring(error.message(), MY_RED));
+            }
+        });
+    }
+
+    auto ServerHandler::broadcast(const Packet &packet) -> void
+    {
+        for (const auto &client : this->_clients) {
+            sendTo(packet, client);
+        }
+    }
+
+    auto ServerHandler::_startReceive(void) -> void
+    {
+        this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
+            if (!error) {
+                try {
+                    // Register client if new (Simple connection handling)
+                    this->_clients.insert(this->_remoteEndpoint);
+
+                    std::vector<uint8_t> data(bytes_transferred);
+                    std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
+                    Packet packet = Packet::deserialize(data);
+
+                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+
+                    this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
+                } catch (const std::exception &e) {
+                    logger::Logger::error("Server receive invalid packet: " + logger::Logger::coloring(e.what(), MY_RED));
+                }
+                this->_startReceive();
+            }
+        });
+    }
+}

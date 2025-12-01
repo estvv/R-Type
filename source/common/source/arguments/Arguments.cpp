@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Arguments
 */
@@ -17,48 +17,6 @@ namespace arguments
     Argument::Argument(int index, const std::string &flag, const std::string &help, const std::any &defaultValue, bool fill) :
         _index(index), _shortFlag(flag), _longFlag(flag), _help(help), _value(defaultValue), _fill(fill)
     {
-    }
-
-    Argument::Argument(const Argument &argument)
-    {
-        this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
-    }
-
-    Argument::Argument(Argument &&argument)
-    {
-        this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
-    }
-
-    auto Argument::operator=(const Argument &argument) -> Argument &
-    {
-        this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
-        return *this;
-    }
-
-    auto Argument::operator=(Argument &&argument) -> Argument &
-    {
-        this->_shortFlag = argument._shortFlag;
-        this->_longFlag = argument._longFlag;
-        this->_help = argument._help;
-        this->_value = argument._value;
-        this->_fill = argument._fill;
-        this->_index = argument._index;
-        return *this;
     }
 
     auto Argument::getShortFlag(void) const -> const std::string &

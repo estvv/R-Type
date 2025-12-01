@@ -1,0 +1,37 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Protocol
+*/
+
+#pragma once
+
+#include <cstdint>
+
+#include "ecs/Registry.hpp"
+#include "logger/Logger.hpp"
+#include "network/Endpoint.hpp"
+#include "network/NetworkData.hpp"
+#include "network/Packet.hpp"
+#include "network/handlers/ServerHandler.hpp"
+
+#include "managers/factories/ServerEntityFactory.hpp"
+
+namespace protocol
+{
+    /**
+     * @brief Handle a received PING command
+     *
+     * @param data The network data
+     */
+    auto commandReceivedPing(const network::NetworkData &data) -> void;
+
+    /**
+     * @brief Send a PONG command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto commandSendPong(const std::shared_ptr<network::handlers::ServerHandler> &server, const network::NetworkData &data) -> void;
+}

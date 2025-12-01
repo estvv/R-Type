@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** Argument
 */
@@ -8,8 +8,8 @@
 #pragma once
 
 #include <any>
+#include <climits>
 #include <iostream>
-#include <limits.h>
 
 namespace arguments
 {
@@ -46,14 +46,14 @@ namespace arguments
              *
              * @param argument The argument to copy
              */
-            Argument(const Argument &argument);
+            Argument(const Argument &argument) = default;
 
             /**
              * @brief Move constructor
              *
              * @param argument The argument to move
              */
-            Argument(Argument &&argument);
+            Argument(Argument &&argument) noexcept = default;
 
             /**
              * @brief Destroy the Argument object
@@ -65,42 +65,42 @@ namespace arguments
              *
              * @return The short flag of the argument
              */
-            auto getShortFlag(void) const -> const std::string &;
+            [[nodiscard]] auto getShortFlag(void) const -> const std::string &;
 
             /**
              * @brief Get the Long Flag object
              *
              * @return The long flag of the argument
              */
-            auto getLongFlag(void) const -> const std::string &;
+            [[nodiscard]] auto getLongFlag(void) const -> const std::string &;
 
             /**
              * @brief Get the Help object
              *
              * @return The help message of the argument
              */
-            auto getHelp(void) const -> const std::string &;
+            [[nodiscard]] auto getHelp(void) const -> const std::string &;
 
             /**
              * @brief Get the Value object
              *
              * @return The value of the argument
              */
-            auto getValue(void) const -> const std::any &;
+            [[nodiscard]] auto getValue(void) const -> const std::any &;
 
             /**
              * @brief Get the Index object
              *
              * @return The index of the argument
              */
-            auto getIndex(void) const -> int;
+            [[nodiscard]] auto getIndex(void) const -> int;
 
             /**
              * @brief Check if the argument is positional
              *
              * @return true if the argument is positional, false otherwise
              */
-            auto isFill(void) const -> bool;
+            [[nodiscard]] auto isFill(void) const -> bool;
 
             /**
              * @brief Set the Value object
@@ -115,7 +115,7 @@ namespace arguments
              * @param argument The argument to assign
              * @return The assigned argument
              */
-            auto operator=(const Argument &argument) -> Argument &;
+            auto operator=(const Argument &argument) -> Argument & = default;
 
             /**
              * @brief Move assignment operator
@@ -123,7 +123,7 @@ namespace arguments
              * @param argument The argument to move assign
              * @return The moved assigned argument
              */
-            auto operator=(Argument &&argument) -> Argument &;
+            auto operator=(Argument &&argument) noexcept -> Argument & = default;
 
             /**
              * @brief Convert the argument value to a specific type
@@ -132,7 +132,7 @@ namespace arguments
              * @return The converted value
              */
             template <typename T>
-            T as(void) const;
+            auto as(void) const -> T;
 
         private:
             /**

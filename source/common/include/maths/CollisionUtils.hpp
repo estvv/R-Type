@@ -1,14 +1,14 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** CollisionUtils
 */
 
 #pragma once
 
-#include "components/Position.hpp"
 #include "components/Collider.hpp"
+#include "components/Position.hpp"
 
 namespace maths
 {
@@ -22,7 +22,7 @@ namespace maths
      * @return true if there is a collision
      * @return false otherwise
      */
-    inline bool checkAABB(const components::Position &p1, const components::Collider &c1, const components::Position &p2, const components::Collider &c2)
+    inline auto checkAABB(const components::Position &p1, const components::Collider &c1, const components::Position &p2, const components::Collider &c2) -> bool
     {
         return (p1.getX() < p2.getX() + c2.getWidth() && p1.getX() + c1.getWidth() > p2.getX() && p1.getY() < p2.getY() + c2.getHeight() && p1.getY() + c1.getHeight() > p2.getY());
     }
