@@ -26,6 +26,11 @@ namespace renderer::raylib
         InitWindow(width, height, title);
     }
 
+    auto RaylibGraphic::resizeWindow(int width, int height) -> void
+    {
+        SetWindowSize(width, height);
+    }
+
     auto RaylibGraphic::setFPS(int fps) -> void
     {
         SetTargetFPS(fps);
