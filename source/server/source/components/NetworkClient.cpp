@@ -7,14 +7,14 @@
 
 #include "components/NetworkClient.hpp"
 
-namespace components
+namespace server::components
 {
-    NetworkClient::NetworkClient(const network::Endpoint &endpoint, uint32_t id) :
+    NetworkClient::NetworkClient(const engine::network::Endpoint &endpoint, uint32_t id) :
         _endpoint(endpoint), _id(id)
     {
     }
 
-    auto NetworkClient::getEndpoint(void) const -> const network::Endpoint &
+    auto NetworkClient::getEndpoint(void) const -> const engine::network::Endpoint &
     {
         return this->_endpoint;
     }
@@ -24,7 +24,7 @@ namespace components
         return this->_id;
     }
 
-    auto NetworkClient::setEndpoint(const network::Endpoint &endpoint) -> void
+    auto NetworkClient::setEndpoint(const engine::network::Endpoint &endpoint) -> void
     {
         this->_endpoint = endpoint;
     }

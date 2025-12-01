@@ -7,64 +7,61 @@
 
 #include "core/ServerApplication.hpp"
 
-namespace core
+namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true)
+        _isRunning(true), _engine(std::make_unique<engine::core::Engine>()), _server(std::make_shared<engine::network::handlers::ServerHandler>(std::stoi(port)))
     {
-        this->_registry     = ecs::Registry();
-        this->_server       = std::make_shared<network::handlers::ServerHandler>(std::stoi(port));
-        this->_eventManager = std::make_shared<managers::EventManager>();
-
-        this->_registerComponents();
-        this->_registerSystems();
-        this->_spawnEntities();
+        this->_setupComponents();
+        this->_setupSystems();
+        this->_setupNetwork();
     }
 
-    auto ServerApplication::_registerComponents(void) -> void
+    auto ServerApplication::_setupComponents(void) -> void
     {
-        this->_registry.registerComponent<components::Position>();
-        this->_registry.registerComponent<components::Velocity>();
-        this->_registry.registerComponent<ServerDriver>();
+        this->_engine->registerComponent<game::components::Position>();
+        this->_engine->registerComponent<game::components::Velocity>();
+        this->_engine->registerComponent<ServerDriver>();
     }
 
-    auto ServerApplication::_registerSystems(void) -> void
+    auto ServerApplication::_setupSystems(void) -> void
     {
-        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) -> void {
-            protocol::commandReceivedPing(event.getData());
+    }
 
-            this->_eventManager->publish<events::types::PongEventType>({event.getData()});
+    auto ServerApplication::_setupNetwork(void) -> void
+    {
+        this->_engine->subscribe<game::events::PingEvent>([this](const game::events::PingEvent &event) -> void {
+            server::protocol::handleReceivedPing(event.getData());
+
+            this->_engine->publish<game::events::PongEvent>({event.getData()});
         });
 
-        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) -> void {
-            network::Packet pong;
+        this->_engine->subscribe<game::events::PongEvent>([this](const game::events::PongEvent &event) -> void {
+            engine::network::Packet pong;
             pong << "Pong from server to client";
 
-            network::NetworkData data(pong, event.getData().getEndpoint());
+            engine::network::NetworkData data(pong, event.getData().getEndpoint());
 
-            protocol::commandSendPong(this->_server, data);
+            server::protocol::handleSendPong(this->_server, data);
         });
 
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
-        receiveSystem.setHandler(enums::OpCode::PING, [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void {
-            this->_eventManager->publish<events::types::PingEventType>({data});
+        receiveSystem.setHandler(game::protocol::OpCode::PING, [this](engine::ecs::Registry &, const auto &, engine::network::NetworkData &data) -> void {
+            this->_engine->publish<game::events::PingEvent>({data});
         });
 
-        this->_registry.addSystem<ServerDriver>(receiveSystem);
-    }
+        this->_engine->addSystem<ServerDriver>(receiveSystem);
 
-    auto ServerApplication::_spawnEntities(void) -> void
-    {
-        auto server = this->_registry.spawnEntity();
+        auto server = this->_engine->getRegistry().spawnEntity();
 
-        this->_registry.addComponent(server, ServerDriver{this->_server});
+        this->_engine->getRegistry().addComponent(server, ServerDriver{this->_server});
     }
 
     auto ServerApplication::run(void) -> void
     {
         while (this->_isRunning) {
-            this->_registry.runSystems();
+            this->_engine->update();
         }
     }
 }

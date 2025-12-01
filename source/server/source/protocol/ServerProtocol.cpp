@@ -7,11 +7,11 @@
 
 #include "protocol/ServerProtocol.hpp"
 
-namespace protocol
+namespace server::protocol
 {
-    auto commandReceivedPing(const network::NetworkData &data) -> void
+    auto handleReceivedPing(const NetworkData &data) -> void
     {
-        const network::Packet &pingPacket = data.getPacket();
+        const Packet &pingPacket = data.getPacket();
 
         logger::Logger::info("Received PING");
 
@@ -23,14 +23,14 @@ namespace protocol
         }
     }
 
-    auto commandSendPong(const std::shared_ptr<network::handlers::ServerHandler> &server, const network::NetworkData &data) -> void
+    auto handleSendPong(const std::shared_ptr<Handler> &server, const NetworkData &data) -> void
     {
         logger::Logger::info("Sending PONG");
 
-        network::Packet pongPacket(enums::OpCode::PONG);
+        Packet pongPacket(static_cast<uint8_t>(game::protocol::OpCode::PONG));
         pongPacket << "Pong Response from Server";
 
-        network::NetworkData pongData(pongPacket, data.getEndpoint());
+        NetworkData pongData(pongPacket, data.getEndpoint());
 
         server->sendTo(pongData.getPacket(), pongData.getEndpoint());
     }

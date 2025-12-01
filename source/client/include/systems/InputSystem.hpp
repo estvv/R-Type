@@ -13,9 +13,9 @@
 #include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "interfaces/renderer/IInput.hpp"
+#include "graphic/library/IInput.hpp"
 
-namespace systems
+namespace client::systems
 {
     /**
      * @brief System to handle input and update entity velocities
@@ -23,12 +23,18 @@ namespace systems
     class InputSystem
     {
         public:
+            using Registry = engine::ecs::Registry;
+            template <typename T>
+            using SparseArray  = engine::ecs::SparseArray<T>;
+            using Controllable = game::components::Controllable;
+            using Velocity     = game::components::Velocity;
+
             /**
              * @brief Construct a new Input System object
              *
              * @param input Shared pointer to the IInput interface
              */
-            InputSystem(std::shared_ptr<renderer::IInput> input);
+            InputSystem(std::shared_ptr<graphic::library::IInput> input);
 
             /**
              * @brief Destroy the Input System object
@@ -42,12 +48,12 @@ namespace systems
              * @param ctrls Sparse array of Controllable components
              * @param vels Sparse array of Velocity components
              */
-            void operator()(ecs::Registry &r, ecs::SparseArray<components::Controllable> &ctrls, ecs::SparseArray<components::Velocity> &vels);
+            void operator()(Registry &r, SparseArray<Controllable> &ctrls, SparseArray<Velocity> &vels);
 
         private:
             /**
              * @brief Shared pointer to the IInput interface
              */
-            std::shared_ptr<renderer::IInput> _input;
+            std::shared_ptr<graphic::library::IInput> _input;
     };
 }

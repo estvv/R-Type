@@ -28,7 +28,7 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
-        core::ClientApplication app(std::any_cast<std::string>(parser.getArgument("-h").getValue()), std::any_cast<std::string>(parser.getArgument("-p").getValue()));
+        client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgument("-h").getValue()), std::any_cast<std::string>(parser.getArgument("-p").getValue()));
 
         app.run();
     } catch (const std::exception &e) {

@@ -7,9 +7,9 @@
 
 #include "components/Drawable.hpp"
 
-namespace components
+namespace client::components
 {
-    Drawable::Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height) :
+    Drawable::Drawable(std::shared_ptr<graphic::library::textures::ITexture> texture, float width, float height) :
         _width(width), _height(height), _texture(std::move(texture))
     {
     }
@@ -59,7 +59,7 @@ namespace components
         return this->_height;
     }
 
-    auto Drawable::getTexture(void) const -> std::shared_ptr<renderer::textures::ITexture>
+    auto Drawable::getTexture(void) const -> std::shared_ptr<graphic::library::textures::ITexture>
     {
         return this->_texture;
     }
