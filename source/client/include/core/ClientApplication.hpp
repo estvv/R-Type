@@ -9,38 +9,47 @@
 
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
+
 #include "components/Drop.hpp"
 #include "components/Hitbox.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkDriver.hpp"
+
 #include "ecs/Registry.hpp"
+#include "graphic/Asset.hpp"
+#include "graphic/raylib/RaylibWrapper.hpp"
+#include "graphic/raylib/textures/RaylibTextureFactory.hpp"
 #include "logger/Logger.hpp"
 #include "network/Packet.hpp"
 #include "network/handlers/ClientHandler.hpp"
+
 #include "protocol/ClientProtocol.hpp"
-#include "renderer/Asset.hpp"
-#include "renderer/raylib/RaylibWrapper.hpp"
-#include "renderer/raylib/textures/RaylibTextureFactory.hpp"
-#include "systems/ClientCollisionSystem.hpp"
+
 #include "systems/InputSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
-#include "events/types/PingEventType.hpp"
-#include "events/types/PongEventType.hpp"
+#include "components/Collider.hpp"
+
+#include "events/PingEvent.hpp"
+#include "events/PongEvent.hpp"
 #include "managers/EventManager.hpp"
+
+#include "protocol/GameProtocol.hpp"
+
+#include "core/Engine.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
 #define MAX_FPS 60
 
-namespace core
+namespace client::core
 {
     class ClientApplication
     {
         public:
-            using ClientDriver        = components::NetworkDriver<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
-            using ClientReceiveSystem = systems::NetworkReceiveSystem<network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientDriver        = engine::components::NetworkDriver<engine::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = engine::systems::NetworkReceiveSystem<game::protocol::OpCode, engine::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
 
             /**
              * @brief Construct a new ClientApplication object
@@ -62,50 +71,35 @@ namespace core
 
         private:
             /**
-             * @brief Initialize the libraries (Raylib, etc.)
-             */
-            auto _initLibs(void) -> void;
-
-            /**
              * @brief Initialize the components of ECS
              */
-            auto _registerComponents(void) -> void;
+            auto _setupComponents(void) -> void;
 
             /**
              * @brief Register the systems of ECS
              */
-            auto _registerSystems(void) -> void;
+            auto _setupSystems(void) -> void;
 
-            auto _spawnEntities(void) -> void;
-
-            /**
-             * @brief Load initial assets (Menu, Player, etc.)
-             */
-            auto _loadAssets(void) -> void;
+            auto _setupNetwork(void) -> void;
 
             /**
-             * @brief The ECS registry
+             * @brief Game engine instance
              */
-            ecs::Registry _registry;
+            std::unique_ptr<engine::core::Engine> _engine;
 
             /**
              * @brief Shared pointer to the Raylib wrapper
              */
-            std::shared_ptr<renderer::raylib::RaylibWrapper> _wrapper;
+            std::shared_ptr<graphic::raylib::RaylibWrapper> _wrapper;
 
             /**
              * @brief Unique pointer to the Raylib texture factory
              */
-            std::unique_ptr<renderer::raylib::textures::RaylibTextureFactory> _textureFactory;
+            std::unique_ptr<graphic::raylib::textures::RaylibTextureFactory> _textureFactory;
 
             /**
              * @brief Shared pointer to the network client
              */
-            std::shared_ptr<network::handlers::ClientHandler> _client;
-
-            /**
-             * @brief Shared pointer to the event manager
-             */
-            std::shared_ptr<managers::EventManager> _eventManager;
+            std::shared_ptr<engine::network::handlers::ClientHandler> _client;
     };
 }

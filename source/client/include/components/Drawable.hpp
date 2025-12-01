@@ -8,9 +8,9 @@
 #pragma once
 
 #include <memory>
-#include "interfaces/renderer/textures/ITexture.hpp"
+#include "graphic/library/textures/ITexture.hpp"
 
-namespace components
+namespace client::components
 {
     class Drawable
     {
@@ -22,7 +22,7 @@ namespace components
              * @param width The width of the drawable
              * @param height The height of the drawable
              */
-            Drawable(std::shared_ptr<renderer::textures::ITexture> texture, float width, float height);
+            Drawable(std::shared_ptr<graphic::library::textures::ITexture> texture, float width, float height);
 
             /**
              * @brief Construct a new Drawable object
@@ -96,9 +96,9 @@ namespace components
             /**
              * @brief Get the Texture object
              *
-             * @return std::shared_ptr<renderer::textures::ITexture> The texture of the drawable
+             * @return std::shared_ptr<graphic::library::textures::ITexture> The texture of the drawable
              */
-            [[nodiscard]] auto getTexture(void) const -> std::shared_ptr<renderer::textures::ITexture>;
+            [[nodiscard]] auto getTexture(void) const -> std::shared_ptr<graphic::library::textures::ITexture>;
 
             /**
              * @brief Set the Width object
@@ -119,7 +119,7 @@ namespace components
              *
              * @param texture The new texture of the drawable
              */
-            auto setTexture(std::shared_ptr<renderer::textures::ITexture> texture) -> void = delete;
+            auto setTexture(std::shared_ptr<graphic::library::textures::ITexture> texture) -> void = delete;
 
         private:
             /**
@@ -135,6 +135,6 @@ namespace components
             /**
              * @brief The texture of the drawable
              */
-            std::shared_ptr<renderer::textures::ITexture> _texture;
+            std::shared_ptr<graphic::library::textures::ITexture> _texture;
     };
 }

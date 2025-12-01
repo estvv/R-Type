@@ -15,17 +15,20 @@
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
 #include "network/handlers/ServerHandler.hpp"
+#include "protocol/GameProtocol.hpp"
 
-#include "managers/factories/ServerEntityFactory.hpp"
-
-namespace protocol
+namespace server::protocol
 {
+    using NetworkData = engine::network::NetworkData;
+    using Packet      = engine::network::Packet;
+    using Handler     = engine::network::handlers::ServerHandler;
+
     /**
      * @brief Handle a received PING command
      *
      * @param data The network data
      */
-    auto commandReceivedPing(const network::NetworkData &data) -> void;
+    auto handleReceivedPing(const NetworkData &data) -> void;
 
     /**
      * @brief Send a PONG command
@@ -33,5 +36,5 @@ namespace protocol
      * @param server The server network handler
      * @param data The network data
      */
-    auto commandSendPong(const std::shared_ptr<network::handlers::ServerHandler> &server, const network::NetworkData &data) -> void;
+    auto handleSendPong(const std::shared_ptr<Handler> &server, const NetworkData &data) -> void;
 }
