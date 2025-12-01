@@ -47,8 +47,9 @@ namespace core
 
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
-        receiveSystem.setHandler(enums::OpCode::PING,
-                                 [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void { this->_eventManager->publish<events::types::PingEventType>({data}); });
+        receiveSystem.setHandler(enums::OpCode::PING, [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void {
+            this->_eventManager->publish<events::types::PingEventType>({data});
+        });
 
         this->_registry.addSystem<ServerDriver>(receiveSystem);
     }

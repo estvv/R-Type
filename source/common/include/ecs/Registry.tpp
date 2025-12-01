@@ -75,7 +75,9 @@ namespace ecs
     {
         //! ici on utilise une lambda car f est elle même une fonction
         //! donc on crée une fonction lambda qui appelle f avec les bons arguments
-        this->_systems.push_back([this, f]() { f(*this, this->getComponents<Components>()...); });
+        this->_systems.push_back([this, f]() {
+            f(*this, this->getComponents<Components>()...);
+        });
     }
 
     template <class... Components, typename Function>
@@ -87,6 +89,8 @@ namespace ecs
         //! par défaut dans une lambda jvous invite à regarder ça :
         //! https://stackoverflow.com/questions/5501959/why-does-c11s-lambda-require-mutable-keyword-for-capture-by-value-by-defau
 
-        this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable { newF(*this, this->getComponents<Components>()...); });
+        this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+            newF(*this, this->getComponents<Components>()...);
+        });
     }
 }

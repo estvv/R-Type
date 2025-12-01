@@ -20,7 +20,7 @@ namespace events
             /**
              * @brief Construct a new Callback Event object
              */
-            CallbackEvent()  = default;
+            CallbackEvent() = default;
 
             /**
              * @brief Destroy the Callback Event object

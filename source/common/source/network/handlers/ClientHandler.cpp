@@ -19,7 +19,9 @@ namespace network::handlers
         this->_socket.open(asio::ip::udp::v4());
 
         this->_startReceive();
-        this->_ioThread.start([this]() { this->_ioContext.run(); });
+        this->_ioThread.start([this]() {
+            this->_ioContext.run();
+        });
     }
 
     ClientHandler::~ClientHandler()

@@ -50,13 +50,18 @@ namespace core
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
 
-        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) { protocol::commandSendPing(this->_client, event.getData()); });
-        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) { protocol::commandReceivedPong(event.getData()); });
+        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) {
+            protocol::commandSendPing(this->_client, event.getData());
+        });
+        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) {
+            protocol::commandReceivedPong(event.getData());
+        });
 
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
-        receiveSystem.setHandler(enums::OpCode::PONG,
-                                 [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void { this->_eventManager->publish<events::types::PongEventType>({data}); });
+        receiveSystem.setHandler(enums::OpCode::PONG, [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void {
+            this->_eventManager->publish<events::types::PongEventType>({data});
+        });
 
         this->_registry.addSystem<ClientDriver>(receiveSystem);
     }

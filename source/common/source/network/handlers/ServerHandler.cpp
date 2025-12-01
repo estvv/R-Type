@@ -13,7 +13,9 @@ namespace network::handlers
         ANetworkHandler(port)
     {
         this->_startReceive();
-        this->_ioThread.start([this]() { this->_ioContext.run(); });
+        this->_ioThread.start([this]() {
+            this->_ioContext.run();
+        });
     }
 
     ServerHandler::~ServerHandler()

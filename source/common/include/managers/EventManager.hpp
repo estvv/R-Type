@@ -26,7 +26,7 @@ namespace managers
             /**
              * @brief Construct a new Event Manager object
              */
-            EventManager()  = default;
+            EventManager() = default;
 
             /**
              * @brief Destroy the Event Manager object
