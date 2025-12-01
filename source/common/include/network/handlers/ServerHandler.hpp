@@ -48,6 +48,9 @@ namespace network::handlers
              */
             ~ServerHandler();
 
+            ServerHandler(const ServerHandler &) = default;
+            ServerHandler(ServerHandler &&)      = default;
+
             /**
              * @brief Send a packet to a specific client
              * @param packet Packet to send

@@ -50,6 +50,9 @@ namespace network::handlers
              */
             ~ANetworkHandler() = default;
 
+            ANetworkHandler(const ANetworkHandler &) = delete;
+            ANetworkHandler(ANetworkHandler &&)      = default;
+
             /**
              * @brief Send a packet to a specific endpoint
              *

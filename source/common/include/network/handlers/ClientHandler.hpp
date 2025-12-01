@@ -48,6 +48,9 @@ namespace network::handlers
              */
             ~ClientHandler();
 
+            auto getServerEndpoint(void) const -> const Endpoint &;
+            auto getClientEndpoint(void) const -> const Endpoint &;
+
             /**
              * @brief Send a packet to the server
              * @param packet Packet to send

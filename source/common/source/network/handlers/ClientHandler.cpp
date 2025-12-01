@@ -29,6 +29,16 @@ namespace network::handlers
         this->_ioThread.stop();
     }
 
+    auto ClientHandler::getServerEndpoint(void) const -> const Endpoint &
+    {
+        return this->_serverEndpoint;
+    }
+
+    auto ClientHandler::getClientEndpoint(void) const -> const Endpoint &
+    {
+        return this->_senderEndpoint;
+    }
+
     auto ClientHandler::sendTo(const Packet &packet, const Endpoint &) -> void
     {
         this->_socket.asyncSendTo(packet, this->_serverEndpoint, [](const std::error_code &error, std::size_t /*bytes_transferred*/) {

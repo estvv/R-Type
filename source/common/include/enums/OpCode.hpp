@@ -30,4 +30,5 @@ namespace enums
         // DEL_ENTITY  = 0x41,
         // UPDATE_POS  = 0x42
     };
+
 }

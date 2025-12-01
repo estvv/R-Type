@@ -25,17 +25,17 @@ namespace protocol
      * @brief Handle the PING command
      *
      * @param registry The ECS registry
-     * @param server The client handler
+     * @param client The client handler
      * @param data The network data
      */
-    auto commandPing(ecs::Registry &registry, const std::shared_ptr<network::handlers::ClientHandler> &server, network::NetworkData &data) -> void;
+    auto commandSendPing(const std::shared_ptr<network::handlers::ClientHandler> &client, const network::NetworkData &data) -> void;
 
     /**
      * @brief Handle the PONG command
      *
      * @param registry The ECS registry
-     * @param server The client handler
+     * @param client The client handler
      * @param data The network data
      */
-    auto commandPong(ecs::Registry &registry, const std::shared_ptr<network::handlers::ClientHandler> &server, network::NetworkData &data) -> void;
+    auto commandReceivedPong(const network::NetworkData &data) -> void;
 }

@@ -9,11 +9,11 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &, const std::shared_ptr<network::handlers::ServerHandler> &server, network::NetworkData &data) -> void
+    auto commandReceivedPing(const network::NetworkData &data) -> void
     {
         const network::Packet &pingPacket = data.getPacket();
 
-        logger::Logger::info("Received PING command: ");
+        logger::Logger::info("Received PING");
 
         std::size_t i = 0;
 
@@ -21,25 +21,17 @@ namespace protocol
             logger::Logger::info("Payload at " + std::to_string(i) + " byte: " + std::to_string(byte));
             i++;
         }
-
-        network::Packet pongPacket(enums::OpCode::PONG);
-
-        pongPacket << "PONG response";
-
-        server->sendTo(pongPacket, data.getEndpoint());
     }
 
-    auto commandPong(ecs::Registry &, const std::shared_ptr<network::handlers::ServerHandler> &, network::NetworkData &data) -> void
+    auto commandSendPong(const std::shared_ptr<network::handlers::ServerHandler> &server, const network::NetworkData &data) -> void
     {
-        const network::Packet &pongPacket = data.getPacket();
+        logger::Logger::info("Sending PONG");
 
-        logger::Logger::info("Received PONG command: ");
+        network::Packet pongPacket(enums::OpCode::PONG);
+        pongPacket << "Pong Response from Server";
 
-        std::size_t i = 0;
+        network::NetworkData pongData(pongPacket, data.getEndpoint());
 
-        for (const auto &byte : pongPacket.getPayload()) {
-            logger::Logger::info("Payload at " + std::to_string(i) + " byte: " + std::to_string(byte));
-            i++;
-        }
+        server->sendTo(pongData.getPacket(), pongData.getEndpoint());
     }
 }

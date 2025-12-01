@@ -9,27 +9,19 @@
 
 namespace protocol
 {
-    auto commandPing(ecs::Registry &, const std::shared_ptr<network::handlers::ClientHandler> &server, network::NetworkData &data) -> void
+    auto commandSendPing(const std::shared_ptr<network::handlers::ClientHandler> &client, const network::NetworkData &data) -> void
     {
-        const network::Packet &pingPacket = data.getPacket();
+        logger::Logger::info("Sending PING");
 
-        logger::Logger::info("Received PING command: ");
+        network::Packet pingPacket(enums::OpCode::PING);
+        pingPacket << "Ping Request from Client";
 
-        std::size_t i = 0;
+        network::NetworkData pingData(pingPacket, data.getEndpoint());
 
-        for (const auto &byte : pingPacket.getPayload()) {
-            logger::Logger::info("Payload at " + std::to_string(i) + " byte: " + std::to_string(byte));
-            i++;
-        }
-
-        network::Packet pongPacket = data.getPacket();
-
-        pongPacket << 1;
-
-        server->sendTo(pongPacket, data.getEndpoint());
+        client->sendTo(pingData.getPacket(), pingData.getEndpoint());
     }
 
-    auto commandPong(ecs::Registry &, const std::shared_ptr<network::handlers::ClientHandler> &, network::NetworkData &data) -> void
+    auto commandReceivedPong(const network::NetworkData &data) -> void
     {
         const network::Packet &pongPacket = data.getPacket();
 

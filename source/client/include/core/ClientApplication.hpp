@@ -23,6 +23,10 @@
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
+#include "events/types/PingEventType.hpp"
+#include "events/types/PongEventType.hpp"
+#include "managers/EventManager.hpp"
+
 #define W_WIDTH 768
 #define W_HEIGHT 512
 #define MAX_FPS 60
@@ -95,5 +99,10 @@ namespace core
              * @brief Shared pointer to the network client
              */
             std::shared_ptr<network::handlers::ClientHandler> _client;
+
+            /**
+             * @brief Shared pointer to the event manager
+             */
+            std::shared_ptr<managers::EventManager> _eventManager;
     };
 }

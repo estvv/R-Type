@@ -12,8 +12,9 @@ namespace core
     ServerApplication::ServerApplication(const std::string &port) :
         _isRunning(true)
     {
-        this->_registry = ecs::Registry();
-        this->_server   = std::make_shared<network::handlers::ServerHandler>(std::stoi(port));
+        this->_registry     = ecs::Registry();
+        this->_server       = std::make_shared<network::handlers::ServerHandler>(std::stoi(port));
+        this->_eventManager = std::make_shared<managers::EventManager>();
 
         this->_registerComponents();
         this->_registerSystems();
@@ -29,17 +30,26 @@ namespace core
 
     auto ServerApplication::_registerSystems(void) -> void
     {
+        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) {
+            protocol::commandReceivedPing(event.getData());
+
+            this->_eventManager->publish<events::types::PongEventType>({event.getData()});
+        });
+
+        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) {
+            network::Packet pong;
+            pong << "Pong from server to client";
+
+            network::NetworkData data(pong, event.getData().getEndpoint());
+
+            protocol::commandSendPong(this->_server, data);
+        });
+
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
-        receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, const auto &server, network::NetworkData &data) -> void {
-            auto serverHandler = std::static_pointer_cast<network::handlers::ServerHandler>(server);
-            protocol::commandPing(r, serverHandler, data);
-        });
+        receiveSystem.setHandler(enums::OpCode::PING,
+                                 [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void { this->_eventManager->publish<events::types::PingEventType>({data}); });
 
-        receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, const auto &server, network::NetworkData &data) -> void {
-            auto serverHandler = std::static_pointer_cast<network::handlers::ServerHandler>(server);
-            protocol::commandPong(r, serverHandler, data);
-        });
         this->_registry.addSystem<ServerDriver>(receiveSystem);
     }
 

@@ -19,6 +19,11 @@
 #include "protocol/ServerProtocol.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
+#include "managers/EventManager.hpp"
+
+#include "events/types/PingEventType.hpp"
+#include "events/types/PongEventType.hpp"
+
 namespace core
 {
     /**
@@ -79,6 +84,8 @@ namespace core
              * @brief The server handler
              */
             std::shared_ptr<network::handlers::ServerHandler> _server;
+
+            std::shared_ptr<managers::EventManager> _eventManager;
 
             /**
              * @brief Is the server running

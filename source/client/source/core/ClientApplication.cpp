@@ -11,8 +11,9 @@ namespace core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
-        this->_registry = ecs::Registry();
-        this->_client   = std::make_shared<network::handlers::ClientHandler>(host, port);
+        this->_registry     = ecs::Registry();
+        this->_client       = std::make_shared<network::handlers::ClientHandler>(host, port);
+        this->_eventManager = std::make_shared<managers::EventManager>();
 
         this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
         this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
@@ -49,17 +50,14 @@ namespace core
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
 
+        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) { protocol::commandSendPing(this->_client, event.getData()); });
+        this->_eventManager->subscribe<events::types::PongEventType>([this](const events::types::PongEventType &event) { protocol::commandReceivedPong(event.getData()); });
+
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
-        receiveSystem.setHandler(enums::OpCode::PING, [](ecs::Registry &r, const auto &client, network::NetworkData &data) -> void {
-            auto clientHandler = std::static_pointer_cast<network::handlers::ClientHandler>(client);
-            protocol::commandPing(r, clientHandler, data);
-        });
+        receiveSystem.setHandler(enums::OpCode::PONG,
+                                 [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void { this->_eventManager->publish<events::types::PongEventType>({data}); });
 
-        receiveSystem.setHandler(enums::OpCode::PONG, [](ecs::Registry &r, const auto &client, network::NetworkData &data) -> void {
-            auto clientHandler = std::static_pointer_cast<network::handlers::ClientHandler>(client);
-            protocol::commandPong(r, clientHandler, data);
-        });
         this->_registry.addSystem<ClientDriver>(receiveSystem);
     }
 
@@ -91,18 +89,17 @@ namespace core
     auto ClientApplication::run(void) -> void
     {
         network::Packet ping(enums::OpCode::PING);
-        ping << "Hello, Server!";
-        this->_client->sendTo(ping);
+        ping << "Ping from client to server";
+
+        network::NetworkData data(ping, this->_client->getServerEndpoint());
+
+        this->_eventManager->publish<events::types::PingEventType>({data});
 
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(enums::Key::ESCAPE)) {
                 this->_wrapper->closeWindow();
             }
             this->_registry.runSystems();
-            if (this->_client->hasMessages()) {
-                auto msg = this->_client->popMessage();
-                std::cout << "Received Opcode: " << (int)msg.getPacket().getOpcode() << "\n";
-            }
         }
         this->_wrapper->closeAudioDevice();
     }
