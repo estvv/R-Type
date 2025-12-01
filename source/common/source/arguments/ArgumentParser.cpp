@@ -106,24 +106,28 @@ namespace arguments
 
     auto ArgumentParser::parseArguments(int ac, char **av) -> void
     {
+        // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic)
         for (int i = 1; i < ac; i++) {
-            if (this->isFlag(av[i]) && (std::string(av[i]) == "-help" || std::string(av[i]) == "--help")) {
+            if (ArgumentParser::isFlag(av[i]) && (std::string(av[i]) == "-help" || std::string(av[i]) == "--help")) {
                 this->_help = true;
                 break;
             }
-            if (this->isFlag(av[i]) && i + 1 >= ac)
+            if (ArgumentParser::isFlag(av[i]) && i + 1 >= ac) {
                 throw errors::MissingArgumentValueError(av[i]);
-            if (this->isFlag(av[i]) && i + 1 < ac) {
+            }
+            if (ArgumentParser::isFlag(av[i]) && i + 1 < ac) {
                 this->setArgumentValue(std::string(av[i]), std::string(av[i + 1]));
             }
             if (this->isArgument(i)) {
                 this->setArgumentValue(i, std::string(av[i]));
             }
         }
+        // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
         for (auto &arg : this->_arguments) {
             if (!arg.isFill() && !arg.getValue().has_value()) {
                 throw errors::MissingArgumentError(arg.getShortFlag());
             }
         }
     }
+    
 }
