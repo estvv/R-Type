@@ -132,9 +132,9 @@ namespace components
             bool _isFrozen;
 
             std::unordered_map<enums::Key, enums::GameAction> _keyMap = {{enums::Key::UP, enums::GameAction::MOVE_UP},
-                                                                        {enums::Key::DOWN, enums::GameAction::MOVE_DOWN},
-                                                                        {enums::Key::LEFT, enums::GameAction::MOVE_LEFT},
-                                                                        {enums::Key::RIGHT, enums::GameAction::MOVE_RIGHT},
-                                                                        {enums::Key::SPACE, enums::GameAction::SHOOT}};
+                                                                         {enums::Key::DOWN, enums::GameAction::MOVE_DOWN},
+                                                                         {enums::Key::LEFT, enums::GameAction::MOVE_LEFT},
+                                                                         {enums::Key::RIGHT, enums::GameAction::MOVE_RIGHT},
+                                                                         {enums::Key::SPACE, enums::GameAction::SHOOT}};
     };
 }
