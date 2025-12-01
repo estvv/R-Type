@@ -1,0 +1,50 @@
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** MapParser
+*/
+
+#pragma once
+#include "game/MapEntities.hpp"
+#include "config/JsonObject.hpp"
+#include <vector>
+
+namespace game
+{
+    class MapParser {
+        public:
+            /**
+             * @brief Construct a new Map Parser object
+             *
+             * @param filepath Path to the map JSON file
+             */
+            MapParser(std::string const &filepath);
+
+            /**
+             * @brief Parse the screen size from the map JSON
+             *
+             * @return auto ScreenSize object
+             */
+            auto parseScreenSize() const -> ScreenSize;
+
+            /**
+             * @brief Parse the background from the map JSON
+             *
+             * @return Background object
+             */
+            auto parseBackground() const -> Background;
+
+            /**
+             * @brief Parse the map entities from the map JSON
+             *
+             * @return std::vector<MapEntities>
+             */
+            auto parseMapEntities() const -> std::vector<MapEntities>;
+
+        private:
+            std::string _filepath;
+            config::JsonObject _mapJson;
+    };
+
+}
