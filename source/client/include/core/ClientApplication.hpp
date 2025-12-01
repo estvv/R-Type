@@ -29,6 +29,9 @@
 #include "events/types/PingEventType.hpp"
 #include "events/types/PongEventType.hpp"
 #include "managers/EventManager.hpp"
+#include "systems/ParallaxSystem.hpp"
+#include "game/MapManager.hpp"
+#include "components/ParallaxLayer.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
@@ -84,6 +87,20 @@ namespace core
             auto _loadAssets(void) -> void;
 
             /**
+             * @brief Load the background from the map data
+             *
+             * @param bg Background data
+             */
+            auto _loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void;
+
+            /**
+             * @brief Load the level from a file
+             *
+             * @param filepath Path to the level file
+             */
+            auto _loadLevel(const std::string &filepath) -> void;
+
+            /**
              * @brief The ECS registry
              */
             ecs::Registry _registry;
@@ -107,5 +124,11 @@ namespace core
              * @brief Shared pointer to the event manager
              */
             std::shared_ptr<managers::EventManager> _eventManager;
+
+            /**
+             * @brief The Map Manager
+             *
+             */
+            game::MapManager _mapManager;
     };
 }

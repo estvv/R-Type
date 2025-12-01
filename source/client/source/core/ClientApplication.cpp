@@ -6,10 +6,12 @@
 */
 
 #include "core/ClientApplication.hpp"
+#include "game/MapParser.hpp"
 
 namespace core
 {
-    ClientApplication::ClientApplication(const std::string &host, const std::string &port)
+    ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
+        _mapManager()
     {
         this->_registry     = ecs::Registry();
         this->_client       = std::make_shared<network::handlers::ClientHandler>(host, port);
@@ -24,6 +26,7 @@ namespace core
         this->_registerSystems();
         this->_spawnEntities();
 
+        this->_loadLevel("./example/map.json");
         this->_loadAssets();
     }
 
@@ -45,6 +48,7 @@ namespace core
         this->_registry.registerComponent<components::Life>();
         this->_registry.registerComponent<components::Drop>();
         this->_registry.registerComponent<components::Hitbox>();
+        this->_registry.registerComponent<components::ParallaxLayer>();
     }
 
     auto ClientApplication::_registerSystems(void) -> void
@@ -52,6 +56,7 @@ namespace core
         this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
         this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
         this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
+        this->_registry.addSystem<components::Position, components::ParallaxLayer>(systems::ParallaxSystem());
 
         this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) -> void {
             protocol::commandSendPing(this->_client, event.getData());
@@ -81,17 +86,35 @@ namespace core
         this->_registry.addComponent(player, components::Velocity{50.0F, 50.0F});
         this->_registry.addComponent(player, components::Controllable{5.0F});
         this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
-
-        auto client = this->_registry.spawnEntity();
-
-        this->_registry.addComponent(client, ClientDriver{this->_client});
     }
 
-    auto ClientApplication::_loadAssets(void) -> void
+    auto ClientApplication::_loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void
     {
-        // renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
 
-        // auto texture = this->_textureFactory->createTexture(playerAsset);
+        for (const auto &layer : bg.layers) {
+            auto backgroundEntity = this->_registry.spawnEntity();
+
+            renderer::Asset layerAsset("BACKGROUND_LAYER", "./assets/" + layer.sprite);
+            auto            texture = this->_textureFactory->createTexture(layerAsset);
+
+            this->_registry.addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
+            this->_registry.addComponent(backgroundEntity, components::ParallaxLayer{layer.speed});
+            this->_registry.addComponent(backgroundEntity, components::Position{0.0f, 0.0f});
+        }
+    }
+
+    auto ClientApplication::_loadLevel(const std::string &filepath) -> void
+    {
+        game::MapParser mapParser(filepath);
+
+        auto screen = mapParser.parseScreenSize();
+        this->_wrapper->resizeWindow(screen.width, screen.height);
+
+        auto background = mapParser.parseBackground();
+        this->_loadBackground(background, screen);
+
+        auto entities = mapParser.parseMapEntities();
+        this->_mapManager.spawnEntitiesFromMap(this->_registry, entities);
     }
 
     auto ClientApplication::run(void) -> void
