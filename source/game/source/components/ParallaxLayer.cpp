@@ -9,7 +9,10 @@
 
 namespace components
 {
-    ParallaxLayer::ParallaxLayer(float speed) : _speed(speed) {}
+    ParallaxLayer::ParallaxLayer(float speed) :
+        _speed(speed)
+    {
+    }
 
     auto ParallaxLayer::operator=(const ParallaxLayer &other) -> ParallaxLayer &
     {

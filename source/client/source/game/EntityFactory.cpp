@@ -12,7 +12,11 @@
 
 namespace game
 {
-    static auto EntityFactory::createPlayer(ecs::Registry &r, float x, float y) -> void
+    EntityFactory::EntityFactory()
+    {
+    }
+
+    auto EntityFactory::createPlayer(ecs::Registry &r, float x, float y) -> void
     {
         auto player = r.spawnEntity();
         r.emplaceComponent<components::Position>(player, x, y);
@@ -20,7 +24,7 @@ namespace game
         r.emplaceComponent<components::Velocity>(player, 0.0F, 0.0F);
     }
 
-    static auto EntityFactory::createWall(ecs::Registry &r, float x, float y) -> void
+    auto EntityFactory::createWall(ecs::Registry &r, float x, float y) -> void
     {
         auto wall = r.spawnEntity();
         r.emplaceComponent<components::Position>(wall, x, y);
@@ -28,7 +32,7 @@ namespace game
         r.emplaceComponent<components::Velocity>(wall, 0.0F, 0.0F);
     }
 
-    static auto EntityFactory::createStageObstacle(ecs::Registry &r, float x, float y) -> void
+    auto EntityFactory::createStageObstacle(ecs::Registry &r, float x, float y) -> void
     {
         auto obstacle = r.spawnEntity();
         r.emplaceComponent<components::Position>(obstacle, x, y);
@@ -36,7 +40,7 @@ namespace game
         r.emplaceComponent<components::Velocity>(obstacle, -20.0F, 0.0F);
     }
 
-    static auto EntityFactory::createDestroyableTile(ecs::Registry &r, float x, float y) -> void
+    auto EntityFactory::createDestroyableTile(ecs::Registry &r, float x, float y) -> void
     {
         auto tile = r.spawnEntity();
         r.emplaceComponent<components::Position>(tile, x, y);

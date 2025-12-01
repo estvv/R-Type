@@ -9,7 +9,8 @@
 
 namespace components
 {
-    class ParallaxLayer {
+    class ParallaxLayer
+    {
         public:
             /**
              * @brief Construct a new Parallax Layer object

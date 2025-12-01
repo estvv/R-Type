@@ -67,7 +67,7 @@ namespace game
     {
             std::string                  type;
             std::vector<BackgroundLayer> layers;
-            double                       scrollingSpeed;
-            std::string                  scrollingDirection;
+            double                       scrolling_speed;
+            std::string                  scrolling_direction;
     };
 }
