@@ -22,19 +22,16 @@
 namespace protocol
 {
     /**
-     * @brief Handle the PING command
+     * @brief Send a PING command
      *
-     * @param registry The ECS registry
      * @param client The client handler
      * @param data The network data
      */
     auto commandSendPing(const std::shared_ptr<network::handlers::ClientHandler> &client, const network::NetworkData &data) -> void;
 
     /**
-     * @brief Handle the PONG command
+     * @brief Handle a received PONG command
      *
-     * @param registry The ECS registry
-     * @param client The client handler
      * @param data The network data
      */
     auto commandReceivedPong(const network::NetworkData &data) -> void;

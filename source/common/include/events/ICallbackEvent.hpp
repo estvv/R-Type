@@ -12,6 +12,9 @@ namespace events
     class ICallbackEvent
     {
         public:
+            /**
+             * @brief Destroy the ICallbackEvent object
+             */
             virtual ~ICallbackEvent() = default;
     };
 }

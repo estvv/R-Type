@@ -21,18 +21,15 @@
 namespace protocol
 {
     /**
-     * @brief Handle a PING command
+     * @brief Handle a received PING command
      *
-     * @param registry The ECS registry
-     * @param server The server network handler
      * @param data The network data
      */
     auto commandReceivedPing(const network::NetworkData &data) -> void;
 
     /**
-     * @brief Handle a PONG command
+     * @brief Send a PONG command
      *
-     * @param registry The ECS registry
      * @param server The server network handler
      * @param data The network data
      */

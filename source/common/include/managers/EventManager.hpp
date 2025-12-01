@@ -17,10 +17,20 @@
 
 namespace managers
 {
+    /**
+     * @brief Provides event management functionalities as a pub-sub system (Event Bus)
+     */
     class EventManager
     {
         public:
+            /**
+             * @brief Construct a new Event Manager object
+             */
             EventManager()  = default;
+
+            /**
+             * @brief Destroy the Event Manager object
+             */
             ~EventManager() = default;
 
             /**
@@ -41,6 +51,9 @@ namespace managers
             auto publish(const EventType &event) -> void;
 
         private:
+            /**
+             * @brief A map of event subscribers
+             */
             std::unordered_map<std::type_index, std::unique_ptr<events::ICallbackEvent>> _subscribers;
     };
 }
