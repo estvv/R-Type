@@ -29,6 +29,14 @@ if(CLANG_TIDY_EXE)
         COMMAND ${CLANG_TIDY_EXE} -p ${CMAKE_BINARY_DIR} --warnings-as-errors='*' ${LINTER_FILES}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     )
+
+    add_custom_target(
+        linter-dev
+        COMMAND ${CMAKE_SOURCE_DIR}/linter_dev.sh
+        ${CLANG_TIDY_EXE}
+        ${CMAKE_BINARY_DIR}
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    )
 endif()
 
 # --- FORMATTER (clang-format) ---
