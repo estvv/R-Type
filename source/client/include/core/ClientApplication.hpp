@@ -16,26 +16,31 @@
 #include "components/NetworkDriver.hpp"
 
 #include "ecs/Registry.hpp"
+
 #include "graphic/Asset.hpp"
 #include "graphic/raylib/RaylibWrapper.hpp"
 #include "graphic/raylib/textures/RaylibTextureFactory.hpp"
+
+#include "arguments/ArgumentParser.hpp"
 #include "logger/Logger.hpp"
+
 #include "network/Packet.hpp"
 #include "network/handlers/ClientHandler.hpp"
 
 #include "protocol/ClientProtocol.hpp"
-
 #include "systems/InputSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
 #include "components/Collider.hpp"
+#include "components/Controllable.hpp"
+#include "components/Drawable.hpp"
+#include "components/NetworkDriver.hpp"
+#include "components/Position.hpp"
+#include "components/Velocity.hpp"
 
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
-#include "managers/EventManager.hpp"
-
-#include "protocol/GameProtocol.hpp"
 
 #include "core/Engine.hpp"
 
@@ -80,6 +85,9 @@ namespace client::core
              */
             auto _setupSystems(void) -> void;
 
+            /**
+             * @brief Setup the network systems and event handlers
+             */
             auto _setupNetwork(void) -> void;
 
             /**

@@ -48,7 +48,7 @@ namespace client::systems
              * @param ctrls Sparse array of Controllable components
              * @param vels Sparse array of Velocity components
              */
-            void operator()(Registry &r, SparseArray<Controllable> &ctrls, SparseArray<Velocity> &vels);
+            auto operator()(Registry &r, SparseArray<Controllable> &ctrls, SparseArray<Velocity> &vels) -> void;
 
         private:
             /**

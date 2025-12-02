@@ -19,7 +19,7 @@ namespace graphic::raylib::textures
         UnloadTexture(this->_texture);
     }
 
-    void RaylibTexture::draw(int x, int y, int w, int h)
+    auto RaylibTexture::draw(int x, int y, int w, int h) -> void
     {
         Rectangle src  = {0, 0, (float)this->_texture.width, (float)this->_texture.height};
         Rectangle dest = {(float)x, (float)y, (float)w, (float)h};
