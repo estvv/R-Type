@@ -1,0 +1,39 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** MovementSystem
+*/
+
+#pragma once
+
+#include "components/Position.hpp"
+#include "components/Velocity.hpp"
+#include "ecs/Registry.hpp"
+#include "ecs/Zipper.hpp"
+
+namespace game::systems
+{
+    class MovementSystem
+    {
+        public:
+            /**
+             * @brief Construct a new Movement System object
+             */
+            MovementSystem() = default;
+
+            /**
+             * @brief Destroy the Movement System object
+             */
+            ~MovementSystem() = default;
+
+            /**
+             * @brief Update positions based on velocities
+             *
+             * @param r Registry containing entities and components
+             * @param pos SparseArray of Position components
+             * @param vel SparseArray of Velocity components
+             */
+            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<game::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void;
+    };
+}

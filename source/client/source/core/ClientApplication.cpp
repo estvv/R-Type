@@ -54,7 +54,7 @@ namespace client::core
     auto ClientApplication::_setupSystems(void) -> void
     {
         this->_engine->addSystem<game::components::Controllable, game::components::Velocity>(client::systems::InputSystem(this->_wrapper));
-        this->_engine->addSystem<game::components::Position, game::components::Velocity>(client::systems::ClientMovementSystem());
+        this->_engine->addSystem<game::components::Position, game::components::Velocity>(game::systems::MovementSystem());
         this->_engine->addSystem<game::components::Position, client::components::Drawable>(client::systems::RenderingSystem(this->_wrapper));
     }
 
@@ -68,11 +68,11 @@ namespace client::core
 
         this->_engine->addSystem<ClientDriver>(receiveSystem);
 
-        this->_engine->subscribe<game::events::PingEvent>([this](const game::events::PingEvent &event) {
+        this->_engine->subscribe<game::events::PingEvent>([this](const game::events::PingEvent &event) -> void {
             client::protocol::handleSendPing(this->_client, event.getData());
         });
 
-        this->_engine->subscribe<game::events::PongEvent>([](const game::events::PongEvent &event) {
+        this->_engine->subscribe<game::events::PongEvent>([](const game::events::PongEvent &event) -> void {
             client::protocol::handleReceivedPong(event.getData());
         });
 

@@ -13,6 +13,7 @@
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"
 #include "network/handlers/ServerHandler.hpp"
