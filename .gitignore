@@ -6,6 +6,7 @@ r-type_server
 
 # IDE
 .vscode/
+.idea/
 
 # Objects
 *.o
