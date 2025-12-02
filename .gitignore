@@ -14,7 +14,7 @@ r-type_server
 vgcore.*
 
 # Build
-/build/
+/build*/
 /*.exe
 
 # Compilations

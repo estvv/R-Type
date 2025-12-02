@@ -20,6 +20,10 @@ target_link_libraries(r-type_client PRIVATE
     glfw
 )
 
+if(WIN32)
+    target_link_libraries(r-type_client PRIVATE winmm)
+endif()
+
 add_custom_command(TARGET r-type_client POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${CMAKE_SOURCE_DIR}/assets

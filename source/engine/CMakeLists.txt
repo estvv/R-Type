@@ -18,3 +18,7 @@ target_link_libraries(engine PUBLIC
     asio::asio
     nlohmann_json::nlohmann_json
 )
+
+if(WIN32)
+    target_link_libraries(engine PUBLIC ws2_32 wsock32)
+endif()
