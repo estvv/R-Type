@@ -17,6 +17,29 @@ file(GLOB_RECURSE ALL_SRC
     "${CMAKE_SOURCE_DIR}/source/*.cpp"
 )
 
+if(WIN32)
+    target_compile_definitions(common PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(r-type_client PRIVATE
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(r-type_server PRIVATE
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+endif()
+
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)
 
 if(CLANG_TIDY_EXE)
