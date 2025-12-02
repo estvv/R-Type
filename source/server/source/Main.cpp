@@ -9,6 +9,8 @@
 #include "core/ServerApplication.hpp"
 #include "logger/Logger.hpp"
 
+using namespace server;
+
 auto main(int ac, char **av) -> int
 {
     try {

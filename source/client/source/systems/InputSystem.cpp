@@ -8,16 +8,16 @@
 #include "systems/InputSystem.hpp"
 #include "logger/Logger.hpp"
 
-namespace systems
+namespace client::systems
 {
-    InputSystem::InputSystem(std::shared_ptr<renderer::IInput> input) :
+    InputSystem::InputSystem(std::shared_ptr<graphic::library::IInput> input) :
         _input(std::move(input))
     {
     }
 
-    void InputSystem::operator()(ecs::Registry &, ecs::SparseArray<components::Controllable> &ctrls, ecs::SparseArray<components::Velocity> &vels)
+    void InputSystem::operator()(Registry &, SparseArray<Controllable> &ctrls, SparseArray<Velocity> &vels)
     {
-        for (auto &&[i, ctrl, vel] : ecs::Zipper(ctrls, vels)) {
+        for (auto &&[i, ctrl, vel] : engine::ecs::Zipper(ctrls, vels)) {
             vel.setVx(0.0F);
             vel.setVy(0.0F);
 

@@ -7,31 +7,26 @@
 
 #include "protocol/ClientProtocol.hpp"
 
-namespace protocol
+namespace client::protocol
 {
-    auto commandSendPing(const std::shared_ptr<network::handlers::ClientHandler> &client, const network::NetworkData &data) -> void
+    auto handleSendPing(const std::shared_ptr<Handler> &client, const NetworkData &data) -> void
     {
-        logger::Logger::info("Sending PING");
+        logger::Logger::debug("Sending PING");
 
-        network::Packet pingPacket(enums::OpCode::PING);
+        Packet pingPacket(static_cast<uint8_t>(game::protocol::OpCode::PING));
         pingPacket << "Ping Request from Client";
 
-        network::NetworkData pingData(pingPacket, data.getEndpoint());
-
-        client->sendTo(pingData.getPacket(), pingData.getEndpoint());
+        client->sendTo({pingPacket, data.getEndpoint()});
     }
 
-    auto commandReceivedPong(const network::NetworkData &data) -> void
+    auto handleReceivedPong(const NetworkData &data) -> void
     {
-        const network::Packet &pongPacket = data.getPacket();
+        const Packet &pongPacket = data.getPacket();
 
-        logger::Logger::info("Received PONG command: ");
+        logger::Logger::debug("Received PONG");
 
-        std::size_t i = 0;
+        std::string message(pongPacket.getPayload().begin(), pongPacket.getPayload().end());
 
-        for (const auto &byte : pongPacket.getPayload()) {
-            logger::Logger::info("Payload at " + std::to_string(i) + " byte: " + std::to_string(byte));
-            i++;
-        }
+        logger::Logger::info("PONG Payload: " + message);
     }
 }

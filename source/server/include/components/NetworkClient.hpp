@@ -9,7 +9,7 @@
 
 #include "network/Endpoint.hpp"
 
-namespace components
+namespace server::components
 {
     /**
      * @brief Class representing a network client
@@ -23,7 +23,7 @@ namespace components
              * @param endpoint The network endpoint
              * @param id The client ID
              */
-            NetworkClient(const network::Endpoint &endpoint, uint32_t id);
+            NetworkClient(const engine::network::Endpoint &endpoint, uint32_t id);
 
             /**
              * @brief Destroy the Network Client object
@@ -35,7 +35,7 @@ namespace components
              *
              * @return The Endpoint object
              */
-            [[nodiscard]] auto getEndpoint(void) const -> const network::Endpoint &;
+            [[nodiscard]] auto getEndpoint(void) const -> const engine::network::Endpoint &;
 
             /**
              * @brief Get the Id object
@@ -49,7 +49,7 @@ namespace components
              *
              * @param endpoint The Endpoint object
              */
-            auto setEndpoint(const network::Endpoint &endpoint) -> void;
+            auto setEndpoint(const engine::network::Endpoint &endpoint) -> void;
 
             /**
              * @brief Set the Id object
@@ -59,7 +59,7 @@ namespace components
             auto setId(uint32_t id) -> void;
 
         private:
-            network::Endpoint _endpoint;
-            uint32_t          _id;
+            engine::network::Endpoint _endpoint;
+            uint32_t                  _id;
     };
 }

@@ -12,9 +12,9 @@
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
-#include "interfaces/renderer/IGraphic.hpp"
+#include "graphic/library/IGraphic.hpp"
 
-namespace systems
+namespace client::systems
 {
     /**
      * @brief System to handle rendering of drawable entities
@@ -22,12 +22,18 @@ namespace systems
     class RenderingSystem
     {
         public:
+            using Registry = engine::ecs::Registry;
+            template <typename T>
+            using SparseArray = engine::ecs::SparseArray<T>;
+            using Position    = game::components::Position;
+            using Drawable    = client::components::Drawable;
+
             /**
              * @brief Construct a new Rendering System object
              *
              * @param graphics Shared pointer to the IGraphic interface
              */
-            RenderingSystem(std::shared_ptr<renderer::IGraphic> graphics);
+            RenderingSystem(std::shared_ptr<graphic::library::IGraphic> graphics);
 
             /**
              * @brief Destroy the Rendering System object
@@ -41,12 +47,12 @@ namespace systems
              * @param positions Sparse array of Position components
              * @param sprites Sparse array of Drawable components
              */
-            void operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::Drawable> &sprites);
+            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites);
 
         private:
             /**
              * @brief Shared pointer to the IGraphic interface
              */
-            std::shared_ptr<renderer::IGraphic> _graphics;
+            std::shared_ptr<graphic::library::IGraphic> _graphics;
     };
 }

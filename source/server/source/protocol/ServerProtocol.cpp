@@ -7,30 +7,27 @@
 
 #include "protocol/ServerProtocol.hpp"
 
-namespace protocol
+namespace server::protocol
 {
-    auto commandReceivedPing(const network::NetworkData &data) -> void
+    auto handleReceivedPing(const NetworkData &data) -> void
     {
-        const network::Packet &pingPacket = data.getPacket();
+        const Packet &pingPacket = data.getPacket();
 
-        logger::Logger::info("Received PING");
+        logger::Logger::debug("Received PING");
 
-        std::size_t i = 0;
+        std::string message(pingPacket.getPayload().begin(), pingPacket.getPayload().end());
 
-        for (const auto &byte : pingPacket.getPayload()) {
-            logger::Logger::info("Payload at " + std::to_string(i) + " byte: " + std::to_string(byte));
-            i++;
-        }
+        logger::Logger::info("PING Payload: " + message);
     }
 
-    auto commandSendPong(const std::shared_ptr<network::handlers::ServerHandler> &server, const network::NetworkData &data) -> void
+    auto handleSendPong(const std::shared_ptr<Handler> &server, const NetworkData &data) -> void
     {
-        logger::Logger::info("Sending PONG");
+        logger::Logger::debug("Sending PONG");
 
-        network::Packet pongPacket(enums::OpCode::PONG);
+        Packet pongPacket(static_cast<uint8_t>(game::protocol::OpCode::PONG));
         pongPacket << "Pong Response from Server";
 
-        network::NetworkData pongData(pongPacket, data.getEndpoint());
+        NetworkData pongData(pongPacket, data.getEndpoint());
 
         server->sendTo(pongData.getPacket(), pongData.getEndpoint());
     }

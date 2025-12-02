@@ -1,10 +1,5 @@
-include(FetchContent)
-FetchContent_Declare(
-    raylib
-    GIT_REPOSITORY https://github.com/raysan5/raylib.git
-    GIT_TAG        5.5
-)
-FetchContent_MakeAvailable(raylib)
+find_package(raylib CONFIG REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
 
 file(GLOB_RECURSE CLIENT_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
@@ -19,8 +14,10 @@ target_include_directories(r-type_client PRIVATE
 )
 
 target_link_libraries(r-type_client PRIVATE
-    common
+    engine
+    rtype_game
     raylib
+    glfw
 )
 
 add_custom_command(TARGET r-type_client POST_BUILD

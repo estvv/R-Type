@@ -1,114 +1,100 @@
 /*
 ** EPITECH PROJECT, 2025
-** R-Type
+** mirror
 ** File description:
-** Application
+** ClientApplication
 */
 
 #include "core/ClientApplication.hpp"
 
-namespace core
+namespace client::core
 {
-    ClientApplication::ClientApplication(const std::string &host, const std::string &port)
+    ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
+        _engine(std::make_unique<engine::core::Engine>()),
+        _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
+        _textureFactory(std::make_unique<graphic::raylib::textures::RaylibTextureFactory>()),
+        _client(std::make_shared<engine::network::handlers::ClientHandler>(host, port))
     {
-        this->_registry     = ecs::Registry();
-        this->_client       = std::make_shared<network::handlers::ClientHandler>(host, port);
-        this->_eventManager = std::make_shared<managers::EventManager>();
-
-        this->_wrapper        = std::make_shared<renderer::raylib::RaylibWrapper>();
-        this->_textureFactory = std::make_unique<renderer::raylib::textures::RaylibTextureFactory>();
-
-        this->_initLibs();
-
-        this->_registerComponents();
-        this->_registerSystems();
-        this->_spawnEntities();
-
-        this->_loadAssets();
-    }
-
-    auto ClientApplication::_initLibs(void) -> void
-    {
-        this->_wrapper->initWindow(W_WIDTH, W_HEIGHT, "R-Type - Client");
-        this->_wrapper->setFPS(MAX_FPS);
+        this->_wrapper->initWindow(768, 512, "R-Type - Client");
+        this->_wrapper->setFPS(60);
         this->_wrapper->initAudioDevice();
+
+        this->_setupComponents();
+        this->_setupSystems();
+        this->_setupNetwork();
+
+        auto player = this->_engine->getRegistry().spawnEntity();
+
+        graphic::Asset playerAsset("player", "./assets/thinkin.png");
+
+        this->_engine->getRegistry().addComponent(player, game::components::Position{100.0F, 100.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Velocity{1.0F, 1.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Collider{64.0F, 64.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Controllable{5.0F});
+        this->_engine->getRegistry().addComponent(player, components::Drawable{this->_textureFactory->createTexture(playerAsset), 64.0F, 64.0F});
+
+        auto client = this->_engine->getRegistry().spawnEntity();
+
+        this->_engine->getRegistry().addComponent(client, ClientDriver{this->_client});
     }
 
-    auto ClientApplication::_registerComponents(void) -> void
+    auto ClientApplication::_setupComponents(void) -> void
     {
-        this->_registry.registerComponent<components::Position>();
-        this->_registry.registerComponent<components::Velocity>();
-        this->_registry.registerComponent<components::Drawable>();
-        this->_registry.registerComponent<components::Collider>();
-        this->_registry.registerComponent<components::Controllable>();
-        this->_registry.registerComponent<ClientDriver>();
-        this->_registry.registerComponent<components::Life>();
-        this->_registry.registerComponent<components::Drop>();
-        this->_registry.registerComponent<components::Hitbox>();
+        this->_engine->registerComponent<game::components::Position>();
+        this->_engine->registerComponent<game::components::Velocity>();
+        this->_engine->registerComponent<game::components::Collider>();
+        this->_engine->registerComponent<game::components::Controllable>();
+        this->_engine->registerComponent<client::components::Drawable>();
+        this->_engine->registerComponent<ClientDriver>();
+        this->_engine->registerComponent<game::components::Life>();
+        this->_engine->registerComponent<game::components::Drop>();
+        this->_engine->registerComponent<game::components::Hitbox>();
     }
 
-    auto ClientApplication::_registerSystems(void) -> void
+    auto ClientApplication::_setupSystems(void) -> void
     {
-        this->_registry.addSystem<components::Position, components::Collider, components::Controllable>(systems::ClientCollisionSystem());
-        this->_registry.addSystem<components::Controllable, components::Velocity>(systems::InputSystem(this->_wrapper));
-        this->_registry.addSystem<components::Position, components::Drawable>(systems::RenderingSystem(this->_wrapper));
+        this->_engine->addSystem<game::components::Controllable, game::components::Velocity>(client::systems::InputSystem(this->_wrapper));
+        this->_engine->addSystem<game::components::Position, game::components::Velocity>(game::systems::MovementSystem());
+        this->_engine->addSystem<game::components::Position, client::components::Drawable>(client::systems::RenderingSystem(this->_wrapper));
+    }
 
-        this->_eventManager->subscribe<events::types::PingEventType>([this](const events::types::PingEventType &event) -> void {
-            protocol::commandSendPing(this->_client, event.getData());
-        });
-        this->_eventManager->subscribe<events::types::PongEventType>([](const events::types::PongEventType &event) -> void {
-            protocol::commandReceivedPong(event.getData());
-        });
-
+    auto ClientApplication::_setupNetwork(void) -> void
+    {
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
-        receiveSystem.setHandler(enums::OpCode::PONG, [this](ecs::Registry &, const auto &, network::NetworkData &data) -> void {
-            this->_eventManager->publish<events::types::PongEventType>({data});
+        receiveSystem.setHandler(game::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, engine::network::NetworkData &data) -> void {
+            this->_engine->publish<game::events::PongEvent>({data});
         });
 
-        this->_registry.addSystem<ClientDriver>(receiveSystem);
-    }
+        this->_engine->addSystem<ClientDriver>(receiveSystem);
 
-    auto ClientApplication::_spawnEntities(void) -> void
-    {
-        renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
+        this->_engine->subscribe<game::events::PingEvent>([this](const game::events::PingEvent &event) -> void {
+            client::protocol::handleSendPing(this->_client, event.getData());
+        });
 
-        auto texture = this->_textureFactory->createTexture(playerAsset);
+        this->_engine->subscribe<game::events::PongEvent>([](const game::events::PongEvent &event) -> void {
+            client::protocol::handleReceivedPong(event.getData());
+        });
 
-        auto player = this->_registry.spawnEntity();
+        auto clientEntity = this->_engine->getRegistry().spawnEntity();
 
-        this->_registry.addComponent(player, components::Position{100.0F, 100.0F});
-        this->_registry.addComponent(player, components::Velocity{50.0F, 50.0F});
-        this->_registry.addComponent(player, components::Controllable{5.0F});
-        this->_registry.addComponent(player, components::Drawable{texture, 64.0F, 64.0F});
-
-        auto client = this->_registry.spawnEntity();
-
-        this->_registry.addComponent(client, ClientDriver{this->_client});
-    }
-
-    auto ClientApplication::_loadAssets(void) -> void
-    {
-        // renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
-
-        // auto texture = this->_textureFactory->createTexture(playerAsset);
+        this->_engine->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
     }
 
     auto ClientApplication::run(void) -> void
     {
-        network::Packet ping(enums::OpCode::PING);
-        ping << "Ping from client to server";
+        engine::network::Packet connectPacket(static_cast<uint8_t>(game::protocol::OpCode::PING));
 
-        network::NetworkData data(ping, this->_client->getServerEndpoint());
-
-        this->_eventManager->publish<events::types::PingEventType>({data});
+        connectPacket << "Init Ping";
+        this->_engine->publish<game::events::PingEvent>({engine::network::NetworkData(connectPacket, this->_client->getServerEndpoint())});
 
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(enums::Key::ESCAPE)) {
                 this->_wrapper->closeWindow();
             }
-            this->_registry.runSystems();
+            this->_engine->update();
         }
+
         this->_wrapper->closeAudioDevice();
     }
 }

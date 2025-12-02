@@ -17,22 +17,28 @@
 #include "network/Packet.hpp"
 #include "network/handlers/ClientHandler.hpp"
 
+#include "protocol/GameProtocol.hpp"
+
 #include "components/Position.hpp"
 
-namespace protocol
+namespace client::protocol
 {
+    using NetworkData = engine::network::NetworkData;
+    using Handler     = engine::network::handlers::ClientHandler;
+    using Packet      = engine::network::Packet;
+
     /**
      * @brief Send a PING command
      *
      * @param client The client handler
      * @param data The network data
      */
-    auto commandSendPing(const std::shared_ptr<network::handlers::ClientHandler> &client, const network::NetworkData &data) -> void;
+    auto handleSendPing(const std::shared_ptr<Handler> &client, const NetworkData &data) -> void;
 
     /**
      * @brief Handle a received PONG command
      *
      * @param data The network data
      */
-    auto commandReceivedPong(const network::NetworkData &data) -> void;
+    auto handleReceivedPong(const NetworkData &data) -> void;
 }
