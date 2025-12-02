@@ -10,11 +10,6 @@
 #include <iostream>
 #include "arguments/ArgumentParser.hpp"
 
-#include "components/Drop.hpp"
-#include "components/Hitbox.hpp"
-#include "components/Life.hpp"
-#include "components/NetworkDriver.hpp"
-
 #include "ecs/Registry.hpp"
 
 #include "graphic/Asset.hpp"
@@ -31,20 +26,25 @@
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
-#include "systems/RenderingSystem.hpp"
 #include "systems/ParallaxSystem.hpp"
+#include "systems/RenderingSystem.hpp"
 
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Drawable.hpp"
+#include "components/Drop.hpp"
+#include "components/Hitbox.hpp"
+#include "components/Life.hpp"
+#include "components/NetworkDriver.hpp"
+#include "components/ParallaxLayer.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
-#include "components/ParallaxLayer.hpp"
 
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 
 #include "game/MapManager.hpp"
+#include "game/MapParser.hpp"
 
 #include "core/Engine.hpp"
 
@@ -100,6 +100,13 @@ namespace client::core
              * @param bg Background data
              */
             auto _loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void;
+
+            /**
+             * @brief Load the level from a file
+             *
+             * @param filepath Path to the level file
+             */
+            auto _loadLevel(const std::string &filepath) -> void;
 
             /**
              * @brief Game engine instance

@@ -28,7 +28,7 @@ namespace game
              * @param registry
              * @param entity
              */
-            static auto spawnEntitiesFromMap(ecs::Registry &registry, const std::vector<game::MapEntities> &entity) -> void;
+            auto spawnEntitiesFromMap(engine::ecs::Registry &registry, const std::vector<game::MapEntities> &entity) -> void;
 
         private:
     };

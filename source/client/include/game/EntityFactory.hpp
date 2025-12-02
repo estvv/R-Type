@@ -28,7 +28,7 @@ namespace game
              * @param x
              * @param y
              */
-            static auto createPlayer(ecs::Registry &r, float x, float y) -> void;
+            auto createPlayer(engine::ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Wall object
@@ -37,7 +37,7 @@ namespace game
              * @param x
              * @param y
              */
-            static auto createWall(ecs::Registry &r, float x, float y) -> void;
+            auto createWall(engine::ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Stage Obstacle object
@@ -46,7 +46,7 @@ namespace game
              * @param x
              * @param y
              */
-            static auto createStageObstacle(ecs::Registry &r, float x, float y) -> void;
+            auto createStageObstacle(engine::ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Destroyable Tile object
@@ -55,7 +55,7 @@ namespace game
              * @param x
              * @param y
              */
-            static auto createDestroyableTile(ecs::Registry &r, float x, float y) -> void;
+            auto createDestroyableTile(engine::ecs::Registry &r, float x, float y) -> void;
 
         protected:
         private:

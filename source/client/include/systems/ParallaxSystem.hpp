@@ -6,11 +6,12 @@
 */
 
 #pragma once
+
 #include "components/ParallaxLayer.hpp"
 #include "components/Position.hpp"
 #include "ecs/Registry.hpp"
 
-namespace systems
+namespace client::systems
 {
     class ParallaxSystem
     {
@@ -34,7 +35,7 @@ namespace systems
              * @param positions Sparse array of Position components
              * @param layers Sparse array of ParallaxLayer components
              */
-            void operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::ParallaxLayer> &parallaxLayers);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<game::components::Position> &positions, engine::ecs::SparseArray<game::components::ParallaxLayer> &parallaxLayers);
 
         protected:
         private:

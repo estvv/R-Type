@@ -6,7 +6,6 @@
 */
 
 #include "core/ClientApplication.hpp"
-#include "game/MapParser.hpp"
 
 namespace client::core
 {
@@ -91,16 +90,29 @@ namespace client::core
     auto ClientApplication::_loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void
     {
         for (const auto &layer : bg.layers) {
-            auto backgroundEntity = this->_registry.spawnEntity();
+            auto backgroundEntity = this->_engine->getRegistry().spawnEntity();
 
-            auto            clientEntity = this->_engine->getRegistry().spawnEntity();
-            renderer::Asset layerAsset("BACKGROUND_LAYER", "./assets/" + layer.sprite);
-            auto            texture = this->_textureFactory->createTexture(layerAsset);
+            graphic::Asset layerAsset("BACKGROUND_LAYER", "./assets/" + layer.sprite);
+            auto           texture = this->_textureFactory->createTexture(layerAsset);
 
-            this->_registry.addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
-            this->_registry.addComponent(backgroundEntity, components::ParallaxLayer{layer.speed});
-            this->_registry.addComponent(backgroundEntity, components::Position{0.0F, 0.0F});
+            this->_engine->getRegistry().addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
+            this->_engine->getRegistry().addComponent(backgroundEntity, game::components::ParallaxLayer{layer.speed});
+            this->_engine->getRegistry().addComponent(backgroundEntity, game::components::Position{0.0F, 0.0F});
         }
+    }
+
+    auto ClientApplication::_loadLevel(const std::string &filepath) -> void
+    {
+        game::MapParser mapParser(filepath);
+
+        auto screen = mapParser.parseScreenSize();
+        this->_wrapper->resizeWindow(screen.width, screen.height);
+
+        auto background = mapParser.parseBackground();
+        this->_loadBackground(background, screen);
+
+        auto entities = mapParser.parseMapEntities();
+        this->_mapManager.spawnEntitiesFromMap(this->_engine->getRegistry(), entities);
     }
 
     auto ClientApplication::run(void) -> void

@@ -7,16 +7,19 @@
 
 #include "systems/ParallaxSystem.hpp"
 
-namespace systems
+namespace client::systems
 {
-    void ParallaxSystem::operator()([[maybe_unused]] ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::ParallaxLayer> &parallaxLayers)
+    void ParallaxSystem::operator()([[maybe_unused]] engine::ecs::Registry &r, engine::ecs::SparseArray<game::components::Position> &positions,
+                                    engine::ecs::SparseArray<game::components::ParallaxLayer> &parallaxLayers)
     {
         for (size_t i = 0; i < positions.size(); i++) {
             if (positions[i] && parallaxLayers[i]) {
                 auto &pos      = positions[i];
                 auto &parallax = parallaxLayers[i];
 
-                pos->setX(pos->getX() - parallax->getSpeed() * 0.1F);
+                if (pos && parallax) {
+                    pos->setX(pos->getX() - (parallax->getSpeed() * 0.1F));
+                }
             }
         }
     }

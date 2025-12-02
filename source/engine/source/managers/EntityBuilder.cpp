@@ -9,7 +9,7 @@
 
 namespace engine::managers
 {
-    EntityBuilder::EntityBuilder(ecs::Registry &r, ecs::Entity e) :
+    EntityBuilder::EntityBuilder(engine::ecs::Registry &r, ecs::Entity e) :
         _registry(&r), _entity(e)
     {
     }

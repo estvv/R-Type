@@ -32,9 +32,9 @@ namespace game
 
         auto jsonParser = this->_mapJson["map"]["background"];
 
-        bg.type                = static_cast<std::string>(jsonParser["type"]);
-        bg.scrolling_speed     = static_cast<float>(jsonParser["scrolling_speed"]);
-        bg.scrolling_direction = static_cast<std::string>(jsonParser["scrolling_direction"]);
+        bg.type               = static_cast<std::string>(jsonParser["type"]);
+        bg.scrollingSpeed     = static_cast<float>(jsonParser["scrolling_speed"]);
+        bg.scrollingDirection = static_cast<std::string>(jsonParser["scrolling_direction"]);
 
         for (const auto &layerJson : jsonParser["layers"]) {
             layer.speed  = static_cast<float>(layerJson["speed"]);

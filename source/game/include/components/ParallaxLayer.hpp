@@ -7,7 +7,7 @@
 
 #pragma once
 
-namespace components
+namespace game::components
 {
     class ParallaxLayer
     {

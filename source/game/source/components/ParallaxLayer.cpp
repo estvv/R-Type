@@ -7,7 +7,7 @@
 
 #include "components/ParallaxLayer.hpp"
 
-namespace components
+namespace game::components
 {
     ParallaxLayer::ParallaxLayer(float speed) :
         _speed(speed)

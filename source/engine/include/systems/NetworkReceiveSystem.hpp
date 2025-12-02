@@ -35,7 +35,7 @@ namespace engine::systems
             /**
              * @brief Type definition for packet handler functions
              */
-            using PacketHandler = std::function<void(ecs::Registry &, const std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> &, network::NetworkData &)>;
+            using PacketHandler = std::function<void(engine::ecs::Registry &, const std::shared_ptr<network::handlers::ANetworkHandler<BufferSize>> &, network::NetworkData &)>;
 
             /**
              * @brief Construct a new Network Receive System object
@@ -55,7 +55,7 @@ namespace engine::systems
              * @param registry The ECS registry
              * @param drivers NetworkDriver components
              */
-            auto operator()(ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &handlers) -> void;
+            auto operator()(engine::ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &handlers) -> void;
 
             /**
              * @brief Set a packet handler for a specific OpCode
