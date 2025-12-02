@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** R-Type
+** mirror
 ** File description:
 ** ClientApplication
 */
