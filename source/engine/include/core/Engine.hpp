@@ -16,27 +16,80 @@ namespace engine::core
     class Engine
     {
         public:
+            /**
+             * @brief Construct a new Engine object
+             */
             Engine();
 
-            auto getRegistry(void) const -> ecs::Registry &;
-            auto getEventManager(void) const -> std::shared_ptr<managers::EventManager>;
+            /**
+             * @brief Destroy the Engine object
+             */
+            ~Engine() = default;
 
+            /**
+             * @brief Get the Registry object
+             *
+             * @return The registry
+             */
+            [[nodiscard]] auto getRegistry(void) const -> ecs::Registry &;
+
+            /**
+             * @brief Get the Event Manager object
+             *
+             * @return The event manager
+             */
+            [[nodiscard]] auto getEventManager(void) const -> std::shared_ptr<managers::EventManager>;
+
+            /**
+             * @brief Register a component type in the registry
+             *
+             * @tparam T Component type
+             */
             template <typename T>
             auto registerComponent(void) -> void;
 
+            /**
+             * @brief Add a system to the registry
+             *
+             * @tparam Components Component types
+             * @tparam Function Function type
+             * @param function The system function
+             */
             template <class... Components, typename Function>
             auto addSystem(Function &&function) -> void;
 
+            /**
+             * @brief Publish an event
+             *
+             * @tparam T Event type
+             * @param event The event to publish
+             */
             template <typename T>
             auto publish(const T &event) -> void;
 
+            /**
+             * @brief Subscribe to an event
+             *
+             * @tparam T Event type
+             * @param callback The callback function to be called when the event is published
+             */
             template <typename T>
             auto subscribe(std::function<void(const T &)> callback) -> void;
 
+            /**
+             * @brief Update the engine (run all systems)
+             */
             auto update(void) -> void;
 
         private:
-            std::unique_ptr<ecs::Registry>          _registry;
+            /**
+             * @brief The ECS registry
+             */
+            std::unique_ptr<ecs::Registry> _registry;
+
+            /**
+             * @brief The event manager
+             */
             std::shared_ptr<managers::EventManager> _eventManager;
     };
 }

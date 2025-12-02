@@ -30,6 +30,7 @@ Checks: >
   -readability-named-parameter,
   -readability-use-anyofallof,
   -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-use-enum-class,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

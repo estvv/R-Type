@@ -15,7 +15,7 @@ namespace engine::network
     }
 
     Packet::Packet(uint8_t op) :
-        _magic(PACKET_MAGIC_BYTE), _opcode(static_cast<uint8_t>(op)), _sequenceID(0), _payloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceID(0), _payloadSize(0), _extractOffset(0)
     {
     }
 

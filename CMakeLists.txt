@@ -13,7 +13,7 @@ add_compile_options(
 
 file(GLOB_RECURSE ALL_SRC
     "${CMAKE_SOURCE_DIR}/source/*.hpp"
-    "${CMAKE_SOURCE_DIR}/source/*.tpp"
+    # "${CMAKE_SOURCE_DIR}/source/*.tpp"
     "${CMAKE_SOURCE_DIR}/source/*.cpp"
 )
 
