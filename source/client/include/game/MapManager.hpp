@@ -18,7 +18,9 @@ namespace game
              * @brief Construct a new Map Manager object
              *
              */
-            MapManager();
+            MapManager() = default;
+
+            ~MapManager() = default;
 
             /**
              * @brief Destroy the Map Manager object
@@ -26,7 +28,7 @@ namespace game
              * @param registry
              * @param entity
              */
-            auto spawnEntitiesFromMap(ecs::Registry &registry, const std::vector<game::MapEntities> &entity) -> void;
+            static auto spawnEntitiesFromMap(ecs::Registry &registry, const std::vector<game::MapEntities> &entity) -> void;
 
         private:
     };

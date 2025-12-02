@@ -27,21 +27,21 @@ namespace game
              *
              * @return auto ScreenSize object
              */
-            auto parseScreenSize() const -> ScreenSize;
+            [[nodiscard]] auto parseScreenSize() const -> ScreenSize;
 
             /**
              * @brief Parse the background from the map JSON
              *
              * @return Background object
              */
-            auto parseBackground() const -> Background;
+            [[nodiscard]] auto parseBackground() const -> Background;
 
             /**
              * @brief Parse the map entities from the map JSON
              *
              * @return std::vector<MapEntities>
              */
-            auto parseMapEntities() const -> std::vector<MapEntities>;
+            [[nodiscard]] auto parseMapEntities() const -> std::vector<MapEntities>;
 
         private:
             std::string        _filepath;

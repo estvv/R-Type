@@ -17,7 +17,9 @@ namespace game
              * @brief Construct a new Entity Factory object
              *
              */
-            EntityFactory();
+            EntityFactory() = default;
+
+            ~EntityFactory() = default;
 
             /**
              * @brief Create a Player object
@@ -26,7 +28,7 @@ namespace game
              * @param x
              * @param y
              */
-            auto createPlayer(ecs::Registry &r, float x, float y) -> void;
+            static auto createPlayer(ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Wall object
@@ -35,7 +37,7 @@ namespace game
              * @param x
              * @param y
              */
-            auto createWall(ecs::Registry &r, float x, float y) -> void;
+            static auto createWall(ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Stage Obstacle object
@@ -44,7 +46,7 @@ namespace game
              * @param x
              * @param y
              */
-            auto createStageObstacle(ecs::Registry &r, float x, float y) -> void;
+            static auto createStageObstacle(ecs::Registry &r, float x, float y) -> void;
 
             /**
              * @brief Create a Destroyable Tile object
@@ -53,7 +55,7 @@ namespace game
              * @param x
              * @param y
              */
-            auto createDestroyableTile(ecs::Registry &r, float x, float y) -> void;
+            static auto createDestroyableTile(ecs::Registry &r, float x, float y) -> void;
 
         protected:
         private:

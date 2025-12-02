@@ -17,7 +17,7 @@ namespace game
 
     auto MapParser::parseScreenSize() const -> ScreenSize
     {
-        ScreenSize screen;
+        ScreenSize screen{};
 
         screen.width  = static_cast<int>(this->_mapJson["map"]["screen"]["width"]);
         screen.height = static_cast<int>(this->_mapJson["map"]["screen"]["height"]);
@@ -37,7 +37,7 @@ namespace game
         bg.scrolling_direction = static_cast<std::string>(jsonParser["scrolling_direction"]);
 
         for (const auto &layerJson : jsonParser["layers"]) {
-            layer.speed  = static_cast<double>(layerJson["speed"]);
+            layer.speed  = static_cast<float>(layerJson["speed"]);
             layer.sprite = static_cast<std::string>(layerJson["sprite"]);
             bg.layers.push_back(layer);
         }
@@ -51,7 +51,7 @@ namespace game
         auto jsonParser = this->_mapJson["map"]["entities"];
 
         for (const auto &elementJson : jsonParser) {
-            MapEntities entity;
+            MapEntities entity{};
             entity.x            = static_cast<float>(elementJson["position"]["x"]);
             entity.y            = static_cast<float>(elementJson["position"]["y"]);
             std::string typeStr = static_cast<std::string>(elementJson["type"]);

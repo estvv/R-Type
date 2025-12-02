@@ -10,9 +10,9 @@
 
 namespace core
 {
-    ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
-        _mapManager()
+    ClientApplication::ClientApplication(const std::string &host, const std::string &port)
     {
+        this->_mapManager = game::MapManager();
         this->_registry     = ecs::Registry();
         this->_client       = std::make_shared<network::handlers::ClientHandler>(host, port);
         this->_eventManager = std::make_shared<managers::EventManager>();
@@ -99,7 +99,7 @@ namespace core
 
             this->_registry.addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
             this->_registry.addComponent(backgroundEntity, components::ParallaxLayer{layer.speed});
-            this->_registry.addComponent(backgroundEntity, components::Position{0.0f, 0.0f});
+            this->_registry.addComponent(backgroundEntity, components::Position{0.0F, 0.0F});
         }
     }
 

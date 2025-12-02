@@ -19,7 +19,7 @@ namespace systems
              * @brief Construct a new Parallax System object
              *
              */
-            ParallaxSystem();
+            ParallaxSystem() = default;
 
             /**
              * @brief Destroy the Parallax System object
@@ -34,7 +34,7 @@ namespace systems
              * @param positions Sparse array of Position components
              * @param layers Sparse array of ParallaxLayer components
              */
-            void operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &ctrls, ecs::SparseArray<components::ParallaxLayer> &parallaxLayers);
+            void operator()(ecs::Registry &r, ecs::SparseArray<components::Position> &positions, ecs::SparseArray<components::ParallaxLayer> &parallaxLayers);
 
         protected:
         private:
