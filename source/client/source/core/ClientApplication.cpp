@@ -22,6 +22,20 @@ namespace client::core
         this->_setupComponents();
         this->_setupSystems();
         this->_setupNetwork();
+
+        auto player = this->_engine->getRegistry().spawnEntity();
+
+        graphic::Asset playerAsset("player", "./assets/thinkin.png");
+
+        this->_engine->getRegistry().addComponent(player, game::components::Position{100.0F, 100.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Velocity{1.0F, 1.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Collider{64.0F, 64.0F});
+        this->_engine->getRegistry().addComponent(player, game::components::Controllable{5.0F});
+        this->_engine->getRegistry().addComponent(player, components::Drawable{this->_textureFactory->createTexture(playerAsset), 64.0F, 64.0F});
+
+        auto client = this->_engine->getRegistry().spawnEntity();
+
+        this->_engine->getRegistry().addComponent(client, ClientDriver{this->_client});
     }
 
     auto ClientApplication::_setupComponents(void) -> void
@@ -39,8 +53,9 @@ namespace client::core
 
     auto ClientApplication::_setupSystems(void) -> void
     {
-        this->_engine->addSystem<game::components::Position, client::components::Drawable>(client::systems::RenderingSystem(this->_wrapper));
         this->_engine->addSystem<game::components::Controllable, game::components::Velocity>(client::systems::InputSystem(this->_wrapper));
+        this->_engine->addSystem<game::components::Position, game::components::Velocity>(client::systems::ClientMovementSystem());
+        this->_engine->addSystem<game::components::Position, client::components::Drawable>(client::systems::RenderingSystem(this->_wrapper));
     }
 
     auto ClientApplication::_setupNetwork(void) -> void
