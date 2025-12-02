@@ -92,7 +92,6 @@ namespace core
         // renderer::Asset playerAsset("PLAYER", "./assets/demon.jpg");
 
         // auto texture = this->_textureFactory->createTexture(playerAsset);
-        this->_registry.addComponent(player, components::Life(3, 3));
     }
 
     auto ClientApplication::run(void) -> void

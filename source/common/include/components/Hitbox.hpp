@@ -5,11 +5,13 @@
 ** Hitbox.hpp
 */
 
+#include <cstdint>
+
 #pragma once
 
-enum HITBOX_TYPE
+enum HITBOX_TYPE : std::uint8_t
 {
-    None
+    NONE
 };
 
 namespace components

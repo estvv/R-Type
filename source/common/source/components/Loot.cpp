@@ -9,7 +9,5 @@
 
 namespace components
 {
-    Loot::Loot()
-    {
-    }
+    Loot::Loot() = default;
 }

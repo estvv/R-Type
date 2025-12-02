@@ -9,7 +9,7 @@
 
 namespace components
 {
-    Drop::Drop(ecs::Entity entity):
+    Drop::Drop(ecs::Entity entity) :
         _entity(entity)
     {
     }
