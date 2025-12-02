@@ -75,7 +75,7 @@ namespace components
              *
              * @return The speed of the parallax layer
              */
-            auto getSpeed(void) const noexcept -> float;
+            [[nodiscard]] auto getSpeed(void) const noexcept -> float;
 
             /**
              * @brief Set the Speed of the parallax layer

@@ -25,6 +25,8 @@ namespace client::core
         this->_setupSystems();
         this->_setupNetwork();
 
+        this->_mapManager = game::MapManager();
+
         auto player = this->_engine->getRegistry().spawnEntity();
 
         graphic::Asset playerAsset("player", "./assets/thinkin.png");
@@ -38,6 +40,7 @@ namespace client::core
         auto client = this->_engine->getRegistry().spawnEntity();
 
         this->_engine->getRegistry().addComponent(client, ClientDriver{this->_client});
+        this->_loadLevel("./example/map.json");
     }
 
     auto ClientApplication::_setupComponents(void) -> void
@@ -96,7 +99,7 @@ namespace client::core
 
             this->_registry.addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
             this->_registry.addComponent(backgroundEntity, components::ParallaxLayer{layer.speed});
-            this->_registry.addComponent(backgroundEntity, components::Position{0.0f, 0.0f});
+            this->_registry.addComponent(backgroundEntity, components::Position{0.0F, 0.0F});
         }
     }
 
