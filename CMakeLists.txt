@@ -38,6 +38,9 @@ if(WIN32)
         NOGDI
         NOUSER
     )
+
+    target_link_options(r-type_client PRIVATE -static)
+    target_link_options(r-type_server PRIVATE -static)
 endif()
 
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)
