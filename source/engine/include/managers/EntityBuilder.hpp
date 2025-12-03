@@ -23,7 +23,7 @@ namespace engine::managers
              * @param r The ECS registry
              * @param e The entity to build
              */
-            EntityBuilder(ecs::Registry &r, ecs::Entity e);
+            EntityBuilder(engine::ecs::Registry &r, ecs::Entity e);
 
             /**
              * @brief Destroy the Entity Builder object

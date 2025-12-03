@@ -16,7 +16,7 @@ namespace engine::systems
     }
 
     template <typename OpCodeType, uint16_t BufferSize>
-    auto NetworkReceiveSystem<OpCodeType, BufferSize>::operator()(ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &handlers) -> void
+    auto NetworkReceiveSystem<OpCodeType, BufferSize>::operator()(engine::ecs::Registry &registry, ecs::SparseArray<components::NetworkDriver<BufferSize>> &handlers) -> void
     {
         for (auto &&[i, handler] : ecs::Zipper(handlers)) {
             (void)handler;

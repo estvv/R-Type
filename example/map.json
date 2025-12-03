@@ -1,0 +1,35 @@
+{
+  "map": {
+    "screen": {
+      "width": 1080,
+      "height": 800
+    },
+    "background": {
+      "type": "starfield",
+      "layers": [
+        {
+          "speed": 1.0,
+          "sprite": "background.png"
+        },
+        {
+          "speed": 1.0,
+          "sprite": "background.png"
+        }
+      ],
+      "scrolling_speed": 2.0,
+      "scrolling_direction": "horizontal"
+    },
+    "entities": [
+      {
+        "type": "player",
+        "sprite": "player1",
+        "position": {
+          "x": 100,
+          "y": 840
+        },
+        "health": 100,
+        "life": 3
+      }
+    ]
+  }
+}

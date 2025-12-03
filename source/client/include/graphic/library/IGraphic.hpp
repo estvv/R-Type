@@ -33,6 +33,8 @@ namespace graphic::library
              */
             virtual auto initWindow(int width, int height, const char *title) -> void = 0;
 
+            virtual auto resizeWindow(int width, int height) -> void = 0;
+
             /**
              * @brief Check if the window is open
              *

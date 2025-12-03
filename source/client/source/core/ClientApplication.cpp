@@ -13,7 +13,8 @@ namespace client::core
         _engine(std::make_unique<engine::core::Engine>()),
         _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
         _textureFactory(std::make_unique<graphic::raylib::textures::RaylibTextureFactory>()),
-        _client(std::make_shared<engine::network::handlers::ClientHandler>(host, port))
+        _client(std::make_shared<engine::network::handlers::ClientHandler>(host, port)),
+        _mapManager()
     {
         this->_wrapper->initWindow(768, 512, "R-Type - Client");
         this->_wrapper->setFPS(60);
@@ -22,6 +23,8 @@ namespace client::core
         this->_setupComponents();
         this->_setupSystems();
         this->_setupNetwork();
+
+        this->_mapManager = game::MapManager();
 
         auto player = this->_engine->getRegistry().spawnEntity();
 
@@ -36,6 +39,7 @@ namespace client::core
         auto client = this->_engine->getRegistry().spawnEntity();
 
         this->_engine->getRegistry().addComponent(client, ClientDriver{this->_client});
+        this->_loadLevel("./example/map.json");
     }
 
     auto ClientApplication::_setupComponents(void) -> void
@@ -49,6 +53,7 @@ namespace client::core
         this->_engine->registerComponent<game::components::Life>();
         this->_engine->registerComponent<game::components::Drop>();
         this->_engine->registerComponent<game::components::Hitbox>();
+        this->_engine->registerComponent<game::components::ParallaxLayer>();
     }
 
     auto ClientApplication::_setupSystems(void) -> void
@@ -56,6 +61,7 @@ namespace client::core
         this->_engine->addSystem<game::components::Controllable, game::components::Velocity>(client::systems::InputSystem(this->_wrapper));
         this->_engine->addSystem<game::components::Position, game::components::Velocity>(game::systems::MovementSystem());
         this->_engine->addSystem<game::components::Position, client::components::Drawable>(client::systems::RenderingSystem(this->_wrapper));
+        this->_engine->addSystem<game::components::Position, game::components::ParallaxLayer>(client::systems::ParallaxSystem());
     }
 
     auto ClientApplication::_setupNetwork(void) -> void
@@ -79,6 +85,34 @@ namespace client::core
         auto clientEntity = this->_engine->getRegistry().spawnEntity();
 
         this->_engine->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
+    }
+
+    auto ClientApplication::_loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void
+    {
+        for (const auto &layer : bg.layers) {
+            auto backgroundEntity = this->_engine->getRegistry().spawnEntity();
+
+            graphic::Asset layerAsset("BACKGROUND_LAYER", "./assets/" + layer.sprite);
+            auto           texture = this->_textureFactory->createTexture(layerAsset);
+
+            this->_engine->getRegistry().addComponent(backgroundEntity, components::Drawable{texture, static_cast<float>(screen.width), static_cast<float>(screen.height)});
+            this->_engine->getRegistry().addComponent(backgroundEntity, game::components::ParallaxLayer{layer.speed});
+            this->_engine->getRegistry().addComponent(backgroundEntity, game::components::Position{0.0F, 0.0F});
+        }
+    }
+
+    auto ClientApplication::_loadLevel(const std::string &filepath) -> void
+    {
+        game::MapParser mapParser(filepath);
+
+        auto screen = mapParser.parseScreenSize();
+        this->_wrapper->resizeWindow(screen.width, screen.height);
+
+        auto background = mapParser.parseBackground();
+        this->_loadBackground(background, screen);
+
+        auto entities = mapParser.parseMapEntities();
+        this->_mapManager.spawnEntitiesFromMap(this->_engine->getRegistry(), entities);
     }
 
     auto ClientApplication::run(void) -> void
