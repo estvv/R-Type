@@ -5,8 +5,13 @@ on:
     branches: [main, develop]
   workflow_dispatch:
 
+permissions:
+  checks: write
+  contents: write
+  pull-requests: write
+
 jobs:
-  format-linting-checks:
+  format-lint-checks:
     name: "Project Code Quality Checks"
     runs-on: self-hosted
 
@@ -20,12 +25,73 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y \
+          apt-get update -y
+          apt-get install -y \
             build-essential \
             cmake \
-            clang-format \
-            clang-tidy \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            software-properties-common \
+            gnupg \
+            nodejs \
+            npm
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Setup CMake
+        run: |
+          cmake -B build --preset default
+
+      - uses: cpp-linter/cpp-linter-action@v2
+        id: linter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          style: "file"
+          tidy-checks: ""
+          database: "build"
+          extensions: "cpp,hpp,tpp"
+          verbosity: "debug"
+          extra-args: "-std=c++20 -Wall -Wextra -Werror"
+          ignore: "''|build|!source|!source/**"
+          format-review: true
+          tidy-review: true
+          no-lgtm: false
+
+      - name: Fail if any check failed
+        if: steps.linter.outputs.checks-failed > 0
+        run: |
+          echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
+          exit 1
+
+  build-checks:
+    name: "Project Build Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
             git \
             curl \
             zip \
@@ -43,32 +109,7 @@ jobs:
 
       - name: Setup CMake
         run: |
-          mkdir -p build
-          cmake --preset default
-
-      - name: Register Problem Matchers
-        run: |
-          echo "::add-matcher::.github/matchers/clang-tidy.json"
-          echo "::add-matcher::.github/matchers/clang-format.json"
-
-      - name: Check code linting
-        id: lint
-        continue-on-error: true
-        run: "cmake --build build --target linter"
-
-      - name: Check code formatting
-        id: format
-        continue-on-error: true
-        run: |
-          set -o pipefail
-
-          cmake --build build --target check-format 2>&1 | sed -E 's/^(.*\.(cpp|hpp|tpp|h|c))$/\1:1:1: error: Code formatting is incorrect. Please run "make format"./'
-
-      - name: Fail if any check failed
-        if: steps.lint.outcome == 'failure' || steps.format.outcome == 'failure'
-        run: |
-          echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
-          exit 1
+          cmake -B build --preset default
 
       - name: Build the project
         run: "cmake --build build -j$(nproc)"
