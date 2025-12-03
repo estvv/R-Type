@@ -45,7 +45,7 @@ namespace graphic::raylib
              * @param width New width of the window
              * @param height New height of the window
              */
-            auto resizeWindow(int width, int height) -> void;
+            auto resizeWindow(int width, int height) -> void override;
 
             /**
              * @brief Set the FPS value

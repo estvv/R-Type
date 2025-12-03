@@ -6,8 +6,10 @@
 */
 
 #pragma once
+
 #include <string>
 #include <vector>
+#include <cstdint>
 
 namespace game
 {
@@ -15,7 +17,7 @@ namespace game
      * @brief Entities types enumeration
      *
      */
-    enum class EntityType
+    enum class EntityType : uint8_t
     {
         PLAYER,
         ENEMY,
