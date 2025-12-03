@@ -21,6 +21,33 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            software-properties-common \
+            gnupg \
+            nodejs \
+            npm
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
       - name: Setup CMake
         run: |
           cmake -B build --preset default
