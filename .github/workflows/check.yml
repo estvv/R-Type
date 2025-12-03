@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  format-checks:
+  format-lint-checks:
     name: "Project Code Quality Checks"
     runs-on: self-hosted
 
@@ -16,93 +16,20 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install dependencies
+      - uses: cpp-linter/cpp-linter-action@v2
+        id: linter
         env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          apt-get update -y
-          apt-get install -y \
-            build-essential \
-            cmake \
-            clang-format \
-            clang-tidy \
-            git \
-            curl \
-            zip \
-            pkg-config \
-            libx11-dev \
-            libxcursor-dev \
-            libxrandr-dev \
-            libxinerama-dev \
-            libxi-dev \
-            libgl1-mesa-dev \
-            libglu1-mesa-dev
-
-      - name: Bootstrap vcpkg
-        run: ./vcpkg/bootstrap-vcpkg.sh
-
-      - name: Setup CMake
-        run: |
-          mkdir -p build
-          cmake --preset default
-
-      - name: Register Problem Matchers
-        run: |
-          echo "::add-matcher::.github/matchers/clang-format.json"
-
-      - name: Check code formatting
-        id: format
-        run: |
-          set -o pipefail
-
-          cmake --build build --target check-format 2>&1 | sed -E 's/^(.*\.(cpp|hpp|tpp|h|c))$/\1:1:1: error: Code formatting is incorrect. Please run "make format"./'
-
-  lint-checks:
-    name: "Project Lint Checks"
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          submodules: recursive
+          style: "file"
+          tidy-checks: ""
+          thread-comments: ${{ github.event_name == 'pull_request' && 'update' }}
 
-      - name: Install dependencies
-        env:
-          DEBIAN_FRONTEND: noninteractive
+      - name: Fail if any check failed
+        if: steps.linter.outputs.checks-failed > 0
         run: |
-          apt-get update -y
-          apt-get install -y \
-            build-essential \
-            cmake \
-            clang-tidy \
-            git \
-            curl \
-            zip \
-            pkg-config \
-            libx11-dev \
-            libxcursor-dev \
-            libxrandr-dev \
-            libxinerama-dev \
-            libxi-dev \
-            libgl1-mesa-dev \
-            libglu1-mesa-dev
-
-      - name: Bootstrap vcpkg
-        run: ./vcpkg/bootstrap-vcpkg.sh
-
-      - name: Setup CMake
-        run: |
-          mkdir -p build
-          cmake --preset default
-
-      - name: Register Problem Matchers
-        run: |
-          echo "::add-matcher::.github/matchers/clang-tidy.json"
-
-      - name: Run lint checks
-        run: |
-          cmake --build build --target linter
+          echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
+          exit 1
 
   build-checks:
     name: "Project Build Checks"
