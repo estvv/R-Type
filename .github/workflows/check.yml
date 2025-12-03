@@ -19,11 +19,16 @@ jobs:
       - uses: cpp-linter/cpp-linter-action@v2
         id: linter
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
         with:
           style: "file"
           tidy-checks: ""
-          thread-comments: ${{ github.event_name == 'pull_request' && 'update' }}
+          extensions: "cpp,hpp,tpp"
+          verbosity: "debug"
+          extra-args: "-std=c++20 -Wall -Wextra -Werror"
+          ignore: "''|!source|!source/**"
+          format-review: true
+          tidy-review: true
 
       - name: Fail if any check failed
         if: steps.linter.outputs.checks-failed > 0
