@@ -11,11 +11,57 @@ add_compile_options(
     $<$<CONFIG:DEBUG>:-g3>
 )
 
+add_subdirectory(source/utils)
+add_subdirectory(source/engine)
+add_subdirectory(source/game)
+add_subdirectory(source/client)
+add_subdirectory(source/server)
+
 file(GLOB_RECURSE ALL_SRC
     "${CMAKE_SOURCE_DIR}/source/*.hpp"
     # "${CMAKE_SOURCE_DIR}/source/*.tpp"
     "${CMAKE_SOURCE_DIR}/source/*.cpp"
 )
+
+if(WIN32)
+    target_compile_definitions(utils PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(engine PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(rtype_game PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(r-type_client PRIVATE
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(r-type_server PRIVATE
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_link_options(r-type_client PRIVATE -static)
+    target_link_options(r-type_server PRIVATE -static)
+endif()
 
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)
 
@@ -48,9 +94,3 @@ if(CLANG_FORMAT_EXE)
         COMMENT "Checking code formatting..."
     )
 endif()
-
-add_subdirectory(source/utils)
-add_subdirectory(source/engine)
-add_subdirectory(source/game)
-add_subdirectory(source/client)
-add_subdirectory(source/server)
