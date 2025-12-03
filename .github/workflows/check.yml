@@ -16,6 +16,10 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup CMake
+        run: |
+          cmake -B build --preset default
+
       - uses: cpp-linter/cpp-linter-action@v2
         id: linter
         env:
@@ -23,6 +27,7 @@ jobs:
         with:
           style: "file"
           tidy-checks: ""
+          database: "build"
           extensions: "cpp,hpp,tpp"
           verbosity: "debug"
           extra-args: "-std=c++20 -Wall -Wextra -Werror"
@@ -71,8 +76,7 @@ jobs:
 
       - name: Setup CMake
         run: |
-          mkdir -p build
-          cmake --preset default
+          cmake -B build --preset default
 
       - name: Build the project
         run: "cmake --build build -j$(nproc)"
