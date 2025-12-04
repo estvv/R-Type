@@ -1,0 +1,18 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** EntityBuilder
+*/
+
+#include "managers/EntityBuilder.hpp"
+
+namespace game::managers
+{
+    template <typename Component, typename... Args>
+    auto EntityBuilder::with(Args &&...args) -> EntityBuilder &
+    {
+        this->_registry->emplaceComponent<Component>(this->_entity, std::forward<Args>(args)...);
+        return *this;
+    }
+}
