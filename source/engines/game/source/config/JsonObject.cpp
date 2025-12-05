@@ -6,43 +6,77 @@
 */
 
 #include "config/JsonObject.hpp"
+#include "config/JsonObjectIterator.hpp"
 
-namespace game::config
+namespace engine::config
 {
-    JsonObject::JsonObject()
+    JsonObject::JsonObject(void) :
+        _json(nlohmann::json::object()), _context("root")
     {
-        this->_json = nlohmann::json::object();
     }
 
-    JsonObject::JsonObject(const std::string &filepath)
+    JsonObject::JsonObject(const std::string &filepath) :
+        _context(filepath)
     {
         std::ifstream file(filepath);
 
         if (!file.is_open()) {
-            throw std::runtime_error("Cannot open JSON file");
+            throw errors::FileNotFound(filepath);
         }
-        file >> _json;
+        try {
+            file >> _json;
+        } catch (const std::exception &e) {
+            throw errors::ParsingError(e.what());
+        }
     }
 
-    JsonObject::JsonObject(const nlohmann::json &json)
+    JsonObject::JsonObject(const nlohmann::json &json, const std::string &context) :
+        _json(json), _context(context)
     {
-        this->_json = json;
     }
 
-    JsonObject::JsonObject(const JsonObject &other)
+    JsonObject::JsonObject(const JsonObject &other) :
+        _json{other._json}, _context{other._context}
     {
-        this->_json = other._json;
+    }
+
+    JsonObject::JsonObject(JsonObject &&other) :
+        _json{std::move(other._json)}, _context{std::move(other._context)}
+    {
+    }
+
+    auto JsonObject::operator=(const JsonObject &other) -> JsonObject &
+    {
+        if (this != &other) {
+            this->_json = other._json;
+            this->_context = other._context;
+        }
+        return *this;
+    }
+
+    auto JsonObject::operator=(JsonObject &&other) -> JsonObject &
+    {
+        if (this != &other) {
+            this->_json = std::move(other._json);
+            this->_context = std::move(other._context);
+        }
+        return *this;
     }
 
     auto JsonObject::operator[](const std::string &key) const -> JsonObject
     {
-        return {this->_json.at(key)};
+        if (!this->_json.contains(key)) {
+            throw errors::MissingAttributeError(this->_context + "." + key);
+        }
+
+        std::string child = this->_context + "." + key;
+
+        return JsonObject(this->_json.at(key), child);
     }
 
     auto JsonObject::operator[](const char *key) const -> JsonObject
     {
-        JsonObject obj = JsonObject(this->_json.at(key));
-        return obj;
+        return (*this)[std::string(key)];
     }
 
     auto JsonObject::operator==(const JsonObject &other) const -> bool
@@ -57,26 +91,56 @@ namespace game::config
 
     JsonObject::operator std::string(void) const
     {
-        return this->_json.get<std::string>();
+        try {
+            return this->_json.get<std::string>();
+        } catch (const std::exception &e) {
+            throw errors::BadTypeError(this->_context, "string");
+        }
     }
 
     JsonObject::operator int(void) const
     {
-        return this->_json.get<int>();
+        try {
+            return this->_json.get<int>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "int");
+        }
     }
 
     JsonObject::operator float(void) const
     {
-        return this->_json.get<float>();
+        try {
+            return this->_json.get<float>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "float");
+        }
     }
 
     JsonObject::operator double(void) const
     {
-        return this->_json.get<double>();
+        try {
+            return this->_json.get<double>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "double");
+        }
     }
 
     JsonObject::operator bool(void) const
     {
-        return this->_json.get<bool>();
+        try {
+            return this->_json.get<bool>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "bool");
+        }
+    }
+
+    auto JsonObject::begin(void) const -> JsonObjectIterator
+    {
+        return JsonObjectIterator(this->_json.begin(), this->_context);
+    }
+
+    auto JsonObject::end(void) const -> JsonObjectIterator
+    {
+        return JsonObjectIterator(this->_json.end(), this->_context);
     }
 }

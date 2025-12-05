@@ -10,9 +10,9 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 #include <unordered_map>
-#include "config/JsonObjectIterator.hpp"
+#include "errors/Errors.hpp"
 
-namespace game::config
+namespace engine::config
 {
     class JsonObjectIterator;
 
@@ -25,7 +25,7 @@ namespace game::config
             /**
              * @brief Construct a new Json Object object
              */
-            JsonObject();
+            JsonObject(void);
 
             /**
              * @brief Construct a new Json Object object
@@ -39,7 +39,7 @@ namespace game::config
              *
              * @param json Instance of nlohmann::json object
              */
-            JsonObject(const nlohmann::json &json);
+            JsonObject(const nlohmann::json &json, const std::string &context = "root");
 
             /**
              * @brief Construct a new Json Object object
@@ -47,6 +47,8 @@ namespace game::config
              * @param other Other JsonObject to copy
              */
             JsonObject(const JsonObject &other);
+
+            JsonObject(JsonObject &&other);
 
             /**
              * @brief Destroy the Json Object object
@@ -60,6 +62,8 @@ namespace game::config
              * @return Instance of JsonObject
              */
             auto operator=(const JsonObject &other) -> JsonObject &;
+
+            auto operator=(JsonObject &&other) -> JsonObject &;
 
             /**
              * @brief Equality operator
@@ -120,30 +124,15 @@ namespace game::config
              */
             explicit operator bool(void) const;
 
-            /**
-             * @brief Get the begin iterators
-             *
-             * @return JsonObjectIterator begin
-             */
-            [[nodiscard]] auto begin(void) const
-            {
-                return this->_json.begin();
-            }
-
-            /**
-             * @brief Get the end iterators
-             *
-             * @return JsonObjectIterator end
-             */
-            [[nodiscard]] auto end(void) const
-            {
-                return this->_json.end();
-            }
+            [[nodiscard]] auto begin(void) const -> JsonObjectIterator;
+            [[nodiscard]] auto end(void) const -> JsonObjectIterator;
 
         private:
             /**
              * @brief Instance of nlohmann::json that holds the JSON data
              */
             nlohmann::json _json;
+
+            std::string _context;
     };
 }

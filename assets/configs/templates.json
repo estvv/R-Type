@@ -1,0 +1,43 @@
+{
+    "templates": {
+        "PLAYER": {
+            "components": {
+                "transform": {
+                    "scale": 1.0,
+                    "rotation": 0
+                },
+                "physics": {
+                    "velocity": { "x": 0, "y": 0 },
+                    "speed": 100
+                },
+                "stats": {
+                    "health": {
+                        "max": 100,
+                        "current": 100
+                    },
+                    "damage": 10
+                },
+                "render": {
+                    "texture": "assets/sprites/player.png",
+                    "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                    "layer": 1
+                },
+                "collider": {
+                    "type": "ENTITY",
+                    "size": { "w": 30, "h": 30 }
+                },
+                "input": {
+                    "controlled": true
+                },
+                "animator": {
+                    "default_state": "IDLE",
+                    "states": {
+                        "IDLE": { "frames": 1, "loop": true, "duration": 0.0 },
+                        "UP":   { "frames": 3, "loop": false, "duration": 0.1 },
+                        "DOWN": { "frames": 3, "loop": false, "duration": 0.1 }
+                    }
+                }
+            }
+        }
+    }
+}

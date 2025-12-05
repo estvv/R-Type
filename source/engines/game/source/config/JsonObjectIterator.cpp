@@ -6,11 +6,12 @@
 */
 
 #include "config/JsonObjectIterator.hpp"
+#include "config/JsonObject.hpp"
 
-namespace game::config
+namespace engine::config
 {
-    JsonObjectIterator::JsonObjectIterator(const nlohmann::json::const_iterator &it) :
-        _it(it)
+    JsonObjectIterator::JsonObjectIterator(const nlohmann::json::const_iterator &it, const std::string &parentContext) :
+        _it(it), _parentContext(parentContext)
     {
     }
 
@@ -29,8 +30,8 @@ namespace game::config
         this->_it++;
     }
 
-    auto JsonObjectIterator::operator*(void) const -> std::pair<std::string, game::config::JsonObject>
+    auto JsonObjectIterator::operator*(void) const -> std::pair<std::string, engine::config::JsonObject>
     {
-        return {this->_it.key(), game::config::JsonObject(this->_it.value())};
+        return {this->_it.key(), engine::config::JsonObject(this->_it.value())};
     }
 }

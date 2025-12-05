@@ -28,7 +28,7 @@ namespace client::core
 
         auto player = this->_engine->getRegistry().spawnEntity();
 
-        graphic::Asset playerAsset("player", "./assets/thinkin.png");
+        graphic::Asset playerAsset("player", "./assets/skimmer.png");
 
         this->_engine->getRegistry().addComponent(player, rtype::components::Position{100.0F, 100.0F});
         this->_engine->getRegistry().addComponent(player, rtype::components::Velocity{1.0F, 1.0F});

@@ -1,0 +1,19 @@
+{
+    "keybinds": [
+	    {
+            "move_up": "KEY_Z"
+        },
+        {
+            "move_left": "KEY_Q"
+        },
+        {
+            "move_down": "KEY_S"
+        },
+        {
+            "move_right": "KEY_D"
+        },
+        {
+            "shoot": "SPACE"
+        }
+    ]
+}

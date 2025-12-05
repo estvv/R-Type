@@ -8,9 +8,8 @@
 #pragma once
 
 #include <memory>
-#include "config/JsonObject.hpp"
 
-namespace game::config
+namespace engine::config
 {
     class JsonObject;
 
@@ -25,7 +24,7 @@ namespace game::config
              *
              * @param it nlohmann::json::const_iterator
              */
-            JsonObjectIterator(const nlohmann::json::const_iterator &it);
+            JsonObjectIterator(const nlohmann::json::const_iterator &it, const std::string &parentContext);
 
             /**
              * @brief Compare two JsonObjectIterators for equality
@@ -53,14 +52,19 @@ namespace game::config
             /**
              * @brief Dereference the iterator
              *
-             * @return std::pair<std::string, game::config::JsonObject>
+             * @return std::pair<std::string, engine::config::JsonObject>
              */
-            auto operator*(void) const -> std::pair<std::string, game::config::JsonObject>;
+            auto operator*(void) const -> std::pair<std::string, engine::config::JsonObject>;
 
         private:
             /**
              * @brief Instance nlohmann::json iterator
              */
             nlohmann::json::const_iterator _it;
+
+            /**
+             * @brief Parent context for error reporting
+             */
+            std::string _parentContext;
     };
 }
