@@ -30,5 +30,14 @@ namespace client::managers
             [](engine::managers::EntityBuilder &, const engine::config::JsonObject &) {
             }
         );
+
+        factory.bindComponent("parallax",
+            [](engine::ecs::Registry &r) { r.registerComponent<rtype::components::ParallaxLayer>(); },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) {
+                float speed = (float)(config["speed"]);
+
+                builder.with<rtype::components::ParallaxLayer>(speed);
+            }
+        );
     }
 }

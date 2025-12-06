@@ -10,6 +10,7 @@
 #include "managers/ComponentFactory.hpp"
 #include "managers/RTypeBinder.hpp"
 #include "components/Drawable.hpp"
+#include "components/ParallaxLayer.hpp"
 
 namespace client::managers
 {

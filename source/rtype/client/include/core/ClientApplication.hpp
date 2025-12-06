@@ -57,7 +57,7 @@ namespace client::core
              * @param ac Argument count
              * @param av Argument vector
              */
-            ClientApplication(const std::string &host, const std::string &port);
+            ClientApplication(const std::string &host, const std::string &port, const std::string &configPath);
 
             /**
              * @brief Destroy the ClientApplication object

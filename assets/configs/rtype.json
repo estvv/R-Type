@@ -3,6 +3,16 @@
         "scroll_speed": 50
     },
     "entities": {
+        "BACKGROUND": {
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "velocity": {
+                "x": -50,
+                "y": 0
+            }
+        },
         "PLAYER": {
             "position": {
                 "x": 0,

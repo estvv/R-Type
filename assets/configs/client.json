@@ -1,6 +1,8 @@
 {
+    "game": "./assets/configs/rtype.json",
     "sprites": {
         "PLAYER": "assets/sprites/thinkin.png",
+        "BACKGROUND": "assets/sprites/background.png",
         "SKIMMER": "assets/sprites/skimmer.png"
     },
     "entities": {
@@ -38,8 +40,23 @@
                     "offset": { "x": 2, "y": 0 }
                 }
             }
+        },
+        "BACKGROUND": {
+            "render": {
+                "key": "BACKGROUND",
+                "rect": { "x": 0, "y": 0, "w": 800, "h": 600 },
+                "layer": 0
+            },
+            "parallax": {
+                "speed": 50
+            }
         }
     },
+    "spawns": [
+        {
+            "entity": "BACKGROUND"
+        }
+    ],
     "keybinds": [
         { "move_up": "KEY_Z" },
         { "move_left": "KEY_Q" },
