@@ -7,7 +7,7 @@
 
 #include "components/NetworkDriver.hpp"
 
-namespace rtype::components
+namespace game::components
 {
     template <uint16_t BufferSize>
     NetworkDriver<BufferSize>::NetworkDriver(std::shared_ptr<game::network::handlers::ANetworkHandler<BufferSize>> instance) :

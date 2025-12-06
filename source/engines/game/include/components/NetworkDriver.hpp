@@ -10,7 +10,7 @@
 #include <memory>
 #include "network/handlers/ANetworkHandler.hpp"
 
-namespace rtype::components
+namespace game::components
 {
     template <uint16_t BufferSize>
     class NetworkDriver

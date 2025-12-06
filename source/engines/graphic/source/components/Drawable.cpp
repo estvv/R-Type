@@ -9,20 +9,20 @@
 
 namespace graphic::components
 {
-    Drawable::Drawable(std::shared_ptr<graphic::library::textures::ITexture> texture, float width, float height) :
-        _width(width), _height(height), _texture(std::move(texture))
+    Drawable::Drawable(const std::string &key, float width, float height) :
+        _width(width), _height(height), _key(key)
     {
     }
 
     Drawable::Drawable(Drawable &&other) noexcept :
-        _width(other._width), _height(other._height), _texture(std::move(other._texture))
+        _width(other._width), _height(other._height), _key(other._key)
     {
     }
 
     auto Drawable::operator=(const Drawable &other) -> Drawable &
     {
         if (this != &other) {
-            this->_texture = other._texture;
+            this->_key = other._key;
             this->_width   = other._width;
             this->_height  = other._height;
         }
@@ -32,21 +32,26 @@ namespace graphic::components
     auto Drawable::operator=(Drawable &&other) noexcept -> Drawable &
     {
         if (this != &other) {
-            this->_texture = std::move(other._texture);
-            this->_width   = other._width;
-            this->_height  = other._height;
+            this->_key = std::move(other._key);
+            this->_width   = std::move(other._width);
+            this->_height  = std::move(other._height);
         }
         return *this;
     }
 
     auto Drawable::operator==(const Drawable &other) const noexcept -> bool
     {
-        return this->_texture == other._texture && this->_width == other._width && this->_height == other._height;
+        return this->_key == other._key && this->_width == other._width && this->_height == other._height;
     }
 
     auto Drawable::operator!=(const Drawable &other) const noexcept -> bool
     {
         return !(*this == other);
+    }
+
+    auto Drawable::getKey(void) const -> std::string
+    {
+        return this->_key;
     }
 
     auto Drawable::getWidth(void) const -> float
@@ -57,11 +62,6 @@ namespace graphic::components
     auto Drawable::getHeight(void) const -> float
     {
         return this->_height;
-    }
-
-    auto Drawable::getTexture(void) const -> std::shared_ptr<graphic::library::textures::ITexture>
-    {
-        return this->_texture;
     }
 
     auto Drawable::setWidth(float width) -> void

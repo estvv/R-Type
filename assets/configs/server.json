@@ -1,17 +1,28 @@
 {
+    "network": {
+        "host": "127.0.0.1",
+        "port": 4242
+    },
+    "components": [
+    ],
     "spawns": [
         {
             "template": "PLAYER",
-            "position": { "x": 100, "y": 100 }
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
         },
         {
             "template": "SKIMMER",
-            "position": { "x": 100, "y": 100 }
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
         },
         {
             "template": "SUOTRON",
-            "position": { "x": 100, "y": 100 },
-            "velocity": { "x": 100, "y": 100 }
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
         }
     ]
 }

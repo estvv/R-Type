@@ -13,7 +13,7 @@
 #include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "graphic/library/IInput.hpp"
+#include "library/IInput.hpp"
 
 namespace graphic::systems
 {

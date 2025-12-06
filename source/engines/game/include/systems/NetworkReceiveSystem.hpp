@@ -55,7 +55,7 @@ namespace game::systems
              * @param registry The ECS registry
              * @param drivers NetworkDriver components
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<rtype::components::NetworkDriver<BufferSize>> &handlers) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<game::components::NetworkDriver<BufferSize>> &handlers) -> void;
 
             /**
              * @brief Set a packet handler for a specific OpCode

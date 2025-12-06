@@ -275,50 +275,50 @@ namespace engine::math
     /**
      * @brief Predefined White color
      */
-    static const ColorRGBA WHITE = ColorRGBA(COLOR_MAX, COLOR_MAX, COLOR_MAX, COLOR_MAX);
+    static const ColorRGBA DEFAULT_WHITE = ColorRGBA(COLOR_MAX, COLOR_MAX, COLOR_MAX, COLOR_MAX);
 
     /**
      * @brief Predefined Black color
      */
-    static const ColorRGBA BLACK = ColorRGBA(0, 0, 0, COLOR_MAX);
+    static const ColorRGBA DEFAULT_BLACK = ColorRGBA(0, 0, 0, COLOR_MAX);
 
     /**
      * @brief Predefined Red color
      */
-    static const ColorRGBA RED = ColorRGBA(COLOR_MAX, 0, 0, COLOR_MAX);
+    static const ColorRGBA DEFAULT_RED = ColorRGBA(COLOR_MAX, 0, 0, COLOR_MAX);
 
     /**
      * @brief Predefined Green color
      */
-    static const ColorRGBA GREEN = ColorRGBA(0, COLOR_MAX, 0, COLOR_MAX);
+    static const ColorRGBA DEFAULT_GREEN = ColorRGBA(0, COLOR_MAX, 0, COLOR_MAX);
 
     /**
      * @brief Predefined Blue color
      */
-    static const ColorRGBA BLUE = ColorRGBA(0, 0, COLOR_MAX, COLOR_MAX);
+    static const ColorRGBA DEFAULT_BLUE = ColorRGBA(0, 0, COLOR_MAX, COLOR_MAX);
 
     /**
      * @brief Predefined Transparent color
      */
-    static const ColorRGBA TRANSPARENT = ColorRGBA(0, 0, 0, 0);
+    static const ColorRGBA DEFAULT_TRANSPARENT = ColorRGBA(0, 0, 0, 0);
 
     /**
      * @brief Predefined Yellow color
      */
-    static const ColorRGBA YELLOW = ColorRGBA(COLOR_MAX, COLOR_MAX, 0, COLOR_MAX);
+    static const ColorRGBA DEFAULT_YELLOW = ColorRGBA(COLOR_MAX, COLOR_MAX, 0, COLOR_MAX);
 
     /**
      * @brief Predefined Cyan color
      */
-    static const ColorRGBA CYAN = ColorRGBA(0, COLOR_MAX, COLOR_MAX, COLOR_MAX);
+    static const ColorRGBA DEFAULT_CYAN = ColorRGBA(0, COLOR_MAX, COLOR_MAX, COLOR_MAX);
 
     /**
      * @brief Predefined Magenta color
      */
-    static const ColorRGBA MAGENTA = ColorRGBA(COLOR_MAX, 0, COLOR_MAX, COLOR_MAX);
+    static const ColorRGBA DEFAULT_MAGENTA = ColorRGBA(COLOR_MAX, 0, COLOR_MAX, COLOR_MAX);
 
     /**
      * @brief Predefined Gray color
      */
-    static const ColorRGBA GRAY = ColorRGBA(128, 128, 128, COLOR_MAX);
+    static const ColorRGBA DEFAULT_GRAY = ColorRGBA(128, 128, 128, COLOR_MAX);
 }

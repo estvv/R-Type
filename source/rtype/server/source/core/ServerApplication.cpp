@@ -10,8 +10,10 @@
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _engine(std::make_unique<game::core::Engine>()), _server(std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port)))
+        _isRunning(true), _engine(std::make_unique<engine::core::Engine>()), _server(std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port)))
     {
+        // engine::config::JsonObject config = engine:JsonObject::parseFile(configPath);
+
         this->_setupComponents();
         this->_setupSystems();
         this->_setupNetwork();

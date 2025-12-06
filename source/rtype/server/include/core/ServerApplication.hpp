@@ -38,7 +38,7 @@ namespace server::core
             /**
              * @brief Type aliases for better readability
              */
-            using ServerDriver = rtype::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+            using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
 
             /**
              * @brief Type alias for the server receive system
@@ -86,7 +86,7 @@ namespace server::core
             /**
              * @brief The ECS registry
              */
-            std::unique_ptr<game::core::Engine> _engine;
+            std::unique_ptr<engine::core::Engine> _engine;
 
             /**
              * @brief The server handler
