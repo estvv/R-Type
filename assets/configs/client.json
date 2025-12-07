@@ -48,13 +48,17 @@
                 "layer": 0
             },
             "parallax": {
-                "speed": 50
+                "speed": 5
             }
         }
     },
     "spawns": [
         {
             "entity": "BACKGROUND"
+        },
+        {
+            "entity": "PLAYER",
+            "position": { "x": 100, "y": 100 }
         }
     ],
     "keybinds": [
