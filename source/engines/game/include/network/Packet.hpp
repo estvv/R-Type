@@ -56,8 +56,18 @@ namespace game::network
              */
             static auto deserialize(const std::vector<uint8_t> &data) -> Packet;
 
-            // Getters
+            /**
+             * @brief Get the Opcode object
+             *
+             * @return uint8_t The operation code of the packet
+             */
             auto getOpcode(void) const -> uint8_t;
+
+            /**
+             * @brief Get the Payload object
+             *
+             * @return const std::vector<uint8_t>& The payload data of the packet
+             */
             auto getPayload(void) const -> const std::vector<uint8_t> &;
 
             /**
