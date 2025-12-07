@@ -27,6 +27,10 @@
 #include "events/PongEvent.hpp"
 #include "protocol/GameProtocol.hpp"
 
+#include "core/GameEngine.hpp"
+
+#include "managers/ServerBinder.hpp"
+
 namespace server::core
 {
     /**
@@ -50,7 +54,7 @@ namespace server::core
              *
              * @param port The port to listen on
              */
-            ServerApplication(const std::string &port);
+            ServerApplication(const std::string &port, const std::string &configPath);
 
             /**
              * @brief Destroy the Server Application object
@@ -63,11 +67,6 @@ namespace server::core
             auto run(void) -> void;
 
         private:
-            /**
-             * @brief Register all components
-             */
-            auto _setupComponents(void) -> void;
-
             /**
              * @brief Register all systems
              */
@@ -86,7 +85,7 @@ namespace server::core
             /**
              * @brief The ECS registry
              */
-            std::unique_ptr<engine::core::Engine> _engine;
+            std::unique_ptr<game::core::GameEngine> _gameEngine;
 
             /**
              * @brief The server handler

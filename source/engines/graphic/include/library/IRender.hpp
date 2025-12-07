@@ -41,7 +41,7 @@ namespace graphic::library
              * @return true if the window is open
              * @return false if the window is closed
              */
-            [[nodiscard]] virtual auto windowIsOpen(void) const -> bool = 0;
+            virtual auto windowIsOpen(void) const -> bool = 0;
 
             /**
              * @brief Close the window

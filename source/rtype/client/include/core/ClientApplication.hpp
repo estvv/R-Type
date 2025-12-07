@@ -36,8 +36,8 @@
 
 #include "core/GameEngine.hpp"
 
-#include "managers/ClientBinder.hpp"
 #include "managers/AssetLoader.hpp"
+#include "managers/ClientBinder.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
@@ -48,7 +48,14 @@ namespace client::core
     class ClientApplication
     {
         public:
-            using ClientDriver        = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            /**
+             * @brief Type aliases for network components
+             */
+            using ClientDriver = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+
+            /**
+             * @brief Type alias for the client receive system
+             */
             using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
 
             /**
@@ -70,11 +77,6 @@ namespace client::core
             auto run(void) -> void;
 
         private:
-            /**
-             * @brief Initialize the components of ECS
-             */
-            auto _setupComponents(void) -> void;
-
             /**
              * @brief Register the systems of ECS
              */

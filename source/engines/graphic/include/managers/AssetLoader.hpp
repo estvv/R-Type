@@ -9,8 +9,8 @@
 
 #include <memory>
 #include <string>
-#include "library/IRender.hpp"
 #include "config/JsonObject.hpp"
+#include "library/IRender.hpp"
 #include "logger/Logger.hpp"
 
 namespace graphic::managers
@@ -18,6 +18,6 @@ namespace graphic::managers
     class AssetLoader
     {
         public:
-            static auto loadTextures(std::shared_ptr<graphic::library::IRender> render, const engine::config::JsonObject &config) -> void;
+            static auto loadTextures(const std::shared_ptr<graphic::library::IRender> &render, const engine::config::JsonObject &config) -> void;
     };
 }

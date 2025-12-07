@@ -24,27 +24,26 @@ namespace engine::math
     {
     }
 
-    Vector2D::Vector2D(const Vector2D &vector) :
+    Vector2D::Vector2D(Vector2D &&vector) noexcept :
         _x(vector._x), _y(vector._y)
-    {
-    }
-
-    Vector2D::Vector2D(Vector2D &&vector) :
-        _x(std::move(vector._x)), _y(std::move(vector._y))
     {
     }
 
     auto Vector2D::operator=(const Vector2D &vector) -> Vector2D &
     {
-        this->_x = vector._x;
-        this->_y = vector._y;
+        if (this != &vector) {
+            this->_x = vector._x;
+            this->_y = vector._y;
+        }
         return *this;
     }
 
-    auto Vector2D::operator=(Vector2D &&vector) -> Vector2D &
+    auto Vector2D::operator=(Vector2D &&vector) noexcept -> Vector2D &
     {
-        this->_x = vector._x;
-        this->_y = vector._y;
+        if (this != &vector) {
+            this->_x = vector._x;
+            this->_y = vector._y;
+        }
         return *this;
     }
 
@@ -60,12 +59,12 @@ namespace engine::math
 
     auto Vector2D::operator+(double value) const -> Vector2D
     {
-        return Vector2D(this->_x + value, this->_y + value);
+        return {this->_x + value, this->_y + value};
     }
 
     auto Vector2D::operator+(const Vector2D &vector) const -> Vector2D
     {
-        return Vector2D(this->_x + vector._x, this->_y + vector._y);
+        return {this->_x + vector._x, this->_y + vector._y};
     }
 
     auto Vector2D::operator+=(const Vector2D &vector) -> Vector2D &
@@ -84,17 +83,17 @@ namespace engine::math
 
     auto Vector2D::operator-(void) const -> Vector2D
     {
-        return Vector2D(-this->_x, -this->_y);
+        return {-this->_x, -this->_y};
     }
 
     auto Vector2D::operator-(double value) const -> Vector2D
     {
-        return Vector2D(this->_x - value, this->_y - value);
+        return {this->_x - value, this->_y - value};
     }
 
     auto Vector2D::operator-(const Vector2D &vector) const -> Vector2D
     {
-        return Vector2D(this->_x - vector._x, this->_y - vector._y);
+        return {this->_x - vector._x, this->_y - vector._y};
     }
 
     auto Vector2D::operator-=(double value) -> Vector2D &
@@ -113,12 +112,12 @@ namespace engine::math
 
     auto Vector2D::operator*(double value) const -> Vector2D
     {
-        return Vector2D(this->_x * value, this->_y * value);
+        return {this->_x * value, this->_y * value};
     }
 
     auto Vector2D::operator*(const Vector2D &vector) const -> Vector2D
     {
-        return Vector2D(this->_x * vector._x, this->_y * vector._y);
+        return {this->_x * vector._x, this->_y * vector._y};
     }
 
     auto Vector2D::operator*=(double value) -> Vector2D &
@@ -137,12 +136,12 @@ namespace engine::math
 
     auto Vector2D::operator/(double value) const -> Vector2D
     {
-        return Vector2D(this->_x / value, this->_y / value);
+        return {this->_x / value, this->_y / value};
     }
 
     auto Vector2D::operator/(const Vector2D &vector) const -> Vector2D
     {
-        return Vector2D(this->_x / vector._x, this->_y / vector._y);
+        return {this->_x / vector._x, this->_y / vector._y};
     }
 
     auto Vector2D::operator/=(double value) -> Vector2D &
@@ -181,7 +180,7 @@ namespace engine::math
 
     auto Vector2D::dot(const Vector2D &vector) const -> double
     {
-        return this->_x * vector._x + this->_y * vector._y;
+        return (this->_x * vector._x) + (this->_y * vector._y);
     }
 
     auto Vector2D::normalized(void) const -> Vector2D
@@ -189,19 +188,19 @@ namespace engine::math
         double len = this->length();
 
         if (len == 0) {
-            return Vector2D(0.0, 0.0);
+            return {0.0, 0.0};
         }
-        return Vector2D(this->_x / len, this->_y / len);
+        return {this->_x / len, this->_y / len};
     }
 
     auto Vector2D::length(void) const -> double
     {
-        return std::sqrt(this->_x * this->_x + this->_y * this->_y);
+        return std::sqrt((this->_x * this->_x) + (this->_y * this->_y));
     }
 
     auto Vector2D::lengthSquared(void) const -> double
     {
-        return this->_x * this->_x + this->_y * this->_y;
+        return (this->_x * this->_x) + (this->_y * this->_y);
     }
 
     auto Vector2D::distance(const Vector2D &vector) const -> double
@@ -209,7 +208,7 @@ namespace engine::math
         double dx = this->_x - vector._x;
         double dy = this->_y - vector._y;
 
-        return std::sqrt(dx * dx + dy * dy);
+        return std::sqrt((dx * dx) + (dy * dy));
     }
 
     auto Vector2D::distanceSquared(const Vector2D &vector) const -> double
@@ -217,29 +216,26 @@ namespace engine::math
         double dx = this->_x - vector._x;
         double dy = this->_y - vector._y;
 
-        return dx * dx + dy * dy;
+        return (dx * dx) + (dy * dy);
     }
 
     auto Vector2D::rotate(double angle) -> void
     {
-        double rad = angle * (M_PI / 180.0);
+        double rad  = angle * (M_PI / 180.0);
         double cosA = std::cos(rad);
         double sinA = std::sin(rad);
 
-        this->_x = this->_x * cosA - this->_y * sinA;
-        this->_y = this->_x * sinA + this->_y * cosA;
+        this->_x = (this->_x * cosA) - (this->_y * sinA);
+        this->_y = (this->_x * sinA) + (this->_y * cosA);
     }
 
     auto Vector2D::rotated(double angle) const -> Vector2D
     {
-        double rad = angle * (M_PI / 180.0);
+        double rad  = angle * (M_PI / 180.0);
         double cosA = std::cos(rad);
         double sinA = std::sin(rad);
 
-        return Vector2D(
-            this->_x * cosA - this->_y * sinA,
-            this->_x * sinA + this->_y * cosA
-        );
+        return {(this->_x * cosA) - (this->_y * sinA), (this->_x * sinA) + (this->_y * cosA)};
     }
 
     auto Vector2D::angle(void) const -> double
@@ -249,6 +245,6 @@ namespace engine::math
 
     auto Vector2D::cross(const Vector2D &vector) const -> double
     {
-        return this->_x * vector._y - this->_y * vector._x;
+        return (this->_x * vector._y) - (this->_y * vector._x);
     }
 }

@@ -7,15 +7,20 @@
 
 #pragma once
 
-#include "managers/ComponentFactory.hpp"
-#include "components/Position.hpp"
-#include "components/Velocity.hpp"
-#include "components/Life.hpp"
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
+#include "components/Life.hpp"
+#include "components/Position.hpp"
+#include "components/Velocity.hpp"
 #include "config/JsonObjectIterator.hpp"
+#include "managers/ComponentFactory.hpp"
 
 namespace rtype::managers
 {
+    /**
+     * @brief Bind RType components to the factory
+     *
+     * @param factory The component factory
+     */
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void;
 }

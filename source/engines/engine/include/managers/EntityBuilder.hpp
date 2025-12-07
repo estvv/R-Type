@@ -35,7 +35,7 @@ namespace engine::managers
              *
              * @return The entity being built
              */
-            [[nodiscard]] auto getEntity(void) const -> engine::ecs::Entity;
+            auto getEntity(void) const -> engine::ecs::Entity;
 
             /**
              * @brief Add a component to the entity being built

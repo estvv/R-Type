@@ -26,7 +26,7 @@ namespace engine
 
     auto Timer::getMilliseconds(void) const -> double
     {
-        auto now = std::chrono::high_resolution_clock::now();
+        auto                                      now     = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double, std::milli> elapsed = now - this->_start;
 
         return elapsed.count();

@@ -15,7 +15,7 @@ namespace engine::math
     }
 
     Circle2D::Circle2D(void) :
-        _origin(Point2D()), _radius(0)
+        _radius(0)
     {
     }
 
@@ -29,13 +29,8 @@ namespace engine::math
     {
     }
 
-    Circle2D::Circle2D(const Circle2D &circle) :
-        _origin(circle._origin), _radius(circle._radius)
-    {
-    }
-
-    Circle2D::Circle2D(Circle2D &&circle) :
-        _origin(std::move(circle._origin)), _radius(std::move(circle._radius))
+    Circle2D::Circle2D(Circle2D &&circle) noexcept :
+        _origin(std::move(circle._origin)), _radius(circle._radius)
     {
     }
 
@@ -48,11 +43,11 @@ namespace engine::math
         return *this;
     }
 
-    auto Circle2D::operator=(Circle2D &&circle) -> Circle2D &
+    auto Circle2D::operator=(Circle2D &&circle) noexcept -> Circle2D &
     {
         if (this != &circle) {
             this->_origin = std::move(circle._origin);
-            this->_radius = std::move(circle._radius);
+            this->_radius = circle._radius;
         }
         return *this;
     }
@@ -69,7 +64,7 @@ namespace engine::math
 
     auto Circle2D::operator+(const Vector2D &vector) const -> Circle2D
     {
-        return Circle2D(this->_origin + vector, this->_radius);
+        return {this->_origin + vector, this->_radius};
     }
 
     auto Circle2D::operator+=(const Vector2D &vector) -> Circle2D &
@@ -80,7 +75,7 @@ namespace engine::math
 
     auto Circle2D::operator-(const Vector2D &vector) const -> Circle2D
     {
-        return Circle2D(this->_origin - vector, this->_radius);
+        return {this->_origin - vector, this->_radius};
     }
 
     auto Circle2D::operator-=(const Vector2D &vector) -> Circle2D &
@@ -91,7 +86,7 @@ namespace engine::math
 
     auto Circle2D::operator*(double scale) const -> Circle2D
     {
-        return Circle2D(this->_origin, this->_radius * scale);
+        return {this->_origin, this->_radius * scale};
     }
 
     auto Circle2D::operator*=(double scale) -> Circle2D &
@@ -102,7 +97,7 @@ namespace engine::math
 
     auto Circle2D::operator/(double scale) const -> Circle2D
     {
-        return Circle2D(this->_origin, this->_radius / scale);
+        return {this->_origin, this->_radius / scale};
     }
 
     auto Circle2D::operator/=(double scale) -> Circle2D &
@@ -123,7 +118,7 @@ namespace engine::math
 
     auto Circle2D::getBoundingBox(void) const -> Rectangle2D
     {
-        return Rectangle2D(Point2D(this->_origin.getX() - this->_radius, this->_origin.getY() - this->_radius), Vector2D(this->_radius * 2, this->_radius * 2));
+        return {Point2D(this->_origin.getX() - this->_radius, this->_origin.getY() - this->_radius), Vector2D(this->_radius * 2, this->_radius * 2)};
     }
 
     auto Circle2D::setOrigin(const Point2D &origin) -> void
@@ -138,21 +133,21 @@ namespace engine::math
 
     auto Circle2D::contains(const Point2D &point) const -> bool
     {
-        double dx = point.getX() - this->_origin.getX();
-        double dy = point.getY() - this->_origin.getY();
-        double distanceSquared = dx * dx + dy * dy;
+        double dx              = point.getX() - this->_origin.getX();
+        double dy              = point.getY() - this->_origin.getY();
+        double distanceSquared = (dx * dx) + (dy * dy);
 
-        return distanceSquared <= this->_radius * this->_radius;
+        return distanceSquared <= (this->_radius * this->_radius);
     }
 
     auto Circle2D::intersects(const Circle2D &circle) const -> bool
     {
-        double dx = circle._origin.getX() - this->_origin.getX();
-        double dy = circle._origin.getY() - this->_origin.getY();
-        double distanceSquared = dx * dx + dy * dy;
-        double radiusSum = this->_radius + circle._radius;
+        double dx              = circle._origin.getX() - this->_origin.getX();
+        double dy              = circle._origin.getY() - this->_origin.getY();
+        double distanceSquared = (dx * dx) + (dy * dy);
+        double radiusSum       = this->_radius + circle._radius;
 
-        return distanceSquared <= radiusSum * radiusSum;
+        return distanceSquared <= (radiusSum * radiusSum);
     }
 
     auto Circle2D::intersects(const Rectangle2D &rect) const -> bool

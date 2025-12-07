@@ -10,6 +10,12 @@
 
 namespace engine::config
 {
+    auto operator<<(std::ostream &os, const JsonObject &obj) -> std::ostream &
+    {
+        os << obj._json.dump(4);
+        return os;
+    }
+
     JsonObject::JsonObject(void) :
         _json(nlohmann::json::object()), _context("root")
     {
@@ -35,29 +41,24 @@ namespace engine::config
     {
     }
 
-    JsonObject::JsonObject(const JsonObject &other) :
-        _json{other._json}, _context{other._context}
-    {
-    }
-
-    JsonObject::JsonObject(JsonObject &&other) :
-        _json{std::move(other._json)}, _context{std::move(other._context)}
+    JsonObject::JsonObject(JsonObject &&other) noexcept :
+        _json(std::move(other._json)), _context(std::move(other._context))
     {
     }
 
     auto JsonObject::operator=(const JsonObject &other) -> JsonObject &
     {
         if (this != &other) {
-            this->_json = other._json;
+            this->_json    = other._json;
             this->_context = other._context;
         }
         return *this;
     }
 
-    auto JsonObject::operator=(JsonObject &&other) -> JsonObject &
+    auto JsonObject::operator=(JsonObject &&other) noexcept -> JsonObject &
     {
         if (this != &other) {
-            this->_json = std::move(other._json);
+            this->_json    = std::move(other._json);
             this->_context = std::move(other._context);
         }
         return *this;
@@ -71,7 +72,7 @@ namespace engine::config
 
         std::string child = this->_context + "." + key;
 
-        return JsonObject(this->_json.at(key), child);
+        return {this->_json.at(key), child};
     }
 
     auto JsonObject::operator[](const char *key) const -> JsonObject
@@ -136,12 +137,12 @@ namespace engine::config
 
     auto JsonObject::begin(void) const -> JsonObjectIterator
     {
-        return JsonObjectIterator(this->_json.begin(), this->_context);
+        return {this->_json.begin(), this->_context};
     }
 
     auto JsonObject::end(void) const -> JsonObjectIterator
     {
-        return JsonObjectIterator(this->_json.end(), this->_context);
+        return {this->_json.end(), this->_context};
     }
 
     auto JsonObject::getKeys(void) const -> std::vector<std::string>
@@ -149,10 +150,27 @@ namespace engine::config
         std::vector<std::string> keys;
 
         if (this->_json.is_object()) {
-            for (auto& element : this->_json.items()) {
+            for (const auto &element : this->_json.items()) {
                 keys.push_back(element.key());
             }
         }
         return keys;
+    }
+
+    auto JsonObject::getArray(void) const -> std::vector<JsonObject>
+    {
+        std::vector<JsonObject> result;
+
+        if (this->_json.is_array()) {
+            size_t index = 0;
+            for (const auto &element : this->_json) {
+                std::string childContext = this->_context + "." + std::to_string(index);
+
+                result.emplace_back(element, childContext);
+
+                index++;
+            }
+        }
+        return result;
     }
 }

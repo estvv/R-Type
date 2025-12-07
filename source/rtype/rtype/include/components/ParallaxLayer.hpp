@@ -75,7 +75,7 @@ namespace rtype::components
              *
              * @return The speed of the parallax layer
              */
-            [[nodiscard]] auto getSpeed(void) const noexcept -> float;
+            auto getSpeed(void) const noexcept -> float;
 
             /**
              * @brief Set the Speed of the parallax layer

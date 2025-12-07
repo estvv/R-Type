@@ -15,16 +15,16 @@ namespace graphic::components
     }
 
     Drawable::Drawable(Drawable &&other) noexcept :
-        _width(other._width), _height(other._height), _key(other._key)
+        _width(other._width), _height(other._height), _key(std::move(other._key))
     {
     }
 
     auto Drawable::operator=(const Drawable &other) -> Drawable &
     {
         if (this != &other) {
-            this->_key = other._key;
-            this->_width   = other._width;
-            this->_height  = other._height;
+            this->_key    = other._key;
+            this->_width  = other._width;
+            this->_height = other._height;
         }
         return *this;
     }
@@ -32,9 +32,9 @@ namespace graphic::components
     auto Drawable::operator=(Drawable &&other) noexcept -> Drawable &
     {
         if (this != &other) {
-            this->_key = std::move(other._key);
-            this->_width   = std::move(other._width);
-            this->_height  = std::move(other._height);
+            this->_key    = std::move(other._key);
+            this->_width  = other._width;
+            this->_height = other._height;
         }
         return *this;
     }

@@ -79,27 +79,26 @@ namespace graphic::components
              */
             auto operator!=(const Drawable &other) const noexcept -> bool;
 
-
             /**
              * @brief Get the Texture object
              *
              * @return std::shared_ptr<graphic::library::textures::ITexture> The texture of the drawable
              */
-            [[nodiscard]] auto getKey(void) const -> std::string;
+            auto getKey(void) const -> std::string;
 
             /**
              * @brief Get the Width object
              *
              * @return float The width of the drawable
              */
-            [[nodiscard]] auto getWidth(void) const -> float;
+            auto getWidth(void) const -> float;
 
             /**
              * @brief Get the Height object
              *
              * @return float The height of the drawable
              */
-            [[nodiscard]] auto getHeight(void) const -> float;
+            auto getHeight(void) const -> float;
 
             /**
              * @brief Set the Texture object

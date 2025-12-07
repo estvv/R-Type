@@ -36,14 +36,14 @@ namespace game::network
              *
              * @return The Packet object
              */
-            [[nodiscard]] auto getPacket(void) const -> const Packet &;
+            auto getPacket(void) const -> const Packet &;
 
             /**
              * @brief Get the Endpoint object
              *
              * @return The Endpoint object
              */
-            [[nodiscard]] auto getEndpoint(void) const -> const Endpoint &;
+            auto getEndpoint(void) const -> const Endpoint &;
 
             /**
              * @brief Set the Packet object

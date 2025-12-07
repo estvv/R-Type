@@ -11,8 +11,8 @@ namespace engine::managers
 {
     auto ComponentFactory::bindComponent(const std::string &name, RegisterCallback regFunc, BuildCallback buildFunc) -> void
     {
-        this->_builders[name] = buildFunc;
-        this->_registryFuncs[name] = regFunc;
+        this->_builders[name]      = std::move(buildFunc);
+        this->_registryFuncs[name] = std::move(regFunc);
     }
 
     auto ComponentFactory::registerFromConfig(engine::ecs::Registry &r, const std::vector<std::string> &componentList) -> void

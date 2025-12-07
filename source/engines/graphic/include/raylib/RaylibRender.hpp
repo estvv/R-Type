@@ -7,12 +7,12 @@
 
 #pragma once
 
-#include <unordered_map>
 #include <iostream>
-#include "raylib.h"
-#include "logger/Logger.hpp"
+#include <unordered_map>
 #include "library/IRender.hpp"
 #include "library/textures/ITexture.hpp"
+#include "logger/Logger.hpp"
+#include "raylib.h"
 #include "raylib/audio/RaylibMusic.hpp"
 #include "raylib/audio/RaylibSound.hpp"
 #include "raylib/shapes/RaylibRectangle.hpp"
@@ -63,7 +63,7 @@ namespace graphic::raylib
              * @return true if the window is open
              * @return false if the window is closed
              */
-            [[nodiscard]] auto windowIsOpen(void) const -> bool override;
+            auto windowIsOpen(void) const -> bool override;
 
             /**
              * @brief Close the window
@@ -87,7 +87,7 @@ namespace graphic::raylib
              * @param key Key to identify the texture
              * @param path Path to the texture file
              */
-            auto loadTexture(const std::string &key, const std::string &path) -> void;
+            auto loadTexture(const std::string &key, const std::string &path) -> void override;
 
             /**
              * @brief Draw a texture on the window

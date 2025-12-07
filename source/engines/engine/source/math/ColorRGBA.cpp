@@ -19,13 +19,8 @@ namespace engine::math
     {
     }
 
-    ColorRGBA::ColorRGBA(const ColorRGBA &other) :
+    ColorRGBA::ColorRGBA(ColorRGBA &&other) noexcept :
         _r(other._r), _g(other._g), _b(other._b), _a(other._a)
-    {
-    }
-
-    ColorRGBA::ColorRGBA(ColorRGBA &&other) :
-        _r(std::move(other._r)), _g(std::move(other._g)), _b(std::move(other._b)), _a(std::move(other._a))
     {
     }
 
@@ -40,13 +35,13 @@ namespace engine::math
         return *this;
     }
 
-    auto ColorRGBA::operator=(ColorRGBA &&other) -> ColorRGBA &
+    auto ColorRGBA::operator=(ColorRGBA &&other) noexcept -> ColorRGBA &
     {
         if (this != &other) {
-            this->_r = std::move(other._r);
-            this->_g = std::move(other._g);
-            this->_b = std::move(other._b);
-            this->_a = std::move(other._a);
+            this->_r = other._r;
+            this->_g = other._g;
+            this->_b = other._b;
+            this->_a = other._a;
         }
         return *this;
     }
@@ -61,7 +56,7 @@ namespace engine::math
         return !(*this == other);
     }
 
-    auto ColorRGBA::operator+(float value) -> ColorRGBA
+    auto ColorRGBA::operator+(float value) const -> ColorRGBA
     {
         return {this->_r + value, this->_g + value, this->_b + value, this->_a + value};
     }
@@ -89,7 +84,7 @@ namespace engine::math
         return *this;
     }
 
-    auto ColorRGBA::operator-(float value) -> ColorRGBA
+    auto ColorRGBA::operator-(float value) const -> ColorRGBA
     {
         return {this->_r - value, this->_g - value, this->_b - value, this->_a - value};
     }
@@ -187,11 +182,7 @@ namespace engine::math
 
     auto ColorRGBA::lerp(const ColorRGBA &start, const ColorRGBA &end, float t) -> ColorRGBA
     {
-        return {
-            start.getR() + (end.getR() - start.getR()) * t,
-            start.getG() + (end.getG() - start.getG()) * t,
-            start.getB() + (end.getB() - start.getB()) * t,
-            start.getA() + (end.getA() - start.getA()) * t
-        };
+        return {start.getR() + ((end.getR() - start.getR()) * t), start.getG() + ((end.getG() - start.getG()) * t), start.getB() + ((end.getB() - start.getB()) * t),
+                start.getA() + ((end.getA() - start.getA()) * t)};
     }
 }

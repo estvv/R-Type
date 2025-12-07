@@ -7,9 +7,9 @@
 
 #pragma once
 
-#include "raylib/RaylibRender.hpp"
 #include "raylib/RaylibAudio.hpp"
 #include "raylib/RaylibInput.hpp"
+#include "raylib/RaylibRender.hpp"
 
 namespace graphic::raylib
 {

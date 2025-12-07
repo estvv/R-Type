@@ -24,12 +24,7 @@ namespace engine::math
     {
     }
 
-    Point2D::Point2D(const Point2D &point) :
-        _x(point._x), _y(point._y)
-    {
-    }
-
-    Point2D::Point2D(Point2D &&point) :
+    Point2D::Point2D(Point2D &&point) noexcept :
         _x(point._x), _y(point._y)
     {
     }
@@ -43,11 +38,11 @@ namespace engine::math
         return *this;
     }
 
-    auto Point2D::operator=(Point2D &&point) -> Point2D &
+    auto Point2D::operator=(Point2D &&point) noexcept -> Point2D &
     {
         if (this != &point) {
-            this->_x = std::move(point._x);
-            this->_y = std::move(point._y);
+            this->_x = point._x;
+            this->_y = point._y;
         }
         return *this;
     }
@@ -64,7 +59,7 @@ namespace engine::math
 
     auto Point2D::operator+(const Vector2D &vector) const -> Point2D
     {
-        return Point2D(this->_x + vector.getX(), this->_y + vector.getY());
+        return {this->_x + vector.getX(), this->_y + vector.getY()};
     }
 
     auto Point2D::operator+=(const Vector2D &vector) -> Point2D &
@@ -76,7 +71,7 @@ namespace engine::math
 
     auto Point2D::operator-(const Vector2D &vector) const -> Point2D
     {
-        return Point2D(this->_x - vector.getX(), this->_y - vector.getY());
+        return {this->_x - vector.getX(), this->_y - vector.getY()};
     }
 
     auto Point2D::operator-=(const Vector2D &vector) -> Point2D &
@@ -111,7 +106,7 @@ namespace engine::math
         double dx = this->_x - point._x;
         double dy = this->_y - point._y;
 
-        return std::sqrt(dx * dx + dy * dy);
+        return std::sqrt((dx * dx) + (dy * dy));
     }
 
     auto Point2D::distanceSquared(const Point2D &point) const -> double
@@ -119,7 +114,7 @@ namespace engine::math
         double dx = this->_x - point._x;
         double dy = this->_y - point._y;
 
-        return dx * dx + dy * dy;
+        return (dx * dx) + (dy * dy);
     }
 
     auto Point2D::move(double dx, double dy) -> void

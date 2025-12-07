@@ -46,7 +46,7 @@ namespace game::network
              * @brief Serialize the packet into a byte buffer
              * @return std::vector<uint8_t> The raw bytes ready to be sent
              */
-            [[nodiscard]] auto serialize(void) const -> std::vector<uint8_t>;
+            auto serialize(void) const -> std::vector<uint8_t>;
 
             /**
              * @brief Deserialize raw bytes into a Packet object
@@ -57,8 +57,8 @@ namespace game::network
             static auto deserialize(const std::vector<uint8_t> &data) -> Packet;
 
             // Getters
-            [[nodiscard]] auto getOpcode(void) const -> uint8_t;
-            [[nodiscard]] auto getPayload(void) const -> const std::vector<uint8_t> &;
+            auto getOpcode(void) const -> uint8_t;
+            auto getPayload(void) const -> const std::vector<uint8_t> &;
 
             /**
              * @brief Append data to the payload

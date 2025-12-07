@@ -9,9 +9,8 @@
 
 namespace game::core
 {
-    GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> _engine) :
-        _engine(_engine),
-        _factory(std::make_unique<engine::managers::ComponentFactory>())
+    GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> engine) :
+        _engine(std::move(engine)), _factory(std::make_unique<engine::managers::ComponentFactory>())
     {
     }
 
@@ -23,12 +22,6 @@ namespace game::core
     auto GameEngine::getFactory() -> engine::managers::ComponentFactory &
     {
         return *(this->_factory);
-    }
-
-    template <typename... Comps, typename Func>
-    auto GameEngine::addSystem(Func&& system) -> void
-    {
-        this->_engine->addSystem<Comps...>(std::forward<Func>(system));
     }
 
     auto GameEngine::update(void) -> void
@@ -48,6 +41,22 @@ namespace game::core
         }
     }
 
+    auto GameEngine::addTemplates(const std::unordered_map<std::string, engine::config::EntityTemplate> &templates) -> void
+    {
+        for (const auto &[name, tpl] : templates) {
+            if (this->_templates.find(name) != this->_templates.end()) {
+                engine::logger::Logger::debug("Merging template: " + name);
+                for (const auto &[compName, compData] : tpl.componentsData) {
+                    this->_templates[name].componentsData[compName] = compData;
+                }
+
+            } else {
+                this->_templates[name] = tpl;
+                engine::logger::Logger::debug("New template added: " + name);
+            }
+        }
+    }
+
     auto GameEngine::spawnEntity(const std::string &templateName) -> engine::ecs::Entity
     {
         if (this->_templates.find(templateName) == this->_templates.end()) {
@@ -55,7 +64,7 @@ namespace game::core
             return this->_engine->getRegistry().spawnEntity();
         }
 
-        auto entity = this->_engine->getRegistry().spawnEntity();
+        auto                            entity = this->_engine->getRegistry().spawnEntity();
         engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
         const auto &tpl = this->_templates.at(templateName);
@@ -65,5 +74,35 @@ namespace game::core
         }
 
         return entity;
+    }
+
+    auto GameEngine::spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void
+    {
+        auto spawnObjects = engine::config::Parser::parseSpawns(config);
+
+        for (const auto &spawnData : spawnObjects) {
+            try {
+                std::string templateName = static_cast<std::string>(spawnData["entity"]);
+
+                auto entity = this->spawnEntity(templateName);
+                engine::logger::Logger::debug("Spawned entity: " + templateName);
+
+                engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
+
+                auto keys = spawnData.getKeys();
+                for (const auto &key : keys) {
+                    if (key == "entity") {
+                        continue;
+                    }
+
+                    this->_factory->attachComponent(builder, key, spawnData[key]);
+
+                    engine::logger::Logger::debug("  -> Overriding component: " + key);
+                }
+
+            } catch (const std::exception &e) {
+                engine::logger::Logger::warn("Failed to spawn entity: " + std::string(e.what()));
+            }
+        }
     }
 }

@@ -84,7 +84,7 @@ namespace rtype::components
              *
              * @return width
              */
-            [[nodiscard]] auto getWidth(void) const noexcept -> float;
+            auto getWidth(void) const noexcept -> float;
 
             /**
              * @brief Set the width object
@@ -98,7 +98,7 @@ namespace rtype::components
              *
              * @return height
              */
-            [[nodiscard]] auto getHeight(void) const noexcept -> float;
+            auto getHeight(void) const noexcept -> float;
 
             /**
              * @brief Set the height object
@@ -112,7 +112,7 @@ namespace rtype::components
              *
              * @return type
              */
-            [[nodiscard]] auto getType(void) const noexcept -> HITBOX_TYPE;
+            auto getType(void) const noexcept -> HITBOX_TYPE;
 
             /**
              * @brief Set the type object

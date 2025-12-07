@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "raylib.h"
 #include "library/shapes/IRectangle.hpp"
+#include "raylib.h"
 
 namespace graphic::raylib::shapes
 {

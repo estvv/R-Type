@@ -24,12 +24,7 @@ namespace engine::math
     {
     }
 
-    Ray2D::Ray2D(const Ray2D &ray) :
-        _origin(ray._origin), _direction(ray._direction)
-    {
-    }
-
-    Ray2D::Ray2D(Ray2D &&ray) :
+    Ray2D::Ray2D(Ray2D &&ray) noexcept :
         _origin(std::move(ray._origin)), _direction(std::move(ray._direction))
     {
     }
@@ -37,16 +32,16 @@ namespace engine::math
     auto Ray2D::operator=(const Ray2D &ray) -> Ray2D &
     {
         if (this != &ray) {
-            this->_origin = ray._origin;
+            this->_origin    = ray._origin;
             this->_direction = ray._direction;
         }
         return *this;
     }
 
-    auto Ray2D::operator=(Ray2D &&ray) -> Ray2D &
+    auto Ray2D::operator=(Ray2D &&ray) noexcept -> Ray2D &
     {
         if (this != &ray) {
-            this->_origin = std::move(ray._origin);
+            this->_origin    = std::move(ray._origin);
             this->_direction = std::move(ray._direction);
         }
         return *this;

@@ -31,14 +31,14 @@ namespace engine::core
              *
              * @return The registry
              */
-            [[nodiscard]] auto getRegistry(void) const -> engine::ecs::Registry &;
+            auto getRegistry(void) const -> engine::ecs::Registry &;
 
             /**
              * @brief Get the Event Manager object
              *
              * @return The event manager
              */
-            [[nodiscard]] auto getEventManager(void) const -> std::shared_ptr<managers::EventManager>;
+            auto getEventManager(void) const -> std::shared_ptr<managers::EventManager>;
 
             /**
              * @brief Register a component type in the registry

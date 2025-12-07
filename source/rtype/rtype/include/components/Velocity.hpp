@@ -81,14 +81,14 @@ namespace rtype::components
              *
              * @return velocity x
              */
-            [[nodiscard]] auto getVx(void) const -> float;
+            auto getVx(void) const -> float;
 
             /**
              * @brief Get the Vy object
              *
              * @return velocity y
              */
-            [[nodiscard]] auto getVy(void) const -> float;
+            auto getVy(void) const -> float;
 
             /**
              * @brief Set the Vx object

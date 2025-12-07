@@ -22,6 +22,8 @@ namespace engine::config
     class JsonObject
     {
         public:
+            friend auto operator<<(std::ostream &os, const JsonObject &obj) -> std::ostream &;
+
             /**
              * @brief Construct a new Json Object object
              */
@@ -46,9 +48,14 @@ namespace engine::config
              *
              * @param other Other JsonObject to copy
              */
-            JsonObject(const JsonObject &other);
+            JsonObject(const JsonObject &other) = default;
 
-            JsonObject(JsonObject &&other);
+            /**
+             * @brief Construct a new Json Object object
+             *
+             * @param other Other JsonObject to move
+             */
+            JsonObject(JsonObject &&other) noexcept;
 
             /**
              * @brief Destroy the Json Object object
@@ -63,7 +70,13 @@ namespace engine::config
              */
             auto operator=(const JsonObject &other) -> JsonObject &;
 
-            auto operator=(JsonObject &&other) -> JsonObject &;
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other Other JsonObject to move
+             * @return Instance of JsonObject
+             */
+            auto operator=(JsonObject &&other) noexcept -> JsonObject &;
 
             /**
              * @brief Equality operator
@@ -124,10 +137,12 @@ namespace engine::config
              */
             explicit operator bool(void) const;
 
-            [[nodiscard]] auto begin(void) const -> JsonObjectIterator;
-            [[nodiscard]] auto end(void) const -> JsonObjectIterator;
+            auto begin(void) const -> JsonObjectIterator;
+            auto end(void) const -> JsonObjectIterator;
 
-            [[nodiscard]] auto getKeys(void) const -> std::vector<std::string>;
+            auto getKeys(void) const -> std::vector<std::string>;
+
+            auto getArray(void) const -> std::vector<JsonObject>;
 
         private:
             /**

@@ -29,27 +29,26 @@ namespace engine::math
     {
     }
 
-    Rectangle2D::Rectangle2D(const Rectangle2D &rect) :
-        _origin(rect._origin), _size(rect._size)
-    {
-    }
-
-    Rectangle2D::Rectangle2D(Rectangle2D &&rect) :
+    Rectangle2D::Rectangle2D(Rectangle2D &&rect) noexcept :
         _origin(std::move(rect._origin)), _size(std::move(rect._size))
     {
     }
 
     auto Rectangle2D::operator=(const Rectangle2D &rect) -> Rectangle2D &
     {
-        this->_origin = rect._origin;
-        this->_size = rect._size;
+        if (this != &rect) {
+            this->_origin = rect._origin;
+            this->_size   = rect._size;
+        }
         return *this;
     }
 
-    auto Rectangle2D::operator=(Rectangle2D &&rect) -> Rectangle2D &
+    auto Rectangle2D::operator=(Rectangle2D &&rect) noexcept -> Rectangle2D &
     {
-        this->_origin = rect._origin;
-        this->_size = rect._size;
+        if (this != &rect) {
+            this->_origin = std::move(rect._origin);
+            this->_size   = std::move(rect._size);
+        }
         return *this;
     }
 
@@ -66,6 +65,7 @@ namespace engine::math
     auto Rectangle2D::operator+(const Vector2D &v) const -> Rectangle2D
     {
         Rectangle2D result(*this);
+
         result._origin = result._origin + v;
         return result;
     }
@@ -79,6 +79,7 @@ namespace engine::math
     auto Rectangle2D::operator-(const Vector2D &v) const -> Rectangle2D
     {
         Rectangle2D result(*this);
+
         result._origin = result._origin - v;
         return result;
     }
@@ -92,6 +93,7 @@ namespace engine::math
     auto Rectangle2D::operator*(double scale) const -> Rectangle2D
     {
         Rectangle2D result(*this);
+
         result._size = Vector2D(this->_size.getX() * scale, this->_size.getY() * scale);
         return result;
     }
@@ -134,7 +136,7 @@ namespace engine::math
 
     auto Rectangle2D::getCenter(void) const -> Point2D
     {
-        return Point2D(this->getLeft() + this->_size.getX() / 2.0, this->getTop() + this->_size.getY() / 2.0);
+        return {(this->getLeft() + this->_size.getX()) / 2.0, (this->getTop() + this->_size.getY()) / 2.0};
     }
 
     auto Rectangle2D::setOrigin(const Point2D &origin) -> void
@@ -159,21 +161,20 @@ namespace engine::math
 
     auto Rectangle2D::intersects(const Rectangle2D &rect) const -> bool
     {
-        return !(rect.getLeft() > this->getRight() || rect.getRight() < this->getLeft() || rect.getTop() > this->getBottom() || rect.getBottom() < this->getTop());
+        return !((rect.getLeft() <= this->getRight()) && (rect.getRight() >= this->getLeft()) && (rect.getTop() <= this->getBottom()) && (rect.getBottom() >= this->getTop()));
     }
 
     auto Rectangle2D::getIntersection(const Rectangle2D &rect) const -> Rectangle2D
     {
-        double left = std::max(this->getLeft(), rect.getLeft());
-        double right = std::min(this->getRight(), rect.getRight());
-        double top =  std::max(this->getTop(), rect.getTop());
+        double left   = std::max(this->getLeft(), rect.getLeft());
+        double right  = std::min(this->getRight(), rect.getRight());
+        double top    = std::max(this->getTop(), rect.getTop());
         double bottom = std::min(this->getBottom(), rect.getBottom());
 
         if (left < right && top < bottom) {
-            return Rectangle2D(Point2D(left, top), Vector2D(right - left, bottom - top));
-        } else {
-            return Rectangle2D();
+            return {Point2D(left, top), Vector2D(right - left, bottom - top)};
         }
+        return {};
     }
 
     auto Rectangle2D::intersects(const Circle2D &circle) const -> bool

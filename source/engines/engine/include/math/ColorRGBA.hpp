@@ -31,14 +31,14 @@ namespace engine::math
              *
              * @param other other ColorRGBA
              */
-            ColorRGBA(const ColorRGBA &other);
+            ColorRGBA(const ColorRGBA &other) = default;
 
             /**
              * @brief Construct a new Color R G B A object by move
              *
              * @param other other ColorRGBA
              */
-            ColorRGBA(ColorRGBA &&other);
+            ColorRGBA(ColorRGBA &&other) noexcept;
 
             /**
              * @brief Destroy the Color R G B A object
@@ -59,7 +59,7 @@ namespace engine::math
              * @param other other ColorRGBA
              * @return reference to this ColorRGBA
              */
-            auto operator=(ColorRGBA &&other) -> ColorRGBA &;
+            auto operator=(ColorRGBA &&other) noexcept -> ColorRGBA &;
 
             /**
              * @brief Operator overloads
@@ -85,7 +85,7 @@ namespace engine::math
              * @param value value to add
              * @return result of addition
              */
-            auto operator+(float value) -> ColorRGBA;
+            auto operator+(float value) const -> ColorRGBA;
 
             /**
              * @brief Operator overloads
@@ -117,7 +117,7 @@ namespace engine::math
              * @param value value to subtract
              * @return result of subtraction
              */
-            auto operator-(float value) -> ColorRGBA;
+            auto operator-(float value) const -> ColorRGBA;
 
             /**
              * @brief Operator overloads
@@ -180,28 +180,28 @@ namespace engine::math
              *
              * @return red value
              */
-            [[nodiscard]] auto getR(void) const -> float;
+            auto getR(void) const -> float;
 
             /**
              * @brief Get the green value
              *
              * @return green value
              */
-            [[nodiscard]] auto getG(void) const -> float;
+            auto getG(void) const -> float;
 
             /**
              * @brief Get the blue value
              *
              * @return blue value
              */
-            [[nodiscard]] auto getB(void) const -> float;
+            auto getB(void) const -> float;
 
             /**
              * @brief Get the alpha value
              *
              * @return alpha value
              */
-            [[nodiscard]] auto getA(void) const -> float;
+            auto getA(void) const -> float;
 
             /**
              * @brief Set the red value

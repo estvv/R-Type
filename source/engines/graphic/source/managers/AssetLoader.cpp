@@ -9,11 +9,11 @@
 
 namespace graphic::managers
 {
-    auto AssetLoader::loadTextures(std::shared_ptr<graphic::library::IRender> render, const engine::config::JsonObject &config) -> void
+    auto AssetLoader::loadTextures(const std::shared_ptr<graphic::library::IRender> &render, const engine::config::JsonObject &config) -> void
     {
         try {
             auto spritesSection = config["sprites"];
-            auto keys = spritesSection.getKeys();
+            auto keys           = spritesSection.getKeys();
 
             for (const auto &key : keys) {
                 std::string path = static_cast<std::string>(spritesSection[key]);

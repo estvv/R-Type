@@ -15,23 +15,22 @@ namespace engine::config
         std::set<std::string> requirements;
 
         try {
-            auto entities = config["entities"];
+            auto entities    = config["entities"];
             auto entityNames = entities.getKeys();
 
             for (const auto &name : entityNames) {
-                auto entityData = entities[name];
+                auto entityData    = entities[name];
                 auto componentKeys = entityData.getKeys();
 
                 for (const auto &compKey : componentKeys) {
                     requirements.insert(compKey);
-                    engine::logger::Logger::debug("Discovered requirement: " + compKey);
                 }
             }
         } catch (const std::exception &e) {
-            engine::logger::Logger::warn("Could not fetch requirements: " + std::string(e.what()));
+            engine::logger::Logger::warn("Could not fetch components: " + std::string(e.what()));
         }
 
-        return std::vector<std::string>(requirements.begin(), requirements.end());
+        return {requirements.begin(), requirements.end()};
     }
 
     auto Parser::loadTemplates(const JsonObject &config) -> std::unordered_map<std::string, EntityTemplate>
@@ -39,13 +38,16 @@ namespace engine::config
         std::unordered_map<std::string, EntityTemplate> templates;
 
         try {
-            auto entitiesMap = config["entities"];
+            auto entitiesMap   = config["entities"];
+            auto templateNames = entitiesMap.getKeys();
 
-            for (auto &&[templateName, componentsData] : entitiesMap) {
+            for (const auto &templateName : templateNames) {
                 EntityTemplate tpl;
+                auto           componentsData = entitiesMap[templateName];
+                auto           componentNames = componentsData.getKeys();
 
-                for (auto &&[compName, compData] : componentsData) {
-                    tpl.componentsData[compName] = compData;
+                for (const auto &compName : componentNames) {
+                    tpl.componentsData[compName] = componentsData[compName];
                 }
 
                 templates[templateName] = tpl;
@@ -56,5 +58,17 @@ namespace engine::config
         }
 
         return templates;
+    }
+
+    auto Parser::parseSpawns(const JsonObject &config) -> std::vector<JsonObject>
+    {
+        try {
+            auto spawnList = config["spawns"];
+
+            return spawnList.getArray();
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Could not parse spawns: " + std::string(e.what()));
+            return {};
+        }
     }
 }

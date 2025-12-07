@@ -73,7 +73,7 @@ namespace engine::arguments
              * @return true if help is requested
              * @return false otherwise
              */
-            [[nodiscard]] auto getHelp(void) const -> bool;
+            auto getHelp(void) const -> bool;
 
             /**
              * @brief Set the Argument Value object

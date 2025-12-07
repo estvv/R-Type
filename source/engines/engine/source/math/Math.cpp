@@ -11,10 +11,12 @@ namespace engine::math
 {
     auto clamp(double value, double min, double max) -> double
     {
-        if (value < min)
+        if (value < min) {
             return min;
-        if (value > max)
+        }
+        if (value > max) {
             return max;
+        }
         return value;
     }
 
@@ -30,11 +32,11 @@ namespace engine::math
 
     auto randomRange(double min, double max) -> double
     {
-        return min + static_cast<double>(rand()) / (static_cast<double>(RAND_MAX / (max - min)));
+        return min + (static_cast<double>(rand()) / (static_cast<double>(RAND_MAX / (max - min))));
     }
 
     auto randomRange(int min, int max) -> int
     {
-        return min + rand() % (max - min + 1);
+        return min + (rand() % (max - min + 1));
     }
 }

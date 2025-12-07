@@ -35,14 +35,14 @@ namespace server::components
              *
              * @return The Endpoint object
              */
-            [[nodiscard]] auto getEndpoint(void) const -> const game::network::Endpoint &;
+            auto getEndpoint(void) const -> const game::network::Endpoint &;
 
             /**
              * @brief Get the Id object
              *
              * @return The client ID
              */
-            [[nodiscard]] auto getId(void) const -> uint32_t;
+            auto getId(void) const -> uint32_t;
 
             /**
              * @brief Set the Endpoint object

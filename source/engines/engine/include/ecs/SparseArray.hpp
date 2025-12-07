@@ -90,14 +90,14 @@ namespace engine::ecs
              *
              * @return const_iterator to the beginning
              */
-            [[nodiscard]] auto begin(void) const -> const_iterator;
+            auto begin(void) const -> const_iterator;
 
             /**
              * @brief Get a const iterator to the beginning of the array
              *
              * @return const_iterator to the beginning
              */
-            [[nodiscard]] auto cbegin(void) const -> const_iterator;
+            auto cbegin(void) const -> const_iterator;
 
             /**
              * @brief Get an iterator to the end of the array
@@ -111,14 +111,14 @@ namespace engine::ecs
              *
              * @return const_iterator to the end
              */
-            [[nodiscard]] auto end(void) const -> const_iterator;
+            auto end(void) const -> const_iterator;
 
             /**
              * @brief Get a const iterator to the end of the array
              *
              * @return const_iterator to the end
              */
-            [[nodiscard]] auto cend(void) const -> const_iterator;
+            auto cend(void) const -> const_iterator;
 
             /**
              * @brief Get the current size of the sparse array

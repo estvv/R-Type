@@ -93,14 +93,14 @@ namespace game::network
              *
              * @return the IP address as a string
              */
-            [[nodiscard]] auto getAddress(void) const -> std::string;
+            auto getAddress(void) const -> std::string;
 
             /**
              * @brief Get the Port object
              *
              * @return the port number
              */
-            [[nodiscard]] auto getPort(void) const -> unsigned short;
+            auto getPort(void) const -> unsigned short;
 
             /**
              * @brief Get the Instance object
@@ -114,7 +114,7 @@ namespace game::network
              *
              * @return the asio object instance
              */
-            [[nodiscard]] auto getInstance(void) const -> const asio::ip::udp::endpoint &;
+            auto getInstance(void) const -> const asio::ip::udp::endpoint &;
 
         private:
             /**
