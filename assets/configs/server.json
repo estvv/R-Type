@@ -10,19 +10,19 @@
     },
     "spawns": [
         {
-            "template": "PLAYER",
+            "entity": "PLAYER",
             "transform": {
                 "position": { "x": 100, "y": 100 }
             }
         },
         {
-            "template": "SKIMMER",
+            "entity": "SKIMMER",
             "transform": {
                 "position": { "x": 100, "y": 100 }
             }
         },
         {
-            "template": "SUOTRON",
+            "entity": "SUOTRON",
             "transform": {
                 "position": { "x": 100, "y": 100 }
             }
