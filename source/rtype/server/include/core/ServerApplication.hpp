@@ -30,12 +30,14 @@
 
 #include "managers/ServerBinder.hpp"
 
+#include "application/IApplication.hpp"
+
 namespace server::core
 {
     /**
      * @brief ServerApplication class
      */
-    class ServerApplication
+    class ServerApplication : virtual public game::application::IApplication
     {
         public:
             /**
@@ -53,28 +55,47 @@ namespace server::core
              *
              * @param port The port to listen on
              */
-            ServerApplication(const std::string &port, const std::string &configPath);
-
-            /**
-             * @brief Destroy the Server Application object
-             */
-            ~ServerApplication() = default;
+            ServerApplication(const std::string &port);
 
             /**
              * @brief Run the server application
              */
-            auto run(void) -> void;
+            auto run(void) -> void override;
+
+            /**
+             * @brief Initialize the server application
+             */
+            auto init(const std::string &configPath) -> void override;
 
         private:
             /**
-             * @brief Register all systems
+             * @brief Bind all client components to the factory
              */
-            auto _setupSystems(void) -> void;
+            auto _bindComponents(void) -> void override;
 
             /**
-             * @brief Spawn initial entities
+             * @brief Initialize configuration from JSON object
+             *
+             * @param serverConfig Configuration JSON object
              */
-            auto _setupNetwork(void) -> void;
+            auto _initConfig(const engine::config::JsonObject &serverConfig) -> void override;
+
+            /**
+             * @brief Register the systems of ECS
+             */
+            auto _setupSystems(void) -> void override;
+
+            /**
+             * @brief Setup the subscriber for network events
+             */
+            auto _setupSubscribers(void) -> void override;
+
+            /**
+             * @brief Spawn entities from configuration
+             *
+             * @param serverConfig Configuration JSON object
+             */
+            auto _spawnEntities(const engine::config::JsonObject &serverConfig) -> void override;
 
             /**
              * @brief Is the server running

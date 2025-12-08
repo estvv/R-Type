@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** GameEngine
 */
@@ -64,7 +64,8 @@ namespace game::core
             return this->_engine->getRegistry().spawnEntity();
         }
 
-        auto                            entity = this->_engine->getRegistry().spawnEntity();
+        auto entity = this->_engine->getRegistry().spawnEntity();
+
         engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
         const auto &tpl = this->_templates.at(templateName);

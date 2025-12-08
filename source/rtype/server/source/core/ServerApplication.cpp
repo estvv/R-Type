@@ -9,15 +9,31 @@
 
 namespace server::core
 {
-    ServerApplication::ServerApplication(const std::string &port, const std::string &configPath) :
+    ServerApplication::ServerApplication(const std::string &port) :
         _isRunning(true), _server(std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port)))
     {
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
+    }
 
-        server::managers::bindServerComponents(this->_gameEngine->getFactory());
+    auto ServerApplication::init(const std::string &configPath) -> void
+    {
+        this->_bindComponents();
 
         engine::config::JsonObject serverConfig(configPath);
 
+        this->_initConfig(serverConfig);
+        this->_setupSystems();
+        this->_setupSubscribers();
+        this->_spawnEntities(serverConfig);
+    }
+
+    auto ServerApplication::_bindComponents(void) -> void
+    {
+        server::managers::bindServerComponents(this->_gameEngine->getFactory());
+    }
+
+    auto ServerApplication::_initConfig(const engine::config::JsonObject &serverConfig) -> void
+    {
         engine::config::JsonObject rtypeConfig((std::string)(serverConfig["game"]));
 
         this->_gameEngine->fetchComponents(rtypeConfig);
@@ -25,21 +41,9 @@ namespace server::core
 
         this->_gameEngine->fetchComponents(serverConfig);
         this->_gameEngine->addTemplates(engine::config::Parser::loadTemplates(serverConfig));
-
-        this->_setupSystems();
-        this->_setupNetwork();
-
-        // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
     }
 
     auto ServerApplication::_setupSystems(void) -> void
-    {
-        auto engine = this->_gameEngine->getEngine();
-
-        engine->registerComponent<ServerDriver>();
-    }
-
-    auto ServerApplication::_setupNetwork(void) -> void
     {
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
@@ -47,8 +51,15 @@ namespace server::core
             this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>({data});
         });
 
-        this->_gameEngine->getEngine()->addSystem<ServerDriver>(receiveSystem);
+        auto engine = this->_gameEngine->getEngine();
 
+        engine->registerComponent<ServerDriver>();
+
+        engine->addSystem<ServerDriver>(receiveSystem);
+    }
+
+    auto ServerApplication::_setupSubscribers(void) -> void
+    {
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
             server::protocol::handleReceivedPing(event.getData());
 
@@ -63,9 +74,15 @@ namespace server::core
 
             server::protocol::handleSendPong(this->_server, data);
         });
+    }
 
+    auto ServerApplication::_spawnEntities(const engine::config::JsonObject &serverConfig) -> void
+    {
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
+
+        (void)serverConfig;
+        // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
     }
 
     auto ServerApplication::run(void) -> void
