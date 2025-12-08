@@ -77,7 +77,7 @@ jobs:
           exit 1
 
   build-checks:
-    name: "Project Build Checks"
+    name: "Project Build Checks (Linux and Windows)"
     runs-on: self-hosted
 
     steps:
@@ -94,6 +94,7 @@ jobs:
           apt-get install -y \
             build-essential \
             cmake \
+            mingw-w64 \
             git \
             curl \
             zip \
@@ -109,9 +110,21 @@ jobs:
       - name: Bootstrap vcpkg
         run: ./vcpkg/bootstrap-vcpkg.sh
 
-      - name: Setup CMake
-        run: |
-          cmake -B build --preset default
+      - name: Configure Linux Build
+        run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
 
-      - name: Build the project
-        run: "cmake --build build -j$(nproc)"
+      - name: Build Linux Project
+        run: cmake --build build -j$(nproc --all)
+
+      - name: Setup Windows Build
+        run: |
+          cmake -B build_windows -S . \
+           	-DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
+           	-DVCPKG_TARGET_TRIPLET=x64-mingw-static \
+           	-DCMAKE_SYSTEM_NAME=Windows \
+           	-DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
+           	-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
+           	-DVCPKG_APPLOCAL_DEPS=OFF
+
+      - name: Build Windows Project
+        run: cmake --build build_windows -j$(nproc --all)
