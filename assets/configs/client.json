@@ -3,7 +3,8 @@
     "sprites": {
         "PLAYER": "assets/sprites/thinkin.png",
         "BACKGROUND": "assets/sprites/background.png",
-        "SKIMMER": "assets/sprites/test.png"
+        "SKIMMER": "assets/sprites/skimmer.png",
+        "MISSILE": "assets/sprites/thinkin.png"
     },
     "entities": {
         "PLAYER": {
