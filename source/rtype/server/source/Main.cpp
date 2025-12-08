@@ -30,8 +30,9 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
-        core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")), std::any_cast<std::string>(parser.getArgumentValue("-c")));
+        core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")));
 
+        app.init(std::any_cast<std::string>(parser.getArgumentValue("-c")));
         app.run();
     } catch (const std::exception &e) {
         engine::logger::Logger::error("Error: " + engine::logger::Logger::coloring(e.what(), MY_RED));

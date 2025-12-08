@@ -8,6 +8,8 @@
 #pragma once
 
 #include <iostream>
+#include "application/IApplication.hpp"
+
 #include "arguments/ArgumentParser.hpp"
 
 #include "ecs/Registry.hpp"
@@ -45,7 +47,7 @@
 
 namespace client::core
 {
-    class ClientApplication
+    class ClientApplication : virtual public game::application::IApplication
     {
         public:
             /**
@@ -64,28 +66,59 @@ namespace client::core
              * @param ac Argument count
              * @param av Argument vector
              */
-            ClientApplication(const std::string &host, const std::string &port, const std::string &configPath);
-
-            /**
-             * @brief Destroy the ClientApplication object
-             */
-            ~ClientApplication() = default;
+            ClientApplication(const std::string &host, const std::string &port);
 
             /**
              * @brief Run the ClientApplication
              */
-            auto run(void) -> void;
+            auto run(void) -> void override;
+
+            /**
+             * @brief Initialize the ClientApplication
+             */
+            auto init(const std::string &configPath) -> void override;
 
         private:
             /**
-             * @brief Register the systems of ECS
+             * @brief Bind all client components to the factory
              */
-            auto _setupSystems(void) -> void;
+            auto _bindComponents(void) -> void override;
 
             /**
-             * @brief Setup the network systems and event handlers
+             * @brief Initialize configuration from JSON object
+             *
+             * @param clientConfig Configuration JSON object
              */
-            auto _setupNetwork(void) -> void;
+            auto _initConfig(const engine::config::JsonObject &clientConfig) -> void override;
+
+            /**
+             * @brief Register the systems of ECS
+             */
+            auto _setupSystems(void) -> void override;
+
+            /**
+             * @brief Setup the subscriber for network events
+             */
+            auto _setupSubscribers(void) -> void override;
+
+            /**
+             * @brief Load assets from configuration
+             *
+             * @param clientConfig Configuration JSON object
+             */
+            auto _loadAssets(const engine::config::JsonObject &clientConfig) -> void;
+
+            /**
+             * @brief Spawn entities from configuration
+             *
+             * @param clientConfig Configuration JSON object
+             */
+            auto _spawnEntities(const engine::config::JsonObject &clientConfig) -> void override;
+
+            /**
+             * @brief Send a connect packet to the server
+             */
+            auto _sendConnectPacket(void) -> void;
 
             /**
              * @brief Game engine instance
