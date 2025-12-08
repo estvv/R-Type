@@ -9,7 +9,6 @@
 
 #include <iostream>
 #include <string>
-#include "components/NetworkClient.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
