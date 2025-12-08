@@ -25,13 +25,6 @@ file(GLOB_RECURSE ALL_SRC
 )
 
 if(WIN32)
-    target_compile_definitions(utils PUBLIC
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
-
     target_compile_definitions(engine PUBLIC
         _WIN32_WINNT=0x0601
         WIN32_LEAN_AND_MEAN
@@ -39,7 +32,21 @@ if(WIN32)
         NOUSER
     )
 
-    target_compile_definitions(rtype_game PUBLIC
+    target_compile_definitions(game PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(graphic PUBLIC
+        _WIN32_WINNT=0x0601
+        WIN32_LEAN_AND_MEAN
+        NOGDI
+        NOUSER
+    )
+
+    target_compile_definitions(rtype PUBLIC
         _WIN32_WINNT=0x0601
         WIN32_LEAN_AND_MEAN
         NOGDI
