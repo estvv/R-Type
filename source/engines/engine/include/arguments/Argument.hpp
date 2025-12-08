@@ -65,42 +65,42 @@ namespace engine::arguments
              *
              * @return The short flag of the argument
              */
-            [[nodiscard]] auto getShortFlag(void) const -> const std::string &;
+            auto getShortFlag(void) const -> const std::string &;
 
             /**
              * @brief Get the Long Flag object
              *
              * @return The long flag of the argument
              */
-            [[nodiscard]] auto getLongFlag(void) const -> const std::string &;
+            auto getLongFlag(void) const -> const std::string &;
 
             /**
              * @brief Get the Help object
              *
              * @return The help message of the argument
              */
-            [[nodiscard]] auto getHelp(void) const -> const std::string &;
+            auto getHelp(void) const -> const std::string &;
 
             /**
              * @brief Get the Value object
              *
              * @return The value of the argument
              */
-            [[nodiscard]] auto getValue(void) const -> const std::any &;
+            auto getValue(void) const -> const std::any &;
 
             /**
              * @brief Get the Index object
              *
              * @return The index of the argument
              */
-            [[nodiscard]] auto getIndex(void) const -> int;
+            auto getIndex(void) const -> int;
 
             /**
              * @brief Check if the argument is positional
              *
              * @return true if the argument is positional, false otherwise
              */
-            [[nodiscard]] auto isFill(void) const -> bool;
+            auto isFill(void) const -> bool;
 
             /**
              * @brief Set the Value object

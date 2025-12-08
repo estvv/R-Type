@@ -34,22 +34,22 @@ namespace game::network
         return this->_endpoint == other._endpoint;
     }
 
-    [[nodiscard]] auto Endpoint::getAddress(void) const -> std::string
+    auto Endpoint::getAddress(void) const -> std::string
     {
         return this->_endpoint.address().to_string();
     }
 
-    [[nodiscard]] auto Endpoint::getPort(void) const -> unsigned short
+    auto Endpoint::getPort(void) const -> unsigned short
     {
         return this->_endpoint.port();
     }
 
-    [[nodiscard]] auto Endpoint::getInstance(void) -> asio::ip::udp::endpoint &
+    auto Endpoint::getInstance(void) -> asio::ip::udp::endpoint &
     {
         return this->_endpoint;
     }
 
-    [[nodiscard]] auto Endpoint::getInstance(void) const -> const asio::ip::udp::endpoint &
+    auto Endpoint::getInstance(void) const -> const asio::ip::udp::endpoint &
     {
         return this->_endpoint;
     }

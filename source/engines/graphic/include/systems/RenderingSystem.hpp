@@ -12,7 +12,7 @@
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
-#include "graphic/library/IGraphic.hpp"
+#include "library/IRender.hpp"
 
 namespace graphic::systems
 {
@@ -31,9 +31,9 @@ namespace graphic::systems
             /**
              * @brief Construct a new Rendering System object
              *
-             * @param graphics Shared pointer to the IGraphic interface
+             * @param graphics Shared pointer to the IRender interface
              */
-            RenderingSystem(std::shared_ptr<graphic::library::IGraphic> graphics);
+            RenderingSystem(std::shared_ptr<graphic::library::IRender> graphics);
 
             /**
              * @brief Destroy the Rendering System object
@@ -51,8 +51,8 @@ namespace graphic::systems
 
         private:
             /**
-             * @brief Shared pointer to the IGraphic interface
+             * @brief Shared pointer to the IRender interface
              */
-            std::shared_ptr<graphic::library::IGraphic> _graphics;
+            std::shared_ptr<graphic::library::IRender> _graphics;
     };
 }

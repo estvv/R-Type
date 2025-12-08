@@ -32,6 +32,10 @@ Checks: >
   -cppcoreguidelines-non-private-member-variables-in-classes,
   -cppcoreguidelines-use-enum-class,
   -readability-convert-member-functions-to-static,
+  -readability-container-contains,
+  -modernize-use-nodiscard,
+  -performance-inefficient-string-concatenation,
+  -readability-simplify-boolean-expr
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

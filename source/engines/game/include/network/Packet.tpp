@@ -17,7 +17,7 @@ namespace game::network
         }
         const auto *bytes = reinterpret_cast<const uint8_t *>(&data);
         this->_payload.insert(this->_payload.end(), bytes, std::next(bytes, sizeof(T)));
-        this->_payloadSize = static_cast<uint8_t>(this->_payload.size());
+        this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
         return *this;
     }
 

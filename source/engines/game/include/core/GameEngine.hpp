@@ -1,0 +1,107 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** GameEngine
+*/
+
+#pragma once
+
+#include "config/Parser.hpp"
+#include "core/Engine.hpp"
+#include "managers/ComponentFactory.hpp"
+
+namespace game::core
+{
+    class GameEngine
+    {
+        public:
+            /**
+             * @brief Construct a new Game Engine object
+             *
+             * @param engine Shared pointer to the underlying engine
+             */
+            GameEngine(std::shared_ptr<engine::core::Engine> engine = std::make_shared<engine::core::Engine>());
+
+            /**
+             * @brief Destroy the Game Engine object
+             */
+            ~GameEngine() = default;
+
+            /**
+             * @brief Get the Engine object
+             *
+             * @return Shared pointer to the underlying engine
+             */
+            auto getEngine(void) -> std::shared_ptr<engine::core::Engine>;
+
+            /**
+             * @brief Get the Factory object
+             *
+             * @return Reference to the component factory
+             */
+            auto getFactory(void) -> engine::managers::ComponentFactory &;
+
+            /**
+             * @brief Add a system to the engine
+             *
+             * @tparam Comps Component types
+             * @tparam Func Function type
+             * @param system The system function
+             */
+            template <typename... Comps, typename Func>
+            auto addSystem(Func &&system) -> void;
+
+            /**
+             * @brief Fetch and register components from configuration
+             *
+             * @param config Configuration JSON object
+             */
+            auto fetchComponents(const engine::config::JsonObject &config) -> void;
+
+            /**
+             * @brief Add entity templates to the engine
+             *
+             * @param templates Map of template names to EntityTemplate objects
+             */
+            auto addTemplates(const std::unordered_map<std::string, engine::config::EntityTemplate> &templates) -> void;
+
+            /**
+             * @brief Spawn an entity based on a template
+             *
+             * @param templateName Name of the template
+             * @return The spawned entity
+             */
+            auto spawnEntity(const std::string &templateName) -> engine::ecs::Entity;
+
+            /**
+             * @brief Spawn entities from configuration
+             *
+             * @param config Configuration JSON object
+             */
+            auto spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void;
+
+            /**
+             * @brief Update the game engine
+             */
+            auto update(void) -> void;
+
+        private:
+            /**
+             * @brief Shared pointer to the underlying engine
+             */
+            std::shared_ptr<engine::core::Engine> _engine;
+
+            /**
+             * @brief Unique pointer to the component factory
+             */
+            std::unique_ptr<engine::managers::ComponentFactory> _factory;
+
+            /**
+             * @brief Map of entity templates
+             */
+            std::unordered_map<std::string, engine::config::EntityTemplate> _templates;
+    };
+}
+
+#include "core/GameEngine.tpp"

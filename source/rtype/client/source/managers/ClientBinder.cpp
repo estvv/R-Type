@@ -1,0 +1,47 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** Binder
+*/
+
+#include "managers/ClientBinder.hpp"
+
+namespace client::managers
+{
+    auto bindClientComponents(engine::managers::ComponentFactory &factory) -> void
+    {
+        rtype::managers::bindRTypeComponents(factory);
+
+        factory.bindComponent(
+            "render",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Drawable>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string key    = (std::string)(config["key"]);
+                int         width  = (int)(config["rect"]["w"]);
+                int         height = (int)(config["rect"]["h"]);
+
+                builder.with<graphic::components::Drawable>(key, width, height);
+            });
+
+        factory.bindComponent(
+            "animator",
+            [](engine::ecs::Registry &) -> void {
+            },
+            [](engine::managers::EntityBuilder &, const engine::config::JsonObject &) -> void {
+            });
+
+        factory.bindComponent(
+            "parallax",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::ParallaxLayer>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float speed = (float)(config["speed"]);
+
+                builder.with<rtype::components::ParallaxLayer>(speed);
+            });
+    }
+}

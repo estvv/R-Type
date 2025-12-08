@@ -88,7 +88,7 @@ namespace rtype::components
              *
              * @return health
              */
-            [[nodiscard]] auto getHealth(void) const noexcept -> float;
+            auto getHealth(void) const noexcept -> float;
 
             /**
              * @brief Set the health object
@@ -102,7 +102,7 @@ namespace rtype::components
              *
              * @return maxHealth
              */
-            [[nodiscard]] auto getMaxHealth(void) const noexcept -> float;
+            auto getMaxHealth(void) const noexcept -> float;
 
             /**
              * @brief Set the max health object
@@ -116,7 +116,7 @@ namespace rtype::components
              *
              * @return invincibleTime
              */
-            [[nodiscard]] auto getInvincibleTime(void) const noexcept -> float;
+            auto getInvincibleTime(void) const noexcept -> float;
 
             /**
              * @brief Set the invincible health object
@@ -130,7 +130,7 @@ namespace rtype::components
              *
              * @return lifeTime
              */
-            [[nodiscard]] auto getLifeTime(void) const noexcept -> float;
+            auto getLifeTime(void) const noexcept -> float;
 
             /**
              * @brief Set the life health object
@@ -144,7 +144,7 @@ namespace rtype::components
              *
              * @return isDead
              */
-            [[nodiscard]] auto getIsDead(void) const noexcept -> bool;
+            auto getIsDead(void) const noexcept -> bool;
 
             /**
              * @brief Set the is dead object

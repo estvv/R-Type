@@ -81,14 +81,14 @@ namespace rtype::components
              *
              * @return position x
              */
-            [[nodiscard]] auto getX(void) const noexcept -> float;
+            auto getX(void) const noexcept -> float;
 
             /**
              * @brief Get the Y object
              *
              * @return position y
              */
-            [[nodiscard]] auto getY(void) const noexcept -> float;
+            auto getY(void) const noexcept -> float;
 
             /**
              * @brief Set the X object

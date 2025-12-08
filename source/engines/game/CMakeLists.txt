@@ -1,5 +1,4 @@
 find_package(asio CONFIG REQUIRED)
-find_package(nlohmann_json CONFIG REQUIRED)
 
 file(GLOB_RECURSE GAME_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
@@ -17,7 +16,6 @@ target_link_libraries(game PUBLIC
     engine
     rtype
     asio::asio
-    nlohmann_json::nlohmann_json
 )
 
 if(WIN32)

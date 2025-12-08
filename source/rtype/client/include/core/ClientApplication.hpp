@@ -12,9 +12,9 @@
 
 #include "ecs/Registry.hpp"
 
-#include "graphic/Asset.hpp"
-#include "graphic/raylib/RaylibWrapper.hpp"
-#include "graphic/raylib/textures/RaylibTextureFactory.hpp"
+#include "raylib/RaylibWrapper.hpp"
+
+#include "managers/ComponentFactory.hpp"
 
 #include "logger/Logger.hpp"
 
@@ -29,24 +29,15 @@
 #include "systems/ParallaxSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
-#include "components/Collider.hpp"
-#include "components/Controllable.hpp"
-#include "components/Drawable.hpp"
-#include "components/Drop.hpp"
-#include "components/Hitbox.hpp"
-#include "components/Life.hpp"
 #include "components/NetworkDriver.hpp"
-#include "components/ParallaxLayer.hpp"
-#include "components/Position.hpp"
-#include "components/Velocity.hpp"
 
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 
-#include "game/MapManager.hpp"
-#include "game/MapParser.hpp"
+#include "core/GameEngine.hpp"
 
-#include "core/Engine.hpp"
+#include "managers/AssetLoader.hpp"
+#include "managers/ClientBinder.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
@@ -57,8 +48,15 @@ namespace client::core
     class ClientApplication
     {
         public:
-            using ClientDriver        = ::rtype::components::NetworkDriver<::game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
-            using ClientReceiveSystem = ::game::systems::NetworkReceiveSystem<::rtype::protocol::OpCode, ::game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            /**
+             * @brief Type aliases for network components
+             */
+            using ClientDriver = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+
+            /**
+             * @brief Type alias for the client receive system
+             */
+            using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
 
             /**
              * @brief Construct a new ClientApplication object
@@ -66,7 +64,7 @@ namespace client::core
              * @param ac Argument count
              * @param av Argument vector
              */
-            ClientApplication(const std::string &host, const std::string &port);
+            ClientApplication(const std::string &host, const std::string &port, const std::string &configPath);
 
             /**
              * @brief Destroy the ClientApplication object
@@ -80,11 +78,6 @@ namespace client::core
 
         private:
             /**
-             * @brief Initialize the components of ECS
-             */
-            auto _setupComponents(void) -> void;
-
-            /**
              * @brief Register the systems of ECS
              */
             auto _setupSystems(void) -> void;
@@ -95,43 +88,18 @@ namespace client::core
             auto _setupNetwork(void) -> void;
 
             /**
-             * @brief Load the background from the map data
-             *
-             * @param bg Background data
-             */
-            auto _loadBackground(const game::Background &bg, const game::ScreenSize &screen) -> void;
-
-            /**
-             * @brief Load the level from a file
-             *
-             * @param filepath Path to the level file
-             */
-            auto _loadLevel(const std::string &filepath) -> void;
-
-            /**
              * @brief Game engine instance
              */
-            std::unique_ptr<::game::core::Engine> _engine;
+            std::unique_ptr<game::core::GameEngine> _gameEngine;
 
             /**
-             * @brief Shared pointer to the Raylib wrapper
+             * @brief Shared pointer to the graphic wrapper
              */
             std::shared_ptr<graphic::raylib::RaylibWrapper> _wrapper;
-
-            /**
-             * @brief Unique pointer to the Raylib texture factory
-             */
-            std::unique_ptr<graphic::raylib::textures::RaylibTextureFactory> _textureFactory;
 
             /**
              * @brief Shared pointer to the network client
              */
             std::shared_ptr<::game::network::handlers::ClientHandler> _client;
-
-            /**
-             * @brief The Map Manager
-             *
-             */
-            game::MapManager _mapManager;
     };
 }

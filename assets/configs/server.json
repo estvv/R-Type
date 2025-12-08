@@ -1,0 +1,31 @@
+{
+    "game": "./assets/configs/rtype.json",
+    "network": {
+        "host": "127.0.0.1",
+        "port": 4242
+    },
+    "components": [
+    ],
+    "entities": {
+    },
+    "spawns": [
+        {
+            "entity": "PLAYER",
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
+        },
+        {
+            "entity": "SKIMMER",
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
+        },
+        {
+            "entity": "SUOTRON",
+            "transform": {
+                "position": { "x": 100, "y": 100 }
+            }
+        }
+    ]
+}

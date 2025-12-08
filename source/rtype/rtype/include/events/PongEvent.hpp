@@ -14,9 +14,12 @@ namespace rtype::events
 {
     class PongEvent
     {
+        public:
+            /**
+             * @brief Type alias for NetworkData
+             */
             using NetworkData = game::network::NetworkData;
 
-        public:
             /**
              * @brief Construct a new Pong Event object
              *
@@ -34,7 +37,7 @@ namespace rtype::events
              *
              * @return The NetworkData object
              */
-            [[nodiscard]] auto getData(void) const -> NetworkData;
+            auto getData(void) const -> NetworkData;
 
             /**
              * @brief Set the NetworkData object

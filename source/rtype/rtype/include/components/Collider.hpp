@@ -79,28 +79,28 @@ namespace rtype::components
              *
              * @return The width of the collider
              */
-            [[nodiscard]] auto getWidth(void) const noexcept -> float;
+            auto getWidth(void) const noexcept -> float;
 
             /**
              * @brief Get the Height of the collider
              *
              * @return The height of the collider
              */
-            [[nodiscard]] auto getHeight(void) const noexcept -> float;
+            auto getHeight(void) const noexcept -> float;
 
             /**
              * @brief Get the Tag of the collider
              *
              * @return The tag of the collider
              */
-            [[nodiscard]] auto getTag(void) const noexcept -> int;
+            auto getTag(void) const noexcept -> int;
 
             /**
              * @brief Check if the collider is active
              *
              * @return true if active, false otherwise
              */
-            [[nodiscard]] auto isActive(void) const noexcept -> bool;
+            auto isActive(void) const noexcept -> bool;
 
             /**
              * @brief Set the Width of the collider

@@ -1,0 +1,108 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** GameEngine
+*/
+
+#include "core/GameEngine.hpp"
+
+namespace game::core
+{
+    GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> engine) :
+        _engine(std::move(engine)), _factory(std::make_unique<engine::managers::ComponentFactory>())
+    {
+    }
+
+    auto GameEngine::getEngine() -> std::shared_ptr<engine::core::Engine>
+    {
+        return this->_engine;
+    }
+
+    auto GameEngine::getFactory() -> engine::managers::ComponentFactory &
+    {
+        return *(this->_factory);
+    }
+
+    auto GameEngine::update(void) -> void
+    {
+        this->_engine->update();
+    }
+
+    auto GameEngine::fetchComponents(const engine::config::JsonObject &config) -> void
+    {
+        try {
+            auto requirements = engine::config::Parser::fetchRequirements(config);
+
+            this->_factory->registerFromConfig(this->_engine->getRegistry(), requirements);
+
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("GameEngine Config Error: " + std::string(e.what()));
+        }
+    }
+
+    auto GameEngine::addTemplates(const std::unordered_map<std::string, engine::config::EntityTemplate> &templates) -> void
+    {
+        for (const auto &[name, tpl] : templates) {
+            if (this->_templates.find(name) != this->_templates.end()) {
+                engine::logger::Logger::debug("Merging template: " + name);
+                for (const auto &[compName, compData] : tpl.componentsData) {
+                    this->_templates[name].componentsData[compName] = compData;
+                }
+
+            } else {
+                this->_templates[name] = tpl;
+                engine::logger::Logger::debug("New template added: " + name);
+            }
+        }
+    }
+
+    auto GameEngine::spawnEntity(const std::string &templateName) -> engine::ecs::Entity
+    {
+        if (this->_templates.find(templateName) == this->_templates.end()) {
+            engine::logger::Logger::warn("Unknown template: " + templateName);
+            return this->_engine->getRegistry().spawnEntity();
+        }
+
+        auto                            entity = this->_engine->getRegistry().spawnEntity();
+        engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
+
+        const auto &tpl = this->_templates.at(templateName);
+
+        for (const auto &[compName, compData] : tpl.componentsData) {
+            this->_factory->attachComponent(builder, compName, compData);
+        }
+
+        return entity;
+    }
+
+    auto GameEngine::spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void
+    {
+        auto spawnObjects = engine::config::Parser::parseSpawns(config);
+
+        for (const auto &spawnData : spawnObjects) {
+            try {
+                std::string templateName = static_cast<std::string>(spawnData["entity"]);
+
+                auto entity = this->spawnEntity(templateName);
+                engine::logger::Logger::debug("Spawned entity: " + templateName);
+
+                engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
+
+                auto keys = spawnData.getKeys();
+                for (const auto &key : keys) {
+                    if (key == "entity") {
+                        continue;
+                    }
+
+                    this->_factory->attachComponent(builder, key, spawnData[key]);
+
+                    engine::logger::Logger::debug("  -> Overriding component: " + key);
+                }
+
+            } catch (const std::exception &e) {
+                engine::logger::Logger::warn("Failed to spawn entity: " + std::string(e.what()));
+            }
+        }
+    }
+}

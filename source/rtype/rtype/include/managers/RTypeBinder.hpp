@@ -1,0 +1,26 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** Binder
+*/
+
+#pragma once
+
+#include "components/Collider.hpp"
+#include "components/Controllable.hpp"
+#include "components/Life.hpp"
+#include "components/Position.hpp"
+#include "components/Velocity.hpp"
+#include "config/JsonObjectIterator.hpp"
+#include "managers/ComponentFactory.hpp"
+
+namespace rtype::managers
+{
+    /**
+     * @brief Bind RType components to the factory
+     *
+     * @param factory The component factory
+     */
+    auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void;
+}

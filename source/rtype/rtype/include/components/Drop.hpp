@@ -79,7 +79,7 @@ namespace rtype::components
              *
              * @return entity
              */
-            [[nodiscard]] auto getEntity(void) const noexcept -> engine::ecs::Entity;
+            auto getEntity(void) const noexcept -> engine::ecs::Entity;
 
             /**
              * @brief Set the entity object

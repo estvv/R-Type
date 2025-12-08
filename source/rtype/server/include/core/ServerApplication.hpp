@@ -9,7 +9,6 @@
 
 #include <iostream>
 #include <string>
-#include "components/NetworkClient.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
@@ -27,6 +26,10 @@
 #include "events/PongEvent.hpp"
 #include "protocol/GameProtocol.hpp"
 
+#include "core/GameEngine.hpp"
+
+#include "managers/ServerBinder.hpp"
+
 namespace server::core
 {
     /**
@@ -38,7 +41,7 @@ namespace server::core
             /**
              * @brief Type aliases for better readability
              */
-            using ServerDriver = rtype::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+            using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
 
             /**
              * @brief Type alias for the server receive system
@@ -50,7 +53,7 @@ namespace server::core
              *
              * @param port The port to listen on
              */
-            ServerApplication(const std::string &port);
+            ServerApplication(const std::string &port, const std::string &configPath);
 
             /**
              * @brief Destroy the Server Application object
@@ -63,11 +66,6 @@ namespace server::core
             auto run(void) -> void;
 
         private:
-            /**
-             * @brief Register all components
-             */
-            auto _setupComponents(void) -> void;
-
             /**
              * @brief Register all systems
              */
@@ -86,7 +84,7 @@ namespace server::core
             /**
              * @brief The ECS registry
              */
-            std::unique_ptr<game::core::Engine> _engine;
+            std::unique_ptr<game::core::GameEngine> _gameEngine;
 
             /**
              * @brief The server handler

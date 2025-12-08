@@ -1,3 +1,5 @@
+find_package(nlohmann_json CONFIG REQUIRED)
+
 file(GLOB_RECURSE ENGINE_SRC "source/*.cpp")
 
 add_library(engine STATIC ${ENGINE_SRC})
@@ -8,4 +10,8 @@ target_compile_options(engine PRIVATE
 
 target_include_directories(engine PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
+target_link_libraries(engine PUBLIC
+    nlohmann_json::nlohmann_json
 )

@@ -16,7 +16,7 @@ auto main(int ac, char **av) -> int
     try {
         engine::arguments::ArgumentParser parser("R-Type Server", "R-Type Game Server Application");
 
-        parser.addArgument("-p", "--port", "Port number to connect to");
+        parser.addArgument("-p", "--port", "Port number to connect to").addArgument("-c", "--config", "Path to the configuration file");
 
         try {
             parser.parseArguments(ac, av);
@@ -30,7 +30,7 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
-        core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")));
+        core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")), std::any_cast<std::string>(parser.getArgumentValue("-c")));
 
         app.run();
     } catch (const std::exception &e) {

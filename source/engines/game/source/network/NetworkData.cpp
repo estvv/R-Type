@@ -14,12 +14,12 @@ namespace game::network
     {
     }
 
-    [[nodiscard]] auto NetworkData::getPacket(void) const -> const Packet &
+    auto NetworkData::getPacket(void) const -> const Packet &
     {
         return this->_packet;
     }
 
-    [[nodiscard]] auto NetworkData::getEndpoint(void) const -> const Endpoint &
+    auto NetworkData::getEndpoint(void) const -> const Endpoint &
     {
         return this->_endpoint;
     }

@@ -49,7 +49,7 @@ namespace engine::ecs
              *
              * @return the ID of the entity
              */
-            [[nodiscard]] auto getID(void) const noexcept -> std::size_t;
+            auto getID(void) const noexcept -> std::size_t;
 
         private:
             /**
