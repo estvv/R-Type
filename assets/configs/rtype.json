@@ -54,6 +54,26 @@
                 "health": 10,
                 "maxHealth": 10
             }
+        },
+        "MISSILE": {
+            "id": 2,
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "velocity": {
+                "x": 3,
+                "y": 0
+            },
+            "collider": {
+                "type": "ENTITY",
+                "size": { "w": 8, "h": 4 }
+            },
+            "render": {
+                "key": "MISSILE",
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 8 },
+                "layer": 1
+            }
         }
     }
 }

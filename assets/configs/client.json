@@ -62,6 +62,13 @@
                 "zoom": 1.0,
                 "offset": { "x": 400, "y": 300 }
             }
+        },
+        "MISSILE": {
+            "render": {
+                "key": "MISSILE",
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 8 },
+                "layer": 1
+            }
         }
     },
     "spawns": [
