@@ -20,9 +20,13 @@
 
 #include "managers/EventManager.hpp"
 
+#include "events/ConnectEvent.hpp"
+#include "events/DisconnectEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
+
+#include "logic/ServerLogic.hpp"
 
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"

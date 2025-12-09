@@ -13,6 +13,8 @@
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
+#include "events/MoveEntityEvent.hpp"
+#include "events/InputEvent.hpp"
 #include "network/NetworkData.hpp"
 #include "protocol/GameProtocol.hpp"
 
@@ -65,4 +67,20 @@ namespace rtype::events
      * @return game::network::NetworkData The packed network data
      */
     auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a MoveEntityEvent into NetworkData
+     *
+     * @param event The MoveEntityEvent to pack
+     * @return game::network::NetworkData The packed network data
+     */
+    auto packMoveEntityEvent(const MoveEntityEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack an InputEvent into NetworkData
+     *
+     * @param event The InputEvent to pack
+     * @return game::network::NetworkData The packed network data
+     */
+    auto packInputEvent(const InputEvent &event) -> game::network::NetworkData;
 }

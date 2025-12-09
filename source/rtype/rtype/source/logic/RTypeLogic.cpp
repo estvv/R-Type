@@ -9,7 +9,7 @@
 
 namespace rtype::logic
 {
-    auto logicSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void
+    auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void
     {
         try {
             std::string templateName = engine.getTemplateName(event.getID());
@@ -34,21 +34,50 @@ namespace rtype::logic
         }
     }
 
-    auto logicMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void
+    auto onMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
 
             auto &positions = registry.getComponents<rtype::components::Position>();
-            auto &ctrls = registry.getComponents<rtype::components::Controllable>();
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
 
-            for (auto &&[_, pos, ctrl] : engine::ecs::Zipper(positions, ctrls)) {
-                float moveX = static_cast<float>(event.getPosition().getX());
-                float moveY = static_cast<float>(event.getPosition().getY());
-                float speed = ctrl.getSpeed();
+            for (auto &&[_, pos, netId] : engine::ecs::Zipper(positions, netIds)) {
+                if (netId.getID() == event.getNetworkID()) {
+                    pos.setX(static_cast<float>(event.getPosition().getX()));
+                    pos.setY(static_cast<float>(event.getPosition().getY()));
+                }
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+        }
+    }
 
-                pos.setX(pos.getX() + (moveX * speed));
-                pos.setY(pos.getY() + (moveY * speed));
+    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
+    {
+        try {
+            auto &registry = engine.getEngine()->getRegistry();
+            auto &positions = registry.getComponents<rtype::components::Position>();
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
+            auto &controllables = registry.getComponents<rtype::components::Controllable>();
+
+            for (auto &&[i, pos, netId, ctrl] : engine::ecs::Zipper(positions, netIds, controllables)) {
+                if (netId.getID() == event.getNetworkID()) {
+                    if (ctrl.isFrozen()) {
+                        continue;
+                    }
+
+                    float speed = ctrl.getSpeed();
+
+                    switch (event.getAction()) {
+                        case rtype::enums::GameAction::MOVE_UP:    pos.setY(pos.getY() - speed); break;
+                        case rtype::enums::GameAction::MOVE_DOWN:  pos.setY(pos.getY() + speed); break;
+                        case rtype::enums::GameAction::MOVE_LEFT:  pos.setX(pos.getX() - speed); break;
+                        case rtype::enums::GameAction::MOVE_RIGHT: pos.setX(pos.getX() + speed); break;
+                        default: break;
+                    }
+                    break;
+                }
             }
         } catch (const std::exception &e) {
             engine::logger::Logger::error("Logic Error: " + std::string(e.what()));

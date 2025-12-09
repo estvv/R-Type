@@ -58,4 +58,22 @@ namespace rtype::events
 
         return {{}, packet};
     }
+
+    auto packMoveEntityEvent(const MoveEntityEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::MOVE_ENTITY));
+
+        packet << event.getNetworkID() << static_cast<float>(event.getPosition().getX()) << static_cast<float>(event.getPosition().getY());
+
+        return {{}, packet};
+    }
+
+    auto packInputEvent(const InputEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::INPUT));
+
+        packet << event.getNetworkID() << static_cast<uint8_t>(event.getAction());
+
+        return {{}, packet};
+    }
 }

@@ -79,6 +79,21 @@ namespace engine::logger
              */
             static auto setFile(const std::string &filename) -> void;
 
+            template <typename T>
+            static auto log(const T &obj) -> void;
+
+            template <typename T>
+            static auto info(const T &obj) -> void;
+
+            template <typename T>
+            static auto debug(const T &obj) -> void;
+
+            template <typename T>
+            static auto warn(const T &obj) -> void;
+
+            template <typename T>
+            static auto error(const T &obj) -> void;
+
         private:
             /**
              * @brief Get the current timestamp

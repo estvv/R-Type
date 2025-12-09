@@ -47,6 +47,8 @@
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"
 
+#include "logic/ClientLogic.hpp"
+
 #include "core/GameEngine.hpp"
 
 #include "managers/AssetLoader.hpp"

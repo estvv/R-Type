@@ -8,10 +8,11 @@
 #pragma once
 
 #include "math/Point2D.hpp"
+#include "events/Event.hpp"
 
 namespace rtype::events
 {
-    class MoveEntityEvent
+    class MoveEntityEvent : public Event
     {
         public:
             /**
@@ -20,12 +21,19 @@ namespace rtype::events
              * @param x x value
              * @param y y value
              */
-            MoveEntityEvent(float x, float y);
+            MoveEntityEvent(EventOrigin origin, int networkId, float x, float y);
 
             /**
              * @brief Destroy the MoveEntity Event object
              */
             ~MoveEntityEvent() = default;
+
+            /**
+             * @brief Get the Network ID object
+             *
+             * @return int The network ID
+             */
+            auto getNetworkID(void) const -> int;
 
             /**
              * @brief Get the Position object
@@ -35,16 +43,37 @@ namespace rtype::events
             auto getPosition(void) const -> engine::math::Point2D;
 
             /**
+             * @brief Set the Network ID object
+             *
+             * @param networkId int
+             */
+            auto setNetworkID(int networkId) -> void = delete;
+
+            /**
              * @brief Set the Position object
              *
              * @param position Point2D
              */
-            auto setPosition(engine::math::Point2D position) -> void;
+            auto setPosition(engine::math::Point2D position) -> void = delete;
 
         private:
+            /**
+             * @brief The network ID of the entity
+             */
+            int _networkId;
+
             /**
              * @brief The Point2D object
              */
             engine::math::Point2D _position;
     };
+
+    /**
+     * @brief Stream insertion operator for MoveEntityEvent
+     *
+     * @param os The output stream
+     * @param event The MoveEntityEvent to insert
+     * @return The output stream
+     */
+    auto operator<<(std::ostream &os, const MoveEntityEvent &event) -> std::ostream &;
 }

@@ -9,8 +9,13 @@
 
 namespace rtype::events
 {
-    AckConnectEvent::AckConnectEvent(const game::network::Endpoint &sender) :
-        _sender(sender)
+    auto operator<<(std::ostream &os, const AckConnectEvent &event) -> std::ostream &
+    {
+        return os << "AckConnectEvent { sender: " << event.getSender() << " }";
+    }
+
+    AckConnectEvent::AckConnectEvent(EventOrigin origin, const game::network::Endpoint &sender) :
+        Event(origin), _sender(sender)
     {
     }
 

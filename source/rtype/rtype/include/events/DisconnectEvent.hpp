@@ -7,11 +7,12 @@
 
 #pragma once
 
+#include "events/Event.hpp"
 #include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
-    class DisconnectEvent
+    class DisconnectEvent : public Event
     {
         public:
             /**
@@ -19,7 +20,7 @@ namespace rtype::events
              *
              * @param sender The endpoint of the sender
              */
-            DisconnectEvent(const game::network::Endpoint &sender);
+            DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender);
 
             /**
              * @brief Destroy the Disconnect Event object
@@ -33,10 +34,26 @@ namespace rtype::events
              */
             auto getSender(void) const -> game::network::Endpoint;
 
+            /**
+             * @brief Set the Sender object
+             *
+             * @param sender The endpoint of the sender
+             */
+            auto setSender(const game::network::Endpoint &sender) -> void = delete;
+
         private:
             /**
              * @brief The endpoint of the sender
              */
             game::network::Endpoint _sender;
     };
+
+    /**
+     * @brief Overload the output stream operator for DisconnectEvent
+     *
+     * @param os The output stream
+     * @param event The DisconnectEvent object
+     * @return The output stream
+     */
+    auto operator<<(std::ostream &os, const DisconnectEvent &event) -> std::ostream &;
 }

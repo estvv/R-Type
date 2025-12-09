@@ -8,6 +8,8 @@
 #pragma once
 
 #include "components/Controllable.hpp"
+#include "components/NetworkID.hpp"
+#include "components/InputEvent.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IInput.hpp"
@@ -21,9 +23,6 @@ namespace graphic::systems
     class InputSystem
     {
         public:
-            using Registry = engine::ecs::Registry;
-            using Controllable = rtype::components::Controllable;
-
             /**
              * @brief Construct a new Input System object
              *
@@ -53,7 +52,7 @@ namespace graphic::systems
              * @param ctrls Sparse array of Controllable components
              * @param vels Sparse array of Velocity components
              */
-            auto operator()([[maybe_unused]] Registry &r, engine::ecs::SparseArray<Controllable> &ctrls) -> void;
+            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void;
 
         private:
             /**

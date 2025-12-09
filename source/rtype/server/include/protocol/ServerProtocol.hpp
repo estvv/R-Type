@@ -30,13 +30,6 @@ namespace server::protocol
     using Handler = game::network::handlers::ServerHandler;
 
     /**
-     * @brief Handle a received PING command
-     *
-     * @param data The network data
-     */
-    auto handleReceivedPing(const rtype::events::PingEvent &event) -> void;
-
-    /**
      * @brief Send a PONG command
      *
      * @param server The server network handler
@@ -45,11 +38,12 @@ namespace server::protocol
     auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void;
 
     /**
-     * @brief Handle a received CONNECT command
+     * @brief Send a PING command
      *
+     * @param server The server network handler
      * @param data The network data
      */
-    auto handleReceiveConnect(const rtype::events::ConnectEvent &event) -> void;
+    auto handleSendPing(const std::shared_ptr<Handler> &server, const rtype::events::PingEvent &event) -> void;
 
     /**
      * @brief Send an ACK_CONNECT command
@@ -58,13 +52,6 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void;
-
-    /**
-     * @brief Handle a received DISCONNECT command
-     *
-     * @param data The network data
-     */
-    auto handleReceiveDisconnect(const rtype::events::DisconnectEvent &event) -> void;
 
     /**
      * @brief Send a DISCONNECT command
@@ -81,4 +68,12 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void;
+
+    /**
+     * @brief Send a MOVE_ENTITY command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void;
 }

@@ -8,11 +8,12 @@
 #pragma once
 
 #include <string>
+#include "events/Event.hpp"
 #include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
-    class AckConnectEvent
+    class AckConnectEvent : public Event
     {
         public:
             /**
@@ -21,7 +22,7 @@ namespace rtype::events
              * @param sender The endpoint of the sender
              * @param ms The int object
              */
-            AckConnectEvent(const game::network::Endpoint &sender);
+            AckConnectEvent(EventOrigin origin, const game::network::Endpoint &sender);
 
             /**
              * @brief Destroy the Ping Event object
@@ -48,4 +49,13 @@ namespace rtype::events
              */
             game::network::Endpoint _sender;
     };
+
+    /**
+     * @brief Overload the output stream operator for AckConnectEvent
+     *
+     * @param os The output stream
+     * @param event The AckConnectEvent object
+     * @return The output stream
+     */
+    auto operator<<(std::ostream &os, const AckConnectEvent &event) -> std::ostream &;
 }

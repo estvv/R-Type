@@ -10,53 +10,56 @@
 
 namespace server::protocol
 {
-    auto handleReceivedPing(const rtype::events::PingEvent &event) -> void
-    {
-        engine::logger::Logger::debug("Received PING");
-        engine::logger::Logger::info("PING ms: " + std::to_string(event.getMS()));
-    }
-
     auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void
     {
-        engine::logger::Logger::debug("Sending PONG");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " PONG");
 
         game::network::NetworkData data = rtype::events::packPongEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleReceiveConnect(const rtype::events::ConnectEvent &event) -> void
+    auto handleSendPing(const std::shared_ptr<Handler> &server, const rtype::events::PingEvent &event) -> void
     {
-        engine::logger::Logger::debug("Received CONNECT");
-        engine::logger::Logger::info("Player Username: " + event.getPlayerUsername());
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " PING");
+
+        game::network::NetworkData data = rtype::events::packPingEvent(event);
+
+        server->sendTo(data);
     }
 
     auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void
     {
-        engine::logger::Logger::debug("Sending ACK_CONNECT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ACK_CONNECT");
 
         game::network::NetworkData data = rtype::events::packAckConnectEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleReceiveDisconnect(const rtype::events::DisconnectEvent &event) -> void
-    {
-        engine::logger::Logger::debug("Received DISCONNECT from " + event.getSender().getAddress());
-    }
-
     auto handleSendDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::DisconnectEvent &event) -> void
     {
-        engine::logger::Logger::debug("Sending DISCONNECT ACK");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " DISCONNECT");
+
         game::network::NetworkData data = rtype::events::packDisconnectEvent(event);
+
         server->sendTo(data);
     }
 
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
     {
-        engine::logger::Logger::debug("Sending SPAWN_ENTITY");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " SPAWN_ENTITY");
 
         game::network::NetworkData data = rtype::events::packSpawnEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " MOVE_ENTITY");
+
+        game::network::NetworkData data = rtype::events::packMoveEntityEvent(event);
 
         server->broadcast(data.getPacket());
     }

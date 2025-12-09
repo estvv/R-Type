@@ -51,16 +51,16 @@ namespace client::core
     {
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
-        });
-
         receiveSystem.setHandler(rtype::protocol::OpCode::CONNECT_ACK, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
             this->_gameEngine->getEngine()->publish<rtype::events::AckConnectEvent>(rtype::events::unpackAckConnectEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::DISCONNECT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
             this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>(rtype::events::unpackDisconnectEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::SPAWN_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
@@ -97,19 +97,19 @@ namespace client::core
         inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, -1.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 0.0F, -1.0F));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, 1.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 0.0F, 1.0F));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(-1.0F, 0.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, -1.0F, 0.0F));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(1.0F, 0.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 1.0F, 0.0F));
         });
 
         return inputSystem;
@@ -118,34 +118,36 @@ namespace client::core
     auto ClientApplication::_setupSubscribers(void) -> void
     {
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
-            client::protocol::handleSendPing(this->_client, event);
+            client::logic::onPing(*this->_gameEngine, this->_client, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([](const rtype::events::PongEvent &event) -> void {
-            client::protocol::handleReceivedPong(event);
+        this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
+            client::logic::onPong(this->_client, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
-            client::protocol::handleSendConnect(this->_client, event);
+            client::logic::onConnect(this->_client, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([](const rtype::events::AckConnectEvent &) -> void {
-            client::protocol::handleReceivedAckConnect();
+        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([](const rtype::events::AckConnectEvent &event) -> void {
+            client::logic::onAckConnect(event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &) -> void {
-            client::protocol::handleReceivedDisconnect();
+        this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
+            client::logic::onDisconnect(this->_client, event);
             this->_wrapper->closeWindow();
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
-            client::protocol::handleReceivedSpawnEntity(event);
-            rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
+            client::logic::onSpawnEntity(*this->_gameEngine, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
-            client::protocol::handleReceivedMoveEntity(event);
-            rtype::logic::logicMoveEntity(*this->_gameEngine, event);
+            client::logic::onMoveEntity(*this->_gameEngine, this->_client, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {
+            client::logic::onInput(*this->_gameEngine, this->_client, event);
         });
     }
 
@@ -175,7 +177,7 @@ namespace client::core
         this->_sendConnectPacket();
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(engine::enums::Key::ESCAPE)) {
-                client::protocol::handleSendDisconnect(this->_client);
+                this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>({rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
             }
             this->_gameEngine->update();
         }

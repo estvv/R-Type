@@ -14,26 +14,16 @@ namespace graphic::systems
     {
     }
 
-    void InputSystem::operator()([[maybe_unused]] Registry &r, engine::ecs::SparseArray<Controllable> &ctrls)
+    auto InputSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
     {
-        bool hasControllable = false;
-
-        for (auto &&[_, ctrl] : engine::ecs::Zipper(ctrls)) {
-            if (!ctrl.isFrozen()) {
-                hasControllable = true;
-
-                break;
+        for (auto &&[i, ctrl, netId] : engine::ecs::Zipper(ctrls, netIds)) {
+            if (ctrl.isFrozen()) {
+                continue;
             }
-        }
 
-        if (!hasControllable) {
-            return;
-        }
-
-        for (const auto &[key, actionName] : this->_keybinds) {
-            if (this->_input->isKeyDown(key)) {
-                if (this->_callbacks.find(actionName) != this->_callbacks.end()) {
-                    this->_callbacks[actionName]();
+            for (const auto &[key, action] : this->_keybinds) {
+                if (this->_input->isKeyDown(key)) {
+                    this->_eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action)));
                 }
             }
         }

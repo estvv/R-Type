@@ -122,4 +122,13 @@ namespace game::network
              */
             asio::ip::udp::endpoint _endpoint;
     };
+
+    /**
+     * @brief Output stream operator for Endpoint
+     *
+     * @param os The output stream
+     * @param endpoint The endpoint to output
+     * @return the output stream
+     */
+    auto operator<<(std::ostream &os, const Endpoint &endpoint) -> std::ostream &;
 }

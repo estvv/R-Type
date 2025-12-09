@@ -9,6 +9,11 @@
 
 namespace game::network
 {
+    auto operator<<(std::ostream &os, const Endpoint &endpoint) -> std::ostream &
+    {
+        return os << "Endpoint { address: " << endpoint.getAddress() << ", port: " << endpoint.getPort() << " }";
+    }
+
     Endpoint::Endpoint(asio::ip::udp udp, unsigned short port) :
         _endpoint(udp, port)
     {
