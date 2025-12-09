@@ -137,8 +137,17 @@ namespace client::core
             client::logic::onPing(*this->_gameEngine, this->_client, event);
         });
 
+<<<<<<< HEAD
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
             client::logic::onPong(this->_client, event);
+=======
+        this->_gameEngine->getEngine()->subscribe<rtype::events::ShootEvent>([this](const rtype::events::ShootEvent &event) -> void {
+            client::protocol::handleSendShoot(this->_client, event.getData());
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([](const rtype::events::PongEvent &event) -> void {
+            client::protocol::handleReceivedPong(event.getData());
+>>>>>>> b8b05a1 (feat: [ADD] subscription on shootevent and callback)
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
