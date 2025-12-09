@@ -34,6 +34,16 @@
             "controllable": {
                 "speed": 10
             }
+        },
+        "SKIMMER": {
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "collider": {
+                "type": "ENTITY",
+                "size": { "w": 32, "h": 32 }
+            }
         }
     }
 }
