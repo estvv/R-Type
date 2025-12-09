@@ -3,7 +3,7 @@
     "sprites": {
         "PLAYER": "assets/sprites/thinkin.png",
         "BACKGROUND": "assets/sprites/background.png",
-        "SKIMMER": "assets/sprites/skimmer.png"
+        "SKIMMER": "assets/sprites/test.png"
     },
     "entities": {
         "PLAYER": {
@@ -66,6 +66,14 @@
     "spawns": [
         {
             "entity": "BACKGROUND"
+        },
+        {
+            "entity": "PLAYER",
+            "position": { "x": 100, "y": 100 }
+        },
+        {
+            "entity": "SKIMMER",
+            "position": { "x": 400, "y": 100 }
         },
         {
             "entity": "CAMERA"
