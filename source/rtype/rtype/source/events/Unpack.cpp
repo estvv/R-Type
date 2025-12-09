@@ -98,4 +98,15 @@ namespace rtype::events
 
         return {rtype::events::EventOrigin::NETWORK, networkId, action};
     }
+
+    auto unpackShootEvent(const game::network::NetworkData &data) -> ShootRequestEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        float x = 0.0F;
+        float y = 0.0F;
+
+        packet >> x >> y;
+
+        return {x, y};
+    }
 }
