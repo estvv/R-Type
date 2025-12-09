@@ -16,12 +16,14 @@ namespace client::logic
         client::protocol::handleSendConnect(handler, event);
     }
 
-    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event) -> void
+    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
-            client::protocol::handleSendDisconnect(handler, event);
+            client::protocol::handleSendDisconnect(handler, event, closeCallback);
+        } else {
+            closeCallback();
         }
     }
 

@@ -16,9 +16,14 @@
 #define MY_RESET "\033[0m"
 #define MY_RED "\033[31m"
 #define MY_GREEN "\033[32m"
-#define MY_ORANGE "\033[33m"
 #define MY_BLUE "\033[34m"
+#define MY_ORANGE "\033[33m"
 #define MY_GRAY "\033[90m"
+#define MY_YELLOW "\033[93m"
+#define MY_CYAN "\033[96m"
+#define MY_MAGENTA "\033[95m"
+#define MY_BOLD "\033[1m"
+#define MY_UNDERLINE "\033[4m"
 
 namespace engine::logger
 {

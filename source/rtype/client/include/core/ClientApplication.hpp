@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <iostream>
 
 #include "application/IApplication.hpp"
@@ -137,6 +138,16 @@ namespace client::core
              * @brief Send a connect packet to the server
              */
             auto _sendConnectPacket(void) -> void;
+
+            /**
+             * @brief Flag to indicate if the application is running
+             */
+            std::atomic<bool> _isRunning;
+
+            /**
+             * @brief Game is disconnecting flag
+             */
+            bool _isDisconnecting;
 
             /**
              * @brief Game engine instance

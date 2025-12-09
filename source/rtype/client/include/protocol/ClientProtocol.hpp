@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
@@ -45,7 +46,7 @@ namespace client::protocol
      * @param client The client handler
      * @param data The network data
      */
-    auto handleSendDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::DisconnectEvent &event) -> void;
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
 
     /**
      * @brief Send a PING command

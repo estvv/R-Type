@@ -58,7 +58,7 @@ namespace game::core
                 engine::logger::Logger::debug("Merging template: " + name);
                 for (const auto &[compName, compData] : tpl.getComponentsData()) {
                     this->_templates[name].addComponentData(compName, compData);
-                    engine::logger::Logger::debug("-> Updated component: " + compName + " with data: " + engine::logger::toString(compData));
+                    engine::logger::Logger::debug("-> Updated component: " + compName + " with data: \n" + engine::logger::toString(compData));
                 }
 
             } else {

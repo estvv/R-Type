@@ -62,7 +62,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The DisconnectEvent
      */
-    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event) -> void;
+    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
 
     /**
      * @brief Handle a SPAWN_ENTITY event

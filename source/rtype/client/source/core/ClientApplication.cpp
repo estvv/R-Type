@@ -10,7 +10,7 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
-        _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()), _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port))
+        _isRunning(true), _isDisconnecting(false), _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()), _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port))
     {
         this->_wrapper->init(W_WIDTH, W_HEIGHT, "R-Type - Client", MAX_FPS);
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
@@ -134,8 +134,10 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
-            client::logic::onDisconnect(this->_client, event);
-            this->_wrapper->closeWindow();
+            auto closeCallback = [this]() {
+                this->_isRunning = false;
+            };
+            client::logic::onDisconnect(this->_client, event, closeCallback);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
@@ -175,13 +177,22 @@ namespace client::core
     auto ClientApplication::run(void) -> void
     {
         this->_sendConnectPacket();
-        while (this->_wrapper->windowIsOpen()) {
-            if (this->_wrapper->isKeyPressed(engine::enums::Key::ESCAPE)) {
-                this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>({rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
+        while (this->_isRunning) {
+            if (this->_isDisconnecting) {
+                continue;
             }
-            this->_gameEngine->update();
-        }
 
+            if (!this->_wrapper->windowIsOpen()) {
+                this->_isDisconnecting = true;
+                this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>({rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
+                continue;
+            }
+
+            if (this->_wrapper->windowIsOpen()) {
+                this->_gameEngine->update();
+            }
+        }
+        this->_wrapper->closeWindow();
         this->_wrapper->closeAudioDevice();
     }
 }

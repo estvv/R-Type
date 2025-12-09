@@ -9,16 +9,6 @@
 
 namespace graphic::raylib
 {
-    RaylibRender::~RaylibRender()
-    {
-        if (IsAudioDeviceReady()) {
-            CloseAudioDevice();
-        }
-        if (!WindowShouldClose()) {
-            CloseWindow();
-        }
-    }
-
     auto RaylibRender::initWindow(int width, int height, const char *title) -> void
     {
         SetTraceLogLevel(LOG_WARNING);
@@ -44,6 +34,7 @@ namespace graphic::raylib
 
     auto RaylibRender::closeWindow(void) -> void
     {
+        this->_textures.clear();
         CloseWindow();
     }
 

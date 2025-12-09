@@ -12,7 +12,7 @@ namespace server::protocol
 {
     auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " PONG");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PONG");
 
         game::network::NetworkData data = rtype::events::packPongEvent(event);
 
@@ -21,7 +21,7 @@ namespace server::protocol
 
     auto handleSendPing(const std::shared_ptr<Handler> &server, const rtype::events::PingEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " PING");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PING");
 
         game::network::NetworkData data = rtype::events::packPingEvent(event);
 
@@ -30,7 +30,7 @@ namespace server::protocol
 
     auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ACK_CONNECT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ACK_CONNECT");
 
         game::network::NetworkData data = rtype::events::packAckConnectEvent(event);
 
@@ -39,7 +39,7 @@ namespace server::protocol
 
     auto handleSendDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::DisconnectEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " DISCONNECT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " DISCONNECT");
 
         game::network::NetworkData data = rtype::events::packDisconnectEvent(event);
 
@@ -48,7 +48,7 @@ namespace server::protocol
 
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " SPAWN_ENTITY");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " SPAWN_ENTITY");
 
         game::network::NetworkData data = rtype::events::packSpawnEvent(event);
 
