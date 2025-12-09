@@ -161,7 +161,7 @@ namespace engine::math
 
     auto Rectangle2D::intersects(const Rectangle2D &rect) const -> bool
     {
-        return !((rect.getLeft() <= this->getRight()) && (rect.getRight() >= this->getLeft()) && (rect.getTop() <= this->getBottom()) && (rect.getBottom() >= this->getTop()));
+        return (rect.getLeft() > this->getRight()) || (rect.getRight() < this->getLeft()) || (rect.getTop() > this->getBottom()) || (rect.getBottom() < this->getTop());
     }
 
     auto Rectangle2D::getIntersection(const Rectangle2D &rect) const -> Rectangle2D
