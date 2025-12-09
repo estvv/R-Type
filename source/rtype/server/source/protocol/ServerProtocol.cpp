@@ -6,6 +6,7 @@
 */
 
 #include "protocol/ServerProtocol.hpp"
+#include "events/ConnectEvent.hpp"
 
 namespace server::protocol
 {
@@ -22,6 +23,12 @@ namespace server::protocol
         game::network::NetworkData data = rtype::events::packPongEvent(event);
 
         server->sendTo(data);
+    }
+
+    auto handleReceiveConnect(const rtype::events::ConnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Received CONNECT");
+        engine::logger::Logger::info("Player Username: " + event.getPlayerUsername());
     }
 
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void

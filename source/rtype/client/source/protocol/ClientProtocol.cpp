@@ -24,6 +24,15 @@ namespace client::protocol
         engine::logger::Logger::info("PONG ms: " + std::to_string(event.getMS()));
     }
 
+    auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending CONNECT");
+
+        game::network::NetworkData data = rtype::events::packConnectEvent(event);
+
+        client->sendTo(data);
+    }
+
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
     {
         engine::logger::Logger::debug("Received NEW_ENTITY");

@@ -27,6 +27,15 @@ namespace rtype::events
         return {event.getSender(), packet};
     }
 
+    auto packConnectEvent(const ConnectEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::CONNECT));
+
+        packet << event.getPlayerUsername();
+
+        return {event.getSender(), packet};
+    }
+
     auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::SPAWN_ENTITY));

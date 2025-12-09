@@ -81,6 +81,10 @@ namespace client::core
             client::protocol::handleReceivedPong(event);
         });
 
+        this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
+            client::protocol::handleSendConnect(this->_client, event);
+        });
+
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             client::protocol::handleReceivedSpawnEntity(event);
             rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
@@ -103,9 +107,9 @@ namespace client::core
 
     auto ClientApplication::_sendConnectPacket(void) -> void
     {
-        rtype::events::PingEvent pingEvent(this->_client->getClientEndpoint(), 50);
+        rtype::events::ConnectEvent connectEvent(this->_client->getClientEndpoint(), "Player1");
 
-        this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(pingEvent);
+        this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(connectEvent);
     }
 
     auto ClientApplication::run(void) -> void

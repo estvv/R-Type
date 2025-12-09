@@ -29,6 +29,16 @@ namespace rtype::events
         return {data.getEndpoint(), ms};
     }
 
+    auto unpackConnectEvent(const game::network::NetworkData &data) -> ConnectEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        std::string playerUsername;
+
+        packet >> playerUsername;
+
+        return {data.getEndpoint(), playerUsername};
+    }
+
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent
     {
         game::network::Packet packet = data.getPacket();

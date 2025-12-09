@@ -19,6 +19,7 @@
 
 #include "protocol/GameProtocol.hpp"
 
+#include "events/ConnectEvent.hpp"
 #include "events/Pack.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -45,6 +46,14 @@ namespace client::protocol
      * @param data The network data
      */
     auto handleReceivedPong(const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Send a CONNECT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void;
 
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
 }

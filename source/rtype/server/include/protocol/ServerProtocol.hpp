@@ -19,6 +19,7 @@
 
 #include "events/Pack.hpp"
 
+#include "events/ConnectEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -41,6 +42,13 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Handle a received CONNECT command
+     *
+     * @param data The network data
+     */
+    auto handleReceiveConnect(const rtype::events::ConnectEvent &event) -> void;
 
     /**
      * @brief Send a SPAWN_ENTITY command

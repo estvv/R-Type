@@ -71,4 +71,47 @@ namespace game::network
     {
         return this->_payload;
     }
+
+    auto Packet::operator>>(std::string &data) -> Packet &
+    {
+        uint32_t strLength = 0;
+        *this >> strLength;
+
+        if (this->_extractOffset + strLength > this->_payload.size()) {
+            throw engine::errors::PacketError("Not enough data to extract string.");
+        }
+
+        auto beginIt = this->_payload.begin() + static_cast<std::ptrdiff_t>(this->_extractOffset);
+        auto endIt = beginIt + strLength;
+
+        data.assign(beginIt, endIt);
+
+        this->_extractOffset += strLength;
+
+        return *this;
+    }
+
+    auto Packet::operator<<(const std::string &data) -> Packet &
+    {
+        auto len = static_cast<uint32_t>(data.size());
+        *this << len;
+
+        this->_payload.insert(this->_payload.end(), data.begin(), data.end());
+
+        this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
+
+        return *this;
+    }
+
+    auto Packet::operator<<(std::string &data) -> Packet &
+    {
+        auto len = static_cast<uint32_t>(data.size());
+        *this << len;
+
+        this->_payload.insert(this->_payload.end(), data.begin(), data.end());
+
+        this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
+
+        return *this;
+    }
 }

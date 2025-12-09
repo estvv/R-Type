@@ -88,6 +88,27 @@ namespace game::network
             template <typename T>
             auto operator>>(T &data) -> Packet &;
 
+            /**
+             * @brief Extract std::string from the payload
+             *
+             * @param data Reference to store the extracted string
+             */
+            auto operator>>(std::string &data) -> Packet &;
+
+            /**
+             * @brief Append std::string to the payload
+             *
+             * @param data The string to append
+             */
+            auto operator<<(const std::string &data) -> Packet &;
+
+            /**
+             * @brief Append std::string to the payload
+             *
+             * @param data The string to append
+             */
+            auto operator<<(std::string &data) -> Packet &;
+
         private:
             /**
              * @brief Magic byte to identify valid packets
