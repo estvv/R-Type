@@ -101,11 +101,22 @@ namespace graphic::raylib
             auto drawTexture(const std::string &key, int x, int y, int w, int h) -> void override;
 
             /**
+             * @brief Draw text on the window
+             *
+             * @param text Text to draw
+             * @param x position x
+             * @param y position y
+             * @param fontSize Font size
+             * @param color Color to use
+             */
+            auto drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void override;
+
+            /**
              * @brief Clear the window background with a color
              *
              * @param color Color to use
              */
-            auto clearBackground(int color) -> void override;
+            auto clearBackground(engine::math::ColorRGBA color) -> void override;
 
             /**
              * @brief Begin the drawing process

@@ -74,6 +74,12 @@ namespace graphic::library
              */
             virtual auto createRectangle(float x, float y, float w, float h) -> std::unique_ptr<shapes::IRectangle> = 0;
 
+            /**
+             * @brief Load a texture from a file
+             *
+             * @param key Key to identify the texture
+             * @param path Path to the texture file
+             */
             virtual auto loadTexture(const std::string &key, const std::string &path) -> void = 0;
 
             /**
@@ -88,11 +94,22 @@ namespace graphic::library
             virtual auto drawTexture(const std::string &key, int x, int y, int w, int h) -> void = 0;
 
             /**
+             * @brief Draw text on the window
+             *
+             * @param text Text to draw
+             * @param x position x
+             * @param y position y
+             * @param fontSize Font size
+             * @param color Color to use
+             */
+            virtual auto drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void = 0;
+
+            /**
              * @brief Clear the window background with a color
              *
              * @param color Color to use
              */
-            virtual auto clearBackground(int color) -> void = 0;
+            virtual auto clearBackground(engine::math::ColorRGBA color) -> void = 0;
 
             /**
              * @brief Begin the drawing process

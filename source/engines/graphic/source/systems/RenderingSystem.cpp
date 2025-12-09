@@ -14,9 +14,9 @@ namespace graphic::systems
     {
     }
 
-    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Camera> &cameras)
+    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras)
     {
-        this->_graphics->clearBackground(0);
+        this->_graphics->clearBackground(engine::math::DEFAULT_MAGENTA);
 
         bool cameraActive = false;
 
@@ -39,9 +39,15 @@ namespace graphic::systems
             this->_graphics->drawTexture(spr.getKey(), x, y, w, h);
         }
 
+        for (auto &&[i, pos, txt] : engine::ecs::Zipper(positions, texts)) {
+            this->_graphics->drawText(txt.getText(), pos.getX(), pos.getY() - 10, txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
+        }
+
         if (cameraActive) {
             this->_graphics->endMode2D();
         }
+
+
         this->_graphics->endDrawing();
     }
 }

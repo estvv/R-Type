@@ -79,7 +79,7 @@ namespace client::core
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
-        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
+        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 

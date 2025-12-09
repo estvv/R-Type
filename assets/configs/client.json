@@ -7,6 +7,9 @@
     },
     "entities": {
         "PLAYER": {
+            "tag": {
+                "text": "player1"
+            },
             "render": {
                 "key": "PLAYER",
                 "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },

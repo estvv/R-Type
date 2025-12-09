@@ -10,6 +10,7 @@
 #include "components/Camera.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
+#include "components/Text.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
@@ -29,6 +30,7 @@ namespace graphic::systems
             using Position = rtype::components::Position;
             using Drawable = graphic::components::Drawable;
             using Camera = graphic::components::Camera;
+            using Text = graphic::components::Text;
 
             /**
              * @brief Construct a new Rendering System object
@@ -48,8 +50,9 @@ namespace graphic::systems
              * @param r The ECS registry
              * @param positions Sparse array of Position components
              * @param sprites Sparse array of Drawable components
+             * @param texts Sparse array of Text components
              */
-            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Camera> &cameras);
+            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras);
 
         private:
             /**
