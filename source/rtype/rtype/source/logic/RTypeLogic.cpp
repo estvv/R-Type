@@ -23,8 +23,8 @@ namespace rtype::logic
             auto &posArray = registry.getComponents<rtype::components::Position>();
 
             if (posArray.size() > (size_t)entity && posArray[entity]) {
-                posArray[entity]->setX(event.getPosition().getX());
-                posArray[entity]->setY(event.getPosition().getY());
+                posArray[entity]->setX(static_cast<float>(event.getPosition().getX()));
+                posArray[entity]->setY(static_cast<float>(event.getPosition().getY()));
             }
 
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getID()) + ")");

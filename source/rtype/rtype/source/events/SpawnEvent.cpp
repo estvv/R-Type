@@ -10,7 +10,7 @@
 namespace rtype::events
 {
     SpawnEvent::SpawnEvent(int networkID, int id, float x, float y) :
-        _networkID(networkID), _id(id), _position(x, y)
+        _networkID(networkID), _id(id), _position(static_cast<double>(x), static_cast<double>(y))
     {
     }
 
