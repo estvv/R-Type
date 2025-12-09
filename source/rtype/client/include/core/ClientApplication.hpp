@@ -48,6 +48,7 @@
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
+#include "events/ShootEvent.hpp"
 
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"
