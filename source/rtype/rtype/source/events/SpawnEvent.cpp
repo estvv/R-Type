@@ -12,7 +12,6 @@ namespace rtype::events
     auto operator<<(std::ostream &os, const SpawnEvent &event) -> std::ostream &
     {
         return os << "SpawnEvent { networkID: " << event.getNetworkId() << ", id: " << event.getID() << ", position: (" << event.getPosition() << ") }";
-        ;
     }
 
     SpawnEvent::SpawnEvent(EventOrigin origin, int networkId, int id, float x, float y) :
