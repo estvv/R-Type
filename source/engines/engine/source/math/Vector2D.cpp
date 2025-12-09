@@ -221,7 +221,7 @@ namespace engine::math
 
     auto Vector2D::rotate(double angle) -> void
     {
-        double rad  = angle * (M_PI / 180.0);
+        double rad = angle * (M_PI / 180.0);
         double cosA = std::cos(rad);
         double sinA = std::sin(rad);
 
@@ -231,7 +231,7 @@ namespace engine::math
 
     auto Vector2D::rotated(double angle) const -> Vector2D
     {
-        double rad  = angle * (M_PI / 180.0);
+        double rad = angle * (M_PI / 180.0);
         double cosA = std::cos(rad);
         double sinA = std::sin(rad);
 

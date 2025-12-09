@@ -29,12 +29,12 @@ namespace engine::ecs
             template <class Container>
             using it_reference_t = typename iterator_t<Container>::reference;
 
-            using value_type        = std::tuple<std::size_t, typename Containers::value_type::value_type &...>;
-            using reference         = value_type;
-            using pointer           = void;
-            using difference_type   = std::size_t;
+            using value_type = std::tuple<std::size_t, typename Containers::value_type::value_type &...>;
+            using reference = value_type;
+            using pointer = void;
+            using difference_type = std::size_t;
             using iterator_category = std::input_iterator_tag;
-            using iterator_tuple    = std::tuple<iterator_t<Containers>...>;
+            using iterator_tuple = std::tuple<iterator_t<Containers>...>;
 
             /**
              * @brief Friend declaration for ZipperIterator

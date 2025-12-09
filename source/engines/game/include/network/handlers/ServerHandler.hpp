@@ -49,7 +49,7 @@ namespace game::network::handlers
             ~ServerHandler();
 
             ServerHandler(const ServerHandler &) = delete;
-            ServerHandler(ServerHandler &&)      = delete;
+            ServerHandler(ServerHandler &&) = delete;
 
             /**
              * @brief Send a packet to a specific client

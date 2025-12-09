@@ -11,7 +11,7 @@ namespace engine::core
 {
     Engine::Engine()
     {
-        this->_registry     = std::make_unique<engine::ecs::Registry>();
+        this->_registry = std::make_unique<engine::ecs::Registry>();
         this->_eventManager = std::make_shared<managers::EventManager>();
     }
 

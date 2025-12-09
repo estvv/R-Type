@@ -10,8 +10,9 @@
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _server(std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port)))
+        _isRunning(true), _gameEngine(nullptr), _server(nullptr)
     {
+        this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
     }
 
@@ -63,11 +64,12 @@ namespace server::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
             server::protocol::handleReceivedPing(event);
 
-            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({event.getSender(), "Pong from server to client"});
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({event.getSender(), 1});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
             server::protocol::handleSendPong(this->_server, event);
+            server::protocol::handleSendSpawnEntity(this->_server, {1, 1, 100.0, 100.0});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
@@ -82,7 +84,6 @@ namespace server::core
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
 
         (void)serverConfig;
-
         // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
     }
 

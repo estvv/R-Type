@@ -40,8 +40,8 @@ namespace rtype::events
             auto setNetworkID(int networkID) -> void;
 
         private:
-            int                   _networkID;
-            int                   _id;
+            int _networkID;
+            int _id;
             engine::math::Point2D _position;
     };
 }

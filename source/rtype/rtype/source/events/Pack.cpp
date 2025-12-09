@@ -13,7 +13,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::PING));
 
-        packet << event.getMessage();
+        packet << event.getMS();
 
         return {event.getSender(), packet};
     }
@@ -22,7 +22,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::PONG));
 
-        packet << event.getMessage();
+        packet << event.getMS();
 
         return {event.getSender(), packet};
     }
@@ -31,7 +31,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::SPAWN_ENTITY));
 
-        packet << event.getNetworkID() << event.getID() << event.getPosition().getX() << event.getPosition().getY();
+        packet << event.getNetworkID() << event.getID() << static_cast<float>(event.getPosition().getX()) << static_cast<float>(event.getPosition().getY());
 
         return {{}, packet};
     }

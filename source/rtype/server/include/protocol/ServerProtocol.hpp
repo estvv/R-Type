@@ -32,7 +32,7 @@ namespace server::protocol
      *
      * @param data The network data
      */
-    auto handleReceivedPing(const rtype::events::PingEvent &data) -> void;
+    auto handleReceivedPing(const rtype::events::PingEvent &event) -> void;
 
     /**
      * @brief Send a PONG command

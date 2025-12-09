@@ -45,8 +45,8 @@ namespace game::network
             throw engine::errors::PacketError("Invalid Magic Byte.");
         }
 
-        uint8_t  opcode = data[1];
-        uint16_t size   = data[2] | (static_cast<uint16_t>(data[3]) << 8);
+        uint8_t opcode = data[1];
+        uint16_t size = data[2] | (static_cast<uint16_t>(data[3]) << 8);
 
         if (data.size() - 4 != size) {
             throw engine::errors::PacketError("Payload size mismatch.");
@@ -54,8 +54,8 @@ namespace game::network
 
         Packet packet;
 
-        packet._magic       = magic;
-        packet._opcode      = opcode;
+        packet._magic = magic;
+        packet._opcode = opcode;
         packet._payloadSize = size;
         packet._payload.assign(data.begin() + 4, data.end());
 
@@ -70,39 +70,5 @@ namespace game::network
     auto Packet::getPayload(void) const -> const std::vector<uint8_t> &
     {
         return this->_payload;
-    }
-
-    auto Packet::operator<<(const std::string &data) -> Packet &
-    {
-        uint32_t size = static_cast<uint32_t>(data.size());
-
-        if (this->_payload.size() + sizeof(uint32_t) + size > PACKET_MAX_SIZE) {
-            throw engine::errors::PacketError("Payload size limit exceeded for string.");
-        }
-
-        *this << size;
-
-        const auto *bytes = reinterpret_cast<const uint8_t *>(data.data());
-
-        this->_payload.insert(this->_payload.end(), bytes, bytes + size);
-        this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
-
-        return *this;
-    }
-
-    auto Packet::operator>>(std::string &data) -> Packet &
-    {
-        uint32_t size = 0;
-
-        *this >> size;
-
-        if (this->_extractOffset + size > this->_payload.size()) {
-            throw engine::errors::PacketError("Not enough data in payload to extract string.");
-        }
-
-        data.assign(reinterpret_cast<const char *>(this->_payload.data() + this->_extractOffset), size);
-        this->_extractOffset += size;
-
-        return *this;
     }
 }

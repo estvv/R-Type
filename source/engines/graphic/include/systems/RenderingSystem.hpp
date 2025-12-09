@@ -25,8 +25,8 @@ namespace graphic::systems
             using Registry = engine::ecs::Registry;
             template <typename T>
             using SparseArray = engine::ecs::SparseArray<T>;
-            using Position    = rtype::components::Position;
-            using Drawable    = graphic::components::Drawable;
+            using Position = rtype::components::Position;
+            using Drawable = graphic::components::Drawable;
 
             /**
              * @brief Construct a new Rendering System object

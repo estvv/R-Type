@@ -9,7 +9,7 @@
 
 namespace rtype::logic
 {
-    auto logicSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> engine::ecs::Entity
+    auto logicSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void
     {
         try {
             std::string templateName = engine.getTemplateName(event.getID());

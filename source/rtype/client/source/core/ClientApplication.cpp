@@ -103,7 +103,7 @@ namespace client::core
 
     auto ClientApplication::_sendConnectPacket(void) -> void
     {
-        rtype::events::PingEvent pingEvent(this->_client->getClientEndpoint(), "Init Ping");
+        rtype::events::PingEvent pingEvent(this->_client->getClientEndpoint(), 50);
 
         this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(pingEvent);
     }

@@ -14,7 +14,7 @@ namespace graphic::systems
     {
         for (size_t i = 0; i < positions.size(); i++) {
             if (positions[i] && parallaxLayers[i]) {
-                auto &pos      = positions[i];
+                auto &pos = positions[i];
                 auto &parallax = parallaxLayers[i];
 
                 if (pos && parallax) {

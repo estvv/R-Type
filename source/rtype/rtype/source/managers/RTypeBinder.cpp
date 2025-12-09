@@ -41,7 +41,7 @@ namespace rtype::managers
                 r.registerComponent<components::Collider>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float width  = (float)(config["size"]["w"]);
+                float width = (float)(config["size"]["w"]);
                 float height = (float)(config["size"]["h"]);
 
                 builder.with<components::Collider>(width, height);

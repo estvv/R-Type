@@ -25,9 +25,9 @@ namespace graphic::systems
         public:
             using Registry = engine::ecs::Registry;
             template <typename T>
-            using SparseArray  = engine::ecs::SparseArray<T>;
+            using SparseArray = engine::ecs::SparseArray<T>;
             using Controllable = rtype::components::Controllable;
-            using Velocity     = rtype::components::Velocity;
+            using Velocity = rtype::components::Velocity;
 
             /**
              * @brief Construct a new Input System object

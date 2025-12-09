@@ -21,7 +21,7 @@ namespace client::protocol
     auto handleReceivedPong(const rtype::events::PongEvent &event) -> void
     {
         engine::logger::Logger::debug("Received PONG");
-        engine::logger::Logger::info("PONG Payload: " + event.getMessage());
+        engine::logger::Logger::info("PONG ms: " + std::to_string(event.getMS()));
     }
 
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void

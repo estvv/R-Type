@@ -9,8 +9,8 @@
 
 namespace rtype::events
 {
-    PongEvent::PongEvent(const game::network::Endpoint &sender, const std::string &message) :
-        _sender(sender), _message(message)
+    PongEvent::PongEvent(const game::network::Endpoint &sender, int ms) :
+        _sender(sender), _ms(ms)
     {
     }
 
@@ -19,8 +19,8 @@ namespace rtype::events
         return this->_sender;
     }
 
-    auto PongEvent::getMessage(void) const -> std::string
+    auto PongEvent::getMS(void) const -> int
     {
-        return this->_message;
+        return this->_ms;
     }
 }

@@ -133,8 +133,8 @@ namespace engine::math
 
     auto Circle2D::contains(const Point2D &point) const -> bool
     {
-        double dx              = point.getX() - this->_origin.getX();
-        double dy              = point.getY() - this->_origin.getY();
+        double dx = point.getX() - this->_origin.getX();
+        double dy = point.getY() - this->_origin.getY();
         double distanceSquared = (dx * dx) + (dy * dy);
 
         return distanceSquared <= (this->_radius * this->_radius);
@@ -142,10 +142,10 @@ namespace engine::math
 
     auto Circle2D::intersects(const Circle2D &circle) const -> bool
     {
-        double dx              = circle._origin.getX() - this->_origin.getX();
-        double dy              = circle._origin.getY() - this->_origin.getY();
+        double dx = circle._origin.getX() - this->_origin.getX();
+        double dy = circle._origin.getY() - this->_origin.getY();
         double distanceSquared = (dx * dx) + (dy * dy);
-        double radiusSum       = this->_radius + circle._radius;
+        double radiusSum = this->_radius + circle._radius;
 
         return distanceSquared <= (radiusSum * radiusSum);
     }

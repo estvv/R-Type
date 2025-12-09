@@ -28,8 +28,8 @@
 namespace client::protocol
 {
     using NetworkData = game::network::NetworkData;
-    using Handler     = game::network::handlers::ClientHandler;
-    using Packet      = game::network::Packet;
+    using Handler = game::network::handlers::ClientHandler;
+    using Packet = game::network::Packet;
 
     /**
      * @brief Send a PING command

@@ -22,10 +22,10 @@ namespace engine::ecs
     class SparseArray
     {
         public:
-            using value_type     = std::optional<Component>;
-            using container_t    = std::vector<value_type>;
-            using size_type      = typename container_t::size_type;
-            using iterator       = typename container_t::iterator;
+            using value_type = std::optional<Component>;
+            using container_t = std::vector<value_type>;
+            using size_type = typename container_t::size_type;
+            using iterator = typename container_t::iterator;
             using const_iterator = typename container_t::const_iterator;
 
             /**

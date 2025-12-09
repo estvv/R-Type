@@ -19,9 +19,9 @@ namespace rtype::events
              * @brief Construct a new Ping Event object
              *
              * @param sender The endpoint of the sender
-             * @param message The string object
+             * @param ms The int object
              */
-            PingEvent(const game::network::Endpoint &sender, const std::string &message);
+            PingEvent(const game::network::Endpoint &sender, int ms);
 
             /**
              * @brief Destroy the Ping Event object
@@ -40,7 +40,7 @@ namespace rtype::events
              *
              * @return The string object
              */
-            auto getMessage(void) const -> std::string;
+            auto getMS(void) const -> int;
 
             /**
              * @brief Set the Sender object
@@ -54,7 +54,7 @@ namespace rtype::events
              *
              * @param data The string object
              */
-            auto setMessage(const std::string &message) -> void = delete;
+            auto setMS(int ms) -> void = delete;
 
         private:
             /**
@@ -65,6 +65,6 @@ namespace rtype::events
             /**
              * @brief The string object
              */
-            std::string _message;
+            int _ms;
     };
 }

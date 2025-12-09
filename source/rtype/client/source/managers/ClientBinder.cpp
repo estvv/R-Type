@@ -20,7 +20,7 @@ namespace client::managers
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string key = (std::string)(config["key"]);
-                int width  = (int)(config["rect"]["w"]);
+                int width = (int)(config["rect"]["w"]);
                 int height = (int)(config["rect"]["h"]);
 
                 builder.with<graphic::components::Drawable>(key, width, height);

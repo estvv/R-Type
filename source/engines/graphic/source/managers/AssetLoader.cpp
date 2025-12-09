@@ -13,7 +13,7 @@ namespace graphic::managers
     {
         try {
             auto spritesSection = config["sprites"];
-            auto keys           = spritesSection.getKeys();
+            auto keys = spritesSection.getKeys();
 
             for (const auto &key : keys) {
                 std::string path = static_cast<std::string>(spritesSection[key]);

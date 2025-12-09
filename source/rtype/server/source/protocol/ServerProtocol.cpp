@@ -12,7 +12,7 @@ namespace server::protocol
     auto handleReceivedPing(const rtype::events::PingEvent &event) -> void
     {
         engine::logger::Logger::debug("Received PING");
-        engine::logger::Logger::info("PING Payload: " + event.getMessage());
+        engine::logger::Logger::info("PING ms: " + std::to_string(event.getMS()));
     }
 
     auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void

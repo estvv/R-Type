@@ -17,9 +17,9 @@ namespace rtype::components
     auto Hitbox::operator=(const Hitbox &other) -> Hitbox &
     {
         if (this != &other) {
-            this->_width  = other._width;
+            this->_width = other._width;
             this->_height = other._height;
-            this->_type   = other._type;
+            this->_type = other._type;
         }
 
         return *this;
@@ -28,9 +28,9 @@ namespace rtype::components
     auto Hitbox::operator=(Hitbox &&other) noexcept -> Hitbox &
     {
         if (this != &other) {
-            this->_width  = other._width;
+            this->_width = other._width;
             this->_height = other._height;
-            this->_type   = other._type;
+            this->_type = other._type;
         }
 
         return *this;

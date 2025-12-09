@@ -12,14 +12,6 @@
         {
             "entity": "PLAYER",
             "position": { "x": 100, "y": 100 }
-        },
-        {
-            "entity": "SKIMMER",
-            "position": { "x": 100, "y": 100 }
-        },
-        {
-            "entity": "SUOTRON",
-            "position": { "x": 100, "y": 100 }
         }
     ]
 }
