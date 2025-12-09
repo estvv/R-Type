@@ -44,6 +44,11 @@ namespace rtype::events
         return {data.getEndpoint()};
     }
 
+    auto unpackDisconnectEvent(const game::network::NetworkData &data) -> DisconnectEvent
+    {
+        return {data.getEndpoint()};
+    }
+
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent
     {
         game::network::Packet packet = data.getPacket();

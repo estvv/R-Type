@@ -23,6 +23,8 @@ namespace graphic::raylib
     {
         SetTraceLogLevel(LOG_WARNING);
         InitWindow(width, height, title);
+
+        SetExitKey(0); // Disable default exit key (ESC)
     }
 
     auto RaylibRender::resizeWindow(int width, int height) -> void

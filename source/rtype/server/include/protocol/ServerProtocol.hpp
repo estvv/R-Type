@@ -60,6 +60,21 @@ namespace server::protocol
     auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void;
 
     /**
+     * @brief Handle a received DISCONNECT command
+     *
+     * @param data The network data
+     */
+    auto handleReceiveDisconnect(const rtype::events::DisconnectEvent &event) -> void;
+
+    /**
+     * @brief Send a DISCONNECT command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::DisconnectEvent &event) -> void;
+
+    /**
      * @brief Send a SPAWN_ENTITY command
      *
      * @param server The server network handler

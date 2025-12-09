@@ -46,6 +46,14 @@ namespace game::network::handlers
         }
     }
 
+    auto ServerHandler::removeClient(const Endpoint &endpoint) -> void
+    {
+        if (this->_clients.find(endpoint) != this->_clients.end()) {
+            this->_clients.erase(endpoint);
+            engine::logger::Logger::info("Client removed from registry: " + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()));
+        }
+    }
+
     auto ServerHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {

@@ -57,6 +57,10 @@ namespace server::core
             this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(rtype::events::unpackConnectEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::DISCONNECT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>(rtype::events::unpackDisconnectEvent(data));
+        });
+
         auto engine = this->_gameEngine->getEngine();
 
         engine->registerComponent<ServerDriver>();
@@ -80,6 +84,12 @@ namespace server::core
             server::protocol::handleReceiveConnect(event);
             server::protocol::handleSendSpawnEntity(this->_server, {1, 1, 100.0, 100.0});
             server::protocol::handleSendAckConnect(this->_server, {event.getSender()});
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
+            server::protocol::handleReceiveDisconnect(event);
+            server::protocol::handleSendDisconnect(this->_server, event);
+            this->_server->removeClient(event.getSender());
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {

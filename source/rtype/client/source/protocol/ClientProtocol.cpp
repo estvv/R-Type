@@ -38,6 +38,18 @@ namespace client::protocol
         engine::logger::Logger::debug("Received ACK_CONNECT");
     }
 
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &client) -> void
+    {
+        engine::logger::Logger::debug("Sending DISCONNECT");
+        game::network::NetworkData data = rtype::events::packDisconnectEvent(rtype::events::DisconnectEvent(game::network::Endpoint()));
+        client->sendTo(data);
+    }
+
+    auto handleReceivedDisconnect(void) -> void
+    {
+        engine::logger::Logger::warn("Server requested DISCONNECT. Closing connection.");
+    }
+
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
     {
         engine::logger::Logger::debug("Received NEW_ENTITY");

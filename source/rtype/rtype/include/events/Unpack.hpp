@@ -9,6 +9,7 @@
 
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
+#include "events/DisconnectEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -23,6 +24,8 @@ namespace rtype::events
     auto unpackConnectEvent(const game::network::NetworkData &data) -> ConnectEvent;
 
     auto unpackAckConnectEvent(const game::network::NetworkData &data) -> AckConnectEvent;
+
+    auto unpackDisconnectEvent(const game::network::NetworkData &data) -> DisconnectEvent;
 
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent;
 }
