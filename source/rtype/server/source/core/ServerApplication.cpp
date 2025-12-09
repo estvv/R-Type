@@ -79,6 +79,7 @@ namespace server::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
             server::protocol::handleReceiveConnect(event);
             server::protocol::handleSendSpawnEntity(this->_server, {1, 1, 100.0, 100.0});
+            server::protocol::handleSendAckConnect(this->_server, {event.getSender()});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {

@@ -35,6 +35,13 @@ namespace rtype::events
 
         return {event.getSender(), packet};
     }
+    
+    auto packAckConnectEvent(const AckConnectEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::CONNECT_ACK));
+
+        return {event.getSender(), packet};
+    }
 
     auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData
     {

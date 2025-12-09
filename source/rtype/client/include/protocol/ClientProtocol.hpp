@@ -55,5 +55,10 @@ namespace client::protocol
      */
     auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void;
 
+    /**
+     * @brief Handle a received ACK_CONNECT command
+     */
+    auto handleReceivedAckConnect(void) -> void;
+
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
 }

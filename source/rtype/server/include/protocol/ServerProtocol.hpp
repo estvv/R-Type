@@ -19,6 +19,7 @@
 
 #include "events/Pack.hpp"
 
+#include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -49,6 +50,14 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleReceiveConnect(const rtype::events::ConnectEvent &event) -> void;
+
+    /**
+     * @brief Send an ACK_CONNECT command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void;
 
     /**
      * @brief Send a SPAWN_ENTITY command

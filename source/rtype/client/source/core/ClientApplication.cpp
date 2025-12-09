@@ -55,6 +55,10 @@ namespace client::core
             this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::CONNECT_ACK, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::AckConnectEvent>(rtype::events::unpackAckConnectEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::SPAWN_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
             this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(rtype::events::unpackSpawnEvent(data));
         });
@@ -83,6 +87,10 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
             client::protocol::handleSendConnect(this->_client, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([](const rtype::events::AckConnectEvent &) -> void {
+            client::protocol::handleReceivedAckConnect();
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {

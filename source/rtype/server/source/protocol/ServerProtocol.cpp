@@ -30,6 +30,15 @@ namespace server::protocol
         engine::logger::Logger::debug("Received CONNECT");
         engine::logger::Logger::info("Player Username: " + event.getPlayerUsername());
     }
+    
+    auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending ACK_CONNECT");
+
+        game::network::NetworkData data = rtype::events::packAckConnectEvent(event);
+
+        server->sendTo(data);
+    }
 
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
     {

@@ -39,6 +39,11 @@ namespace rtype::events
         return {data.getEndpoint(), playerUsername};
     }
 
+    auto unpackAckConnectEvent(const game::network::NetworkData &data) -> AckConnectEvent
+    {
+        return {data.getEndpoint()};
+    }
+
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent
     {
         game::network::Packet packet = data.getPacket();

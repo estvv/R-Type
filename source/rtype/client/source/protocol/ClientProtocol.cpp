@@ -33,6 +33,11 @@ namespace client::protocol
         client->sendTo(data);
     }
 
+    auto handleReceivedAckConnect(void) -> void
+    {
+        engine::logger::Logger::debug("Received ACK_CONNECT");
+    }
+
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
     {
         engine::logger::Logger::debug("Received NEW_ENTITY");

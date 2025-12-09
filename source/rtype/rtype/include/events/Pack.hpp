@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -21,6 +22,8 @@ namespace rtype::events
     auto packPongEvent(const PongEvent &event) -> game::network::NetworkData;
 
     auto packConnectEvent(const ConnectEvent &event) -> game::network::NetworkData;
+
+    auto packAckConnectEvent(const AckConnectEvent &event) -> game::network::NetworkData;
 
     auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData;
 }
