@@ -6,6 +6,7 @@
 */
 
 #include "core/ClientApplication.hpp"
+#include "protocol/ClientProtocol.hpp"
 
 namespace client::core
 {
@@ -55,6 +56,14 @@ namespace client::core
             this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::CONNECT_ACK, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::AckConnectEvent>(rtype::events::unpackAckConnectEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::DISCONNECT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>(rtype::events::unpackDisconnectEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::SPAWN_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
             this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(rtype::events::unpackSpawnEvent(data));
         });
@@ -81,6 +90,19 @@ namespace client::core
             client::protocol::handleReceivedPong(event);
         });
 
+        this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
+            client::protocol::handleSendConnect(this->_client, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([](const rtype::events::AckConnectEvent &) -> void {
+            client::protocol::handleReceivedAckConnect();
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &) -> void {
+            client::protocol::handleReceivedDisconnect();
+            this->_wrapper->closeWindow();
+        });
+
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             client::protocol::handleReceivedSpawnEntity(event);
             rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
@@ -103,9 +125,9 @@ namespace client::core
 
     auto ClientApplication::_sendConnectPacket(void) -> void
     {
-        rtype::events::PingEvent pingEvent(this->_client->getClientEndpoint(), 50);
+        rtype::events::ConnectEvent connectEvent(this->_client->getClientEndpoint(), "Player1"); // TODO: get username from config or input
 
-        this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(pingEvent);
+        this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(connectEvent);
     }
 
     auto ClientApplication::run(void) -> void
@@ -113,7 +135,7 @@ namespace client::core
         this->_sendConnectPacket();
         while (this->_wrapper->windowIsOpen()) {
             if (this->_wrapper->isKeyPressed(engine::enums::Key::ESCAPE)) {
-                this->_wrapper->closeWindow();
+                client::protocol::handleSendDisconnect(this->_client);
             }
             this->_gameEngine->update();
         }

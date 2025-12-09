@@ -24,6 +24,32 @@ namespace client::protocol
         engine::logger::Logger::info("PONG ms: " + std::to_string(event.getMS()));
     }
 
+    auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending CONNECT");
+
+        game::network::NetworkData data = rtype::events::packConnectEvent(event);
+
+        client->sendTo(data);
+    }
+
+    auto handleReceivedAckConnect(void) -> void
+    {
+        engine::logger::Logger::debug("Received ACK_CONNECT");
+    }
+
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &client) -> void
+    {
+        engine::logger::Logger::debug("Sending DISCONNECT");
+        game::network::NetworkData data = rtype::events::packDisconnectEvent(rtype::events::DisconnectEvent(game::network::Endpoint()));
+        client->sendTo(data);
+    }
+
+    auto handleReceivedDisconnect(void) -> void
+    {
+        engine::logger::Logger::warn("Server requested DISCONNECT. Closing connection.");
+    }
+
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
     {
         engine::logger::Logger::debug("Received NEW_ENTITY");

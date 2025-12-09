@@ -70,6 +70,12 @@ namespace game::network::handlers
              */
             auto broadcast(const Packet &packet) -> void;
 
+            /**
+             * @brief Remove a client from the known clients list
+             * @param endpoint Endpoint of the client to remove
+             */
+            auto removeClient(const Endpoint &endpoint) -> void;
+
         private:
             /**
              * @brief Asynchronous receive loop

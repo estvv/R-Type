@@ -19,6 +19,8 @@
 
 #include "protocol/GameProtocol.hpp"
 
+#include "events/ConnectEvent.hpp"
+#include "events/DisconnectEvent.hpp"
 #include "events/Pack.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -45,6 +47,34 @@ namespace client::protocol
      * @param data The network data
      */
     auto handleReceivedPong(const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Send a CONNECT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void;
+
+    /**
+     * @brief Handle a received ACK_CONNECT command
+     */
+    auto handleReceivedAckConnect(void) -> void;
+
+    /**
+     * @brief Send a DISCONNECT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &client) -> void;
+
+    /**
+     * @brief Handle a received DISCONNECT command
+     *
+     * @param data The network data
+     */
+    auto handleReceivedDisconnect(void) -> void;
 
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
 }
