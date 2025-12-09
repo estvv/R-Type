@@ -55,10 +55,6 @@
     "spawns": [
         {
             "entity": "BACKGROUND"
-        },
-        {
-            "entity": "PLAYER",
-            "position": { "x": 100, "y": 100 }
         }
     ],
     "keybinds": [

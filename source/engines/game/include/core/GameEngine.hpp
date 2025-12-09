@@ -42,6 +42,8 @@ namespace game::core
              */
             auto getFactory(void) -> engine::managers::ComponentFactory &;
 
+            auto getTemplateName(int id) const -> std::string;
+
             /**
              * @brief Add a system to the engine
              *

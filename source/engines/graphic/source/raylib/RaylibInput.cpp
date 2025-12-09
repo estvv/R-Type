@@ -11,11 +11,11 @@ namespace graphic::raylib
 {
     RaylibInput::RaylibInput()
     {
-        this->_keyMap[engine::enums::Key::UP]     = KEY_UP;
-        this->_keyMap[engine::enums::Key::DOWN]   = KEY_DOWN;
-        this->_keyMap[engine::enums::Key::LEFT]   = KEY_LEFT;
-        this->_keyMap[engine::enums::Key::RIGHT]  = KEY_RIGHT;
-        this->_keyMap[engine::enums::Key::SPACE]  = KEY_SPACE;
+        this->_keyMap[engine::enums::Key::UP] = KEY_UP;
+        this->_keyMap[engine::enums::Key::DOWN] = KEY_DOWN;
+        this->_keyMap[engine::enums::Key::LEFT] = KEY_LEFT;
+        this->_keyMap[engine::enums::Key::RIGHT] = KEY_RIGHT;
+        this->_keyMap[engine::enums::Key::SPACE] = KEY_SPACE;
         this->_keyMap[engine::enums::Key::ESCAPE] = KEY_ESCAPE;
     }
 

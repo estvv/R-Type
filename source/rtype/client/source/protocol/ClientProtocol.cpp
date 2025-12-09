@@ -9,24 +9,25 @@
 
 namespace client::protocol
 {
-    auto handleSendPing(const std::shared_ptr<Handler> &client, const NetworkData &data) -> void
+    auto handleSendPing(const std::shared_ptr<Handler> &client, const rtype::events::PingEvent &event) -> void
     {
         engine::logger::Logger::debug("Sending PING");
 
-        Packet pingPacket(static_cast<uint8_t>(rtype::protocol::OpCode::PING));
-        pingPacket << "Ping Request from Client";
+        game::network::NetworkData data = rtype::events::packPingEvent(event);
 
-        client->sendTo({pingPacket, data.getEndpoint()});
+        client->sendTo(data);
     }
 
-    auto handleReceivedPong(const NetworkData &data) -> void
+    auto handleReceivedPong(const rtype::events::PongEvent &event) -> void
     {
-        const Packet &pongPacket = data.getPacket();
-
         engine::logger::Logger::debug("Received PONG");
+        engine::logger::Logger::info("PONG ms: " + std::to_string(event.getMS()));
+    }
 
-        std::string message(pongPacket.getPayload().begin(), pongPacket.getPayload().end());
-
-        engine::logger::Logger::info("PONG Payload: " + message);
+    auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Received NEW_ENTITY");
+        engine::logger::Logger::info("Spawning Entity ID: " + std::to_string(event.getID()) + " at Position: (" + std::to_string(event.getPosition().getX()) + ", " +
+                                     std::to_string(event.getPosition().getY()) + ")");
     }
 }

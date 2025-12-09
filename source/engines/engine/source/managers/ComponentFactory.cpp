@@ -11,7 +11,7 @@ namespace engine::managers
 {
     auto ComponentFactory::bindComponent(const std::string &name, RegisterCallback regFunc, BuildCallback buildFunc) -> void
     {
-        this->_builders[name]      = std::move(buildFunc);
+        this->_builders[name] = std::move(buildFunc);
         this->_registryFuncs[name] = std::move(regFunc);
     }
 

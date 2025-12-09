@@ -1,0 +1,23 @@
+/*
+** EPITECH PROJECT, 2025
+** mirror
+** File description:
+** Pack
+*/
+
+#pragma once
+
+#include "events/PingEvent.hpp"
+#include "events/PongEvent.hpp"
+#include "events/SpawnEvent.hpp"
+#include "network/NetworkData.hpp"
+#include "protocol/GameProtocol.hpp"
+
+namespace rtype::events
+{
+    auto packPingEvent(const PingEvent &event) -> game::network::NetworkData;
+
+    auto packPongEvent(const PongEvent &event) -> game::network::NetworkData;
+
+    auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData;
+}

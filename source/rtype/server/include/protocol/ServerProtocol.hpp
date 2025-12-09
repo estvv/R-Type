@@ -17,18 +17,22 @@
 #include "network/handlers/ServerHandler.hpp"
 #include "protocol/GameProtocol.hpp"
 
+#include "events/Pack.hpp"
+
+#include "events/PingEvent.hpp"
+#include "events/PongEvent.hpp"
+#include "events/SpawnEvent.hpp"
+
 namespace server::protocol
 {
-    using NetworkData = game::network::NetworkData;
-    using Packet      = game::network::Packet;
-    using Handler     = game::network::handlers::ServerHandler;
+    using Handler = game::network::handlers::ServerHandler;
 
     /**
      * @brief Handle a received PING command
      *
      * @param data The network data
      */
-    auto handleReceivedPing(const NetworkData &data) -> void;
+    auto handleReceivedPing(const rtype::events::PingEvent &event) -> void;
 
     /**
      * @brief Send a PONG command
@@ -36,5 +40,13 @@ namespace server::protocol
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendPong(const std::shared_ptr<Handler> &server, const NetworkData &data) -> void;
+    auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Send a SPAWN_ENTITY command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void;
 }

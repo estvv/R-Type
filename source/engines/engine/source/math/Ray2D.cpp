@@ -32,7 +32,7 @@ namespace engine::math
     auto Ray2D::operator=(const Ray2D &ray) -> Ray2D &
     {
         if (this != &ray) {
-            this->_origin    = ray._origin;
+            this->_origin = ray._origin;
             this->_direction = ray._direction;
         }
         return *this;
@@ -41,7 +41,7 @@ namespace engine::math
     auto Ray2D::operator=(Ray2D &&ray) noexcept -> Ray2D &
     {
         if (this != &ray) {
-            this->_origin    = std::move(ray._origin);
+            this->_origin = std::move(ray._origin);
             this->_direction = std::move(ray._direction);
         }
         return *this;

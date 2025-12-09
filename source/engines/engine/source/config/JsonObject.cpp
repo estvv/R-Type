@@ -49,7 +49,7 @@ namespace engine::config
     auto JsonObject::operator=(const JsonObject &other) -> JsonObject &
     {
         if (this != &other) {
-            this->_json    = other._json;
+            this->_json = other._json;
             this->_context = other._context;
         }
         return *this;
@@ -58,7 +58,7 @@ namespace engine::config
     auto JsonObject::operator=(JsonObject &&other) noexcept -> JsonObject &
     {
         if (this != &other) {
-            this->_json    = std::move(other._json);
+            this->_json = std::move(other._json);
             this->_context = std::move(other._context);
         }
         return *this;

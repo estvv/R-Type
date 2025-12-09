@@ -14,14 +14,24 @@ namespace game::core
     {
     }
 
-    auto GameEngine::getEngine() -> std::shared_ptr<engine::core::Engine>
+    auto GameEngine::getEngine(void) -> std::shared_ptr<engine::core::Engine>
     {
         return this->_engine;
     }
 
-    auto GameEngine::getFactory() -> engine::managers::ComponentFactory &
+    auto GameEngine::getFactory(void) -> engine::managers::ComponentFactory &
     {
         return *(this->_factory);
+    }
+
+    auto GameEngine::getTemplateName(int id) const -> std::string
+    {
+        for (const auto &[name, tpl] : this->_templates) {
+            if (tpl.getID() == id) {
+                return name;
+            }
+        }
+        throw std::runtime_error("Template ID not found: " + std::to_string(id));
     }
 
     auto GameEngine::update(void) -> void
@@ -46,8 +56,9 @@ namespace game::core
         for (const auto &[name, tpl] : templates) {
             if (this->_templates.find(name) != this->_templates.end()) {
                 engine::logger::Logger::debug("Merging template: " + name);
-                for (const auto &[compName, compData] : tpl.componentsData) {
-                    this->_templates[name].componentsData[compName] = compData;
+                for (const auto &[compName, compData] : tpl.getComponentsData()) {
+                    this->_templates[name].addComponentData(compName, compData);
+                    engine::logger::Logger::debug("-> Updated component: " + compName + " with data: " + engine::logger::toString(compData));
                 }
 
             } else {
@@ -70,7 +81,7 @@ namespace game::core
 
         const auto &tpl = this->_templates.at(templateName);
 
-        for (const auto &[compName, compData] : tpl.componentsData) {
+        for (const auto &[compName, compData] : tpl.getComponentsData()) {
             this->_factory->attachComponent(builder, compName, compData);
         }
 

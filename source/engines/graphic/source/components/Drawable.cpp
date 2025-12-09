@@ -22,8 +22,8 @@ namespace graphic::components
     auto Drawable::operator=(const Drawable &other) -> Drawable &
     {
         if (this != &other) {
-            this->_key    = other._key;
-            this->_width  = other._width;
+            this->_key = other._key;
+            this->_width = other._width;
             this->_height = other._height;
         }
         return *this;
@@ -32,8 +32,8 @@ namespace graphic::components
     auto Drawable::operator=(Drawable &&other) noexcept -> Drawable &
     {
         if (this != &other) {
-            this->_key    = std::move(other._key);
-            this->_width  = other._width;
+            this->_key = std::move(other._key);
+            this->_width = other._width;
             this->_height = other._height;
         }
         return *this;

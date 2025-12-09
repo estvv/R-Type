@@ -21,7 +21,7 @@ namespace graphic::raylib::textures
 
     auto RaylibTexture::draw(int x, int y, int w, int h) -> void
     {
-        Rectangle src  = {0, 0, (float)this->_texture.width, (float)this->_texture.height};
+        Rectangle src = {0, 0, (float)this->_texture.width, (float)this->_texture.height};
         Rectangle dest = {(float)x, (float)y, (float)w, (float)h};
 
         DrawTexturePro(this->_texture, src, dest, {0, 0}, 0.0F, WHITE);

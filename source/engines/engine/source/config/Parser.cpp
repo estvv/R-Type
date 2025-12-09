@@ -15,14 +15,17 @@ namespace engine::config
         std::set<std::string> requirements;
 
         try {
-            auto entities    = config["entities"];
+            auto entities = config["entities"];
             auto entityNames = entities.getKeys();
 
             for (const auto &name : entityNames) {
-                auto entityData    = entities[name];
+                auto entityData = entities[name];
                 auto componentKeys = entityData.getKeys();
 
                 for (const auto &compKey : componentKeys) {
+                    if (compKey == "id") {
+                        continue;
+                    }
                     requirements.insert(compKey);
                 }
             }
@@ -38,16 +41,18 @@ namespace engine::config
         std::unordered_map<std::string, EntityTemplate> templates;
 
         try {
-            auto entitiesMap   = config["entities"];
+            auto entitiesMap = config["entities"];
             auto templateNames = entitiesMap.getKeys();
 
             for (const auto &templateName : templateNames) {
                 EntityTemplate tpl;
-                auto           componentsData = entitiesMap[templateName];
-                auto           componentNames = componentsData.getKeys();
 
-                for (const auto &compName : componentNames) {
-                    tpl.componentsData[compName] = componentsData[compName];
+                for (const auto &key : entitiesMap[templateName].getKeys()) {
+                    if (key == "id") {
+                        tpl.setID((int)entitiesMap[templateName][key]);
+                        continue;
+                    }
+                    tpl.addComponentData(key, entitiesMap[templateName][key]);
                 }
 
                 templates[templateName] = tpl;

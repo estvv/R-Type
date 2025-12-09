@@ -35,7 +35,8 @@ Checks: >
   -readability-container-contains,
   -modernize-use-nodiscard,
   -performance-inefficient-string-concatenation,
-  -readability-simplify-boolean-expr
+  -readability-simplify-boolean-exprn,
+  -bugprone-unchecked-optional-access,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

@@ -45,8 +45,8 @@ namespace game::network
             throw engine::errors::PacketError("Invalid Magic Byte.");
         }
 
-        uint8_t  opcode = data[1];
-        uint16_t size   = data[2] | (static_cast<uint16_t>(data[3]) << 8);
+        uint8_t opcode = data[1];
+        uint16_t size = data[2] | (static_cast<uint16_t>(data[3]) << 8);
 
         if (data.size() - 4 != size) {
             throw engine::errors::PacketError("Payload size mismatch.");
@@ -54,8 +54,8 @@ namespace game::network
 
         Packet packet;
 
-        packet._magic       = magic;
-        packet._opcode      = opcode;
+        packet._magic = magic;
+        packet._opcode = opcode;
         packet._payloadSize = size;
         packet._payload.assign(data.begin() + 4, data.end());
 

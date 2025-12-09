@@ -25,6 +25,8 @@
 
 #include "protocol/ClientProtocol.hpp"
 
+#include "logic/RTypeLogic.hpp"
+
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
@@ -35,6 +37,10 @@
 
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
+#include "events/SpawnEvent.hpp"
+
+#include "events/Pack.hpp"
+#include "events/Unpack.hpp"
 
 #include "core/GameEngine.hpp"
 

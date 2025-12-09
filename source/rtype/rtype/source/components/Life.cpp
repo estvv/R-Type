@@ -22,11 +22,11 @@ namespace rtype::components
     auto Life::operator=(const Life &other) -> Life &
     {
         if (this != &other) {
-            this->_health         = other._health;
-            this->_maxHealth      = other._maxHealth;
+            this->_health = other._health;
+            this->_maxHealth = other._maxHealth;
             this->_invincibleTime = other._invincibleTime;
-            this->_lifeTime       = other._lifeTime;
-            this->_isDead         = other._isDead;
+            this->_lifeTime = other._lifeTime;
+            this->_isDead = other._isDead;
         }
 
         return *this;
@@ -35,11 +35,11 @@ namespace rtype::components
     auto Life::operator=(Life &&other) noexcept -> Life &
     {
         if (this != &other) {
-            this->_health         = other._health;
-            this->_maxHealth      = other._maxHealth;
+            this->_health = other._health;
+            this->_maxHealth = other._maxHealth;
             this->_invincibleTime = other._invincibleTime;
-            this->_lifeTime       = other._lifeTime;
-            this->_isDead         = other._isDead;
+            this->_lifeTime = other._lifeTime;
+            this->_isDead = other._isDead;
         }
 
         return *this;

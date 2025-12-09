@@ -27,6 +27,14 @@ namespace game::network
             NetworkData(const Packet &packet, const Endpoint &endpoint);
 
             /**
+             * @brief Construct a new Network Data object
+             *
+             * @param endpoint The endpoint
+             * @param packet The packet
+             */
+            NetworkData(const Endpoint &endpoint, const Packet &packet);
+
+            /**
              * @brief Destroy the Network Data object
              */
             ~NetworkData() = default;

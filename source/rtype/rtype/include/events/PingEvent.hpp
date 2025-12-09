@@ -8,7 +8,7 @@
 #pragma once
 
 #include <string>
-#include "network/NetworkData.hpp"
+#include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
@@ -16,16 +16,12 @@ namespace rtype::events
     {
         public:
             /**
-             * @brief Type alias for NetworkData
-             */
-            using NetworkData = game::network::NetworkData;
-
-            /**
              * @brief Construct a new Ping Event object
              *
-             * @param data The NetworkData object
+             * @param sender The endpoint of the sender
+             * @param ms The int object
              */
-            PingEvent(const NetworkData &data);
+            PingEvent(const game::network::Endpoint &sender, int ms);
 
             /**
              * @brief Destroy the Ping Event object
@@ -33,23 +29,42 @@ namespace rtype::events
             ~PingEvent() = default;
 
             /**
+             * @brief Get the Sender object
+             *
+             * @return The endpoint of the sender
+             */
+            auto getSender(void) const -> game::network::Endpoint;
+
+            /**
              * @brief Get the Data object
              *
-             * @return The NetworkData object
+             * @return The string object
              */
-            auto getData(void) const -> NetworkData;
+            auto getMS(void) const -> int;
+
+            /**
+             * @brief Set the Sender object
+             *
+             * @param sender The endpoint of the sender
+             */
+            auto setSender(const game::network::Endpoint &sender) -> void = delete;
 
             /**
              * @brief Set the Data object
              *
-             * @param data The NetworkData object
+             * @param data The string object
              */
-            auto setData(const NetworkData &data) -> void;
+            auto setMS(int ms) -> void = delete;
 
         private:
             /**
-             * @brief The NetworkData object
+             * @brief The endpoint of the sender
              */
-            NetworkData _data;
+            game::network::Endpoint _sender;
+
+            /**
+             * @brief The string object
+             */
+            int _ms;
     };
 }

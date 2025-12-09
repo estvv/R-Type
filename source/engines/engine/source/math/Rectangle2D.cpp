@@ -38,7 +38,7 @@ namespace engine::math
     {
         if (this != &rect) {
             this->_origin = rect._origin;
-            this->_size   = rect._size;
+            this->_size = rect._size;
         }
         return *this;
     }
@@ -47,7 +47,7 @@ namespace engine::math
     {
         if (this != &rect) {
             this->_origin = std::move(rect._origin);
-            this->_size   = std::move(rect._size);
+            this->_size = std::move(rect._size);
         }
         return *this;
     }
@@ -161,14 +161,14 @@ namespace engine::math
 
     auto Rectangle2D::intersects(const Rectangle2D &rect) const -> bool
     {
-        return !((rect.getLeft() <= this->getRight()) && (rect.getRight() >= this->getLeft()) && (rect.getTop() <= this->getBottom()) && (rect.getBottom() >= this->getTop()));
+        return (rect.getLeft() > this->getRight()) || (rect.getRight() < this->getLeft()) || (rect.getTop() > this->getBottom()) || (rect.getBottom() < this->getTop());
     }
 
     auto Rectangle2D::getIntersection(const Rectangle2D &rect) const -> Rectangle2D
     {
-        double left   = std::max(this->getLeft(), rect.getLeft());
-        double right  = std::min(this->getRight(), rect.getRight());
-        double top    = std::max(this->getTop(), rect.getTop());
+        double left = std::max(this->getLeft(), rect.getLeft());
+        double right = std::min(this->getRight(), rect.getRight());
+        double top = std::max(this->getTop(), rect.getTop());
         double bottom = std::min(this->getBottom(), rect.getBottom());
 
         if (left < right && top < bottom) {

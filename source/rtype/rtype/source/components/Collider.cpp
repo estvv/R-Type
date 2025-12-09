@@ -17,9 +17,9 @@ namespace rtype::components
     auto Collider::operator=(const Collider &other) -> Collider &
     {
         if (this != &other) {
-            this->_width  = other._width;
+            this->_width = other._width;
             this->_height = other._height;
-            this->_tag    = other._tag;
+            this->_tag = other._tag;
             this->_active = other._active;
         }
         return *this;
@@ -28,9 +28,9 @@ namespace rtype::components
     auto Collider::operator=(Collider &&other) noexcept -> Collider &
     {
         if (this != &other) {
-            this->_width  = other._width;
+            this->_width = other._width;
             this->_height = other._height;
-            this->_tag    = other._tag;
+            this->_tag = other._tag;
             this->_active = other._active;
         }
         return *this;

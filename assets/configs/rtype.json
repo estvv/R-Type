@@ -4,6 +4,7 @@
     },
     "entities": {
         "BACKGROUND": {
+            "id": 0,
             "position": {
                 "x": 0,
                 "y": 0
@@ -14,6 +15,10 @@
             }
         },
         "PLAYER": {
+            "id": 1,
+            "network": {
+                "id": -1
+            },
             "position": {
                 "x": 0,
                 "y": 0
