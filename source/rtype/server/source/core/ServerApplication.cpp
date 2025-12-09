@@ -71,6 +71,7 @@ namespace server::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
+            rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
             server::protocol::handleSendSpawnEntity(this->_server, event);
         });
     }

@@ -19,9 +19,9 @@ namespace client::managers
                 r.registerComponent<graphic::components::Drawable>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string key    = (std::string)(config["key"]);
-                int         width  = (int)(config["rect"]["w"]);
-                int         height = (int)(config["rect"]["h"]);
+                std::string key = (std::string)(config["key"]);
+                int width  = (int)(config["rect"]["w"]);
+                int height = (int)(config["rect"]["h"]);
 
                 builder.with<graphic::components::Drawable>(key, width, height);
             });

@@ -25,6 +25,8 @@
 
 #include "protocol/ClientProtocol.hpp"
 
+#include "logic/RTypeLogic.hpp"
+
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"

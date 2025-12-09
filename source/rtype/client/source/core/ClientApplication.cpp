@@ -81,8 +81,9 @@ namespace client::core
             client::protocol::handleReceivedPong(event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([](const rtype::events::SpawnEvent &event) -> void {
+        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             client::protocol::handleReceivedSpawnEntity(event);
+            rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
         });
     }
 

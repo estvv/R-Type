@@ -14,14 +14,24 @@ namespace game::core
     {
     }
 
-    auto GameEngine::getEngine() -> std::shared_ptr<engine::core::Engine>
+    auto GameEngine::getEngine(void) -> std::shared_ptr<engine::core::Engine>
     {
         return this->_engine;
     }
 
-    auto GameEngine::getFactory() -> engine::managers::ComponentFactory &
+    auto GameEngine::getFactory(void) -> engine::managers::ComponentFactory &
     {
         return *(this->_factory);
+    }
+
+    auto GameEngine::getTemplateName(int id) const -> std::string
+    {
+        for (const auto &[name, tpl] : this->_templates) {
+            if (tpl.getID() == id) {
+                return name;
+            }
+        }
+        throw std::runtime_error("Template ID not found: " + std::to_string(id));
     }
 
     auto GameEngine::update(void) -> void

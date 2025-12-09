@@ -30,6 +30,8 @@
 #include "protocol/GameProtocol.hpp"
 #include "protocol/ServerProtocol.hpp"
 
+#include "logic/RTypeLogic.hpp"
+
 #include "core/GameEngine.hpp"
 
 #include "managers/ServerBinder.hpp"

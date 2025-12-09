@@ -118,6 +118,9 @@ namespace graphic::raylib
             auto endDrawing(void) -> void override;
 
         private:
+            /**
+             * @brief Map of loaded textures
+             */
             std::unordered_map<std::string, std::shared_ptr<graphic::library::textures::ITexture>> _textures;
     };
 }

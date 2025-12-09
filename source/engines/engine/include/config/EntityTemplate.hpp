@@ -43,7 +43,8 @@ namespace engine::config
             auto addComponentData(const std::string &compName, const engine::config::JsonObject &compData) -> void;
 
         private:
-            int                                                         id;
+            int id;
+
             std::unordered_map<std::string, engine::config::JsonObject> componentsData;
     };
 }
