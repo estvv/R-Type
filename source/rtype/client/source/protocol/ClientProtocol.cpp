@@ -53,4 +53,24 @@ namespace client::protocol
 
         client->sendTo(data);
     }
+<<<<<<< HEAD
+=======
+
+    auto handleSendShoot(const std::shared_ptr<Handler> &client, const rtype::events::ShootRequestEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending SHOOT (request)");
+
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::SHOOT));
+        packet << static_cast<float>(event.getPosition().getX()) << static_cast<float>(event.getPosition().getY());
+
+        client->sendTo({packet, client->getServerEndpoint()});
+    }
+
+    auto handleReceivedShoot(const rtype::events::ShootEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Received SHOOT");
+        engine::logger::Logger::info("Missile spawned at Position: (" + std::to_string(event.getPosition().getX()) + ", " +
+                                     std::to_string(event.getPosition().getY()) + ") with ID: " + std::to_string(event.getMissileID()));
+    }
+>>>>>>> a0f6439 (add: handlesendshoot and handlereceivedshoot function)
 }
