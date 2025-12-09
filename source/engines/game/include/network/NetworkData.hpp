@@ -20,6 +20,11 @@ namespace game::network
         public:
             /**
              * @brief Construct a new Network Data object
+             */
+            NetworkData() = default;
+
+            /**
+             * @brief Construct a new Network Data object
              *
              * @param packet The packet
              * @param endpoint The endpoint
