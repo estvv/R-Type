@@ -81,6 +81,9 @@ namespace client::core
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
+
+        // Register CollisionSystem
+        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
     }
 
     auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem
@@ -118,6 +121,24 @@ namespace client::core
 
     auto ClientApplication::_setupSubscribers(void) -> void
     {
+        auto receiveSystem = ClientReceiveSystem(this->_client);
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({data});
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::DESTROY_ENTITY, [this](engine::ecs::Registry &r, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_pingPacket = data.getPacket();
+            engine::ecs::Entity entityId(0);
+            this->_pingPacket >> entityId;
+
+            if (r.isValidEntity(entityId)) {
+                r.killEntity(entityId);
+            }
+        });
+
+        this->_gameEngine->getEngine()->addSystem<ClientDriver>(receiveSystem);
+
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
             client::logic::onPing(*this->_gameEngine, this->_client, event);
         });
