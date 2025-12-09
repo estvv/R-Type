@@ -6,6 +6,8 @@
 */
 
 #include "core/ServerApplication.hpp"
+#include "events/ConnectEvent.hpp"
+#include <cstdint>
 
 namespace server::core
 {
@@ -72,12 +74,20 @@ namespace server::core
 
         engine->addSystem<ServerDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
+
+        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
+
+        this->_damageSystem = std::make_shared<rtype::systems::DamageSystem>(this->_server);
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void
     {
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
             server::logic::onPing(*this->_gameEngine, this->_server, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+            this->_damageSystem->handleCollision(this->_gameEngine->getEngine()->getRegistry(), event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
