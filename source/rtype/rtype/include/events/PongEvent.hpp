@@ -8,7 +8,7 @@
 #pragma once
 
 #include <string>
-#include "network/NetworkData.hpp"
+#include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
@@ -16,16 +16,12 @@ namespace rtype::events
     {
         public:
             /**
-             * @brief Type alias for NetworkData
-             */
-            using NetworkData = game::network::NetworkData;
-
-            /**
              * @brief Construct a new Pong Event object
              *
-             * @param data The NetworkData object
+             * @param sender The endpoint of the sender
+             * @param message The string object
              */
-            PongEvent(const NetworkData &data);
+            PongEvent(const game::network::Endpoint &sender, const std::string &message);
 
             /**
              * @brief Destroy the Pong Event object
@@ -33,23 +29,42 @@ namespace rtype::events
             ~PongEvent() = default;
 
             /**
-             * @brief Get the NetworkData object
+             * @brief Get the Sender object
              *
-             * @return The NetworkData object
+             * @return The endpoint of the sender
              */
-            auto getData(void) const -> NetworkData;
+            auto getSender(void) const -> game::network::Endpoint;
 
             /**
-             * @brief Set the NetworkData object
+             * @brief Get the Data object
              *
-             * @param data The NetworkData object
+             * @return The string object
              */
-            auto setData(const NetworkData &data) -> void;
+            auto getMessage(void) const -> std::string;
+
+            /**
+             * @brief Set the Sender object
+             *
+             * @param sender The endpoint of the sender
+             */
+            auto setSender(const game::network::Endpoint &sender) -> void = delete;
+
+            /**
+             * @brief Set the Data object
+             *
+             * @param data The string object
+             */
+            auto setMessage(const std::string &message) -> void = delete;
 
         private:
             /**
-             * @brief The NetworkData object
+             * @brief The endpoint of the sender
              */
-            NetworkData _data;
+            game::network::Endpoint _sender;
+
+            /**
+             * @brief The string object
+             */
+            std::string _message;
     };
 }

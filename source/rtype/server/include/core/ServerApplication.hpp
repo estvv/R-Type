@@ -16,15 +16,19 @@
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"
 #include "network/handlers/ServerHandler.hpp"
-#include "protocol/ServerProtocol.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
 #include "managers/EventManager.hpp"
 
-#include "core/Engine.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
+#include "events/SpawnEvent.hpp"
+
+#include "events/Pack.hpp"
+#include "events/Unpack.hpp"
+
 #include "protocol/GameProtocol.hpp"
+#include "protocol/ServerProtocol.hpp"
 
 #include "core/GameEngine.hpp"
 

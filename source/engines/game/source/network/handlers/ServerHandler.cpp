@@ -34,6 +34,11 @@ namespace game::network::handlers
         });
     }
 
+    auto ServerHandler::sendTo(const NetworkData &data) -> void
+    {
+        sendTo(data.getPacket(), data.getEndpoint());
+    }
+
     auto ServerHandler::broadcast(const Packet &packet) -> void
     {
         for (const auto &client : this->_clients) {

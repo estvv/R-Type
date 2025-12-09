@@ -14,6 +14,11 @@ namespace game::network
     {
     }
 
+    NetworkData::NetworkData(const Endpoint &endpoint, const Packet &packet) :
+        _packet(packet), _endpoint(endpoint)
+    {
+    }
+
     auto NetworkData::getPacket(void) const -> const Packet &
     {
         return this->_packet;

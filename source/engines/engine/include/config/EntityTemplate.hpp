@@ -15,18 +15,35 @@
 
 namespace engine::config
 {
-    struct EntityTemplate
+    class EntityTemplate
     {
+        public:
+            friend auto operator<<(std::ostream &os, const EntityTemplate &tpl) -> std::ostream &
+            {
+                os << "EntityTemplate n°" << tpl.getID() << " {\n";
+                for (const auto &[compName, compData] : tpl.getComponentsData()) {
+                    os << "  " << compName << ": " << compData << "\n";
+                }
+                os << "}";
+                return os;
+            }
+
+            EntityTemplate();
+
+            ~EntityTemplate() = default;
+
+            auto getID(void) const -> int;
+
+            auto getComponentsData(void) const -> const std::unordered_map<std::string, engine::config::JsonObject> &;
+
+            auto setID(int newID) -> void;
+
+            auto setComponentsData(const std::unordered_map<std::string, engine::config::JsonObject> &newData) -> void;
+
+            auto addComponentData(const std::string &compName, const engine::config::JsonObject &compData) -> void;
+
+        private:
+            int                                                         id;
             std::unordered_map<std::string, engine::config::JsonObject> componentsData;
     };
-
-    inline auto operator<<(std::ostream &os, const EntityTemplate &tpl) -> std::ostream &
-    {
-        os << "EntityTemplate {\n";
-        for (const auto &[compName, compData] : tpl.componentsData) {
-            os << "  " << compName << ": " << compData << "\n";
-        }
-        os << "}";
-        return os;
-    }
 }

@@ -9,18 +9,18 @@
 
 namespace rtype::events
 {
-    PongEvent::PongEvent(const NetworkData &data) :
-        _data(data)
+    PongEvent::PongEvent(const game::network::Endpoint &sender, const std::string &message) :
+        _sender(sender), _message(message)
     {
     }
 
-    auto PongEvent::getData(void) const -> NetworkData
+    auto PongEvent::getSender(void) const -> game::network::Endpoint
     {
-        return this->_data;
+        return this->_sender;
     }
 
-    auto PongEvent::setData(const NetworkData &data) -> void
+    auto PongEvent::getMessage(void) const -> std::string
     {
-        this->_data = data;
+        return this->_message;
     }
 }

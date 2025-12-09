@@ -9,18 +9,18 @@
 
 namespace rtype::events
 {
-    PingEvent::PingEvent(const NetworkData &data) :
-        _data(data)
+    PingEvent::PingEvent(const game::network::Endpoint &sender, const std::string &message) :
+        _sender(sender), _message(message)
     {
     }
 
-    auto PingEvent::getData(void) const -> NetworkData
+    auto PingEvent::getSender(void) const -> game::network::Endpoint
     {
-        return this->_data;
+        return this->_sender;
     }
 
-    auto PingEvent::setData(const NetworkData &data) -> void
+    auto PingEvent::getMessage(void) const -> std::string
     {
-        this->_data = data;
+        return this->_message;
     }
 }

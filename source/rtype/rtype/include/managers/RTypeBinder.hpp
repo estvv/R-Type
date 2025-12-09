@@ -10,6 +10,7 @@
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Life.hpp"
+#include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 #include "config/JsonObjectIterator.hpp"

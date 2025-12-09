@@ -88,6 +88,10 @@ namespace game::network
             template <typename T>
             auto operator>>(T &data) -> Packet &;
 
+            auto operator<<(const std::string &data) -> Packet &;
+
+            auto operator>>(std::string &data) -> Packet &;
+
         private:
             /**
              * @brief Magic byte to identify valid packets

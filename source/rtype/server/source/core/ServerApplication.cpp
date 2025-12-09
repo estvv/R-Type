@@ -48,7 +48,7 @@ namespace server::core
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
         receiveSystem.setHandler(rtype::protocol::OpCode::PING, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>({data});
+            this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(rtype::events::unpackPingEvent(data));
         });
 
         auto engine = this->_gameEngine->getEngine();
@@ -61,18 +61,17 @@ namespace server::core
     auto ServerApplication::_setupSubscribers(void) -> void
     {
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
-            server::protocol::handleReceivedPing(event.getData());
+            server::protocol::handleReceivedPing(event);
 
-            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({event.getData()});
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({event.getSender(), "Pong from server to client"});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
-            game::network::Packet pong;
-            pong << "Pong from server to client";
+            server::protocol::handleSendPong(this->_server, event);
+        });
 
-            game::network::NetworkData data(pong, event.getData().getEndpoint());
-
-            server::protocol::handleSendPong(this->_server, data);
+        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
+            server::protocol::handleSendSpawnEntity(this->_server, event);
         });
     }
 
@@ -82,6 +81,7 @@ namespace server::core
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
 
         (void)serverConfig;
+
         // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
     }
 

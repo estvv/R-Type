@@ -52,7 +52,11 @@ namespace client::core
         auto receiveSystem = ClientReceiveSystem(this->_client);
 
         receiveSystem.setHandler(rtype::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>({data});
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::SPAWN_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(rtype::events::unpackSpawnEvent(data));
         });
 
         auto engine = this->_gameEngine->getEngine();
@@ -70,11 +74,15 @@ namespace client::core
     auto ClientApplication::_setupSubscribers(void) -> void
     {
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
-            client::protocol::handleSendPing(this->_client, event.getData());
+            client::protocol::handleSendPing(this->_client, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([](const rtype::events::PongEvent &event) -> void {
-            client::protocol::handleReceivedPong(event.getData());
+            client::protocol::handleReceivedPong(event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([](const rtype::events::SpawnEvent &event) -> void {
+            client::protocol::handleReceivedSpawnEntity(event);
         });
     }
 
@@ -94,10 +102,9 @@ namespace client::core
 
     auto ClientApplication::_sendConnectPacket(void) -> void
     {
-        game::network::Packet connectPacket(static_cast<uint8_t>(rtype::protocol::OpCode::PING));
+        rtype::events::PingEvent pingEvent(this->_client->getClientEndpoint(), "Init Ping");
 
-        connectPacket << "Init Ping";
-        this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>({game::network::NetworkData(connectPacket, this->_client->getServerEndpoint())});
+        this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(pingEvent);
     }
 
     auto ClientApplication::run(void) -> void

@@ -23,6 +23,9 @@ namespace engine::config
                 auto componentKeys = entityData.getKeys();
 
                 for (const auto &compKey : componentKeys) {
+                    if (compKey == "id") {
+                        continue;
+                    }
                     requirements.insert(compKey);
                 }
             }
@@ -43,11 +46,13 @@ namespace engine::config
 
             for (const auto &templateName : templateNames) {
                 EntityTemplate tpl;
-                auto           componentsData = entitiesMap[templateName];
-                auto           componentNames = componentsData.getKeys();
 
-                for (const auto &compName : componentNames) {
-                    tpl.componentsData[compName] = componentsData[compName];
+                for (const auto &key : entitiesMap[templateName].getKeys()) {
+                    if (key == "id") {
+                        tpl.setID((int)entitiesMap[templateName][key]);
+                        continue;
+                    }
+                    tpl.addComponentData(key, entitiesMap[templateName][key]);
                 }
 
                 templates[templateName] = tpl;

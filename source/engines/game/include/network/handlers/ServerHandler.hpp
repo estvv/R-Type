@@ -59,6 +59,12 @@ namespace game::network::handlers
             auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
 
             /**
+             * @brief Send a packet to a specific client
+             * @param data Network data containing packet and endpoint
+             */
+            auto sendTo(const NetworkData &data) -> void;
+
+            /**
              * @brief Broadcast a packet to all known clients
              * @param packet Packet to broadcast
              */

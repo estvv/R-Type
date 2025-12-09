@@ -46,8 +46,9 @@ namespace game::core
         for (const auto &[name, tpl] : templates) {
             if (this->_templates.find(name) != this->_templates.end()) {
                 engine::logger::Logger::debug("Merging template: " + name);
-                for (const auto &[compName, compData] : tpl.componentsData) {
-                    this->_templates[name].componentsData[compName] = compData;
+                for (const auto &[compName, compData] : tpl.getComponentsData()) {
+                    this->_templates[name].addComponentData(compName, compData);
+                    engine::logger::Logger::debug("-> Updated component: " + compName + " with data: " + engine::logger::toString(compData));
                 }
 
             } else {
@@ -70,7 +71,7 @@ namespace game::core
 
         const auto &tpl = this->_templates.at(templateName);
 
-        for (const auto &[compName, compData] : tpl.componentsData) {
+        for (const auto &[compName, compData] : tpl.getComponentsData()) {
             this->_factory->attachComponent(builder, compName, compData);
         }
 

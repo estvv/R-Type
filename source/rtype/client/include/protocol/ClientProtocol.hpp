@@ -19,7 +19,11 @@
 
 #include "protocol/GameProtocol.hpp"
 
-#include "components/Position.hpp"
+#include "events/Pack.hpp"
+#include "events/PingEvent.hpp"
+#include "events/PongEvent.hpp"
+#include "events/SpawnEvent.hpp"
+#include "events/Unpack.hpp"
 
 namespace client::protocol
 {
@@ -33,12 +37,14 @@ namespace client::protocol
      * @param client The client handler
      * @param data The network data
      */
-    auto handleSendPing(const std::shared_ptr<Handler> &client, const NetworkData &data) -> void;
+    auto handleSendPing(const std::shared_ptr<Handler> &client, const rtype::events::PingEvent &event) -> void;
 
     /**
      * @brief Handle a received PONG command
      *
      * @param data The network data
      */
-    auto handleReceivedPong(const NetworkData &data) -> void;
+    auto handleReceivedPong(const rtype::events::PongEvent &event) -> void;
+
+    auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
 }

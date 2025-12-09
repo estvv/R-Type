@@ -9,26 +9,27 @@
 
 namespace server::protocol
 {
-    auto handleReceivedPing(const NetworkData &data) -> void
+    auto handleReceivedPing(const rtype::events::PingEvent &event) -> void
     {
-        const Packet &pingPacket = data.getPacket();
-
         engine::logger::Logger::debug("Received PING");
-
-        std::string message(pingPacket.getPayload().begin(), pingPacket.getPayload().end());
-
-        engine::logger::Logger::info("PING Payload: " + message);
+        engine::logger::Logger::info("PING Payload: " + event.getMessage());
     }
 
-    auto handleSendPong(const std::shared_ptr<Handler> &server, const NetworkData &data) -> void
+    auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void
     {
         engine::logger::Logger::debug("Sending PONG");
 
-        Packet pongPacket(static_cast<uint8_t>(rtype::protocol::OpCode::PONG));
-        pongPacket << "Pong Response from Server";
+        game::network::NetworkData data = rtype::events::packPongEvent(event);
 
-        NetworkData pongData(pongPacket, data.getEndpoint());
+        server->sendTo(data);
+    }
 
-        server->sendTo(pongData.getPacket(), pongData.getEndpoint());
+    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending SPAWN_ENTITY");
+
+        game::network::NetworkData data = rtype::events::packSpawnEvent(event);
+
+        server->broadcast(data.getPacket());
     }
 }

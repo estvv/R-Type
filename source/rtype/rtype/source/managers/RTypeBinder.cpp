@@ -57,5 +57,16 @@ namespace rtype::managers
 
                 builder.with<components::Controllable>(speed);
             });
+
+        factory.bindComponent(
+            "network",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<game::components::NetworkID>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int id = (int)(config["id"]);
+
+                builder.with<game::components::NetworkID>(id);
+            });
     }
 }
