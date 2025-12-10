@@ -88,6 +88,8 @@ namespace server::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             rtype::logic::logicCollisions(*this->_gameEngine, event);
+            // call damage if there are any
+            server::protocol::handleSendCollision(this->_server, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
