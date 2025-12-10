@@ -6,71 +6,46 @@
 */
 
 #include "systems/InputSystem.hpp"
-#include "logger/Logger.hpp"
 
 namespace graphic::systems
 {
-    InputSystem::InputSystem(std::shared_ptr<graphic::library::IInput> input) :
-        _input(std::move(input))
+    InputSystem::InputSystem(std::shared_ptr<graphic::library::IInput> input, std::shared_ptr<engine::managers::EventManager> eventManager) :
+        _input(std::move(input)), _eventManager(std::move(eventManager))
     {
     }
 
-    void InputSystem::operator()(Registry &, SparseArray<Controllable> &ctrls, SparseArray<Velocity> &vels)
+    void InputSystem::operator()([[maybe_unused]] Registry &r, engine::ecs::SparseArray<Controllable> &ctrls)
     {
-        for (auto &&[i, ctrl, vel] : engine::ecs::Zipper(ctrls, vels)) {
-            vel.setVx(0.0F);
-            vel.setVy(0.0F);
+        bool hasControllable = false;
 
-            bool up = false;
-            bool down = false;
-            bool left = false;
-            bool right = false;
+        for (auto &&[_, ctrl] : engine::ecs::Zipper(ctrls)) {
+            if (!ctrl.isFrozen()) {
+                hasControllable = true;
 
-            for (const auto &[key, action] : ctrl.getKeyMap()) {
-                if (this->_input->isKeyDown(key)) {
-                    switch (action) {
-                        case rtype::enums::GameAction::MOVE_UP:
-                            up = true;
-                            break;
-                        case rtype::enums::GameAction::MOVE_DOWN:
-                            down = true;
-                            break;
-                        case rtype::enums::GameAction::MOVE_LEFT:
-                            left = true;
-                            break;
-                        case rtype::enums::GameAction::MOVE_RIGHT:
-                            right = true;
-                            break;
-                        default:
-                            break;
-                    }
+                break;
+            }
+        }
+
+        if (!hasControllable) {
+            return;
+        }
+
+        for (const auto &[key, actionName] : this->_keybinds) {
+            if (this->_input->isKeyDown(key)) {
+                if (this->_callbacks.find(actionName) != this->_callbacks.end()) {
+                    this->_callbacks[actionName]();
                 }
             }
-
-            if (up) {
-                vel.setVy(vel.getVy() - 1.0F);
-            }
-            if (down) {
-                vel.setVy(vel.getVy() + 1.0F);
-            }
-            if (left) {
-                vel.setVx(vel.getVx() - 1.0F);
-            }
-            if (right) {
-                vel.setVx(vel.getVx() + 1.0F);
-            }
-
-            // Calcul de la vitesse finale en fonction de la diagonale
-            if (vel.getVx() != 0.0F && vel.getVy() != 0.0F) {
-                float diagFactor = 1.0F / std::sqrt(2.0F);
-
-                vel.setVx(vel.getVx() * diagFactor);
-                vel.setVy(vel.getVy() * diagFactor);
-            }
-
-            // Appliquer la vitesse du Controllable
-            vel.setVx(vel.getVx() * ctrl.getSpeed());
-            vel.setVy(vel.getVy() * ctrl.getSpeed());
         }
+    }
+
+    auto InputSystem::bindKey(engine::enums::Key key, std::string action) -> void
+    {
+        this->_keybinds[key] = std::move(action);
+    }
+
+    auto InputSystem::bindAction(const std::string &action, std::function<void()> callback) -> void
+    {
+        this->_callbacks[action] = std::move(callback);
     }
 }
