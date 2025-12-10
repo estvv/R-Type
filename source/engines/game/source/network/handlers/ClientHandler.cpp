@@ -58,7 +58,6 @@ namespace game::network::handlers
         this->sendTo(data.getPacket(), data.getEndpoint(), onSent);
     }
 
-
     auto ClientHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
