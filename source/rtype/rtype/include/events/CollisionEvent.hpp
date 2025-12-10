@@ -15,7 +15,7 @@ namespace rtype::events
     class CollisionEvent
     {
         public:
-            using EntityId    = engine::ecs::Entity;
+            using EntityId = engine::ecs::Entity;
             using NetworkData = game::network::NetworkData;
 
             /**
@@ -60,8 +60,8 @@ namespace rtype::events
             auto getEntityB() const -> EntityId;
 
         private:
-            EntityId    _entityA;
-            EntityId    _entityB;
+            EntityId _entityA;
+            EntityId _entityB;
             NetworkData _data;
     };
 }
