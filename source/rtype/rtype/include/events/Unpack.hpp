@@ -9,8 +9,8 @@
 
 #include "events/CollisionEvent.hpp"
 #include "enums/GameAction.hpp"
-
 #include "events/AckConnectEvent.hpp"
+#include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/InputEvent.hpp"
