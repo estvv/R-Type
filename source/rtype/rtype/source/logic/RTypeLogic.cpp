@@ -96,4 +96,41 @@ namespace rtype::logic
             engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
         }
     }
+
+    auto logicCollisions(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    {
+        try {
+            auto &registry = engine.getEngine()->getRegistry();
+
+            auto makeCollide = [&](const engine::ecs::Entity &entity) -> void {
+                if (!registry.isValidEntity(entity)) {
+                    return;
+                }
+
+                auto &velocities = registry.getComponents<rtype::components::Velocity>();
+                auto &positions = registry.getComponents<rtype::components::Position>();
+
+                if ((velocities.size() > static_cast<size_t>(entity)) && (velocities[entity].has_value())) {
+                    auto &vel = velocities[entity].value();
+
+                    if ((positions.size() > static_cast<size_t>(entity)) && (positions[entity].has_value())) {
+                        auto &pos = positions[entity].value();
+                        pos.setX(pos.getX() - vel.getVx());
+                        pos.setY(pos.getY() - vel.getVy());
+                    }
+
+                    vel.setVx(0.0F);
+                    vel.setVy(0.0F);
+
+                    engine::logger::Logger::debug("Logic: Stopped entity " + std::to_string(static_cast<size_t>(entity)));
+                }
+            };
+
+            makeCollide(event.getEntityA());
+            makeCollide(event.getEntityB());
+
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error in Collisions: " + std::string(e.what()));
+        }
+    }
 }

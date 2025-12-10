@@ -12,6 +12,7 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 #include "core/GameEngine.hpp"
+#include "events/CollisionEvent.hpp"
 #include "ecs/Zipper.hpp"
 #include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
@@ -36,6 +37,14 @@ namespace rtype::logic
      * @return The spawned entity
      */
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
+
+    /**
+     * @brief Handle collisions based on a CollisionEvent
+     *
+     * @param engine The game engine
+     * @param event The collision event
+     */
+    auto logicCollisions(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
 
     /**
      * @brief Move an entity based on a MoveEntityEvent
