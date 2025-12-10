@@ -15,7 +15,7 @@ namespace rtype::systems
     {
     }
 
-    auto CollisionSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col) -> void
+    auto CollisionSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col) -> void
     {
         for (std::size_t i = 0; i < pos.size(); ++i) {
             if (!pos[i].has_value() || !col[i].has_value()) {
@@ -43,17 +43,17 @@ namespace rtype::systems
         }
     }
 
-    auto CollisionSystem::_isColliding(const rtype::components::Position &posA, const rtype::components::Collider &colA, const rtype::components::Position &posB,
-                                       const rtype::components::Collider &colB) -> bool
+    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, const Position &posB,
+                                       const Collider &colB) -> bool
     {
-        float leftA = posA.getX();
+        float leftA = posA.getX() + colA.getXOffset();
         float rightA = leftA + colA.getWidth();
-        float topA = posA.getY();
+        float topA = posA.getY() + colA.getYOffset();
         float bottomA = topA + colA.getHeight();
 
-        float leftB = posB.getX();
+        float leftB = posB.getX() + colB.getXOffset();
         float rightB = leftB + colB.getWidth();
-        float topB = posB.getY();
+        float topB = posB.getY() + colB.getYOffset();
         float bottomB = topB + colB.getHeight();
 
         bool overlapX = leftA < rightB && rightA > leftB;
