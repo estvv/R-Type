@@ -58,6 +58,6 @@ namespace rtype::systems
              * @return true
              * @return false
              */
-            bool _isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB);
+            auto _isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB) -> bool;
     };
 }
