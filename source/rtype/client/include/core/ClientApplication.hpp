@@ -36,6 +36,7 @@
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/ParallaxSystem.hpp"
 #include "systems/RenderingSystem.hpp"
+#include "systems/HitboxRenderingSystem.hpp"
 
 #include "enums/GameAction.hpp"
 
