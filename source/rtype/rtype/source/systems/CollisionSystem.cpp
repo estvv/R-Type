@@ -11,7 +11,7 @@
 namespace rtype::systems
 {
     CollisionSystem::CollisionSystem(engine::core::Engine &eng) :
-        _eng(eng)
+        _eng(&eng)
     {
     }
 
@@ -37,7 +37,7 @@ namespace rtype::systems
                     auto entityA = r.getEntity(i);
                     auto entityB = r.getEntity(j);
 
-                    this->_eng.publish(rtype::events::CollisionEvent{entityA, entityB});
+                    this->_eng->publish(rtype::events::CollisionEvent{entityA, entityB});
                 }
             }
         }

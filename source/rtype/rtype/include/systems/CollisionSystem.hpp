@@ -46,7 +46,7 @@ namespace rtype::systems
             /**
              * @brief Reference to the engine
              */
-            engine::core::Engine &_eng;
+            engine::core::Engine *_eng;
 
             /**
              * @brief
