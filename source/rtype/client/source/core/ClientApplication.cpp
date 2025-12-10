@@ -68,12 +68,47 @@ namespace client::core
             this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(rtype::events::unpackSpawnEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::MOVE_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::MoveEntityEvent>(rtype::events::unpackMoveEntityEvent(data));
+        });
+
         auto engine = this->_gameEngine->getEngine();
 
         // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
         engine->registerComponent<ClientDriver>();
 
-        engine->addSystem<rtype::components::Controllable, rtype::components::Velocity>(graphic::systems::InputSystem(this->_wrapper));
+        //! Temporaire !
+        //------------
+        auto eventManager = engine->getEventManager();
+        auto inputSystem = graphic::systems::InputSystem(this->_wrapper, eventManager);
+
+        inputSystem.bindKey(engine::enums::Key::UP, "move_up");
+        inputSystem.bindKey(engine::enums::Key::DOWN, "move_down");
+        inputSystem.bindKey(engine::enums::Key::LEFT, "move_left");
+        inputSystem.bindKey(engine::enums::Key::RIGHT, "move_right");
+        inputSystem.bindKey(engine::enums::Key::Z, "move_up");
+        inputSystem.bindKey(engine::enums::Key::S, "move_down");
+        inputSystem.bindKey(engine::enums::Key::Q, "move_left");
+        inputSystem.bindKey(engine::enums::Key::D, "move_right");
+
+        inputSystem.bindAction("move_up", [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, -1.0F));
+        });
+
+        inputSystem.bindAction("move_down", [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, 1.0F));
+        });
+
+        inputSystem.bindAction("move_left", [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(-1.0F, 0.0F));
+        });
+
+        inputSystem.bindAction("move_right", [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(1.0F, 0.0F));
+        });
+        //------------
+
+        engine->addSystem<rtype::components::Controllable>(inputSystem);
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
@@ -106,6 +141,11 @@ namespace client::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             client::protocol::handleReceivedSpawnEntity(event);
             rtype::logic::logicSpawnEntity(*this->_gameEngine, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
+            client::protocol::handleReceivedMoveEntity(event);
+            rtype::logic::logicMoveEntity(*this->_gameEngine, event);
         });
     }
 

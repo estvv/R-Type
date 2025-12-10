@@ -35,6 +35,7 @@
 
 #include "components/NetworkDriver.hpp"
 
+#include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
