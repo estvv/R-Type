@@ -41,7 +41,7 @@ namespace game::network::handlers
         return this->_senderEndpoint;
     }
 
-    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, std::function<void()> onSent) -> void
+    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, const std::function<void()> &onSent) -> void
     {
         this->_socket.asyncSendTo(packet, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
             if (error) {
@@ -53,9 +53,9 @@ namespace game::network::handlers
         });
     }
 
-    auto ClientHandler::sendTo(const NetworkData &data, std::function<void()> onSent) -> void
+    auto ClientHandler::sendTo(const NetworkData &data, const std::function<void()> &onSent) -> void
     {
-        this->sendTo(data.getPacket(), data.getEndpoint(), onSent);
+        this->sendTo(data.getPacket(), data.getEndpoint(), std::move(onSent));
     }
 
     auto ClientHandler::_startReceive(void) -> void

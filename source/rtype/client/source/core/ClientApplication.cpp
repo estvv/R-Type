@@ -134,7 +134,7 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
-            auto closeCallback = [this]() {
+            auto closeCallback = [this]() -> void {
                 this->_isRunning = false;
             };
             client::logic::onDisconnect(this->_client, event, closeCallback);
