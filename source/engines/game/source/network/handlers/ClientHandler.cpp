@@ -55,8 +55,9 @@ namespace game::network::handlers
 
     auto ClientHandler::sendTo(const NetworkData &data, const std::function<void()> &onSent) -> void
     {
-        this->sendTo(data.getPacket(), data.getEndpoint(), std::move(onSent));
+        this->sendTo(data.getPacket(), data.getEndpoint(), onSent);
     }
+
 
     auto ClientHandler::_startReceive(void) -> void
     {
