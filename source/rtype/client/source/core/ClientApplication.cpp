@@ -82,9 +82,8 @@ namespace client::core
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
-
-        // Register CollisionSystem
         engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
+
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
@@ -162,7 +161,6 @@ namespace client::core
             client::logic::onSpawnEntity(*this->_gameEngine, event);
         });
 
-        // Subscribe to CollisionEvent
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             rtype::logic::logicCollisions(*this->_gameEngine, event);
         });
