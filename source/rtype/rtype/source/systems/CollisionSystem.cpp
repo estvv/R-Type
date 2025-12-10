@@ -43,8 +43,7 @@ namespace rtype::systems
         }
     }
 
-    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, const Position &posB,
-                                       const Collider &colB) -> bool
+    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB) -> bool
     {
         float leftA = posA.getX() + colA.getXOffset();
         float rightA = leftA + colA.getWidth();

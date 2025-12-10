@@ -44,7 +44,8 @@ namespace rtype::components
 
     auto Collider::operator==(const Collider &other) const noexcept -> bool
     {
-        return this->_width == other._width && this->_height == other._height && this->_tag == other._tag && this->_active == other._active && this->_xOffset == other._xOffset && this->_yOffset == other._yOffset && this->_type == other._type;
+        return this->_width == other._width && this->_height == other._height && this->_tag == other._tag && this->_active == other._active && this->_xOffset == other._xOffset &&
+               this->_yOffset == other._yOffset && this->_type == other._type;
     }
 
     auto Collider::operator!=(const Collider &other) const noexcept -> bool
