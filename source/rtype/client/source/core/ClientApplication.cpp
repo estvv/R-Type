@@ -6,7 +6,6 @@
 */
 
 #include "core/ClientApplication.hpp"
-#include "protocol/ClientProtocol.hpp"
 
 namespace client::core
 {
@@ -77,42 +76,43 @@ namespace client::core
         // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
         engine->registerComponent<ClientDriver>();
 
-        //! Temporaire !
-        //------------
-        auto eventManager = engine->getEventManager();
-        auto inputSystem = graphic::systems::InputSystem(this->_wrapper, eventManager);
-
-        inputSystem.bindKey(engine::enums::Key::UP, "move_up");
-        inputSystem.bindKey(engine::enums::Key::DOWN, "move_down");
-        inputSystem.bindKey(engine::enums::Key::LEFT, "move_left");
-        inputSystem.bindKey(engine::enums::Key::RIGHT, "move_right");
-        inputSystem.bindKey(engine::enums::Key::Z, "move_up");
-        inputSystem.bindKey(engine::enums::Key::S, "move_down");
-        inputSystem.bindKey(engine::enums::Key::Q, "move_left");
-        inputSystem.bindKey(engine::enums::Key::D, "move_right");
-
-        inputSystem.bindAction("move_up", [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, -1.0F));
-        });
-
-        inputSystem.bindAction("move_down", [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, 1.0F));
-        });
-
-        inputSystem.bindAction("move_left", [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(-1.0F, 0.0F));
-        });
-
-        inputSystem.bindAction("move_right", [eventManager]() -> void {
-            eventManager->publish(rtype::events::MoveEntityEvent(1.0F, 0.0F));
-        });
-        //------------
-
-        engine->addSystem<rtype::components::Controllable>(inputSystem);
+        engine->addSystem<rtype::components::Controllable>(this->_setupKeybinds(engine->getEventManager()));
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
+    }
+
+    auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> graphic::systems::InputSystem
+    {
+        auto inputSystem = graphic::systems::InputSystem(this->_wrapper, eventManager);
+
+        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
+        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
+        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
+        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
+        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
+        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
+        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
+        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, -1.0F));
+        });
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(0.0F, 1.0F));
+        });
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(-1.0F, 0.0F));
+        });
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager]() -> void {
+            eventManager->publish(rtype::events::MoveEntityEvent(1.0F, 0.0F));
+        });
+
+        return inputSystem;
     }
 
     auto ClientApplication::_setupSubscribers(void) -> void

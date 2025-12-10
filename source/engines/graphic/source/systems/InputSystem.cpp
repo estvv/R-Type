@@ -39,12 +39,12 @@ namespace graphic::systems
         }
     }
 
-    auto InputSystem::bindKey(engine::enums::Key key, std::string action) -> void
+    auto InputSystem::bindKey(engine::enums::Key key, unsigned int action) -> void
     {
-        this->_keybinds[key] = std::move(action);
+        this->_keybinds[key] = action;
     }
 
-    auto InputSystem::bindAction(const std::string &action, std::function<void()> callback) -> void
+    auto InputSystem::bindAction(unsigned int action, std::function<void()> callback) -> void
     {
         this->_callbacks[action] = std::move(callback);
     }

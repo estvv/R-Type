@@ -39,12 +39,12 @@ namespace graphic::systems
             /**
              * @brief Bind a key to an action name
              */
-            auto bindKey(engine::enums::Key key, std::string action) -> void;
+            auto bindKey(engine::enums::Key key, unsigned int action) -> void;
 
             /**
              * @brief Bind an action name to a callback
              */
-            auto bindAction(const std::string &action, std::function<void()> callback) -> void;
+            auto bindAction(unsigned int action, std::function<void()> callback) -> void;
 
             /**
              * @brief Process input and update velocities of controllable entities
@@ -69,11 +69,11 @@ namespace graphic::systems
             /**
              * @brief Map of keybinds (KEY_Z -> "move_up")
              */
-            std::unordered_map<engine::enums::Key, std::string> _keybinds;
+            std::unordered_map<engine::enums::Key, unsigned int> _keybinds;
 
             /**
              * @brief Map of action ("move_up" -> function)
              */
-            std::unordered_map<std::string, std::function<void()>> _callbacks;
+            std::unordered_map<unsigned int, std::function<void()>> _callbacks;
     };
 }
