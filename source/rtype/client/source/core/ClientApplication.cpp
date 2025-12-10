@@ -162,6 +162,7 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+            client::protocol::handleReceivedCollision(event);
             rtype::logic::logicCollisions(*this->_gameEngine, event);
         });
 
