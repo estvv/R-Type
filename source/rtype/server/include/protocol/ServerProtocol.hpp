@@ -76,4 +76,12 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void;
+
+    /**
+     * @brief Send a COLLISION_EVENT command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendCollisionEvent(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void;
 }

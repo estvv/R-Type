@@ -63,4 +63,13 @@ namespace server::protocol
 
         server->broadcast(data.getPacket());
     }
+
+    auto handleSendCollisionEvent(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void
+    {
+        engine::logger::Logger::debug("Sending COLLISION_EVENT");
+
+        game::network::NetworkData data = rtype::events::packCollisionEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
 }
