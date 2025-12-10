@@ -20,6 +20,7 @@ namespace rtype::protocol
         PING = 0x04,
         PONG = 0x05,
         DESTROY_ENTITY = 0x07,
+        COLLISION = 0x09,
         INPUT = 0x06,
         SPAWN_ENTITY = 0x10,
         MOVE_ENTITY = 0x13
