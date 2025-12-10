@@ -20,5 +20,6 @@ namespace rtype::protocol
         PING = 0x04,
         PONG = 0x05,
         SPAWN_ENTITY = 0x06,
+        MOVE_ENTITY = 0x13
     };
 }

@@ -77,4 +77,11 @@ namespace client::protocol
     auto handleReceivedDisconnect(void) -> void;
 
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
+
+    /**
+     * @brief Handle a received Move Entity command
+     *
+     * @param event Event data containing move entity data
+     */
+    auto handleReceivedMoveEntity(const rtype::events::MoveEntityEvent &event) -> void;
 }

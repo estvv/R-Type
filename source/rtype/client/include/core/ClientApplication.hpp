@@ -8,6 +8,7 @@
 #pragma once
 
 #include <iostream>
+
 #include "application/IApplication.hpp"
 
 #include "arguments/ArgumentParser.hpp"
@@ -17,6 +18,7 @@
 #include "raylib/RaylibWrapper.hpp"
 
 #include "managers/ComponentFactory.hpp"
+#include "managers/EventManager.hpp"
 
 #include "logger/Logger.hpp"
 
@@ -33,8 +35,11 @@
 #include "systems/ParallaxSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
+#include "enums/GameAction.hpp"
+
 #include "components/NetworkDriver.hpp"
 
+#include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -106,6 +111,11 @@ namespace client::core
              * @brief Setup the subscriber for network events
              */
             auto _setupSubscribers(void) -> void override;
+
+            /**
+             * @brief Setup the keybinds for inputs events
+             */
+            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> graphic::systems::InputSystem;
 
             /**
              * @brief Load assets from configuration
