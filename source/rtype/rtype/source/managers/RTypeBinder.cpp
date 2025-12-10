@@ -41,10 +41,27 @@ namespace rtype::managers
                 r.registerComponent<components::Collider>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string typeStr = (std::string)(config["type"]);
+                HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
+
+                if (typeStr == "ENEMY" || typeStr == "enemy")
+                    hitboxType = HITBOX_TYPE::ENEMY;
+                else if (typeStr == "ALLY" || typeStr == "ally")
+                    hitboxType = HITBOX_TYPE::ALLY;
+                else if (typeStr == "PLAYER" || typeStr == "player")
+                    hitboxType = HITBOX_TYPE::PLAYER;
+                else
+                    hitboxType = HITBOX_TYPE::NONE;
+
                 float width = (float)(config["size"]["w"]);
                 float height = (float)(config["size"]["h"]);
+                float xOffset = 0.0F;
+                float yOffset = 0.0F;
 
-                builder.with<components::Collider>(width, height);
+                xOffset = (float)(config["offset"]["x"]);
+                yOffset = (float)(config["offset"]["y"]);
+
+                builder.with<components::Collider>(width, height, xOffset, yOffset, hitboxType);
             });
 
         factory.bindComponent(
