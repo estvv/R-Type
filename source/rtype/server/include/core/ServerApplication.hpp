@@ -40,7 +40,6 @@
 #include "systems/MovementSystem.hpp"
 
 #include "protocol/GameProtocol.hpp"
-#include "protocol/ServerProtocol.hpp"
 
 #include "logic/RTypeLogic.hpp"
 
@@ -138,6 +137,6 @@ namespace server::core
             /**
              * @brief The damage system
              */
-            std::shared_ptr<rtype::systems::DamageSystem> _damageSystem;
+            // std::shared_ptr<rtype::systems::DamageSystem> _damageSystem;
     };
 }
