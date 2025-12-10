@@ -43,5 +43,18 @@ namespace client::managers
 
                 builder.with<rtype::components::ParallaxLayer>(speed);
             });
+
+        factory.bindComponent(
+            "camera",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Camera>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float zoom = (float)config["zoom"];
+                float offsetX = (float)config["offset"]["x"];
+                float offsetY = (float)config["offset"]["y"];
+
+                builder.with<graphic::components::Camera>(zoom, offsetX, offsetY);
+            });
     }
 }

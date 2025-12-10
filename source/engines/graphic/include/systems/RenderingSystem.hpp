@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "components/Camera.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "ecs/Registry.hpp"
@@ -27,6 +28,7 @@ namespace graphic::systems
             using SparseArray = engine::ecs::SparseArray<T>;
             using Position = rtype::components::Position;
             using Drawable = graphic::components::Drawable;
+            using Camera = graphic::components::Camera;
 
             /**
              * @brief Construct a new Rendering System object
@@ -47,7 +49,7 @@ namespace graphic::systems
              * @param positions Sparse array of Position components
              * @param sprites Sparse array of Drawable components
              */
-            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites);
+            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Camera> &cameras);
 
         private:
             /**

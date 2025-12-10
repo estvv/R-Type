@@ -117,6 +117,10 @@ namespace graphic::raylib
              */
             auto endDrawing(void) -> void override;
 
+            auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void override;
+
+            auto endMode2D(void) -> void override;
+
         private:
             /**
              * @brief Map of loaded textures

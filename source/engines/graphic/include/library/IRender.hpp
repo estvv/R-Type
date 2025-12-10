@@ -13,6 +13,8 @@
 #include "library/audio/ISound.hpp"
 #include "library/shapes/IRectangle.hpp"
 #include "library/textures/ITexture.hpp"
+#include "math/Point2D.hpp"
+#include "math/Vector2D.hpp"
 
 namespace graphic::library
 {
@@ -95,5 +97,9 @@ namespace graphic::library
              * @brief End the drawing process
              */
             virtual auto endDrawing(void) -> void = 0;
+
+            virtual auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void = 0;
+
+            virtual auto endMode2D(void) -> void = 0;
     };
 }
