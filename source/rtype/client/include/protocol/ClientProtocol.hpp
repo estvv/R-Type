@@ -78,4 +78,21 @@ namespace client::protocol
      * @param data The network data
      */
     auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void;
+    auto handleReceivedDisconnect(void) -> void;
+
+    auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
+
+    /**
+     * @brief Handle a received COLLISION_EVENT command
+     *
+     * @param data The network data
+     */
+    auto handleReceivedCollision(const rtype::events::CollisionEvent &event) -> void;
+
+    /**
+     * @brief Handle a received Move Entity command
+     *
+     * @param event Event data containing move entity data
+     */
+    auto handleReceivedMoveEntity(const rtype::events::MoveEntityEvent &event) -> void;
 }
