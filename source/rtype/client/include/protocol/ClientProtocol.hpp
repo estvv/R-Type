@@ -80,6 +80,11 @@ namespace client::protocol
     auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void;
     auto handleReceivedDisconnect(void) -> void;
 
+    /**
+     * @brief Handle a received SPAWN_ENTITY command
+     *
+     * @param data The network data
+     */
     auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
 
     /**

@@ -70,6 +70,12 @@ namespace rtype::events
      */
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent;
 
+    /**
+     * @brief Unpack NetworkData into a CollisionEvent
+     *
+     * @param data The network data to unpack
+     * @return CollisionEvent The unpacked CollisionEvent
+     */
     auto unpackCollisionEvent(const game::network::NetworkData &data) -> CollisionEvent;
 
     /**
