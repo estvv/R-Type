@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "events/CollisionEvent.hpp"
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
@@ -67,6 +68,14 @@ namespace rtype::events
      * @return The packed network data
      */
     auto packSpawnEvent(const SpawnEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a CollisionEvent into NetworkData
+     *
+     * @param event
+     * @return game::network::NetworkData
+     */
+    auto packCollisionEvent(const CollisionEvent &event) -> game::network::NetworkData;
 
     /**
      * @brief Pack a MoveEntityEvent into NetworkData

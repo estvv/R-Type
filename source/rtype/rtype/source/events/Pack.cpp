@@ -76,4 +76,13 @@ namespace rtype::events
 
         return {{}, packet};
     }
+
+    auto packCollisionEvent(const CollisionEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::COLLISION));
+
+        packet << event.getEntityA() << event.getEntityB();
+
+        return {{}, packet};
+    }
 }
