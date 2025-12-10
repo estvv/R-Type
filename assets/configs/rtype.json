@@ -29,7 +29,8 @@
             },
             "collider": {
                 "type": "ENTITY",
-                "size": { "w": 32, "h": 32 }
+                "size": { "w": 28, "h": 25 },
+                "offset": { "x": 4, "y": 7 }
             },
             "controllable": {
                 "speed": 10
@@ -42,7 +43,8 @@
             },
             "collider": {
                 "type": "ENTITY",
-                "size": { "w": 32, "h": 32 }
+                "size": { "w": 30, "h": 27 },
+                "offset": { "x": 2, "y": 5 }
             }
         }
     }
