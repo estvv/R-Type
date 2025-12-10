@@ -83,6 +83,7 @@ namespace client::core
         engine->addSystem<ClientDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
+        engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
 
         engine->addSystem<ClientDriver>(receiveSystem);
     }
