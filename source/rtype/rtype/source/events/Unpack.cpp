@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
-** Unpack
+** Unpack.cpp
 */
 
 #include "events/Unpack.hpp"
@@ -60,5 +60,16 @@ namespace rtype::events
         packet >> networkId >> id >> x >> y;
 
         return {networkId, id, x, y};
+    }
+
+    auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        float x = -1;
+        float y = -1;
+
+        packet >> x >> y;
+
+        return {x, y};
     }
 }

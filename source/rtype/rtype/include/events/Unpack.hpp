@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
-** Unpack
+** Unpack.hpp
 */
 
 #pragma once
@@ -10,6 +10,7 @@
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
+#include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -64,4 +65,12 @@ namespace rtype::events
      * @return SpawnEvent The unpacked SpawnEvent
      */
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent;
+
+    /**
+     * @brief Unpack NetworkData into a MoveEntityEvent
+     *
+     * @param data The network data to unpack
+     * @return MoveEntityEvent The unpacked MoveEntityEvent
+     */
+    auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent;
 }
