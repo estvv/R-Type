@@ -55,13 +55,13 @@ namespace game::network::handlers
              * @brief Send a packet to the server
              * @param packet Packet to send
              */
-            auto sendTo(const Packet &packet, const Endpoint &e = Endpoint()) -> void;
+            auto sendTo(const Packet &packet, const Endpoint &e = Endpoint(), const std::function<void()> &onSent = nullptr) -> void;
 
             /**
              * @brief Send network data to the server
              * @param data Network data to send
              */
-            auto sendTo(const NetworkData &data) -> void;
+            auto sendTo(const NetworkData &data, const std::function<void()> &onSent = nullptr) -> void;
 
         private:
             /**

@@ -9,8 +9,13 @@
 
 namespace rtype::events
 {
-    PongEvent::PongEvent(const game::network::Endpoint &sender, int ms) :
-        _sender(sender), _ms(ms)
+    auto operator<<(std::ostream &os, const PongEvent &event) -> std::ostream &
+    {
+        return os << "PongEvent { sender: " << event.getSender() << ", ms: " << event.getMS() << " }";
+    }
+
+    PongEvent::PongEvent(EventOrigin origin, const game::network::Endpoint &sender, int ms) :
+        Event(origin), _sender(sender), _ms(ms)
     {
     }
 

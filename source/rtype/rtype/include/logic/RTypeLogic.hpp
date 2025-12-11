@@ -12,11 +12,21 @@
 #include "components/Position.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
 
 namespace rtype::logic
 {
+    /**
+     * @brief Display event information in the logger
+     *
+     * @tparam EventType The type of the event
+     * @param event The event to display
+     */
+    template <typename EventType>
+    auto displayEvent(const EventType &event) -> void;
+
     /**
      * @brief Spawn an entity based on a SpawnEvent
      *
@@ -24,7 +34,7 @@ namespace rtype::logic
      * @param event The spawn event
      * @return The spawned entity
      */
-    auto logicSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
+    auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
 
     /**
      * @brief Move an entity based on a MoveEntityEvent
@@ -33,5 +43,15 @@ namespace rtype::logic
      * @param event The move entity event
      * @return The moved entity
      */
-    auto logicMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void;
+    auto onMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void;
+
+    /**
+     * @brief Handle an input event
+     *
+     * @param engine The game engine
+     * @param event The input event
+     */
+    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
 }
+
+#include "logic/RTypeLogic.tpp"

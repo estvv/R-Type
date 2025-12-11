@@ -9,8 +9,13 @@
 
 namespace rtype::events
 {
-    PingEvent::PingEvent(const game::network::Endpoint &sender, int ms) :
-        _sender(sender), _ms(ms)
+    auto operator<<(std::ostream &os, const PingEvent &event) -> std::ostream &
+    {
+        return os << "PingEvent { sender: " << event.getSender() << ", ms: " << event.getMS() << " }";
+    }
+
+    PingEvent::PingEvent(EventOrigin origin, const game::network::Endpoint &sender, int ms) :
+        Event(origin), _sender(sender), _ms(ms)
     {
     }
 

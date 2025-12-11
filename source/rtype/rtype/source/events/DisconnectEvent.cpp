@@ -9,8 +9,13 @@
 
 namespace rtype::events
 {
-    DisconnectEvent::DisconnectEvent(const game::network::Endpoint &sender) :
-        _sender(sender)
+    auto operator<<(std::ostream &os, const DisconnectEvent &event) -> std::ostream &
+    {
+        return os << "DisconnectEvent { sender: " << event.getSender() << " }";
+    }
+
+    DisconnectEvent::DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender) :
+        Event(origin), _sender(sender)
     {
     }
 

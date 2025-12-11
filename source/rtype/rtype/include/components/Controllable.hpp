@@ -130,11 +130,5 @@ namespace rtype::components
              * @brief Whether the controllable is frozen or not
              */
             bool _isFrozen;
-
-            std::unordered_map<engine::enums::Key, rtype::enums::GameAction> _keyMap = {{engine::enums::Key::UP, rtype::enums::GameAction::MOVE_UP},
-                                                                                        {engine::enums::Key::DOWN, rtype::enums::GameAction::MOVE_DOWN},
-                                                                                        {engine::enums::Key::LEFT, rtype::enums::GameAction::MOVE_LEFT},
-                                                                                        {engine::enums::Key::RIGHT, rtype::enums::GameAction::MOVE_RIGHT},
-                                                                                        {engine::enums::Key::SPACE, rtype::enums::GameAction::SHOOT}};
     };
 }

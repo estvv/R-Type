@@ -7,9 +7,12 @@
 
 #pragma once
 
+#include "enums/GameAction.hpp"
+
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -73,4 +76,12 @@ namespace rtype::events
      * @return MoveEntityEvent The unpacked MoveEntityEvent
      */
     auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent;
+
+    /**
+     * @brief Unpack NetworkData into a InputEvent
+     *
+     * @param data The network data to unpack
+     * @return InputEvent The unpacked InputEvent
+     */
+    auto unpackInputEvent(const game::network::NetworkData &data) -> InputEvent;
 }

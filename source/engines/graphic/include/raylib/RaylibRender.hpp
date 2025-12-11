@@ -31,7 +31,7 @@ namespace graphic::raylib
             /**
              * @brief Destroy the Raylib Graphic object
              */
-            ~RaylibRender() override;
+            ~RaylibRender() override = default;
 
             /**
              * @brief Init the window

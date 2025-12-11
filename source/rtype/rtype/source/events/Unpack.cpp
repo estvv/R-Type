@@ -16,7 +16,7 @@ namespace rtype::events
 
         packet >> ms;
 
-        return {data.getEndpoint(), ms};
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint(), ms};
     }
 
     auto unpackPongEvent(const game::network::NetworkData &data) -> PongEvent
@@ -26,7 +26,7 @@ namespace rtype::events
 
         packet >> ms;
 
-        return {data.getEndpoint(), ms};
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint(), ms};
     }
 
     auto unpackConnectEvent(const game::network::NetworkData &data) -> ConnectEvent
@@ -36,17 +36,17 @@ namespace rtype::events
 
         packet >> playerUsername;
 
-        return {data.getEndpoint(), playerUsername};
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint(), playerUsername};
     }
 
     auto unpackAckConnectEvent(const game::network::NetworkData &data) -> AckConnectEvent
     {
-        return {data.getEndpoint()};
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackDisconnectEvent(const game::network::NetworkData &data) -> DisconnectEvent
     {
-        return {data.getEndpoint()};
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent
@@ -59,17 +59,31 @@ namespace rtype::events
 
         packet >> networkId >> id >> x >> y;
 
-        return {networkId, id, x, y};
+        return {rtype::events::EventOrigin::NETWORK, networkId, id, x, y};
     }
 
     auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent
     {
         game::network::Packet packet = data.getPacket();
+        int networkId = -1;
         float x = -1;
         float y = -1;
 
-        packet >> x >> y;
+        packet >> networkId >> x >> y;
 
-        return {x, y};
+        return {rtype::events::EventOrigin::NETWORK, networkId, x, y};
+    }
+
+    auto unpackInputEvent(const game::network::NetworkData &data) -> InputEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        int networkId = -1;
+        uint8_t actionByte = 0;
+
+        packet >> networkId >> actionByte;
+
+        auto action = static_cast<rtype::enums::GameAction>(actionByte);
+
+        return {rtype::events::EventOrigin::NETWORK, networkId, action};
     }
 }

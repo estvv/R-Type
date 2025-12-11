@@ -8,15 +8,34 @@
 #pragma once
 
 #include <cstdint>
+#include <ostream>
 
 namespace rtype::enums
 {
     enum class GameAction : std::uint8_t
     {
-        MOVE_UP,
-        MOVE_DOWN,
-        MOVE_LEFT,
-        MOVE_RIGHT,
-        SHOOT
+        MOVE_UP = 1,
+        MOVE_DOWN = 2,
+        MOVE_LEFT = 3,
+        MOVE_RIGHT = 4,
+        SHOOT = 5
     };
+
+    inline auto operator<<(std::ostream &os, const GameAction &action) -> std::ostream &
+    {
+        switch (action) {
+            case GameAction::MOVE_UP:
+                return os << "MOVE_UP";
+            case GameAction::MOVE_DOWN:
+                return os << "MOVE_DOWN";
+            case GameAction::MOVE_LEFT:
+                return os << "MOVE_LEFT";
+            case GameAction::MOVE_RIGHT:
+                return os << "MOVE_RIGHT";
+            case GameAction::SHOOT:
+                return os << "SHOOT";
+            default:
+                return os << "UNKNOWN_ACTION";
+        }
+    }
 }

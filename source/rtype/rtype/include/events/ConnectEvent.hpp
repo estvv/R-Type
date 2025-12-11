@@ -8,20 +8,22 @@
 #pragma once
 
 #include <string>
+#include "events/Event.hpp"
 #include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
-    class ConnectEvent
+    class ConnectEvent : public Event
     {
         public:
             /**
              * @brief Construct a new Ping Event object
              *
+             * @param origin The origin of the event
              * @param sender The endpoint of the sender
              * @param ms The int object
              */
-            ConnectEvent(const game::network::Endpoint &sender, std::string playerUsername);
+            ConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername);
 
             /**
              * @brief Destroy the Ping Event object
@@ -54,7 +56,7 @@ namespace rtype::events
              *
              * @param data The string object
              */
-            auto setPlayerUsername(std::string playerUsername) -> void = delete;
+            auto setPlayerUsername(const std::string &playerUsername) -> void = delete;
 
         private:
             /**
@@ -67,4 +69,13 @@ namespace rtype::events
              */
             std::string _playerUsername;
     };
+
+    /**
+     * @brief Overload the output stream operator for ConnectEvent
+     *
+     * @param os The output stream
+     * @param event The ConnectEvent to output
+     * @return The output stream
+     */
+    auto operator<<(std::ostream &os, const ConnectEvent &event) -> std::ostream &;
 }

@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
@@ -29,24 +30,7 @@
 
 namespace client::protocol
 {
-    using NetworkData = game::network::NetworkData;
     using Handler = game::network::handlers::ClientHandler;
-    using Packet = game::network::Packet;
-
-    /**
-     * @brief Send a PING command
-     *
-     * @param client The client handler
-     * @param data The network data
-     */
-    auto handleSendPing(const std::shared_ptr<Handler> &client, const rtype::events::PingEvent &event) -> void;
-
-    /**
-     * @brief Handle a received PONG command
-     *
-     * @param data The network data
-     */
-    auto handleReceivedPong(const rtype::events::PongEvent &event) -> void;
 
     /**
      * @brief Send a CONNECT command
@@ -57,31 +41,42 @@ namespace client::protocol
     auto handleSendConnect(const std::shared_ptr<Handler> &client, const rtype::events::ConnectEvent &event) -> void;
 
     /**
-     * @brief Handle a received ACK_CONNECT command
-     */
-    auto handleReceivedAckConnect(void) -> void;
-
-    /**
      * @brief Send a DISCONNECT command
      *
      * @param client The client handler
      * @param data The network data
      */
-    auto handleSendDisconnect(const std::shared_ptr<Handler> &client) -> void;
+    auto handleSendDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
 
     /**
-     * @brief Handle a received DISCONNECT command
+     * @brief Send a PING command
      *
+     * @param client The client handler
      * @param data The network data
      */
-    auto handleReceivedDisconnect(void) -> void;
-
-    auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void;
+    auto handleSendPing(const std::shared_ptr<Handler> &client, const rtype::events::PingEvent &event) -> void;
 
     /**
-     * @brief Handle a received Move Entity command
+     * @brief Send a PONG command
      *
-     * @param event Event data containing move entity data
+     * @param client The client handler
+     * @param data The network data
      */
-    auto handleReceivedMoveEntity(const rtype::events::MoveEntityEvent &event) -> void;
+    auto handleSendPong(const std::shared_ptr<Handler> &client, const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Send a SPAWN_ENTITY command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendMoveEntity(const std::shared_ptr<Handler> &client, const rtype::events::MoveEntityEvent &event) -> void;
+
+    /**
+     * @brief Send a INPUT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void;
 }

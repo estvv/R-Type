@@ -9,8 +9,13 @@
 
 namespace rtype::events
 {
-    ConnectEvent::ConnectEvent(const game::network::Endpoint &sender, std::string playerUsername) :
-        _sender(sender), _playerUsername(std::move(playerUsername))
+    auto operator<<(std::ostream &os, const ConnectEvent &event) -> std::ostream &
+    {
+        return os << "ConnectEvent { sender: " << event.getSender() << ", playerUsername: " << event.getPlayerUsername() << " }";
+    }
+
+    ConnectEvent::ConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername) :
+        Event(origin), _sender(sender), _playerUsername(playerUsername)
     {
     }
 

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <iostream>
 
 #include "application/IApplication.hpp"
@@ -38,7 +39,9 @@
 #include "enums/GameAction.hpp"
 
 #include "components/NetworkDriver.hpp"
+#include "components/NetworkID.hpp"
 
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -46,6 +49,8 @@
 
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"
+
+#include "logic/ClientLogic.hpp"
 
 #include "core/GameEngine.hpp"
 
@@ -115,7 +120,7 @@ namespace client::core
             /**
              * @brief Setup the keybinds for inputs events
              */
-            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> graphic::systems::InputSystem;
+            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem;
 
             /**
              * @brief Load assets from configuration
@@ -135,6 +140,16 @@ namespace client::core
              * @brief Send a connect packet to the server
              */
             auto _sendConnectPacket(void) -> void;
+
+            /**
+             * @brief Flag to indicate if the application is running
+             */
+            std::atomic<bool> _isRunning;
+
+            /**
+             * @brief Game is disconnecting flag
+             */
+            bool _isDisconnecting;
 
             /**
              * @brief Game engine instance
