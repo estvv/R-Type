@@ -22,7 +22,7 @@ namespace graphic::components
              * @param offsetY The y offset (usually screenHeight / 2)
              * @param rotation The rotation in degrees
              */
-            Camera(float zoom, const engine::math::Vector2D &offset, float rotation = 0.0f);
+            Camera(float zoom, const engine::math::Vector2D &offset, float rotation = 0.0F);
 
             /**
              * @brief Construct a new Camera object

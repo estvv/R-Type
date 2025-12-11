@@ -35,7 +35,7 @@ namespace engine::math
              * @param w The width of the rectangle
              * @param h The height of the rectangle
              */
-            Rectangle2D(double x, double y, double w, double h);
+            Rectangle2D(float x, float y, float w, float h);
 
             /**
              * @brief Construct a new Rectangle2D object
@@ -134,7 +134,7 @@ namespace engine::math
              * @param scale The scalar value to multiply
              * @return A new Rectangle2D object after multiplication
              */
-            auto operator*(double scale) const -> Rectangle2D;
+            auto operator*(float scale) const -> Rectangle2D;
 
             /**
              * @brief Multiplication assignment operator with a scalar
@@ -142,7 +142,7 @@ namespace engine::math
              * @param scale The scalar value to multiply
              * @return Reference to the modified Rectangle2D object
              */
-            auto operator*=(double scale) -> Rectangle2D &;
+            auto operator*=(float scale) -> Rectangle2D &;
 
             /**
              * @brief Division operator with a scalar
@@ -164,28 +164,28 @@ namespace engine::math
              *
              * @return The left edge x coordinate
              */
-            auto getLeft(void) const -> double;
+            auto getLeft(void) const -> float;
 
             /**
              * @brief Get the right edge x coordinate of the rectangle
              *
              * @return The right edge x coordinate
              */
-            auto getRight(void) const -> double;
+            auto getRight(void) const -> float;
 
             /**
              * @brief Get the top edge y coordinate of the rectangle
              *
              * @return The top edge y coordinate
              */
-            auto getTop(void) const -> double;
+            auto getTop(void) const -> float;
 
             /**
              * @brief Get the bottom edge y coordinate of the rectangle
              *
              * @return The bottom edge y coordinate
              */
-            auto getBottom(void) const -> double;
+            auto getBottom(void) const -> float;
 
             /**
              * @brief Get the center point of the rectangle
@@ -254,14 +254,14 @@ namespace engine::math
              * @param dx The offset in the x direction
              * @param dy The offset in the y direction
              */
-            auto move(double dx, double dy) -> void;
+            auto move(float dx, float dy) -> void;
 
             /**
              * @brief Get the area of the rectangle
              *
              * @return The area of the rectangle
              */
-            auto area(void) const -> double;
+            auto area(void) const -> float;
 
         private:
             /**

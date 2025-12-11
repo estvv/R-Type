@@ -19,7 +19,7 @@ namespace engine::math
     {
     }
 
-    Rectangle2D::Rectangle2D(double x, double y, double w, double h) :
+    Rectangle2D::Rectangle2D(float x, float y, float w, float h) :
         _origin(Point2D(x, y)), _size(Vector2D(w, h))
     {
     }
@@ -90,7 +90,7 @@ namespace engine::math
         return *this;
     }
 
-    auto Rectangle2D::operator*(double scale) const -> Rectangle2D
+    auto Rectangle2D::operator*(float scale) const -> Rectangle2D
     {
         Rectangle2D result(*this);
 
@@ -98,7 +98,7 @@ namespace engine::math
         return result;
     }
 
-    auto Rectangle2D::operator*=(double scale) -> Rectangle2D &
+    auto Rectangle2D::operator*=(float scale) -> Rectangle2D &
     {
         this->_size = Vector2D(this->_size.getX() * scale, this->_size.getY() * scale);
         return *this;
@@ -114,29 +114,29 @@ namespace engine::math
         return this->_size;
     }
 
-    auto Rectangle2D::getLeft(void) const -> double
+    auto Rectangle2D::getLeft(void) const -> float
     {
         return this->_origin.getX();
     }
 
-    auto Rectangle2D::getRight(void) const -> double
+    auto Rectangle2D::getRight(void) const -> float
     {
         return this->_origin.getX() + this->_size.getX();
     }
 
-    auto Rectangle2D::getTop(void) const -> double
+    auto Rectangle2D::getTop(void) const -> float
     {
         return this->_origin.getY();
     }
 
-    auto Rectangle2D::getBottom(void) const -> double
+    auto Rectangle2D::getBottom(void) const -> float
     {
         return this->_origin.getY() + this->_size.getY();
     }
 
     auto Rectangle2D::getCenter(void) const -> Point2D
     {
-        return {(this->getLeft() + this->_size.getX()) / 2.0, (this->getTop() + this->_size.getY()) / 2.0};
+        return Point2D((this->getLeft() + this->_size.getX()) / 2.0F, (this->getTop() + this->_size.getY()) / 2.0F);
     }
 
     auto Rectangle2D::setOrigin(const Point2D &origin) -> void
@@ -166,10 +166,10 @@ namespace engine::math
 
     auto Rectangle2D::getIntersection(const Rectangle2D &rect) const -> Rectangle2D
     {
-        double left = std::max(this->getLeft(), rect.getLeft());
-        double right = std::min(this->getRight(), rect.getRight());
-        double top = std::max(this->getTop(), rect.getTop());
-        double bottom = std::min(this->getBottom(), rect.getBottom());
+        float left = std::max(this->getLeft(), rect.getLeft());
+        float right = std::min(this->getRight(), rect.getRight());
+        float top = std::max(this->getTop(), rect.getTop());
+        float bottom = std::min(this->getBottom(), rect.getBottom());
 
         if (left < right && top < bottom) {
             return {Point2D(left, top), Vector2D(right - left, bottom - top)};
@@ -179,24 +179,24 @@ namespace engine::math
 
     auto Rectangle2D::intersects(const Circle2D &circle) const -> bool
     {
-        double closestX = clamp(circle.getOrigin().getX(), this->getLeft(), this->getRight());
-        double closestY = clamp(circle.getOrigin().getY(), this->getTop(), this->getBottom());
+        float closestX = clamp(circle.getOrigin().getX(), this->getLeft(), this->getRight());
+        float closestY = clamp(circle.getOrigin().getY(), this->getTop(), this->getBottom());
 
-        double distanceX = circle.getOrigin().getX() - closestX;
-        double distanceY = circle.getOrigin().getY() - closestY;
+        float distanceX = circle.getOrigin().getX() - closestX;
+        float distanceY = circle.getOrigin().getY() - closestY;
 
-        double distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
+        float distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
 
         return distanceSquared < (circle.getRadius() * circle.getRadius());
     }
 
-    auto Rectangle2D::move(double dx, double dy) -> void
+    auto Rectangle2D::move(float dx, float dy) -> void
     {
         this->_origin.setX(this->_origin.getX() + dx);
         this->_origin.setY(this->_origin.getY() + dy);
     }
 
-    auto Rectangle2D::area(void) const -> double
+    auto Rectangle2D::area(void) const -> float
     {
         return this->_size.getX() * this->_size.getY();
     }

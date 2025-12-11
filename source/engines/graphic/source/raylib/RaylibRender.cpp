@@ -78,8 +78,8 @@ namespace graphic::raylib
     {
         Camera2D camera;
 
-        camera.target = (Vector2){(float)target.getX(), (float)target.getY()};
-        camera.offset = (Vector2){(float)offset.getX(), (float)offset.getY()};
+        camera.target = (Vector2){target.getX(), target.getY()};
+        camera.offset = (Vector2){offset.getX(), offset.getY()};
         camera.rotation = rotation;
         camera.zoom = zoom;
 

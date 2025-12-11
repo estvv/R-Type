@@ -35,16 +35,16 @@ namespace engine
             /**
              * @brief Get the elapsed time in seconds since the last restart
              *
-             * @return double Elapsed time in seconds
+             * @return float Elapsed time in seconds
              */
-            auto getSeconds(void) const -> double;
+            auto getSeconds(void) const -> float;
 
             /**
              * @brief Get the elapsed time in milliseconds since the last restart
              *
-             * @return double Elapsed time in milliseconds
+             * @return float Elapsed time in milliseconds
              */
-            auto getMilliseconds(void) const -> double;
+            auto getMilliseconds(void) const -> float;
 
         private:
             /**

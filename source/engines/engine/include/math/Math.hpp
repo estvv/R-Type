@@ -19,7 +19,7 @@ namespace engine::math
      * @param max The maximum value
      * @return The clamped value
      */
-    auto clamp(double value, double min, double max) -> double;
+    auto clamp(float value, float min, float max) -> float;
 
     /**
      * @brief Convert degrees to radians
@@ -27,7 +27,7 @@ namespace engine::math
      * @param degrees The angle in degrees
      * @return The angle in radians
      */
-    auto degToRad(double degrees) -> double;
+    auto degToRad(float degrees) -> float;
 
     /**
      * @brief Convert radians to degrees
@@ -35,16 +35,16 @@ namespace engine::math
      * @param radians The angle in radians
      * @return The angle in degrees
      */
-    auto radToDeg(double radians) -> double;
+    auto radToDeg(float radians) -> float;
 
     /**
-     * @brief Generate a random double value within a specified range
+     * @brief Generate a random float value within a specified range
      *
      * @param min The minimum value
      * @param max The maximum value
-     * @return A random double value between min and max
+     * @return A random float value between min and max
      */
-    auto randomRange(double min, double max) -> double;
+    auto randomRange(float min, float max) -> float;
 
     /**
      * @brief Generate a random integer value within a specified range
