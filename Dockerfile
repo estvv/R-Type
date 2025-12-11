@@ -45,4 +45,4 @@ RUN cmake --build build -j$(nproc --all)
 
 ENV PORT=4242
 
-CMD stdbuf -o0 ./build/source/rtype/server/r-type_server -p $PORT -c ./assets/configs/server.json
+CMD ["bash", "-c", "stdbuf -o0 ./build/source/rtype/server/r-type_server -p $PORT -c ./assets/configs/server.json"]
