@@ -44,11 +44,11 @@ namespace rtype::managers
                 std::string typeStr = (std::string)(config["type"]);
                 HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
 
-                if (typeStr == "ENEMY" || typeStr == "enemy") {
+                if (typeStr == "enemy") {
                     hitboxType = HITBOX_TYPE::ENEMY;
-                } else if (typeStr == "ALLY" || typeStr == "ally") {
+                } else if (typeStr == "ally") {
                     hitboxType = HITBOX_TYPE::ALLY;
-                } else if (typeStr == "PLAYER" || typeStr == "player") {
+                } else if (typeStr == "player") {
                     hitboxType = HITBOX_TYPE::PLAYER;
                 } else {
                     hitboxType = HITBOX_TYPE::NONE;

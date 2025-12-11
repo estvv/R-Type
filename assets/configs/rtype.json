@@ -28,7 +28,7 @@
                 "y": 0
             },
             "collider": {
-                "type": "ENTITY",
+                "type": "player",
                 "size": { "w": 28, "h": 25 },
                 "offset": { "x": 4, "y": 7 }
             },
@@ -42,7 +42,7 @@
                 "y": 0
             },
             "collider": {
-                "type": "ENTITY",
+                "type": "enemy",
                 "size": { "w": 30, "h": 27 },
                 "offset": { "x": 2, "y": 5 }
             }

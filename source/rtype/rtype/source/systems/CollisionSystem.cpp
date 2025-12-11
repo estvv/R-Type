@@ -22,16 +22,16 @@ namespace rtype::systems
                 continue;
             }
 
-            auto &posA = pos[i].value();
-            auto &colA = col[i].value();
+            auto posA = pos[i].value();
+            auto colA = col[i].value();
 
             for (std::size_t j = i + 1; j < pos.size(); ++j) {
                 if (!pos[j].has_value() || !col[j].has_value()) {
                     continue;
                 }
 
-                auto &posB = pos[j].value();
-                auto &colB = col[j].value();
+                auto posB = pos[j].value();
+                auto colB = col[j].value();
 
                 if (this->_isColliding(posA, colA, posB, colB)) {
                     auto entityA = r.getEntity(i);
