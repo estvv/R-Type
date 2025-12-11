@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE_NAME: "EpitechPGE3-2025/rtype-server"
   REGISTRY: ghcr.io
   MIRROR_REPO: "EpitechPGE3-2025/G-CPP-500-LYN-5-2-rtype-2"
 
