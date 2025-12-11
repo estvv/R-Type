@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** SpawnEvent
 */
