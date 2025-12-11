@@ -147,12 +147,15 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
             client::logic::onMoveEntity(*this->_gameEngine, event);
+        });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {
             client::logic::onInput(*this->_gameEngine, this->_client, event);
         });
     }
 
+    auto ClientApplication::_loadAssets(const engine::config::JsonObject &clientConfig) -> void
+    {
         graphic::managers::AssetLoader::loadTextures(this->_wrapper, clientConfig);
     }
 
