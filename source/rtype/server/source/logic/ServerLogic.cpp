@@ -50,7 +50,7 @@ namespace server::logic
 
     auto onSpawnEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::SpawnEvent &event) -> void
     {
-        static std::atomic<int> nextNetworkId{1};
+        // static std::atomic<int> nextNetworkId{1};
 
         rtype::logic::displayEvent(event);
 
