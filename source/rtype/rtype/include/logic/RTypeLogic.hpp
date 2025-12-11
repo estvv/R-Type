@@ -12,27 +12,12 @@
 #include "components/Position.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
-#include "events/InputEvent.hpp"
 
 namespace rtype::logic
 {
-    const std::map<rtype::enums::GameAction, std::function<void(game::core::GameEngine &, const rtype::events::InputEvent &)>> RTypeActions = {
-        {rtype::enums::GameAction::MOVE_UP, [](game::core::GameEngine &engine, const rtype::events::InputEvent &event) {
-            engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkID(), 0.0F, -1.0F});
-        }},
-        {rtype::enums::GameAction::MOVE_DOWN, [](game::core::GameEngine &engine, const rtype::events::InputEvent &event) {
-            engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkID(), 0.0F, 1.0F});
-        }},
-        {rtype::enums::GameAction::MOVE_LEFT, [](game::core::GameEngine &engine, const rtype::events::InputEvent &event) {
-            engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkID(), -1.0F, 0.0F});
-        }},
-        {rtype::enums::GameAction::MOVE_RIGHT, [](game::core::GameEngine &engine, const rtype::events::InputEvent &event) {
-            engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkID(), 1.0F, 0.0F});
-        }}
-    };
-
     /**
      * @brief Display event information in the logger
      *

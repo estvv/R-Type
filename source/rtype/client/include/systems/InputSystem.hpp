@@ -9,13 +9,13 @@
 
 #include "components/Controllable.hpp"
 #include "components/NetworkID.hpp"
-#include "components/InputEvent.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
+#include "events/InputEvent.hpp"
 #include "library/IInput.hpp"
 #include "managers/EventManager.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
     /**
      * @brief System to handle input and update entity velocities

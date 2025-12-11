@@ -7,7 +7,7 @@
 
 #include "systems/InputSystem.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
     InputSystem::InputSystem(std::shared_ptr<graphic::library::IInput> input, std::shared_ptr<engine::managers::EventManager> eventManager) :
         _input(std::move(input)), _eventManager(std::move(eventManager))

@@ -17,6 +17,7 @@ namespace server::logic
 
         server::protocol::handleSendAckConnect(handler, {rtype::events::EventOrigin::NETWORK, event.getSender()});
         engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, _nextNetworkId++, 1, 100.0F, 100.0F});
+        // TODO: enlever le network id fix et donner un vrai ID
     }
 
     auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event) -> void
@@ -69,12 +70,12 @@ namespace server::logic
         }
     }
 
-    auto onInput(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::InputEvent &event) -> void
+    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
-            rtype::logic::RTypeActions.at(event.getAction())(engine, event);
+        if (event.getOrigin() == rtype::events::EventOrigin::NETWORK) {
+            rtype::logic::onInput(engine, event);
         }
     }
 }

@@ -12,12 +12,11 @@
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
-#include "events/InputEvent.hpp"
 #include "network/NetworkData.hpp"
 
 namespace rtype::events

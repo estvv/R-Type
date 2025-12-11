@@ -52,11 +52,6 @@ namespace rtype::components
         return this->_isFrozen;
     }
 
-    auto Controllable::getKeyMap(void) const noexcept -> const std::unordered_map<engine::enums::Key, rtype::enums::GameAction> &
-    {
-        return this->_keyMap;
-    }
-
     auto Controllable::setSpeed(float speed) -> void
     {
         this->_speed = speed;

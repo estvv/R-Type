@@ -79,7 +79,7 @@ namespace client::logic
      * @param engine The game engine
      * @param event The MoveEntityEvent
      */
-    auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void;
+    auto onMoveEntity(game::core::GameEngine &engine, const rtype::events::MoveEntityEvent &event) -> void;
 
     /**
      * @brief Handle an INPUT event

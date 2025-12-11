@@ -7,8 +7,9 @@
 
 #pragma once
 
-#include "events/Event.hpp"
+#include <ostream>
 #include "enums/GameAction.hpp"
+#include "events/Event.hpp"
 
 namespace rtype::events
 {
@@ -22,7 +23,7 @@ namespace rtype::events
              * @param networkId int
              * @param action GameAction
              */
-            InputEvent(EventOrigin origin, int networkId, int x, int y, bool shoot);
+            InputEvent(EventOrigin origin, int networkId, rtype::enums::GameAction action);
 
             /**
              * @brief Destroy the Input Event object
@@ -54,4 +55,13 @@ namespace rtype::events
              */
             rtype::enums::GameAction _action;
     };
+
+    /**
+     * @brief Stream insertion operator for InputEvent
+     *
+     * @param os Output stream
+     * @param event InputEvent to insert into the stream
+     * @return std::ostream& Reference to the output stream
+     */
+    auto operator<<(std::ostream &os, const InputEvent &event) -> std::ostream &;
 }

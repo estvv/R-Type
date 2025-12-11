@@ -67,15 +67,28 @@ namespace rtype::logic
                         continue;
                     }
 
+                    float newX = pos.getX();
+                    float newY = pos.getY();
                     float speed = ctrl.getSpeed();
 
                     switch (event.getAction()) {
-                        case rtype::enums::GameAction::MOVE_UP:    pos.setY(pos.getY() - speed); break;
-                        case rtype::enums::GameAction::MOVE_DOWN:  pos.setY(pos.getY() + speed); break;
-                        case rtype::enums::GameAction::MOVE_LEFT:  pos.setX(pos.getX() - speed); break;
-                        case rtype::enums::GameAction::MOVE_RIGHT: pos.setX(pos.getX() + speed); break;
-                        default: break;
+                        case rtype::enums::GameAction::MOVE_UP:
+                            newY -= speed;
+                            break;
+                        case rtype::enums::GameAction::MOVE_DOWN:
+                            newY += speed;
+                            break;
+                        case rtype::enums::GameAction::MOVE_LEFT:
+                            newX -= speed;
+                            break;
+                        case rtype::enums::GameAction::MOVE_RIGHT:
+                            newX += speed;
+                            break;
+                        default:
+                            break;
                     }
+
+                    engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::events::EventOrigin::LOCAL, netId.getID(), newX, newY});
                     break;
                 }
             }

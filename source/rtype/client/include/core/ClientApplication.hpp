@@ -39,7 +39,9 @@
 #include "enums/GameAction.hpp"
 
 #include "components/NetworkDriver.hpp"
+#include "components/NetworkID.hpp"
 
+#include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
@@ -118,7 +120,7 @@ namespace client::core
             /**
              * @brief Setup the keybinds for inputs events
              */
-            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> graphic::systems::InputSystem;
+            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem;
 
             /**
              * @brief Load assets from configuration

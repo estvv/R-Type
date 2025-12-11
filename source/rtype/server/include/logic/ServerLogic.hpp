@@ -75,5 +75,11 @@ namespace server::logic
      */
     auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void;
 
-    auto onInput(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::InputEvent &event) -> void;
+    /**
+     * @brief Handle an INPUT event
+     *
+     * @param engine The game engine
+     * @param event The InputEvent
+     */
+    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
 }

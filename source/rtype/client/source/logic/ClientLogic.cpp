@@ -59,7 +59,7 @@ namespace client::logic
         rtype::logic::onSpawnEntity(engine, event);
     }
 
-    auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void
+    auto onMoveEntity(game::core::GameEngine &engine, const rtype::events::MoveEntityEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -72,6 +72,5 @@ namespace client::logic
 
         client::protocol::handleSendInput(handler, event);
         rtype::logic::onInput(engine, event);
-        rtype::logic::RTypeActions.at(event.getAction())(engine, event);
     }
 }

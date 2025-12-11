@@ -76,16 +76,16 @@ namespace client::core
         // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
         engine->registerComponent<ClientDriver>();
 
-        engine->addSystem<rtype::components::Controllable>(this->_setupKeybinds(engine->getEventManager()));
+        engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
-    auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> graphic::systems::InputSystem
+    auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem
     {
-        auto inputSystem = graphic::systems::InputSystem(this->_wrapper, eventManager);
+        auto inputSystem = client::systems::InputSystem(this->_wrapper, eventManager);
 
         inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
         inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
@@ -96,20 +96,21 @@ namespace client::core
         inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
         inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
 
+        // TODO: remove le '1' en dur et recuperer le networkID du joueur courant
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 0.0F, -1.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_UP));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 0.0F, 1.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_DOWN));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, -1.0F, 0.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_LEFT));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, 1.0F, 0.0F));
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_RIGHT));
         });
 
         return inputSystem;
@@ -145,7 +146,7 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
-            client::logic::onMoveEntity(*this->_gameEngine, this->_client, event);
+            client::logic::onMoveEntity(*this->_gameEngine, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {
@@ -169,7 +170,7 @@ namespace client::core
 
     auto ClientApplication::_sendConnectPacket(void) -> void
     {
-        rtype::events::ConnectEvent connectEvent(this->_client->getClientEndpoint(), "Player1"); // TODO: get username from config or input
+        rtype::events::ConnectEvent connectEvent(rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint(), "Player1"); // TODO: get username from config or input
 
         this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(connectEvent);
     }

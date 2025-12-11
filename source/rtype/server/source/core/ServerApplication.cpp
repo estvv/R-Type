@@ -99,7 +99,7 @@ namespace server::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {
-            server::logic::onInput(*this->_gameEngine, this->_server, event);
+            server::logic::onInput(*this->_gameEngine, event);
         });
     }
 

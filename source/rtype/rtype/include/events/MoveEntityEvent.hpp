@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "math/Point2D.hpp"
 #include "events/Event.hpp"
+#include "math/Point2D.hpp"
 
 namespace rtype::events
 {

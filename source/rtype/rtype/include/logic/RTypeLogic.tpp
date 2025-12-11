@@ -13,6 +13,7 @@ namespace rtype::logic
     template<typename EventType>
     auto displayEvent(const EventType &event) -> void
     {
+        engine::logger::Logger::debug("Event Received:");
         if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
             engine::logger::Logger::debug(engine::logger::Logger::coloring("Local", MY_GREEN));
         } else {
