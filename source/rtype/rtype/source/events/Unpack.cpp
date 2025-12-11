@@ -82,7 +82,7 @@ namespace rtype::events
 
         packet >> networkId >> actionByte;
 
-        rtype::enums::GameAction action = static_cast<rtype::enums::GameAction>(actionByte);
+        auto action = static_cast<rtype::enums::GameAction>(actionByte);
 
         return {rtype::events::EventOrigin::NETWORK, networkId, action};
     }

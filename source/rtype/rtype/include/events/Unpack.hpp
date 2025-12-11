@@ -77,5 +77,11 @@ namespace rtype::events
      */
     auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent;
 
+    /**
+     * @brief Unpack NetworkData into a InputEvent
+     *
+     * @param data The network data to unpack
+     * @return InputEvent The unpacked InputEvent
+     */
     auto unpackInputEvent(const game::network::NetworkData &data) -> InputEvent;
 }
