@@ -64,7 +64,19 @@ namespace client::protocol
      */
     auto handleSendPong(const std::shared_ptr<Handler> &client, const rtype::events::PongEvent &event) -> void;
 
+    /**
+     * @brief Send a SPAWN_ENTITY command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
     auto handleSendMoveEntity(const std::shared_ptr<Handler> &client, const rtype::events::MoveEntityEvent &event) -> void;
 
+    /**
+     * @brief Send a INPUT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
     auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void;
 }
