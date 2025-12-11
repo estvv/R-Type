@@ -32,7 +32,7 @@ namespace graphic::components
              * @param offsetY The y offset (usually screenHeight / 2)
              * @param rotation The rotation in degrees
              */
-            Camera(float zoom, float offsetX, float offsetY, float rotation = 0.0f);
+            Camera(float zoom, float offsetX, float offsetY, float rotation = 0.0F);
 
             /**
              * @brief Destroy the Camera object
