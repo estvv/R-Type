@@ -7,16 +7,25 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+option(BUILD_CLIENT "Build the R-Type client" ON)
+option(BUILD_SERVER "Build the R-Type server" ON)
+
 add_compile_options(
     $<$<CONFIG:DEBUG>:-g3>
 )
 
 add_subdirectory(source/engines/engine)
 add_subdirectory(source/engines/game)
-add_subdirectory(source/engines/graphic)
 add_subdirectory(source/rtype/rtype)
-add_subdirectory(source/rtype/client)
-add_subdirectory(source/rtype/server)
+
+if (BUILD_CLIENT)
+    add_subdirectory(source/engines/graphic)
+    add_subdirectory(source/rtype/client)
+endif()
+
+if (BUILD_SERVER)
+    add_subdirectory(source/rtype/server)
+endif()
 
 file(GLOB_RECURSE ALL_SRC
     "${CMAKE_SOURCE_DIR}/source/*.hpp"
