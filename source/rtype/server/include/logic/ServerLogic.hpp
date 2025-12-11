@@ -69,6 +69,7 @@ namespace server::logic
 
     /**
      * @brief Handle a MOVE_ENTITY event
+     *
      * @param engine The game engine
      * @param handler The server handler
      * @param event The MoveEntityEvent
@@ -76,13 +77,12 @@ namespace server::logic
     auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void;
 
     /**
-     * @brief Handle an INPUT event
+     * @brief Handle a INPUT event for shooting
      *
      * @param engine The game engine
      * @param event The InputEvent
      */
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
-
+    auto onShootInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
     /**
      * @brief Handle a COLLISION event
      *

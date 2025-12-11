@@ -73,7 +73,10 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         client::protocol::handleSendInput(handler, event);
-        rtype::logic::onInput(engine, event);
+
+        if (event.getAction() != rtype::enums::GameAction::SHOOT) {
+            rtype::logic::onMoveInput(engine, event);
+        }
     }
 
     auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void

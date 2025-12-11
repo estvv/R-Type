@@ -2,9 +2,8 @@
     "game": "./assets/configs/rtype.json",
     "sprites": {
         "PLAYER": "assets/sprites/thinkin.png",
-        "BACKGROUND": "assets/sprites/background.png",
         "SKIMMER": "assets/sprites/skimmer.png",
-        "MISSILE": "assets/sprites/thinkin.png"
+        "MISSILE": "assets/sprites/shoots.png"
     },
     "entities": {
         "PLAYER": {
@@ -45,19 +44,9 @@
                 }
             }
         },
-        "BACKGROUND": {
-            "render": {
-                "key": "BACKGROUND",
-                "rect": { "x": 0, "y": 0, "w": 800, "h": 600 },
-                "layer": 0
-            },
-            "parallax": {
-                "speed": 5
-            }
-        },
         "CAMERA": {
             "position": { "x": 400, "y": 300 },
-            "velocity": { "x": 1, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
             "camera": {
                 "zoom": 1.0,
                 "offset": { "x": 400, "y": 300 }
@@ -66,7 +55,7 @@
         "MISSILE": {
             "render": {
                 "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 8 },
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
                 "layer": 1
             }
         }

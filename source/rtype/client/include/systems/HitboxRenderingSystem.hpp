@@ -25,12 +25,31 @@ namespace graphic::systems
             template <typename T>
             using SparseArray = engine::ecs::SparseArray<T>;
 
+            /**
+             * @brief Construct a new Hitbox Rendering System object
+             *
+             * @param graphics The graphics library wrapper
+             */
             HitboxRenderingSystem(std::shared_ptr<graphic::library::IRender> graphics);
+
+            /**
+             * @brief Destroy the Hitbox Rendering System object
+             */
             ~HitboxRenderingSystem() = default;
 
+            /**
+             * @brief Render hitboxes for entities with Position and Collider components
+             *
+             * @param r The ECS registry
+             * @param positions SparseArray of Position components
+             * @param colliders SparseArray of Collider components
+             */
             auto operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Collider> &colliders) -> void;
 
         private:
+            /**
+             * @brief The graphics library wrapper
+             */
             std::shared_ptr<graphic::library::IRender> _graphics;
     };
 }

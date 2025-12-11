@@ -14,10 +14,16 @@ namespace rtype::events
     class ShootRequestEvent
     {
         public:
-            ShootRequestEvent(float x, float y) : _position(x, y) {}
+            ShootRequestEvent(float x, float y) :
+                _position(x, y)
+            {
+            }
             ~ShootRequestEvent() = default;
 
-            auto getPosition(void) const -> engine::math::Point2D { return this->_position; }
+            auto getPosition(void) const -> engine::math::Point2D
+            {
+                return this->_position;
+            }
 
         private:
             engine::math::Point2D _position;

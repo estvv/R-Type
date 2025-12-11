@@ -10,13 +10,14 @@
 #include "components/Camera.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
+#include "components/Scale.hpp"
 #include "components/Text.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IRender.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
     /**
      * @brief System to handle rendering of drawable entities
@@ -31,6 +32,7 @@ namespace graphic::systems
             using Drawable = graphic::components::Drawable;
             using Camera = graphic::components::Camera;
             using Text = graphic::components::Text;
+            using Scale = game::components::Scale;
 
             /**
              * @brief Construct a new Rendering System object
@@ -52,7 +54,7 @@ namespace graphic::systems
              * @param sprites Sparse array of Drawable components
              * @param texts Sparse array of Text components
              */
-            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras);
+            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras, SparseArray<Scale> &scales);
 
         private:
             /**

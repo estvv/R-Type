@@ -14,6 +14,7 @@
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "components/Weapon.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 #include "events/CollisionEvent.hpp"
@@ -32,6 +33,15 @@ namespace rtype::logic
      */
     template <typename EventType>
     auto displayEvent(const EventType &event) -> void;
+
+    /**
+     * @brief Find an entity by its NetworkID
+     *
+     * @param registry The ECS registry
+     * @param targetNetID The target NetworkID to find
+     * @return The entity with the specified NetworkID
+     */
+    auto findEntityByNetworkID(engine::ecs::Registry &registry, int targetNetID) -> engine::ecs::Entity;
 
     /**
      * @brief Spawn an entity based on a SpawnEvent
@@ -57,7 +67,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The input event
      */
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
 
     /**
      * @brief Handle collisions based on a CollisionEvent

@@ -38,7 +38,7 @@ namespace client::systems
             /**
              * @brief Bind a key to an action name
              */
-            auto bindKey(engine::enums::Key key, unsigned int action) -> void;
+            auto bindKey(engine::enums::Key key, unsigned int action, bool triggerOnPress = false) -> void;
 
             /**
              * @brief Bind an action name to a callback
@@ -68,7 +68,7 @@ namespace client::systems
             /**
              * @brief Map of keybinds (KEY_Z -> "move_up")
              */
-            std::unordered_map<engine::enums::Key, unsigned int> _keybinds;
+            std::unordered_map<engine::enums::Key, std::pair<unsigned int, bool>> _keybinds;
 
             /**
              * @brief Map of action ("move_up" -> function)

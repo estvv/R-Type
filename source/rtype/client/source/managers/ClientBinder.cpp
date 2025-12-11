@@ -20,10 +20,12 @@ namespace client::managers
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string key = (std::string)(config["key"]);
-                int width = (int)(config["rect"]["w"]);
-                int height = (int)(config["rect"]["h"]);
+                float x = (float)(config["rect"]["x"]);
+                float y = (float)(config["rect"]["y"]);
+                float width = (float)(config["rect"]["w"]);
+                float height = (float)(config["rect"]["h"]);
 
-                builder.with<graphic::components::Drawable>(key, width, height);
+                builder.with<graphic::components::Drawable>(key, x, y, width, height);
             });
 
         factory.bindComponent(

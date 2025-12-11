@@ -34,6 +34,14 @@ namespace game::core
         throw std::runtime_error("Template ID not found: " + std::to_string(id));
     }
 
+    auto GameEngine::getTemplateId(const std::string &name) const -> int
+    {
+        if (this->_templates.find(name) == this->_templates.end()) {
+            throw std::runtime_error("Template name not found: " + name);
+        }
+        return this->_templates.at(name).getID();
+    }
+
     auto GameEngine::update(void) -> void
     {
         this->_engine->update();

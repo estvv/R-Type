@@ -3,17 +3,6 @@
         "scroll_speed": 50
     },
     "entities": {
-        "BACKGROUND": {
-            "id": 0,
-            "position": {
-                "x": 0,
-                "y": 0
-            },
-            "velocity": {
-                "x": -5,
-                "y": 0
-            }
-        },
         "PLAYER": {
             "id": 1,
             "network": {
@@ -38,6 +27,9 @@
             "life": {
                 "health": 20,
                 "maxHealth": 20
+            },
+            "weapon": {
+                "projectile": "MISSILE"
             }
         },
         "SKIMMER": {
@@ -62,17 +54,15 @@
                 "y": 0
             },
             "velocity": {
-                "x": 3,
+                "x": 10,
                 "y": 0
             },
             "collider": {
                 "type": "ENTITY",
                 "size": { "w": 8, "h": 4 }
             },
-            "render": {
-                "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 8 },
-                "layer": 1
+            "scale": {
+                "factor": 2.5
             }
         }
     }

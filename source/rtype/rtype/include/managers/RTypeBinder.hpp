@@ -13,7 +13,11 @@
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Scale.hpp"
 #include "components/Velocity.hpp"
+#include "components/Weapon.hpp"
+#include "components/Life.hpp"
+#include "components/Damage.hpp"
 #include "config/JsonObjectIterator.hpp"
 #include "managers/ComponentFactory.hpp"
 

@@ -9,6 +9,18 @@
 
 namespace rtype::logic
 {
+    auto findEntityByNetworkID(engine::ecs::Registry &registry, int targetNetID) -> engine::ecs::Entity
+    {
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+
+        for (std::size_t i = 0; i < netIds.size(); i++) {
+            if (netIds[i] && netIds[i]->getID() == targetNetID) {
+                return engine::ecs::Entity(i);
+            }
+        }
+        throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
+    }
+
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void
     {
         try {
@@ -53,7 +65,7 @@ namespace rtype::logic
         }
     }
 
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
+    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();

@@ -31,7 +31,6 @@ namespace client::core
 
     auto ClientApplication::_bindComponents(void) -> void
     {
-        // Permets de lier une string à une factory de composant
         client::managers::bindClientComponents(this->_gameEngine->getFactory());
     }
 
@@ -39,7 +38,6 @@ namespace client::core
     {
         engine::config::JsonObject rtypeConfig((std::string)(clientConfig["game"]));
 
-        // Recupération des composants et templates
         this->_gameEngine->fetchComponents(rtypeConfig);
         this->_gameEngine->addTemplates(engine::config::Parser::loadTemplates(rtypeConfig));
 
@@ -77,16 +75,13 @@ namespace client::core
 
         auto engine = this->_gameEngine->getEngine();
 
-        // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
-        engine->registerComponent<rtype::components::Life>();
-        engine->registerComponent<rtype::components::Damage>();
         engine->registerComponent<ClientDriver>();
 
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
-        engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
-        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
-        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
+        // engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(client::systems::ParallaxSystem());
+        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
+            client::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
@@ -94,14 +89,15 @@ namespace client::core
     {
         auto inputSystem = client::systems::InputSystem(this->_wrapper, eventManager);
 
-        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
-        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
-        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
-        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
-        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
-        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
-        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
-        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
+        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
+        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
+        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
+        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
+        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
+        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
+        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
+        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
+        inputSystem.bindKey(engine::enums::Key::SPACE, static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), true);
 
         // TODO: remove le '1' en dur et recuperer le networkID du joueur courant
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager]() -> void {
@@ -118,6 +114,10 @@ namespace client::core
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager]() -> void {
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_RIGHT));
+        });
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), [eventManager]() -> void {
+            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::SHOOT));
         });
 
         return inputSystem;
@@ -139,10 +139,6 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::PongEvent>([this](const rtype::events::PongEvent &event) -> void {
             client::logic::onPong(this->_client, event);
-        });
-
-        this->_gameEngine->getEngine()->subscribe<rtype::events::ShootEvent>([this](const rtype::events::ShootEvent &event) -> void {
-            client::protocol::handleSendShoot(this->_client, event.getData());
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::ConnectEvent>([this](const rtype::events::ConnectEvent &event) -> void {
@@ -184,10 +180,9 @@ namespace client::core
 
     auto ClientApplication::_spawnEntities(const engine::config::JsonObject &clientConfig) -> void
     {
-        // l'entity ici représente le client dans le jeu, pas le client physique / qu'on voit
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
-        this->_gameEngine->getEngine()->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
 
+        this->_gameEngine->getEngine()->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
         this->_gameEngine->spawnEntitiesFromConfig(clientConfig);
     }
 

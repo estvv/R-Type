@@ -39,6 +39,20 @@ namespace graphic::raylib::textures
              */
             auto draw(int x, int y, int w, int h) -> void override;
 
+            /**
+             * @brief Draw the texture with source and destination rectangles
+             *
+             * @param srcX The source x position
+             * @param srcY The source y position
+             * @param srcW The source width
+             * @param srcH The source height
+             * @param destX The destination x position
+             * @param destY The destination y position
+             * @param destW The destination width
+             * @param destH The destination height
+             */
+            auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void override;
+
         private:
             Texture2D _texture;
     };

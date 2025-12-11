@@ -42,7 +42,21 @@ namespace game::core
              */
             auto getFactory(void) -> engine::managers::ComponentFactory &;
 
+            /**
+             * @brief Get the template name by its ID
+             *
+             * @param id ID of the template
+             * @return Name of the template
+             */
             auto getTemplateName(int id) const -> std::string;
+
+            /**
+             * @brief Get the template ID by its name
+             *
+             * @param name Name of the template
+             * @return ID of the template
+             */
+            auto getTemplateId(const std::string &name) const -> int;
 
             /**
              * @brief Add a system to the engine

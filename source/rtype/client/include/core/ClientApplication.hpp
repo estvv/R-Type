@@ -42,13 +42,13 @@
 
 #include "components/NetworkDriver.hpp"
 #include "components/NetworkID.hpp"
+#include "components/Scale.hpp"
 
 #include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
-#include "events/ShootEvent.hpp"
 
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"
