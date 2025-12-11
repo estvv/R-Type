@@ -234,14 +234,6 @@ cmake --build . --parallel
 - Entity builders construct entities from templates
 - No code changes needed to add new entity types or components
 
-## Known Limitations
-
-- Client endpoint port used as temporary networkID (should be replaced with proper player session mapping)
-- Missile template ID hardcoded to 2 (should be configurable)
-- No persistence or player authentication
-- Single-threaded server (scales to small player counts)
-- No client-side prediction or lag compensation
-
 ## Future Enhancements
 
 - Player accounts and authentication
