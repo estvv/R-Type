@@ -9,14 +9,14 @@
 
 namespace server::logic
 {
-    static std::atomic<int> _nextNetworkId{1};
+    static std::atomic<int> nextNetworkId{1};
 
     auto onConnect(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::ConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         server::protocol::handleSendAckConnect(handler, {rtype::events::EventOrigin::NETWORK, event.getSender()});
-        engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, _nextNetworkId++, 1, 100.0F, 100.0F});
+        engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, nextNetworkId++, 1, 100.0F, 100.0F});
         // TODO: enlever le network id fix et donner un vrai ID
     }
 
