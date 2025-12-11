@@ -15,7 +15,7 @@ namespace rtype::events
     }
 
     SpawnEvent::SpawnEvent(EventOrigin origin, int networkId, int id, float x, float y) :
-        Event(origin), _networkId(networkId), _id(id), _position(static_cast<float>(x), static_cast<float>(y))
+        Event(origin), _networkId(networkId), _id(id), _position(x, y)
     {
     }
 

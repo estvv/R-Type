@@ -221,7 +221,7 @@ namespace engine::math
 
     auto Vector2D::rotate(float angle) -> void
     {
-        float rad = angle * (M_PI / 180.0);
+        float rad = static_cast<float>(angle * (M_PI / 180.0));
         float cosA = std::cos(rad);
         float sinA = std::sin(rad);
 
@@ -231,7 +231,7 @@ namespace engine::math
 
     auto Vector2D::rotated(float angle) const -> Vector2D
     {
-        float rad = angle * (M_PI / 180.0);
+        float rad = static_cast<float>(angle * (M_PI / 180.0));
         float cosA = std::cos(rad);
         float sinA = std::sin(rad);
 
@@ -240,7 +240,7 @@ namespace engine::math
 
     auto Vector2D::angle(void) const -> float
     {
-        return std::atan2(this->_y, this->_x) * (180.0 / M_PI);
+        return static_cast<float>(std::atan2(this->_y, this->_x) * (180.0 / M_PI));
     }
 
     auto Vector2D::cross(const Vector2D &vector) const -> float

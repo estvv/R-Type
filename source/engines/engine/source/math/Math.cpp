@@ -22,12 +22,12 @@ namespace engine::math
 
     auto degToRad(float degrees) -> float
     {
-        return degrees * (M_PI / 180.0);
+        return static_cast<float>(degrees * (M_PI / 180.0));
     }
 
     auto radToDeg(float radians) -> float
     {
-        return radians * (180.0 / M_PI);
+        return static_cast<float>(radians * (180.0 / M_PI));
     }
 
     auto randomRange(float min, float max) -> float

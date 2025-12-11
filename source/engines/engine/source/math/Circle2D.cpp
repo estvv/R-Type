@@ -175,6 +175,6 @@ namespace engine::math
 
     auto Circle2D::area(void) const -> float
     {
-        return M_PI * this->_radius * this->_radius;
+        return static_cast<float>(M_PI * this->_radius * this->_radius);
     }
 }

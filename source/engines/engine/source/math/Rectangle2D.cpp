@@ -136,7 +136,7 @@ namespace engine::math
 
     auto Rectangle2D::getCenter(void) const -> Point2D
     {
-        return Point2D((this->getLeft() + this->_size.getX()) / 2.0F, (this->getTop() + this->_size.getY()) / 2.0F);
+        return {(this->getLeft() + this->_size.getX()) / 2.0F, (this->getTop() + this->_size.getY()) / 2.0F};
     }
 
     auto Rectangle2D::setOrigin(const Point2D &origin) -> void
