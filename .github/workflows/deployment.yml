@@ -28,8 +28,9 @@ jobs:
           fi
 
   build-and-push-image:
+    name: Build and Push Docker Image
     runs-on: self-hosted
-    if: ${{ needs.abort_if_mirror.outputs.skip == 'false' }}
+    if: ${{ needs.abort_if_not_mirror.outputs.skip == 'false' }}
     permissions:
       contents: read
       packages: write
