@@ -59,9 +59,26 @@ namespace graphic::raylib
         }
     }
 
-    auto RaylibRender::clearBackground([[maybe_unused]] int color) -> void
+    auto RaylibRender::drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void
     {
-        ClearBackground(WHITE);
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        if (bgColor.getA() > 0) {
+            Color raylibBgColor = {static_cast<unsigned char>(bgColor.getR()), static_cast<unsigned char>(bgColor.getG()), static_cast<unsigned char>(bgColor.getB()),
+                                   static_cast<unsigned char>(bgColor.getA())};
+            Vector2 textSize = MeasureTextEx(GetFontDefault(), text.c_str(), (float)fontSize, 1.0F);
+            int padding = 4;
+
+            DrawRectangle(x - padding, y - padding, (int)textSize.x + (padding * 2), (int)textSize.y + (padding * 2), raylibBgColor);
+        }
+        DrawText(text.c_str(), x, y, fontSize, raylibColor);
+    }
+
+    auto RaylibRender::clearBackground(engine::math::ColorRGBA color) -> void
+    {
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        ClearBackground(raylibColor);
     }
 
     auto RaylibRender::beginDrawing(void) -> void

@@ -14,13 +14,13 @@ namespace graphic::systems
     {
     }
 
-    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Camera> &cameras)
+    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras)
     {
-        this->_graphics->clearBackground(0);
+        this->_graphics->clearBackground(engine::math::DEFAULT_MAGENTA);
 
         bool cameraActive = false;
 
-        for (auto &&[i, pos, cam] : engine::ecs::Zipper(positions, cameras)) {
+        for (auto &&[_, pos, cam] : engine::ecs::Zipper(positions, cameras)) {
             this->_graphics->beginMode2D(pos.getPos(), cam.getOffset(), cam.getRotation(), cam.getZoom());
             cameraActive = true;
             break;
@@ -30,7 +30,7 @@ namespace graphic::systems
             this->_graphics->beginDrawing();
         }
 
-        for (auto &&[i, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
+        for (auto &&[_, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
             int x = static_cast<int>(pos.getX());
             int y = static_cast<int>(pos.getY());
             int w = static_cast<int>(spr.getWidth());
@@ -39,9 +39,14 @@ namespace graphic::systems
             this->_graphics->drawTexture(spr.getKey(), x, y, w, h);
         }
 
+        for (auto &&[_, pos, txt] : engine::ecs::Zipper(positions, texts)) {
+            this->_graphics->drawText(txt.getText(), static_cast<int>(pos.getX()), static_cast<int>(pos.getY()) - 10, txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
+        }
+
         if (cameraActive) {
             this->_graphics->endMode2D();
         }
+
         this->_graphics->endDrawing();
     }
 }

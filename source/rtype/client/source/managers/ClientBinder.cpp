@@ -56,5 +56,16 @@ namespace client::managers
 
                 builder.with<graphic::components::Camera>(zoom, offsetX, offsetY);
             });
+
+        factory.bindComponent(
+            "tag",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Text>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string text = (std::string)(config["text"]);
+
+                builder.with<graphic::components::Text>(text, 10, engine::math::DEFAULT_BLACK, engine::math::ColorRGBA(255, 255, 255, 200));
+            });
     }
 }

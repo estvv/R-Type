@@ -68,7 +68,6 @@ namespace server::logic
 
     /**
      * @brief Handle a MOVE_ENTITY event
-     *
      * @param engine The game engine
      * @param handler The server handler
      * @param event The MoveEntityEvent
