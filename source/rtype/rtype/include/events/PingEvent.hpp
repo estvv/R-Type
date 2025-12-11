@@ -19,6 +19,7 @@ namespace rtype::events
             /**
              * @brief Construct a new Ping Event object
              *
+             * @param origin The origin of the event
              * @param sender The endpoint of the sender
              * @param ms The int object
              */

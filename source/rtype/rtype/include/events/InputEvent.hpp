@@ -35,7 +35,7 @@ namespace rtype::events
              *
              * @return int The network ID
              */
-            auto getNetworkID(void) const -> int;
+            auto getNetworkId(void) const -> int;
 
             /**
              * @brief Get the Action object
@@ -43,6 +43,20 @@ namespace rtype::events
              * @return GameAction The action
              */
             auto getAction(void) const -> rtype::enums::GameAction;
+
+            /**
+             * @brief Set the Network ID object
+             *
+             * @param networkId int
+             */
+            auto setNetworkId(int networkId) -> void = delete;
+
+            /**
+             * @brief Set the Action object
+             *
+             * @param action GameAction
+             */
+            auto setAction(rtype::enums::GameAction action) -> void = delete;
 
         private:
             /**

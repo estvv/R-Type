@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const MoveEntityEvent &event) -> std::ostream &
     {
-        return os << "MoveEntityEvent {" << " networkId: " << event.getNetworkID() << ", position: (" << event.getPosition().getX() << ", " << event.getPosition().getY() << ") }";
+        return os << "MoveEntityEvent {" << " networkId: " << event.getNetworkId() << ", position: (" << event.getPosition().getX() << ", " << event.getPosition().getY() << ") }";
         ;
     }
 
@@ -20,7 +20,7 @@ namespace rtype::events
     {
     }
 
-    auto MoveEntityEvent::getNetworkID(void) const -> int
+    auto MoveEntityEvent::getNetworkId(void) const -> int
     {
         return this->_networkId;
     }

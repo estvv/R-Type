@@ -18,6 +18,7 @@ namespace rtype::events
             /**
              * @brief Construct a new Disconnect Event object
              *
+             * @param origin The origin of the event
              * @param sender The endpoint of the sender
              */
             DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender);

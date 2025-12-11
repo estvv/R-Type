@@ -18,7 +18,7 @@ namespace rtype::logic
 
             auto &registry = engine.getEngine()->getRegistry();
 
-            registry.addComponent(entity, game::components::NetworkID(event.getNetworkID()));
+            registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
 
             auto &posArray = registry.getComponents<rtype::components::Position>();
 
@@ -43,7 +43,7 @@ namespace rtype::logic
             auto &netIds = registry.getComponents<game::components::NetworkID>();
 
             for (auto &&[_, pos, netId] : engine::ecs::Zipper(positions, netIds)) {
-                if (netId.getID() == event.getNetworkID()) {
+                if (netId.getID() == event.getNetworkId()) {
                     pos.setX(static_cast<float>(event.getPosition().getX()));
                     pos.setY(static_cast<float>(event.getPosition().getY()));
                 }
@@ -62,7 +62,7 @@ namespace rtype::logic
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
             for (auto &&[i, pos, netId, ctrl] : engine::ecs::Zipper(positions, netIds, controllables)) {
-                if (netId.getID() == event.getNetworkID()) {
+                if (netId.getID() == event.getNetworkId()) {
                     if (ctrl.isFrozen()) {
                         continue;
                     }

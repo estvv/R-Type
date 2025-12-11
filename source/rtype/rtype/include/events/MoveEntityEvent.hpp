@@ -18,8 +18,10 @@ namespace rtype::events
             /**
              * @brief Construct a new MoveEntity Event object
              *
-             * @param x x value
-             * @param y y value
+             * @param origin The origin of the event
+             * @param networkId The network ID of the entity
+             * @param x The x value
+             * @param y The y value
              */
             MoveEntityEvent(EventOrigin origin, int networkId, float x, float y);
 
@@ -33,7 +35,7 @@ namespace rtype::events
              *
              * @return int The network ID
              */
-            auto getNetworkID(void) const -> int;
+            auto getNetworkId(void) const -> int;
 
             /**
              * @brief Get the Position object
@@ -47,7 +49,7 @@ namespace rtype::events
              *
              * @param networkId int
              */
-            auto setNetworkID(int networkId) -> void = delete;
+            auto setNetworkId(int networkId) -> void = delete;
 
             /**
              * @brief Set the Position object

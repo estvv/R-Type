@@ -19,9 +19,13 @@ namespace rtype::events
             /**
              * @brief Construct a new Spawn Event object
              *
-             * @param data The string object
+             * @param origin The origin of the event
+             * @param networkID The network ID of the entity to spawn
+             * @param id The ID of the entity to spawn
+             * @param x The x position to spawn the entity
+             * @param y The y position to spawn the entity
              */
-            SpawnEvent(EventOrigin origin, int networkID, int id, float x, float y);
+            SpawnEvent(EventOrigin origin, int networkId, int id, float x, float y);
 
             /**
              * @brief Destroy the Spawn Event object
@@ -33,7 +37,7 @@ namespace rtype::events
              *
              * @return int The network ID
              */
-            auto getNetworkID(void) const -> int;
+            auto getNetworkId(void) const -> int;
 
             /**
              * @brief Get the ID object
@@ -61,20 +65,20 @@ namespace rtype::events
              *
              * @param id The new ID
              */
-            auto setID(int id) -> void;
+            auto setId(int id) -> void;
 
             /**
              * @brief Set the Network ID object
              *
-             * @param networkID The new network ID
+             * @param networkId The new network ID
              */
-            auto setNetworkID(int networkID) -> void;
+            auto setNetworkId(int networkId) -> void;
 
         private:
             /**
              * @brief The network ID of the entity to spawn
              */
-            int _networkID;
+            int _networkId;
 
             /**
              * @brief The ID of the entity to spawn

@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const InputEvent &event) -> std::ostream &
     {
-        return os << "InputEvent { " << "NetworkID: " << event.getNetworkID() << ", " << "Action: " << event.getAction() << " }";
+        return os << "InputEvent { " << "NetworkID: " << event.getNetworkId() << ", " << "Action: " << event.getAction() << " }";
     }
 
     InputEvent::InputEvent(EventOrigin origin, int networkId, rtype::enums::GameAction action) :
@@ -19,7 +19,7 @@ namespace rtype::events
     {
     }
 
-    auto InputEvent::getNetworkID(void) const -> int
+    auto InputEvent::getNetworkId(void) const -> int
     {
         return this->_networkId;
     }
