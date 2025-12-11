@@ -35,6 +35,12 @@ namespace graphic::library
              */
             virtual auto initWindow(int width, int height, const char *title) -> void = 0;
 
+            /**
+             * @brief Resize the window
+             *
+             * @param width New width of the window
+             * @param height New height of the window
+             */
             virtual auto resizeWindow(int width, int height) -> void = 0;
 
             /**
@@ -98,8 +104,19 @@ namespace graphic::library
              */
             virtual auto endDrawing(void) -> void = 0;
 
+            /**
+             * @brief Begin 2D mode with a camera
+             *
+             * @param target Target point of the camera
+             * @param offset Offset of the camera
+             * @param rotation Rotation of the camera
+             * @param zoom Zoom of the camera
+             */
             virtual auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void = 0;
 
+            /**
+             * @brief End 2D mode
+             */
             virtual auto endMode2D(void) -> void = 0;
     };
 }
