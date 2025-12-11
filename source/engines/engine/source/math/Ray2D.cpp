@@ -77,7 +77,7 @@ namespace engine::math
         this->_direction = direction;
     }
 
-    auto Ray2D::pointAt(double t) const -> Point2D
+    auto Ray2D::pointAt(float t) const -> Point2D
     {
         return this->_origin + (this->_direction * t);
     }

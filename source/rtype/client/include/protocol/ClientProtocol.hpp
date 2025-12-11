@@ -63,7 +63,6 @@ namespace client::protocol
      * @param data The network data
      */
     auto handleSendPong(const std::shared_ptr<Handler> &client, const rtype::events::PongEvent &event) -> void;
-
     /**
      * @brief Send a SPAWN_ENTITY command
      *

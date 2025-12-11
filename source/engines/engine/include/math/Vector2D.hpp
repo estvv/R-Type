@@ -26,7 +26,7 @@ namespace engine::math
              * @param x The x component of the vector
              * @param y The y component of the vector
              */
-            Vector2D(double x, double y);
+            Vector2D(float x, float y);
 
             /**
              * @brief Construct a new Vector2D object (copy constructor)
@@ -86,7 +86,7 @@ namespace engine::math
              * @param vector The vector to add
              * @return A new Vector2D object after addition
              */
-            auto operator+(double value) const -> Vector2D;
+            auto operator+(float value) const -> Vector2D;
 
             /**
              * @brief Addition operator with a vector
@@ -103,7 +103,7 @@ namespace engine::math
              * @param vector The vector to add
              * @return Reference to the modified Vector2D object
              */
-            auto operator+=(double value) -> Vector2D &;
+            auto operator+=(float value) -> Vector2D &;
 
             /**
              * @brief Addition assignment operator with a vector
@@ -128,7 +128,7 @@ namespace engine::math
              * @param value The scalar value to subtract
              * @return A new Vector2D object after subtraction
              */
-            auto operator-(double value) const -> Vector2D;
+            auto operator-(float value) const -> Vector2D;
 
             /**
              * @brief Subtraction operator with a vector
@@ -144,7 +144,7 @@ namespace engine::math
              * @param value The scalar value to subtract
              * @return Reference to the modified Vector2D object
              */
-            auto operator-=(double value) -> Vector2D &;
+            auto operator-=(float value) -> Vector2D &;
 
             /**
              * @brief Subtraction assignment operator with a vector
@@ -161,7 +161,7 @@ namespace engine::math
              * @param vector The vector to multiply
              * @return A new Vector2D object after multiplication
              */
-            auto operator*(double value) const -> Vector2D;
+            auto operator*(float value) const -> Vector2D;
 
             /**
              * @brief Multiplication operator with a vector
@@ -178,7 +178,7 @@ namespace engine::math
              * @param vector The vector to multiply
              * @return Reference to the modified Vector2D object
              */
-            auto operator*=(double value) -> Vector2D &;
+            auto operator*=(float value) -> Vector2D &;
 
             /**
              * @brief Multiplication assignment operator with a vector
@@ -195,7 +195,7 @@ namespace engine::math
              * @param vector The vector to divide
              * @return A new Vector2D object after division
              */
-            auto operator/(double value) const -> Vector2D;
+            auto operator/(float value) const -> Vector2D;
 
             /**
              * @brief Division operator with a vector
@@ -212,7 +212,7 @@ namespace engine::math
              * @param vector The vector to divide
              * @return Reference to the modified Vector2D object
              */
-            auto operator/=(double value) -> Vector2D &;
+            auto operator/=(float value) -> Vector2D &;
 
             /**
              * @brief Division assignment operator with a vector
@@ -227,28 +227,28 @@ namespace engine::math
              *
              * @param x The new x component
              */
-            auto setX(double x) -> void;
+            auto setX(float x) -> void;
 
             /**
              * @brief Set the y component of the vector
              *
              * @param y The new y component
              */
-            auto setY(double y) -> void;
+            auto setY(float y) -> void;
 
             /**
              * @brief Get the x component of the vector
              *
              * @return The x component of the vector
              */
-            auto getX(void) const -> double;
+            auto getX(void) const -> float;
 
             /**
              * @brief Get the y component of the vector
              *
              * @return The y component of the vector
              */
-            auto getY(void) const -> double;
+            auto getY(void) const -> float;
 
             /**
              * @brief Calculate the dot product with another vector
@@ -256,7 +256,7 @@ namespace engine::math
              * @param vector The other vector
              * @return The dot product result
              */
-            auto dot(const Vector2D &vector) const -> double;
+            auto dot(const Vector2D &vector) const -> float;
 
             /**
              * @brief Normalize the vector
@@ -268,14 +268,14 @@ namespace engine::math
              *
              * @return The length of the vector
              */
-            auto length(void) const -> double;
+            auto length(void) const -> float;
 
             /**
              * @brief Get the squared length of the vector
              *
              * @return The squared length of the vector
              */
-            auto lengthSquared(void) const -> double;
+            auto lengthSquared(void) const -> float;
 
             /**
              * @brief Calculate the distance to another vector
@@ -283,7 +283,7 @@ namespace engine::math
              * @param vector The other vector
              * @return The distance to the other vector
              */
-            auto distance(const Vector2D &vector) const -> double;
+            auto distance(const Vector2D &vector) const -> float;
 
             /**
              * @brief Calculate the squared distance to another vector
@@ -291,14 +291,14 @@ namespace engine::math
              * @param vector The other vector
              * @return The squared distance to the other vector
              */
-            auto distanceSquared(const Vector2D &vector) const -> double;
+            auto distanceSquared(const Vector2D &vector) const -> float;
 
             /**
              * @brief Rotate the vector by a given angle (in radians)
              *
              * @param angle The angle to rotate by (in radians)
              */
-            auto rotate(double angle) -> void;
+            auto rotate(float angle) -> void;
 
             /**
              * @brief Get a rotated copy of the vector by a given angle (in radians)
@@ -306,14 +306,14 @@ namespace engine::math
              * @param angle The angle to rotate by (in radians)
              * @return A new Vector2D object that is the rotated version
              */
-            auto rotated(double angle) const -> Vector2D;
+            auto rotated(float angle) const -> Vector2D;
 
             /**
              * @brief Get the angle of the vector in radians
              *
              * @return The angle of the vector in radians
              */
-            auto angle(void) const -> double;
+            auto angle(void) const -> float;
 
             /**
              * @brief Calculate the cross product with another vector
@@ -321,18 +321,18 @@ namespace engine::math
              * @param vector The other vector
              * @return The cross product result
              */
-            auto cross(const Vector2D &vector) const -> double;
+            auto cross(const Vector2D &vector) const -> float;
 
         private:
             /**
              * @brief The x component of the vector
              */
-            double _x;
+            float _x;
 
             /**
              * @brief The y component of the vector
              */
-            double _y;
+            float _y;
     };
 
     /**

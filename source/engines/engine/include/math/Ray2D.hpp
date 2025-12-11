@@ -113,7 +113,7 @@ namespace engine::math
              * @param t The distance along the ray
              * @return The point at the given distance
              */
-            auto pointAt(double t) const -> Point2D;
+            auto pointAt(float t) const -> Point2D;
 
         private:
             /**

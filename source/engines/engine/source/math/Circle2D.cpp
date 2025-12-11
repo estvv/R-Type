@@ -19,12 +19,12 @@ namespace engine::math
     {
     }
 
-    Circle2D::Circle2D(const Point2D &origin, double radius) :
+    Circle2D::Circle2D(const Point2D &origin, float radius) :
         _origin(origin), _radius(radius)
     {
     }
 
-    Circle2D::Circle2D(double x, double y, double radius) :
+    Circle2D::Circle2D(float x, float y, float radius) :
         _origin(Point2D(x, y)), _radius(radius)
     {
     }
@@ -84,23 +84,23 @@ namespace engine::math
         return *this;
     }
 
-    auto Circle2D::operator*(double scale) const -> Circle2D
+    auto Circle2D::operator*(float scale) const -> Circle2D
     {
         return {this->_origin, this->_radius * scale};
     }
 
-    auto Circle2D::operator*=(double scale) -> Circle2D &
+    auto Circle2D::operator*=(float scale) -> Circle2D &
     {
         this->_radius *= scale;
         return *this;
     }
 
-    auto Circle2D::operator/(double scale) const -> Circle2D
+    auto Circle2D::operator/(float scale) const -> Circle2D
     {
         return {this->_origin, this->_radius / scale};
     }
 
-    auto Circle2D::operator/=(double scale) -> Circle2D &
+    auto Circle2D::operator/=(float scale) -> Circle2D &
     {
         this->_radius /= scale;
         return *this;
@@ -111,7 +111,7 @@ namespace engine::math
         return this->_origin;
     }
 
-    auto Circle2D::getRadius(void) const -> double
+    auto Circle2D::getRadius(void) const -> float
     {
         return this->_radius;
     }
@@ -126,55 +126,55 @@ namespace engine::math
         this->_origin = origin;
     }
 
-    auto Circle2D::setRadius(double radius) -> void
+    auto Circle2D::setRadius(float radius) -> void
     {
         this->_radius = radius;
     }
 
     auto Circle2D::contains(const Point2D &point) const -> bool
     {
-        double dx = point.getX() - this->_origin.getX();
-        double dy = point.getY() - this->_origin.getY();
-        double distanceSquared = (dx * dx) + (dy * dy);
+        float dx = point.getX() - this->_origin.getX();
+        float dy = point.getY() - this->_origin.getY();
+        float distanceSquared = (dx * dx) + (dy * dy);
 
         return distanceSquared <= (this->_radius * this->_radius);
     }
 
     auto Circle2D::intersects(const Circle2D &circle) const -> bool
     {
-        double dx = circle._origin.getX() - this->_origin.getX();
-        double dy = circle._origin.getY() - this->_origin.getY();
-        double distanceSquared = (dx * dx) + (dy * dy);
-        double radiusSum = this->_radius + circle._radius;
+        float dx = circle._origin.getX() - this->_origin.getX();
+        float dy = circle._origin.getY() - this->_origin.getY();
+        float distanceSquared = (dx * dx) + (dy * dy);
+        float radiusSum = this->_radius + circle._radius;
 
         return distanceSquared <= (radiusSum * radiusSum);
     }
 
     auto Circle2D::intersects(const Rectangle2D &rect) const -> bool
     {
-        double closestX = clamp(this->_origin.getX(), rect.getLeft(), rect.getRight());
-        double closestY = clamp(this->_origin.getY(), rect.getTop(), rect.getBottom());
+        float closestX = clamp(this->_origin.getX(), rect.getLeft(), rect.getRight());
+        float closestY = clamp(this->_origin.getY(), rect.getTop(), rect.getBottom());
 
-        double distanceX = this->_origin.getX() - closestX;
-        double distanceY = this->_origin.getY() - closestY;
+        float distanceX = this->_origin.getX() - closestX;
+        float distanceY = this->_origin.getY() - closestY;
 
-        double distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
+        float distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
 
         return distanceSquared < (this->_radius * this->_radius);
     }
 
-    auto Circle2D::move(double dx, double dy) -> void
+    auto Circle2D::move(float dx, float dy) -> void
     {
         this->_origin.move(dx, dy);
     }
 
-    auto Circle2D::diameter(void) const -> double
+    auto Circle2D::diameter(void) const -> float
     {
         return this->_radius * 2;
     }
 
-    auto Circle2D::area(void) const -> double
+    auto Circle2D::area(void) const -> float
     {
-        return M_PI * this->_radius * this->_radius;
+        return static_cast<float>(M_PI * this->_radius * this->_radius);
     }
 }

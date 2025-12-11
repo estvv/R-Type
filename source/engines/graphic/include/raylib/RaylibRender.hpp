@@ -117,6 +117,21 @@ namespace graphic::raylib
              */
             auto endDrawing(void) -> void override;
 
+            /**
+             * @brief Begin 2D mode with a camera
+             *
+             * @param target Target point of the camera
+             * @param offset Offset of the camera
+             * @param rotation Rotation of the camera
+             * @param zoom Zoom of the camera
+             */
+            auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void override;
+
+            /**
+             * @brief End 2D mode
+             */
+            auto endMode2D(void) -> void override;
+
         private:
             /**
              * @brief Map of loaded textures

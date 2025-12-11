@@ -25,6 +25,8 @@ namespace client::logic
         } else {
             closeCallback();
         }
+
+        rtype::logic::displayEvent(event);
     }
 
     auto onAckConnect(const rtype::events::AckConnectEvent &event) -> void

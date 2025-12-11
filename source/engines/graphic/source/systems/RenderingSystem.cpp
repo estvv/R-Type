@@ -14,10 +14,21 @@ namespace graphic::systems
     {
     }
 
-    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites)
+    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Camera> &cameras)
     {
         this->_graphics->clearBackground(0);
-        this->_graphics->beginDrawing();
+
+        bool cameraActive = false;
+
+        for (auto &&[i, pos, cam] : engine::ecs::Zipper(positions, cameras)) {
+            this->_graphics->beginMode2D(pos.getPos(), cam.getOffset(), cam.getRotation(), cam.getZoom());
+            cameraActive = true;
+            break;
+        }
+
+        if (!cameraActive) {
+            this->_graphics->beginDrawing();
+        }
 
         for (auto &&[i, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
             int x = static_cast<int>(pos.getX());
@@ -28,6 +39,9 @@ namespace graphic::systems
             this->_graphics->drawTexture(spr.getKey(), x, y, w, h);
         }
 
+        if (cameraActive) {
+            this->_graphics->endMode2D();
+        }
         this->_graphics->endDrawing();
     }
 }

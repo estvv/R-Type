@@ -9,7 +9,7 @@
 
 namespace engine::math
 {
-    auto clamp(double value, double min, double max) -> double
+    auto clamp(float value, float min, float max) -> float
     {
         if (value < min) {
             return min;
@@ -20,19 +20,19 @@ namespace engine::math
         return value;
     }
 
-    auto degToRad(double degrees) -> double
+    auto degToRad(float degrees) -> float
     {
-        return degrees * (M_PI / 180.0);
+        return static_cast<float>(degrees * (M_PI / 180.0));
     }
 
-    auto radToDeg(double radians) -> double
+    auto radToDeg(float radians) -> float
     {
-        return radians * (180.0 / M_PI);
+        return static_cast<float>(radians * (180.0 / M_PI));
     }
 
-    auto randomRange(double min, double max) -> double
+    auto randomRange(float min, float max) -> float
     {
-        return min + (static_cast<double>(rand()) / (static_cast<double>(RAND_MAX / (max - min))));
+        return min + (static_cast<float>(rand()) / (static_cast<float>(RAND_MAX / (max - min))));
     }
 
     auto randomRange(int min, int max) -> int

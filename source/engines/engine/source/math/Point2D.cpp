@@ -19,7 +19,7 @@ namespace engine::math
     {
     }
 
-    Point2D::Point2D(double x, double y) :
+    Point2D::Point2D(float x, float y) :
         _x(x), _y(y)
     {
     }
@@ -81,43 +81,43 @@ namespace engine::math
         return *this;
     }
 
-    auto Point2D::getX(void) const -> double
+    auto Point2D::getX(void) const -> float
     {
         return this->_x;
     }
 
-    auto Point2D::getY(void) const -> double
+    auto Point2D::getY(void) const -> float
     {
         return this->_y;
     }
 
-    auto Point2D::setX(double x) -> void
+    auto Point2D::setX(float x) -> void
     {
         this->_x = x;
     }
 
-    auto Point2D::setY(double y) -> void
+    auto Point2D::setY(float y) -> void
     {
         this->_y = y;
     }
 
-    auto Point2D::distance(const Point2D &point) const -> double
+    auto Point2D::distance(const Point2D &point) const -> float
     {
-        double dx = this->_x - point._x;
-        double dy = this->_y - point._y;
+        float dx = this->_x - point._x;
+        float dy = this->_y - point._y;
 
         return std::sqrt((dx * dx) + (dy * dy));
     }
 
-    auto Point2D::distanceSquared(const Point2D &point) const -> double
+    auto Point2D::distanceSquared(const Point2D &point) const -> float
     {
-        double dx = this->_x - point._x;
-        double dy = this->_y - point._y;
+        float dx = this->_x - point._x;
+        float dy = this->_y - point._y;
 
         return (dx * dx) + (dy * dy);
     }
 
-    auto Point2D::move(double dx, double dy) -> void
+    auto Point2D::move(float dx, float dy) -> void
     {
         this->_x += dx;
         this->_y += dy;

@@ -27,7 +27,7 @@ namespace engine::math
              * @param x The x coordinate of the point
              * @param y The y coordinate of the point
              */
-            Point2D(double x, double y);
+            Point2D(float x, float y);
 
             /**
              * @brief Construct a new Point2D object (copy constructor)
@@ -117,28 +117,28 @@ namespace engine::math
              *
              * @return The x coordinate of the point
              */
-            auto getX(void) const -> double;
+            auto getX(void) const -> float;
 
             /**
              * @brief Get the y coordinate of the point
              *
              * @return The y coordinate of the point
              */
-            auto getY(void) const -> double;
+            auto getY(void) const -> float;
 
             /**
              * @brief Set the x coordinate of the point
              *
              * @param x The new x coordinate
              */
-            auto setX(double x) -> void;
+            auto setX(float x) -> void;
 
             /**
              * @brief Set the y coordinate of the point
              *
              * @param y The new y coordinate
              */
-            auto setY(double y) -> void;
+            auto setY(float y) -> void;
 
             /**
              * @brief Calculate the distance between this point and another point
@@ -146,7 +146,7 @@ namespace engine::math
              * @param point The other point
              * @return The distance between the two points
              */
-            auto distance(const Point2D &point) const -> double;
+            auto distance(const Point2D &point) const -> float;
 
             /**
              * @brief Calculate the squared distance between this point and another point
@@ -154,7 +154,7 @@ namespace engine::math
              * @param point The other point
              * @return The squared distance between the two points
              */
-            auto distanceSquared(const Point2D &point) const -> double;
+            auto distanceSquared(const Point2D &point) const -> float;
 
             /**
              * @brief Move the point by a given offset
@@ -162,18 +162,18 @@ namespace engine::math
              * @param dx The offset in the x direction
              * @param dy The offset in the y direction
              */
-            auto move(double dx, double dy) -> void;
+            auto move(float dx, float dy) -> void;
 
         private:
             /**
              * @brief The x coordinate of the point
              */
-            double _x;
+            float _x;
 
             /**
              * @brief The y coordinate of the point
              */
-            double _y;
+            float _y;
     };
 
     /**

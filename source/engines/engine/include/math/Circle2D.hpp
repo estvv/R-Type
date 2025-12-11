@@ -45,7 +45,7 @@ namespace engine::math
              * @param origin The origin point of the circle
              * @param radius The radius of the circle
              */
-            Circle2D(const Point2D &origin, double radius);
+            Circle2D(const Point2D &origin, float radius);
 
             /**
              * @brief Construct a new Circle2D object
@@ -54,7 +54,7 @@ namespace engine::math
              * @param y The y coordinate of the circle's origin
              * @param radius The radius of the circle
              */
-            Circle2D(double x, double y, double radius);
+            Circle2D(float x, float y, float radius);
 
             /**
              * @brief Construct a new Circle2D object (copy constructor)
@@ -121,7 +121,7 @@ namespace engine::math
              * @param value The scalar value to add
              * @return A new Circle2D object after addition
              */
-            auto operator+(double value) const -> Circle2D = delete;
+            auto operator+(float value) const -> Circle2D = delete;
 
             /**
              * @brief Addition assignment operator with a vector
@@ -145,7 +145,7 @@ namespace engine::math
              * @param value The scalar value to subtract
              * @return A new Circle2D object after subtraction
              */
-            auto operator-(double value) const -> Circle2D = delete;
+            auto operator-(float value) const -> Circle2D = delete;
 
             /**
              * @brief Subtraction assignment operator with a vector
@@ -161,7 +161,7 @@ namespace engine::math
              * @param scale The scalar value to multiply
              * @return A new Circle2D object after multiplication
              */
-            auto operator*(double scale) const -> Circle2D;
+            auto operator*(float scale) const -> Circle2D;
 
             /**
              * @brief Multiplication assignment operator with a scalar
@@ -169,7 +169,7 @@ namespace engine::math
              * @param scale The scalar value to multiply
              * @return Reference to the modified Circle2D object
              */
-            auto operator*=(double scale) -> Circle2D &;
+            auto operator*=(float scale) -> Circle2D &;
 
             /**
              * @brief Division operator with a scalar
@@ -177,7 +177,7 @@ namespace engine::math
              * @param scale The scalar value to divide
              * @return A new Circle2D object after division
              */
-            auto operator/(double scale) const -> Circle2D;
+            auto operator/(float scale) const -> Circle2D;
 
             /**
              * @brief Division assignment operator with a scalar
@@ -185,7 +185,7 @@ namespace engine::math
              * @param scale The scalar value to divide
              * @return Reference to the modified Circle2D object
              */
-            auto operator/=(double scale) -> Circle2D &;
+            auto operator/=(float scale) -> Circle2D &;
 
             /**
              * @brief Get the origin point of the circle
@@ -199,7 +199,7 @@ namespace engine::math
              *
              * @return The radius of the circle
              */
-            auto getRadius(void) const -> double;
+            auto getRadius(void) const -> float;
 
             /**
              * @brief Get the bounding box of the circle
@@ -220,7 +220,7 @@ namespace engine::math
              *
              * @param radius The new radius
              */
-            auto setRadius(double radius) -> void;
+            auto setRadius(float radius) -> void;
 
             /**
              * @brief Check if the circle contains a point
@@ -252,21 +252,21 @@ namespace engine::math
              * @param dx The offset in the x direction
              * @param dy The offset in the y direction
              */
-            auto move(double dx, double dy) -> void;
+            auto move(float dx, float dy) -> void;
 
             /**
              * @brief Get the diameter of the circle
              *
              * @return The diameter of the circle
              */
-            auto diameter(void) const -> double;
+            auto diameter(void) const -> float;
 
             /**
              * @brief Get the area of the circle
              *
              * @return The area of the circle
              */
-            auto area(void) const -> double;
+            auto area(void) const -> float;
 
         private:
             /**
@@ -277,7 +277,7 @@ namespace engine::math
             /**
              * @brief The radius of the circle
              */
-            double _radius;
+            float _radius;
     };
 
     /**

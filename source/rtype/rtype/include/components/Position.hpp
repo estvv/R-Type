@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "math/Point2D.hpp"
+
 namespace rtype::components
 {
     /**
@@ -15,6 +17,14 @@ namespace rtype::components
     class Position
     {
         public:
+            /**
+             * @brief Construct a new Position object
+             *
+             * @param x new x position
+             * @param y new y position
+             */
+            Position(const engine::math::Point2D &point);
+
             /**
              * @brief Construct a new Position object
              *
@@ -91,6 +101,13 @@ namespace rtype::components
             auto getY(void) const noexcept -> float;
 
             /**
+             * @brief Get the Pos object
+             *
+             * @return position as Point2D
+             */
+            auto getPos(void) const noexcept -> engine::math::Point2D;
+
+            /**
              * @brief Set the X object
              *
              * @param x new x position
@@ -104,15 +121,14 @@ namespace rtype::components
              */
             auto setY(float y) -> void;
 
-        private:
             /**
-             * @brief x position
+             * @brief Get the Pos object
+             *
+             * @return position as Point2D
              */
-            float _x;
+            auto setPos(const engine::math::Point2D &point) -> void;
 
-            /**
-             * @brief y position
-             */
-            float _y;
+        private:
+            engine::math::Point2D _point;
     };
 }
