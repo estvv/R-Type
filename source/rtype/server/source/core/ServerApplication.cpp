@@ -95,6 +95,7 @@ namespace server::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
+            server::logic::onMoveEntity(*this->_gameEngine, this->_server, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {

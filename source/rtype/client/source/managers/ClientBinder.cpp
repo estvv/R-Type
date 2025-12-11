@@ -59,10 +59,10 @@ namespace client::managers
 
         factory.bindComponent(
             "tag",
-            [](engine::ecs::Registry &r) {
+            [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Text>();
             },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) {
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string text = (std::string)(config["text"]);
 
                 builder.with<graphic::components::Text>(text, 10, engine::math::DEFAULT_BLACK, engine::math::ColorRGBA(255, 255, 255, 200));

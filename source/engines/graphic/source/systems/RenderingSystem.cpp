@@ -40,13 +40,12 @@ namespace graphic::systems
         }
 
         for (auto &&[i, pos, txt] : engine::ecs::Zipper(positions, texts)) {
-            this->_graphics->drawText(txt.getText(), pos.getX(), pos.getY() - 10, txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
+            this->_graphics->drawText(txt.getText(), static_cast<int>(pos.getX()), static_cast<int>(pos.getY()) - 10, txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
         }
 
         if (cameraActive) {
             this->_graphics->endMode2D();
         }
-
 
         this->_graphics->endDrawing();
     }
