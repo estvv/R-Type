@@ -29,6 +29,11 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
+    auto onAckConnect(const rtype::events::AckConnectEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+    }
+
     auto onPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::PingEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
