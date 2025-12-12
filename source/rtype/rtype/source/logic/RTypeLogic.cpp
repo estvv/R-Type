@@ -39,13 +39,13 @@ namespace rtype::logic
         try {
             auto &registry = engine.getEngine()->getRegistry();
 
-            auto &positions = registry.getComponents<rtype::components::Position>();
+            auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
 
-            for (auto &&[_, pos, netId] : engine::ecs::Zipper(positions, netIds)) {
+            for (auto &&[_, vel, netId] : engine::ecs::Zipper(velocities, netIds)) {
                 if (netId.getID() == event.getNetworkId()) {
-                    pos.setX(static_cast<float>(event.getPosition().getX()));
-                    pos.setY(static_cast<float>(event.getPosition().getY()));
+                    vel.setVx(static_cast<float>(event.getPosition().getX()));
+                    vel.setVy(static_cast<float>(event.getPosition().getY()));
                 }
             }
         } catch (const std::exception &e) {
@@ -57,18 +57,18 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
-            auto &positions = registry.getComponents<rtype::components::Position>();
+            auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
-            for (auto &&[i, pos, netId, ctrl] : engine::ecs::Zipper(positions, netIds, controllables)) {
+            for (auto &&[i, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
                 if (netId.getID() == event.getNetworkId()) {
                     if (ctrl.isFrozen()) {
                         continue;
                     }
 
-                    float newX = pos.getX();
-                    float newY = pos.getY();
+                    float newX = vel.getVx();
+                    float newY = vel.getVy();
                     float speed = ctrl.getSpeed();
 
                     switch (event.getAction()) {
