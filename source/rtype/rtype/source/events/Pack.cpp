@@ -54,7 +54,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::SPAWN_ENTITY));
 
-        packet << event.getNetworkId() << event.getID() << static_cast<float>(event.getPosition().getX()) << static_cast<float>(event.getPosition().getY());
+        packet << event.getNetworkId() << event.getID() << event.getPosition().getX() << event.getPosition().getY();
 
         return {{}, packet};
     }
@@ -63,7 +63,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::MOVE_ENTITY));
 
-        packet << event.getNetworkId() << static_cast<float>(event.getPosition().getX()) << static_cast<float>(event.getPosition().getY());
+        packet << event.getNetworkId() << event.getVelocity().getX() << event.getVelocity().getY();
 
         return {{}, packet};
     }

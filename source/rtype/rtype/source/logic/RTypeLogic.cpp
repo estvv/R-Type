@@ -23,8 +23,8 @@ namespace rtype::logic
             auto &posArray = registry.getComponents<rtype::components::Position>();
 
             if (posArray.size() > (size_t)entity && posArray[entity]) {
-                posArray[entity]->setX(static_cast<float>(event.getPosition().getX()));
-                posArray[entity]->setY(static_cast<float>(event.getPosition().getY()));
+                posArray[entity]->setX(event.getPosition().getX());
+                posArray[entity]->setY(event.getPosition().getY());
             }
 
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getID()) + ")");
@@ -44,8 +44,8 @@ namespace rtype::logic
 
             for (auto &&[_, vel, netId] : engine::ecs::Zipper(velocities, netIds)) {
                 if (netId.getID() == event.getNetworkId()) {
-                    vel.setVx(static_cast<float>(event.getPosition().getX()));
-                    vel.setVy(static_cast<float>(event.getPosition().getY()));
+                    vel.setVx(event.getVelocity().getX());
+                    vel.setVy(event.getVelocity().getY());
                 }
             }
         } catch (const std::exception &e) {
@@ -73,16 +73,16 @@ namespace rtype::logic
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            newY -= speed;
+                            newY = -speed;
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            newY += speed;
+                            newY = speed;
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            newX -= speed;
+                            newX = -speed;
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            newX += speed;
+                            newX = speed;
                             break;
                         default:
                             break;

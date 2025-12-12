@@ -38,11 +38,11 @@ namespace rtype::events
             auto getNetworkId(void) const -> int;
 
             /**
-             * @brief Get the Position object
+             * @brief Get the Velocity object
              *
              * @return The Point2D object
              */
-            auto getPosition(void) const -> engine::math::Point2D;
+            auto getVelocity(void) const -> engine::math::Point2D;
 
             /**
              * @brief Set the Network ID object
@@ -52,11 +52,11 @@ namespace rtype::events
             auto setNetworkId(int networkId) -> void = delete;
 
             /**
-             * @brief Set the Position object
+             * @brief Set the Velocity object
              *
              * @param position Point2D
              */
-            auto setPosition(engine::math::Point2D position) -> void = delete;
+            auto setVelocity(engine::math::Point2D position) -> void = delete;
 
         private:
             /**
@@ -67,7 +67,7 @@ namespace rtype::events
             /**
              * @brief The Point2D object
              */
-            engine::math::Point2D _position;
+            engine::math::Point2D _velocity;
     };
 
     /**
