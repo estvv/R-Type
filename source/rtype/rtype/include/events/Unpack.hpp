@@ -7,7 +7,6 @@
 
 #pragma once
 
-#include "events/CollisionEvent.hpp"
 #include "enums/GameAction.hpp"
 #include "events/AckConnectEvent.hpp"
 #include "events/CollisionEvent.hpp"
