@@ -6,6 +6,7 @@
 */
 
 #include "core/ServerApplication.hpp"
+#include <cstdint>
 #include "events/ConnectEvent.hpp"
 
 namespace server::core
@@ -114,8 +115,17 @@ namespace server::core
 
     auto ServerApplication::run(void) -> void
     {
+        constexpr uint8_t TICK_RATE = 64; // TODO: get from config
+        constexpr auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / TICK_RATE));
+
+        auto nextTickTime = std::chrono::high_resolution_clock::now();
+
         while (this->_isRunning) {
             this->_gameEngine->update();
+
+            nextTickTime += TICK_DURATION;
+
+            std::this_thread::sleep_until(nextTickTime);
         }
     }
 }
