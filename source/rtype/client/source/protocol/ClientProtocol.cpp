@@ -75,6 +75,6 @@ namespace client::protocol
     auto handleReceivedMoveEntity(const rtype::events::MoveEntityEvent &event) -> void
     {
         engine::logger::Logger::debug("Received MOVE_ENTITY");
-        engine::logger::Logger::info("Move Entity at Position: (" + std::to_string(event.getPosition().getX()) + ", " + std::to_string(event.getPosition().getY()) + ")");
+        engine::logger::Logger::info("Move Entity at Position: (" + std::to_string(event.getVelocity().getX()) + ", " + std::to_string(event.getVelocity().getY()) + ")");
     }
 }

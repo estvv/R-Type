@@ -91,6 +91,20 @@ namespace rtype::components
             auto getVy(void) const -> float;
 
             /**
+             * @brief Get the Dx object
+             *
+             * @return float
+             */
+            auto getDx(void) const -> float;
+
+            /**
+             * @brief Get the Dy object
+             *
+             * @return float
+             */
+            auto getDy(void) const -> float;
+
+            /**
              * @brief Set the Vx object
              *
              * @param vx new x velocity
@@ -104,6 +118,20 @@ namespace rtype::components
              */
             auto setVy(float vy) -> void;
 
+            /**
+             * @brief Set the Dx object
+             *
+             * @param dx new delta x
+             */
+            auto setDx(float dx) -> void;
+
+            /**
+             * @brief Set the Dy object
+             *
+             * @param dy new delta y
+             */
+            auto setDy(float dy) -> void;
+
         private:
             /**
              * @brief x velocity
@@ -114,5 +142,15 @@ namespace rtype::components
              * @brief y velocity
              */
             float _vy;
+
+            /**
+             * @brief delta x
+             */
+            float _dx;
+
+            /**
+             * @brief delta y
+             */
+            float _dy;
     };
 }

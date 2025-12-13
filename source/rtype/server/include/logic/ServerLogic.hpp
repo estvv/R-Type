@@ -15,6 +15,7 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ServerProtocol.hpp"
 
+#include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/PingEvent.hpp"
@@ -81,4 +82,12 @@ namespace server::logic
      * @param event The InputEvent
      */
     auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+
+    /**
+     * @brief Handle a COLLISION event
+     *
+     * @param engine The game engine
+     * @param event The CollisionEvent
+     */
+    auto onCollision(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
 }

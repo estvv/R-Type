@@ -72,6 +72,14 @@ namespace client::protocol
     auto handleSendMoveEntity(const std::shared_ptr<Handler> &client, const rtype::events::MoveEntityEvent &event) -> void;
 
     /**
+     * @brief Send a COLLISION_EVENT command
+     *
+     * @param client The client handler
+     * @param data The network data
+     */
+    auto handleSendCollision(const std::shared_ptr<Handler> &client, const rtype::events::CollisionEvent &event) -> void;
+
+    /**
      * @brief Send a INPUT command
      *
      * @param client The client handler

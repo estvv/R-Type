@@ -39,14 +39,6 @@ namespace rtype::logic
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
 
     /**
-     * @brief Handle collisions based on a CollisionEvent
-     *
-     * @param engine The game engine
-     * @param event The collision event
-     */
-    auto logicCollisions(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
-
-    /**
      * @brief Move an entity based on a MoveEntityEvent
      *
      * @param engine The game engine
@@ -62,6 +54,14 @@ namespace rtype::logic
      * @param event The input event
      */
     auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+
+    /**
+     * @brief Handle collisions based on a CollisionEvent
+     *
+     * @param engine The game engine
+     * @param event The collision event
+     */
+    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

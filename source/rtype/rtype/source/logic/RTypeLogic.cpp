@@ -97,10 +97,11 @@ namespace rtype::logic
         }
     }
 
-    auto logicCollisions(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
 
             auto makeCollide = [&](const engine::ecs::Entity &entity) -> void {
                 if (!registry.isValidEntity(entity)) {
@@ -109,6 +110,11 @@ namespace rtype::logic
 
                 auto &velocities = registry.getComponents<rtype::components::Velocity>();
                 auto &positions = registry.getComponents<rtype::components::Position>();
+
+                if ((netIds.size() > static_cast<size_t>(entity)) && netIds[entity].has_value()) {
+                    auto &netId = netIds[entity].value();
+                    engine::logger::Logger::debug("Collision logic for NetworkID: " + std::to_string(netId.getID()));
+                }
 
                 if ((velocities.size() > static_cast<size_t>(entity)) && (velocities[entity].has_value())) {
                     auto &vel = velocities[entity].value();
