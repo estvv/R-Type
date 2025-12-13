@@ -25,7 +25,7 @@
                 }
             }
         },
-        "SKIMMER":  {
+        "SKIMMER": {
             "render": {
                 "key": "SKIMMER",
                 "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },

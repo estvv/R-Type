@@ -12,7 +12,7 @@
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _gameEngine(nullptr), _server(nullptr)
+        _isRunning(true), _tickRate(64), _gameEngine(nullptr), _server(nullptr)
     {
         this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
@@ -23,6 +23,8 @@ namespace server::core
         this->_bindComponents();
 
         engine::config::JsonObject serverConfig(configPath);
+
+        this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
 
         this->_initConfig(serverConfig);
         this->_setupSystems();
@@ -115,8 +117,7 @@ namespace server::core
 
     auto ServerApplication::run(void) -> void
     {
-        constexpr uint8_t TICK_RATE = 64; // TODO: get from config
-        constexpr auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / TICK_RATE));
+        const auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
 
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 
