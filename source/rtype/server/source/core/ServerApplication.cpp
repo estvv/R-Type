@@ -6,8 +6,8 @@
 */
 
 #include "core/ServerApplication.hpp"
-#include "events/ConnectEvent.hpp"
 #include <cstdint>
+#include "events/ConnectEvent.hpp"
 
 namespace server::core
 {
@@ -76,8 +76,6 @@ namespace server::core
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
 
         engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
-
-        this->_damageSystem = std::make_shared<rtype::systems::DamageSystem>(this->_server);
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void

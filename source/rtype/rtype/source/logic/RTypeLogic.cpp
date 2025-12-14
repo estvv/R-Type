@@ -169,7 +169,6 @@ namespace rtype::logic
     {
         auto &lifes = r.getComponents<rtype::components::Life>();
         auto checkWallDeath = [&](engine::ecs::Entity player) -> void {
-
             if (player >= lifes.size() || !lifes[player].has_value()) {
                 return;
             }
@@ -185,7 +184,6 @@ namespace rtype::logic
 
                 engine.getEngine()->publish(rtype::events::DeathEvent(rtype::events::EventOrigin::LOCAL, netId));
                 r.killEntity(player);
-                engine::logger::Logger::info("Logic: Player crashed into a wall.");
             }
         };
 
