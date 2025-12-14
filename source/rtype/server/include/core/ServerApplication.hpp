@@ -13,10 +13,8 @@
 
 #include "components/Collider.hpp"
 #include "components/Damage.hpp"
-#include "components/Velocity.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
-#include "components/Velocity.hpp"
 
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"
