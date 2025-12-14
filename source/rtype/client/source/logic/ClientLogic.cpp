@@ -75,4 +75,11 @@ namespace client::logic
         client::protocol::handleSendInput(handler, event);
         rtype::logic::onInput(engine, event);
     }
+
+    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        rtype::logic::onCollision(engine, event);
+    }
 }

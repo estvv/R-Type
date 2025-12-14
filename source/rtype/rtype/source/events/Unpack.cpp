@@ -62,6 +62,18 @@ namespace rtype::events
         return {rtype::events::EventOrigin::NETWORK, networkId, id, x, y};
     }
 
+    auto unpackCollisionEvent(const game::network::NetworkData &data) -> CollisionEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        int networkId = -1;
+        engine::ecs::Entity entityA{0};
+        engine::ecs::Entity entityB{0};
+
+        packet >> networkId >> entityA >> entityB;
+
+        return {rtype::events::EventOrigin::NETWORK, networkId, entityA, entityB};
+    }
+
     auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent
     {
         game::network::Packet packet = data.getPacket();

@@ -7,6 +7,19 @@
 
 #pragma once
 
+#include <cmath>
+#include <cstdint>
+
+enum HITBOX_TYPE : std::uint8_t
+{
+    NONE,
+    ENEMY,
+    ALLY,
+    PLAYER,
+    BULLET,
+    WALL
+};
+
 namespace rtype::components
 {
     /**
@@ -21,7 +34,7 @@ namespace rtype::components
              * @param width The width of the collider
              * @param height The height of the collider
              */
-            Collider(float width, float height);
+            Collider(float width, float height, float xOffset, float yOffset, HITBOX_TYPE type);
 
             /**
              * @brief Construct a new Collider object
@@ -96,6 +109,27 @@ namespace rtype::components
             auto getTag(void) const noexcept -> int;
 
             /**
+             * @brief Get the type object
+             *
+             * @return type
+             */
+            auto getType(void) const noexcept -> HITBOX_TYPE;
+
+            /**
+             * @brief Get the X Offset of the collider
+             *
+             * @return The x offset of the collider
+             */
+            auto getXOffset(void) const noexcept -> float;
+
+            /**
+             * @brief Get the Y Offset of the collider
+             *
+             * @return The y offset of the collider
+             */
+            auto getYOffset(void) const noexcept -> float;
+
+            /**
              * @brief Check if the collider is active
              *
              * @return true if active, false otherwise
@@ -130,6 +164,27 @@ namespace rtype::components
              */
             auto setActive(bool active) -> void;
 
+            /**
+             * @brief Set the type object
+             *
+             * @param type new type
+             */
+            auto setType(HITBOX_TYPE type) -> void;
+
+            /**
+             * @brief Set the X Offset of the collider
+             *
+             * @param xOffset The new x offset of the collider
+             */
+            auto setXOffset(float xOffset) -> void;
+
+            /**
+             * @brief Set the Y Offset of the collider
+             *
+             * @param yOffset The new y offset of the collider
+             */
+            auto setYOffset(float yOffset) -> void;
+
         private:
             /**
              * @brief The width of the collider
@@ -150,5 +205,20 @@ namespace rtype::components
              * @brief The active state of the collider
              */
             bool _active;
+
+            /**
+             * @brief x offset for collider position
+             */
+            float _xOffset;
+
+            /**
+             * @brief y offset for collider position
+             */
+            float _yOffset;
+
+            /**
+             * @brief type element
+             */
+            HITBOX_TYPE _type;
     };
 }

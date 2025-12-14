@@ -10,7 +10,7 @@
 namespace rtype::components
 {
     Velocity::Velocity(float vx, float vy) :
-        _vx(vx), _vy(vy)
+        _vx(vx), _vy(vy), _dx(0.F), _dy(0.F)
     {
     }
 
@@ -52,6 +52,16 @@ namespace rtype::components
         return this->_vy;
     }
 
+    auto Velocity::getDx(void) const -> float
+    {
+        return this->_dx;
+    }
+
+    auto Velocity::getDy(void) const -> float
+    {
+        return this->_dy;
+    }
+
     auto Velocity::setVx(float vx) -> void
     {
         this->_vx = vx;
@@ -60,5 +70,15 @@ namespace rtype::components
     auto Velocity::setVy(float vy) -> void
     {
         this->_vy = vy;
+    }
+
+    auto Velocity::setDx(float dx) -> void
+    {
+        this->_dx = dx;
+    }
+
+    auto Velocity::setDy(float dy) -> void
+    {
+        this->_dy = dy;
     }
 }

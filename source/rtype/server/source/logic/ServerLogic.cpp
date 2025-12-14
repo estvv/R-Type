@@ -78,4 +78,33 @@ namespace server::logic
             rtype::logic::onInput(engine, event);
         }
     }
+
+    auto onCollision(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
+            server::protocol::handleSendCollision(handler, event);
+            rtype::logic::onCollision(engine, event);
+        }
+    }
+
+    auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        (void)handler;
+        (void)engine;
+        rtype::logic::onDamage(engine, event);
+    }
+
+    auto onDeath(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DeathEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        (void)engine;
+        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
+            server::protocol::handleSendDeath(handler, event);
+        }
+    }
 }

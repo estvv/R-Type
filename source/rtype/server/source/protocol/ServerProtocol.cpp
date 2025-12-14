@@ -63,4 +63,22 @@ namespace server::protocol
 
         server->broadcast(data.getPacket());
     }
+
+    auto handleSendCollision(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " COLLISION_EVENT");
+
+        game::network::NetworkData data = rtype::events::packCollisionEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendDeath(const std::shared_ptr<Handler> &server, const rtype::events::DeathEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " DEATH_EVENT");
+
+        game::network::NetworkData data = rtype::events::packDeathEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
 }

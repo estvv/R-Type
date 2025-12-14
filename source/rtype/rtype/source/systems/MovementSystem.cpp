@@ -15,12 +15,18 @@ namespace rtype::systems
         auto &ctl = registry.getComponents<rtype::components::Controllable>();
 
         for (auto &&[i, pos, vel] : engine::ecs::Zipper(positions, velocities)) {
-            pos.setX(pos.getX() + vel.getVx());
-            pos.setY(pos.getY() + vel.getVy());
+            float dx = vel.getVx();
+            float dy = vel.getVy();
+
+            vel.setDx(dx);
+            vel.setDy(dy);
+
+            pos.setX(pos.getX() + dx);
+            pos.setY(pos.getY() + dy);
 
             if (ctl[i]) {
-                vel.setVx(0.0F);
-                vel.setVy(0.0F);
+                vel.setVx(0.F);
+                vel.setVy(0.F);
             }
         }
     }

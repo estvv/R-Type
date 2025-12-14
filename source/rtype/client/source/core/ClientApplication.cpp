@@ -71,14 +71,21 @@ namespace client::core
             this->_gameEngine->getEngine()->publish<rtype::events::MoveEntityEvent>(rtype::events::unpackMoveEntityEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::COLLISION, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::CollisionEvent>(rtype::events::unpackCollisionEvent(data));
+        });
+
         auto engine = this->_gameEngine->getEngine();
 
         // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
+        engine->registerComponent<rtype::components::Life>();
+        engine->registerComponent<rtype::components::Damage>();
         engine->registerComponent<ClientDriver>();
 
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
-        engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
+        engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
+        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
@@ -118,6 +125,14 @@ namespace client::core
 
     auto ClientApplication::_setupSubscribers(void) -> void
     {
+        auto receiveSystem = ClientReceiveSystem(this->_client);
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::PONG, [this](engine::ecs::Registry &, const auto &, ::game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::PongEvent>(rtype::events::unpackPongEvent(data));
+        });
+
+        this->_gameEngine->getEngine()->addSystem<ClientDriver>(receiveSystem);
+
         this->_gameEngine->getEngine()->subscribe<rtype::events::PingEvent>([this](const rtype::events::PingEvent &event) -> void {
             client::logic::onPing(*this->_gameEngine, this->_client, event);
         });
@@ -147,6 +162,10 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
             client::logic::onMoveEntity(*this->_gameEngine, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+            client::logic::onCollision(*this->_gameEngine, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {

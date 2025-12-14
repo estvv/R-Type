@@ -7,12 +7,17 @@
 
 #pragma once
 
+#include "components/Collider.hpp"
 #include "components/Controllable.hpp"
+#include "components/Damage.hpp"
+#include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
+#include "events/CollisionEvent.hpp"
+#include "events/DeathEvent.hpp"
 #include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -53,6 +58,22 @@ namespace rtype::logic
      * @param event The input event
      */
     auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+
+    /**
+     * @brief Handle collisions based on a CollisionEvent
+     *
+     * @param engine The game engine
+     * @param event The collision event
+     */
+    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
+
+    /**
+     * @brief Handle damage application on COLLISION event
+     *
+     * @param engine The game engine
+     * @param event The CollisionEvent
+     */
+    auto onDamage(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

@@ -18,6 +18,9 @@
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"
 #include "network/handlers/ServerHandler.hpp"
+#include "protocol/ServerProtocol.hpp"
+#include "systems/CollisionSystem.hpp"
+#include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
 #include "managers/EventManager.hpp"
@@ -33,10 +36,7 @@
 
 #include "logic/ServerLogic.hpp"
 
-#include "systems/MovementSystem.hpp"
-
 #include "protocol/GameProtocol.hpp"
-#include "protocol/ServerProtocol.hpp"
 
 #include "logic/RTypeLogic.hpp"
 

@@ -8,8 +8,8 @@
 #pragma once
 
 #include "enums/GameAction.hpp"
-
 #include "events/AckConnectEvent.hpp"
+#include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/InputEvent.hpp"
@@ -68,6 +68,14 @@ namespace rtype::events
      * @return SpawnEvent The unpacked SpawnEvent
      */
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent;
+
+    /**
+     * @brief Unpack NetworkData into a CollisionEvent
+     *
+     * @param data The network data to unpack
+     * @return CollisionEvent The unpacked CollisionEvent
+     */
+    auto unpackCollisionEvent(const game::network::NetworkData &data) -> CollisionEvent;
 
     /**
      * @brief Unpack NetworkData into a MoveEntityEvent

@@ -28,11 +28,31 @@
                 "y": 0
             },
             "collider": {
-                "type": "ENTITY",
-                "size": { "w": 32, "h": 32 }
+                "type": "player",
+                "size": { "w": 28, "h": 25 },
+                "offset": { "x": 4, "y": 7 }
             },
             "controllable": {
                 "speed": 10
+            },
+            "life": {
+                "health": 20,
+                "maxHealth": 20
+            }
+        },
+        "SKIMMER": {
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "collider": {
+                "type": "enemy",
+                "size": { "w": 30, "h": 27 },
+                "offset": { "x": 2, "y": 5 }
+            },
+            "life": {
+                "health": 10,
+                "maxHealth": 10
             }
         }
     }

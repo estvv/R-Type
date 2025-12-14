@@ -1,0 +1,63 @@
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** CollisionSystem
+*/
+
+#pragma once
+
+#include <iostream>
+#include "components/Collider.hpp"
+#include "components/Position.hpp"
+#include "core/Engine.hpp"
+#include "ecs/Registry.hpp"
+#include "events/CollisionEvent.hpp"
+
+namespace rtype::systems
+{
+    class CollisionSystem
+    {
+        public:
+            using Registry = engine::ecs::Registry;
+            using Position = rtype::components::Position;
+            using Collider = rtype::components::Collider;
+
+            /**
+             * @brief Construct a new Collision System object
+             */
+            CollisionSystem(engine::core::Engine &eng);
+
+            /**
+             * @brief Destroy the Collision System object
+             */
+            ~CollisionSystem() = default;
+
+            /**
+             * @brief Update the Collision System
+             *
+             * @param r
+             * @param pos
+             * @param col
+             */
+            auto operator()(Registry &r, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col) -> void;
+
+        private:
+            /**
+             * @brief Reference to the engine
+             */
+            engine::core::Engine *_eng;
+
+            /**
+             * @brief
+             *
+             * @param posA
+             * @param colA
+             * @param posB
+             * @param colB
+             * @return true
+             * @return false
+             */
+            auto _isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB) -> bool;
+    };
+}

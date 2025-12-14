@@ -30,6 +30,8 @@
 
 #include "logic/RTypeLogic.hpp"
 
+#include "systems/CollisionSystem.hpp"
+#include "systems/HitboxRenderingSystem.hpp"
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
@@ -165,5 +167,10 @@ namespace client::core
              * @brief Shared pointer to the network client
              */
             std::shared_ptr<::game::network::handlers::ClientHandler> _client;
+
+            /**
+             * @brief Packet used for pinging the server
+             */
+            game::network::Packet _pingPacket;
     };
 }

@@ -96,4 +96,169 @@ namespace rtype::logic
             engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
         }
     }
+
+    static auto applyDamageLogic(game::core::GameEngine &engine, engine::ecs::Registry &registry, engine::ecs::Entity victim, engine::ecs::Entity attacker) -> void
+    {
+        auto &lifes = registry.getComponents<rtype::components::Life>();
+        auto &damages = registry.getComponents<rtype::components::Damage>();
+
+        if (victim >= lifes.size() || !lifes[victim].has_value()) {
+            return;
+        }
+
+        auto &life = lifes[victim].value();
+
+        if (life.getIsDead() || life.getInvincibleTime() > 0.0F) {
+            return;
+        }
+
+        int damageAmount = 10;
+
+        if (attacker < damages.size() && damages[attacker].has_value()) {
+            damageAmount = damages[attacker]->getDamageAmount();
+        }
+
+        life.setHealth(life.getHealth() - static_cast<float>(damageAmount));
+        engine::logger::Logger::debug("Logic: Entity " + std::to_string(victim) + " HP: " + std::to_string(life.getHealth()));
+
+        if (life.getHealth() <= 0.0F) {
+            life.setHealth(0.0F);
+            life.setIsDead(true);
+
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
+            int netId = -1;
+
+            if (victim < netIds.size() && netIds[victim].has_value()) {
+                netId = netIds[victim]->getID();
+            }
+
+            engine.getEngine()->publish(rtype::events::DeathEvent(rtype::events::EventOrigin::LOCAL, netId));
+            registry.killEntity(victim);
+        }
+    }
+
+    static auto handlePlayerEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    {
+        if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::ENEMY) {
+            applyDamageLogic(engine, r, entityA, entityB);
+            return true;
+        }
+        if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::PLAYER) {
+            applyDamageLogic(engine, r, entityB, entityA);
+            return true;
+        }
+        return false;
+    }
+
+    static auto handleBulletEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    {
+        if (typeA == HITBOX_TYPE::BULLET && typeB == HITBOX_TYPE::ENEMY) {
+            applyDamageLogic(engine, r, entityB, entityA);
+            r.killEntity(entityA);
+            return true;
+        }
+        if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::BULLET) {
+            applyDamageLogic(engine, r, entityA, entityB);
+            r.killEntity(entityB);
+            return true;
+        }
+        return false;
+    }
+
+    static auto handlePlayerWall(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    {
+        auto &lifes = r.getComponents<rtype::components::Life>();
+        auto checkWallDeath = [&](engine::ecs::Entity player) -> void {
+            if (player >= lifes.size() || !lifes[player].has_value()) {
+                return;
+            }
+
+            auto &life = lifes[player].value();
+
+            if (!life.getIsDead() && life.getInvincibleTime() <= 0.0F) {
+                life.setHealth(0.0F);
+                life.setIsDead(true);
+
+                auto &netIds = r.getComponents<game::components::NetworkID>();
+                int netId = (player < netIds.size() && netIds[player].has_value()) ? netIds[player]->getID() : -1;
+
+                engine.getEngine()->publish(rtype::events::DeathEvent(rtype::events::EventOrigin::LOCAL, netId));
+                r.killEntity(player);
+            }
+        };
+
+        if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::WALL) {
+            checkWallDeath(entityA);
+            return true;
+        }
+        if (typeA == HITBOX_TYPE::WALL && typeB == HITBOX_TYPE::PLAYER) {
+            checkWallDeath(entityB);
+            return true;
+        }
+        return false;
+    }
+
+    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    {
+        try {
+            auto &registry = engine.getEngine()->getRegistry();
+            auto entityA = event.getEntityA();
+            auto entityB = event.getEntityB();
+            auto &velocities = registry.getComponents<rtype::components::Velocity>();
+            auto &positions = registry.getComponents<rtype::components::Position>();
+
+            auto applyPhysics = [&](const engine::ecs::Entity &e) -> void {
+                if (registry.isValidEntity(e) && e < velocities.size() && velocities[e].has_value()) {
+                    auto &vel = velocities[e].value();
+
+                    if (e < positions.size() && positions[e].has_value()) {
+                        auto &pos = positions[e].value();
+                        pos.setX(pos.getX() - vel.getVx());
+                        pos.setY(pos.getY() - vel.getVy());
+                    }
+                    vel.setVx(0.0F);
+                    vel.setVy(0.0F);
+                }
+            };
+
+            applyPhysics(entityA);
+            applyPhysics(entityB);
+
+            onDamage(engine, event);
+
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error in Collisions: " + std::string(e.what()));
+        }
+    }
+
+    auto onDamage(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    {
+        auto &registry = engine.getEngine()->getRegistry();
+        auto entityA = event.getEntityA();
+        auto entityB = event.getEntityB();
+
+        if (!registry.isValidEntity(entityA) || !registry.isValidEntity(entityB)) {
+            return;
+        }
+
+        auto &colliders = registry.getComponents<rtype::components::Collider>();
+        if (entityA >= colliders.size() || !colliders[entityA].has_value() || entityB >= colliders.size() || !colliders[entityB].has_value()) {
+            return;
+        }
+
+        HITBOX_TYPE typeA = colliders[entityA]->getType();
+        HITBOX_TYPE typeB = colliders[entityB]->getType();
+
+        if (handlePlayerEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
+            return;
+        }
+
+        if (handleBulletEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
+            return;
+        }
+
+        if (handlePlayerWall(engine, registry, entityA, typeA, entityB, typeB)) {
+            return;
+        }
+    }
 }

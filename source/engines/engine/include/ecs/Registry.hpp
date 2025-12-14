@@ -128,6 +128,22 @@ namespace engine::ecs
              */
             auto killEntity(const Entity &e) -> void;
 
+            /**
+             * @brief Get the Entity object
+             *
+             * @param index
+             * @return Entity
+             */
+            auto getEntity(std::size_t index) const -> Entity;
+
+            /**
+             * @brief Check if an entity is valid (exists and not killed)
+             *
+             * @param e entity to check
+             * @return true if the entity is valid, false otherwise
+             */
+            auto isValidEntity(const Entity &e) const -> bool;
+
         private:
             /**
              * @brief Component storage
