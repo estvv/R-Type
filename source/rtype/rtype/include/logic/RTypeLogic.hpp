@@ -16,7 +16,7 @@
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
-#include "components/Velocity.hpp"
+#include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
 #include "core/GameEngine.hpp"
