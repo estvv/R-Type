@@ -108,32 +108,37 @@ namespace client::core
         inputSystem.bindKey(engine::enums::Key::SPACE, static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), true);
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager, this]() -> void {
-            if (this->_myNetworkID == -1)
+            if (this->_myNetworkID == -1) {
                 return;
+            }
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_UP));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager, this]() -> void {
-            if (this->_myNetworkID == -1)
+            if (this->_myNetworkID == -1) {
                 return;
+            }
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_DOWN));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager, this]() -> void {
-            if (this->_myNetworkID == -1)
+            if (this->_myNetworkID == -1) {
                 return;
+            }
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_LEFT));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager, this]() -> void {
-            if (this->_myNetworkID == -1)
+            if (this->_myNetworkID == -1) {
                 return;
+            }
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_RIGHT));
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), [eventManager, this]() -> void {
-            if (this->_myNetworkID == -1)
+            if (this->_myNetworkID == -1) {
                 return;
+            }
             eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::SHOOT));
         });
 
