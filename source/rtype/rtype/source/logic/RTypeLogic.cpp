@@ -31,6 +31,7 @@ namespace rtype::logic
             auto &registry = engine.getEngine()->getRegistry();
 
             registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
+            registry.addComponent(entity, rtype::components::Type(event.getID()));
 
             auto &posArray = registry.getComponents<rtype::components::Position>();
 
@@ -41,6 +42,20 @@ namespace rtype::logic
 
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getID()) + ")");
 
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+        }
+    }
+
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void
+    {
+        try {
+            auto &registry = engine.getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+
+            engine.killEntity(entity);
+
+            engine::logger::Logger::debug("Logic: Kill entity with NetworkID: " + std::to_string(event.getNetworkId()));
         } catch (const std::exception &e) {
             engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
         }

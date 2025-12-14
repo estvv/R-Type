@@ -12,6 +12,17 @@ namespace rtype::managers
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void
     {
         factory.bindComponent(
+            "type",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Type>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int id = (int)config["ref"];
+
+                builder.with<rtype::components::Type>(id);
+            });
+
+        factory.bindComponent(
             "position",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<components::Position>();

@@ -14,6 +14,7 @@
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
+#include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
 #include "components/Life.hpp"

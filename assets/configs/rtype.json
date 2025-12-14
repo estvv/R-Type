@@ -4,7 +4,9 @@
     },
     "entities": {
         "PLAYER": {
-            "id": 1,
+            "type": {
+                "ref": 1
+            },
             "network": {
                 "id": -1
             },
@@ -48,7 +50,9 @@
             }
         },
         "MISSILE": {
-            "id": 2,
+            "type": {
+                "ref": 2
+            },
             "position": {
                 "x": 0,
                 "y": 0

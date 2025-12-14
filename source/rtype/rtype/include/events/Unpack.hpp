@@ -13,10 +13,12 @@
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/InputEvent.hpp"
+#include "events/KillEntityEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
+
 #include "network/NetworkData.hpp"
 
 namespace rtype::events
@@ -76,6 +78,14 @@ namespace rtype::events
      * @return CollisionEvent The unpacked CollisionEvent
      */
     auto unpackCollisionEvent(const game::network::NetworkData &data) -> CollisionEvent;
+
+    /**
+     * @brief Unpack NetworkData into a KillEntityEvent
+     *
+     * @param data The network data to unpack
+     * @return KillEntityEvent The unpacked KillEntityEvent
+     */
+    auto unpackKillEntityEvent(const game::network::NetworkData &data) -> KillEntityEvent;
 
     /**
      * @brief Unpack NetworkData into a MoveEntityEvent

@@ -9,24 +9,19 @@
 
 namespace engine::config
 {
-    EntityTemplate::EntityTemplate() :
-        _id(-1)
+    auto operator<<(std::ostream &os, const EntityTemplate &tpl) -> std::ostream &
     {
-    }
-
-    auto EntityTemplate::getID(void) const -> int
-    {
-        return this->_id;
+        os << "EntityTemplate: {\n";
+        for (const auto &[compName, compData] : tpl.getComponentsData()) {
+            os << "  " << compName << ": " << compData << "\n";
+        }
+        os << "}";
+        return os;
     }
 
     auto EntityTemplate::getComponentsData(void) const -> const std::unordered_map<std::string, engine::config::JsonObject> &
     {
         return this->_componentsData;
-    }
-
-    auto EntityTemplate::setID(int newID) -> void
-    {
-        this->_id = newID;
     }
 
     auto EntityTemplate::setComponentsData(const std::unordered_map<std::string, engine::config::JsonObject> &newData) -> void

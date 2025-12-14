@@ -17,9 +17,9 @@ namespace rtype::components
             /**
              * @brief Construct a new Weapon component
              *
-             * @param projectileTemplate The template name of the projectile
+             * @param projectileRef The template name of the projectile
              */
-            Weapon(const std::string &projectileTemplate);
+            Weapon(const std::string &projectileRef);
 
             /**
              * @brief Destroy the Weapon component
@@ -31,19 +31,19 @@ namespace rtype::components
              *
              * @return The template name of the projectile
              */
-            auto getProjectileTemplate(void) const -> std::string;
+            auto getProjectileRef(void) const -> std::string;
 
             /**
              * @brief Set the Projectile Template name
              *
              * @param tpl The new template name of the projectile
              */
-            auto setProjectileTemplate(const std::string &tpl) -> void = delete;
+            auto setProjectileRef(const std::string &tpl) -> void = delete;
 
         private:
             /**
              * @brief The template name of the projectile
              */
-            std::string _projectileTemplate;
+            std::string _projectileRef;
     };
 }

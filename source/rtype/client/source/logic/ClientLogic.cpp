@@ -54,11 +54,32 @@ namespace client::logic
         }
     }
 
-    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event) -> void
+    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event, int myNetworkID) -> void
     {
         rtype::logic::displayEvent(event);
 
         rtype::logic::onSpawnEntity(engine, event);
+
+        if (event.getNetworkId() != myNetworkID) {
+            try {
+                auto &registry = engine.getEngine()->getRegistry();
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+
+                registry.removeComponent<rtype::components::Controllable>(entity);
+
+                engine::logger::Logger::debug("Removed control on: " + std::to_string(event.getNetworkId()));
+
+            } catch (const std::exception &e) {
+                engine::logger::Logger::warn("failed to remove component: " + std::string(e.what()));
+            }
+        }
+    }
+
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        rtype::logic::onKillEntity(engine, event);
     }
 
     auto onMoveEntity(game::core::GameEngine &engine, const rtype::events::MoveEntityEvent &event) -> void

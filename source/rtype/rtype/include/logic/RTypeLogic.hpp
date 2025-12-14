@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include "core/GameEngine.hpp"
+#include "ecs/Zipper.hpp"
+
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
@@ -14,13 +17,11 @@
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "components/Type.hpp"
 #include "components/Weapon.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
-#include "events/CollisionEvent.hpp"
 #include "events/DeathEvent.hpp"
-#include "events/InputEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
 
 namespace rtype::logic
@@ -51,6 +52,14 @@ namespace rtype::logic
      * @return The spawned entity
      */
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
+
+    /**
+     * @brief Kill an entity based on a KillEntityEvent
+     *
+     * @param engine The game engine
+     * @param event The kill entity event
+     */
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void;
 
     /**
      * @brief Move an entity based on a MoveEntityEvent

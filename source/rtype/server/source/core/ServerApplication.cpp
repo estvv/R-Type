@@ -94,10 +94,15 @@ namespace server::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
             server::logic::onDisconnect(this->_server, event);
+            this->_gameEngine->getEngine()->publish<rtype::events::KillEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkId()});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             server::logic::onSpawnEntity(*this->_gameEngine, this->_server, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::KillEntityEvent>([this](const rtype::events::KillEntityEvent &event) -> void {
+            server::logic::onKillEntity(*this->_gameEngine, this->_server, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {

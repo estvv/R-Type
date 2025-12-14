@@ -20,8 +20,23 @@ namespace server::logic
     {
         rtype::logic::displayEvent(event);
 
-        server::protocol::handleSendAckConnect(handler, {rtype::events::EventOrigin::NETWORK, event.getSender()});
-        engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, getNextNetworkId(), engine.getTemplateId("PLAYER"), 100.0F, 100.0F});
+        int networkId = getNextNetworkId();
+
+        server::protocol::handleSendAckConnect(handler, {rtype::events::EventOrigin::NETWORK, event.getSender(), networkId});
+
+        auto &registry = engine.getEngine()->getRegistry();
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &positions = registry.getComponents<rtype::components::Position>();
+        auto &types = registry.getComponents<rtype::components::Type>();
+
+        for (auto &&[_, netId, pos, type] : engine::ecs::Zipper(netIds, positions, types)) {
+            rtype::events::SpawnEvent spawnCtx(rtype::events::EventOrigin::LOCAL, netId.getID(), type.getType(), pos.getX(), pos.getY());
+            game::network::NetworkData data = rtype::events::packSpawnEvent(spawnCtx);
+
+            handler->sendTo(data.getPacket(), event.getSender());
+        }
+
+        engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, networkId, engine.getTemplateId("PLAYER"), 100.0F, 100.0F});
     }
 
     auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event) -> void
@@ -64,6 +79,16 @@ namespace server::logic
         }
     }
 
+    auto onKillEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
+            server::protocol::handleSendKillEntity(server, event);
+            rtype::logic::onKillEntity(engine, event);
+        }
+    }
+
     auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -96,14 +121,15 @@ namespace server::logic
 
         for (auto &&[i, pos, netId, weapon] : engine::ecs::Zipper(positions, netIds, weapons)) {
             if (netId.getID() == event.getNetworkId()) {
-                std::string projectileName = weapon.getProjectileTemplate();
-                int templateId = engine.getTemplateId(projectileName);
+                float playerX = pos.getX();
+                float playerY = pos.getY();
+                std::string projectileName = weapon.getProjectileRef();
                 int bulletNetId = getNextNetworkId();
                 auto bulletEntity = engine.spawnEntity(projectileName);
 
                 auto &bulletPos = registry.getComponents<rtype::components::Position>();
-                float spawnX = pos.getX() + 10.0F;
-                float spawnY = pos.getY();
+                float spawnX = playerX + 10.0F;
+                float spawnY = playerY;
 
                 if (bulletEntity < bulletPos.size() && bulletPos[bulletEntity]) {
                     bulletPos[bulletEntity]->setX(spawnX);
@@ -112,7 +138,7 @@ namespace server::logic
 
                 registry.addComponent(bulletEntity, game::components::NetworkID(bulletNetId));
 
-                engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, bulletNetId, templateId, spawnX, spawnY});
+                engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, bulletNetId, engine.getTemplateId(projectileName), spawnX, spawnY});
 
                 engine::logger::Logger::info("Player " + std::to_string(netId.getID()) + " fired " + projectileName);
                 break;

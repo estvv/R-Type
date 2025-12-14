@@ -55,6 +55,15 @@ namespace server::protocol
         server->broadcast(data.getPacket());
     }
 
+    auto handleSendKillEntity(const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " KILL_ENTITY");
+
+        game::network::NetworkData data = rtype::events::packKillEntityEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
     auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " MOVE_ENTITY");

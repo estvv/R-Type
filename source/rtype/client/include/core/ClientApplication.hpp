@@ -155,6 +155,11 @@ namespace client::core
             bool _isDisconnecting;
 
             /**
+             * @brief Network ID of the client
+             */
+            int _myNetworkID;
+
+            /**
              * @brief Game engine instance
              */
             std::unique_ptr<game::core::GameEngine> _gameEngine;

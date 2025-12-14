@@ -40,12 +40,16 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::CONNECT_ACK));
 
+        packet << event.getNetworkId();
+
         return {event.getSender(), packet};
     }
 
     auto packDisconnectEvent(const DisconnectEvent &event) -> game::network::NetworkData
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::DISCONNECT));
+
+        packet << event.getNetworkId();
 
         return {event.getSender(), packet};
     }
@@ -55,6 +59,15 @@ namespace rtype::events
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::SPAWN_ENTITY));
 
         packet << event.getNetworkId() << event.getID() << event.getPosition().getX() << event.getPosition().getY();
+
+        return {{}, packet};
+    }
+
+    auto packKillEntityEvent(const KillEntityEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::KILL_ENTITY));
+
+        packet << event.getNetworkId();
 
         return {{}, packet};
     }

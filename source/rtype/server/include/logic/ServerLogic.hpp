@@ -68,6 +68,15 @@ namespace server::logic
     auto onSpawnEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::SpawnEvent &event) -> void;
 
     /**
+     * @brief Handle a KILL_ENTITY event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The KillEntityEvent
+     */
+    auto onKillEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void;
+
+    /**
      * @brief Handle a MOVE_ENTITY event
      *
      * @param engine The game engine

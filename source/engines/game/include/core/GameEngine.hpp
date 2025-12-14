@@ -91,6 +91,13 @@ namespace game::core
             auto spawnEntity(const std::string &templateName) -> engine::ecs::Entity;
 
             /**
+             * @brief Destroy an entity
+             *
+             * @param entity The entity to destroy
+             */
+            auto killEntity(engine::ecs::Entity entity) -> void;
+
+            /**
              * @brief Spawn entities from configuration
              *
              * @param config Configuration JSON object

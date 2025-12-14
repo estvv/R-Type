@@ -21,6 +21,7 @@
 
 #include "events/AckConnectEvent.hpp"
 #include "events/ConnectEvent.hpp"
+#include "events/KillEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -68,6 +69,14 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void;
+
+    /**
+     * @brief Send a KILL_ENTITY command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendKillEntity(const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void;
 
     /**
      * @brief Send a MOVE_ENTITY command

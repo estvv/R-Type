@@ -21,7 +21,7 @@ namespace rtype::events
              * @param origin The origin of the event
              * @param sender The endpoint of the sender
              */
-            DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender);
+            DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender, int networkId);
 
             /**
              * @brief Destroy the Disconnect Event object
@@ -36,6 +36,13 @@ namespace rtype::events
             auto getSender(void) const -> game::network::Endpoint;
 
             /**
+             * @brief Get the Network Id object
+             *
+             * @return The network ID of the disconnected entity
+             */
+            auto getNetworkId(void) const -> int;
+
+            /**
              * @brief Set the Sender object
              *
              * @param sender The endpoint of the sender
@@ -47,6 +54,11 @@ namespace rtype::events
              * @brief The endpoint of the sender
              */
             game::network::Endpoint _sender;
+
+            /**
+             * @brief The network ID of the disconnected entity
+             */
+            int _networkId;
     };
 
     /**

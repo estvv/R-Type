@@ -27,19 +27,39 @@ namespace game::core
     auto GameEngine::getTemplateName(int id) const -> std::string
     {
         for (const auto &[name, tpl] : this->_templates) {
-            if (tpl.getID() == id) {
-                return name;
+            const auto &components = tpl.getComponentsData();
+
+            if (components.find("type") != components.end()) {
+                try {
+                    int typeId = (int)components.at("type")["ref"];
+
+                    if (typeId == id) {
+                        return name;
+                    }
+                } catch (const std::exception &e) {
+                    engine::logger::Logger::warn("Template " + name + " has invalid type id format: " + e.what());
+                    continue;
+                }
             }
         }
-        throw std::runtime_error("Template ID not found: " + std::to_string(id));
+
+        throw std::runtime_error("No template found for Entity ID: " + std::to_string(id));
     }
 
     auto GameEngine::getTemplateId(const std::string &name) const -> int
     {
-        if (this->_templates.find(name) == this->_templates.end()) {
-            throw std::runtime_error("Template name not found: " + name);
+        if (this->_templates.find(name) != this->_templates.end()) {
+            const auto &components = this->_templates.at(name).getComponentsData();
+
+            if (components.find("type") != components.end()) {
+                try {
+                    return (int)components.at("type")["ref"];
+                } catch (const std::exception &e) {
+                    engine::logger::Logger::warn("Template " + name + " has invalid type id format: " + e.what());
+                }
+            }
         }
-        return this->_templates.at(name).getID();
+        throw std::runtime_error("Template ID not found for name: " + name);
     }
 
     auto GameEngine::update(void) -> void
@@ -94,6 +114,11 @@ namespace game::core
         }
 
         return entity;
+    }
+
+    auto GameEngine::killEntity(engine::ecs::Entity entity) -> void
+    {
+        this->_engine->getRegistry().killEntity(entity);
     }
 
     auto GameEngine::spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void

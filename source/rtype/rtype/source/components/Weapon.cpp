@@ -9,13 +9,13 @@
 
 namespace rtype::components
 {
-    Weapon::Weapon(const std::string &projectileTemplate) :
-        _projectileTemplate(projectileTemplate)
+    Weapon::Weapon(const std::string &projectileRef) :
+        _projectileRef(projectileRef)
     {
     }
 
-    auto Weapon::getProjectileTemplate(void) const -> std::string
+    auto Weapon::getProjectileRef(void) const -> std::string
     {
-        return this->_projectileTemplate;
+        return this->_projectileRef;
     }
 }
