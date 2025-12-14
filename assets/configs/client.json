@@ -46,7 +46,7 @@
         },
         "CAMERA": {
             "position": { "x": 400, "y": 300 },
-            "velocity": { "x": 0, "y": 0 },
+            "velocity": { "x": 1, "y": 0 },
             "camera": {
                 "zoom": 1.0,
                 "offset": { "x": 400, "y": 300 }

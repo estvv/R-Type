@@ -38,6 +38,7 @@ Checks: >
   -readability-simplify-boolean-exprn,
   -bugprone-unchecked-optional-access,
   -modernize-use-auto,
+  -readability-braces-around-statements,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'
