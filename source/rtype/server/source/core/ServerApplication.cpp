@@ -6,12 +6,13 @@
 */
 
 #include "core/ServerApplication.hpp"
+#include <cstdint>
 #include "events/ConnectEvent.hpp"
 
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _gameEngine(nullptr), _server(nullptr)
+        _isRunning(true), _tickRate(64), _gameEngine(nullptr), _server(nullptr)
     {
         this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
@@ -22,6 +23,8 @@ namespace server::core
         this->_bindComponents();
 
         engine::config::JsonObject serverConfig(configPath);
+
+        this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
 
         this->_initConfig(serverConfig);
         this->_setupSystems();
@@ -114,8 +117,16 @@ namespace server::core
 
     auto ServerApplication::run(void) -> void
     {
+        const auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
+
+        auto nextTickTime = std::chrono::high_resolution_clock::now();
+
         while (this->_isRunning) {
             this->_gameEngine->update();
+
+            nextTickTime += TICK_DURATION;
+
+            std::this_thread::sleep_until(nextTickTime);
         }
     }
 }

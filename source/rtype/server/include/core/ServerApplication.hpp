@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include "components/NetworkDriver.hpp"
@@ -111,6 +112,11 @@ namespace server::core
              * @brief Is the server running
              */
             bool _isRunning;
+
+            /**
+             * @brief The tick rate of the server
+             */
+            uint8_t _tickRate;
 
             /**
              * @brief The ECS registry

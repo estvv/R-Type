@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <fstream>
 #include <nlohmann/json.hpp>
 #include <unordered_map>
@@ -121,6 +122,11 @@ namespace engine::config
              * @brief Construct a new operator int object
              */
             explicit operator int(void) const;
+
+            /**
+             * @brief Construct a new operator uint8_t object
+             */
+            explicit operator uint8_t(void) const;
 
             /**
              * @brief Construct a new operator float object
