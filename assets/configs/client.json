@@ -72,6 +72,10 @@
             "position": { "x": 100, "y": 100 }
         },
         {
+            "entity": "PLAYER",
+            "position": { "x": 100, "y": 300 }
+        },
+        {
             "entity": "SKIMMER",
             "position": { "x": 400, "y": 100 }
         },

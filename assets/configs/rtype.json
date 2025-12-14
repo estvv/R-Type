@@ -34,6 +34,10 @@
             },
             "controllable": {
                 "speed": 10
+            },
+            "life": {
+                "health": 20,
+                "maxHealth": 20
             }
         },
         "SKIMMER": {
@@ -45,6 +49,10 @@
                 "type": "enemy",
                 "size": { "w": 30, "h": 27 },
                 "offset": { "x": 2, "y": 5 }
+            },
+            "life": {
+                "health": 10,
+                "maxHealth": 10
             }
         }
     }
