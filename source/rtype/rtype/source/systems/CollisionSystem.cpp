@@ -6,7 +6,6 @@
 */
 
 #include "systems/CollisionSystem.hpp"
-#include <iostream>
 
 namespace rtype::systems
 {
@@ -15,29 +14,15 @@ namespace rtype::systems
     {
     }
 
-    auto CollisionSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col) -> void
+    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
     {
-        for (std::size_t i = 0; i < pos.size(); ++i) {
-            if (!pos[i].has_value() || !col[i].has_value()) {
-                continue;
-            }
-
-            auto posA = pos[i].value();
-            auto colA = col[i].value();
-
-            for (std::size_t j = i + 1; j < pos.size(); ++j) {
-                if (!pos[j].has_value() || !col[j].has_value()) {
+        for (auto &&[i, posA, colA, netIdA] : engine::ecs::Zipper(pos, col, netIds)) {
+            for (auto &&[j, posB, colB, netIdB] : engine::ecs::Zipper(pos, col, netIds)) {
+                if (i >= j)
                     continue;
-                }
 
-                auto posB = pos[j].value();
-                auto colB = col[j].value();
-
-                if (this->_isColliding(posA, colA, posB, colB)) {
-                    auto entityA = r.getEntity(i);
-                    auto entityB = r.getEntity(j);
-
-                    this->_eng->publish(rtype::events::CollisionEvent{rtype::events::EventOrigin::LOCAL, -1, entityA, entityB});
+                if (this->_isColliding(posA.getPos(), colA, posB.getPos(), colB)) {
+                    this->_eng->getEventManager()->publish<rtype::events::CollisionEvent>({rtype::events::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
                 }
             }
         }

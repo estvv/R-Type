@@ -34,24 +34,4 @@ namespace engine::ecs
             s();
         }
     }
-
-    auto Registry::getEntity(std::size_t index) const -> Entity
-    {
-        return Entity(index);
-    }
-
-    auto Registry::isValidEntity(const Entity &e) const -> bool
-    {
-        auto id = static_cast<std::size_t>(e);
-
-        if (id >= this->_nextId) {
-            return false;
-        }
-        for (const auto &freeId : this->_freeIds) {
-            if (freeId == id) {
-                return false;
-            }
-        }
-        return true;
-    }
 }

@@ -14,6 +14,8 @@
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
+#include "components/Collider.hpp"
+#include "components/NetworkID.hpp"
 
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"

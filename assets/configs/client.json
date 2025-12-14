@@ -1,7 +1,7 @@
 {
     "game": "./assets/configs/rtype.json",
     "sprites": {
-        "PLAYER": "assets/sprites/thinkin.png",
+        "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",
         "MISSILE": "assets/sprites/shoots.png"
     },
@@ -65,19 +65,8 @@
             "entity": "BACKGROUND"
         },
         {
-            "entity": "PLAYER",
-            "position": { "x": 100, "y": 100 }
-        },
-        {
-            "entity": "PLAYER",
-            "position": { "x": 100, "y": 300 }
-        },
-        {
             "entity": "SKIMMER",
             "position": { "x": 400, "y": 100 }
-        },
-        {
-            "entity": "CAMERA"
         }
     ],
     "keybinds": [

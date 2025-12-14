@@ -27,8 +27,8 @@
                 "speed": 10
             },
             "life": {
-                "health": 20,
-                "maxHealth": 20
+                "health": 50,
+                "maxHealth": 50
             },
             "weapon": {
                 "projectile": "MISSILE"
@@ -45,8 +45,14 @@
                 "offset": { "x": 2, "y": 5 }
             },
             "life": {
-                "health": 10,
-                "maxHealth": 10
+                "health": 20,
+                "maxHealth": 20
+            },
+            "scale": {
+                "factor": 3
+            },
+            "damage": {
+                "factor": 20
             }
         },
         "MISSILE": {
@@ -63,10 +69,14 @@
             },
             "collider": {
                 "type": "ENTITY",
-                "size": { "w": 8, "h": 4 }
+                "size": { "w": 8, "h": 4 },
+                "offset": { "x": 0, "y": 0 }
             },
             "scale": {
                 "factor": 2.5
+            },
+            "damage": {
+                "factor": 25
             }
         }
     }

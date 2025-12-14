@@ -16,7 +16,7 @@ namespace client::systems
 
     void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras, SparseArray<Scale> &scales)
     {
-        this->_graphics->clearBackground(engine::math::DEFAULT_MAGENTA);
+        this->_graphics->clearBackground(engine::math::DEFAULT_GRAY);
 
         bool cameraActive = false;
 
@@ -31,28 +31,23 @@ namespace client::systems
         }
 
         for (auto &&[i, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
+            float scaleFactor = 1.0F;
+
             if (i < scales.size() && scales[i].has_value()) {
-                float scaleFactor = scales[i]->getFactor();
-
-                float srcX = spr.getX();
-                float srcY = spr.getY();
-                float srcW = spr.getWidth();
-                float srcH = spr.getHeight();
-
-                float destX = pos.getX();
-                float destY = pos.getY();
-                float destW = srcW * scaleFactor;
-                float destH = srcH * scaleFactor;
-
-                this->_graphics->drawTexture(spr.getKey(), (int)srcX, (int)srcY, (int)srcW, (int)srcH, (int)destX, (int)destY, (int)destW, (int)destH);
-            } else {
-                int x = static_cast<int>(pos.getX());
-                int y = static_cast<int>(pos.getY());
-                int w = static_cast<int>(spr.getWidth());
-                int h = static_cast<int>(spr.getHeight());
-
-                this->_graphics->drawTexture(spr.getKey(), x, y, w, h);
+                scaleFactor = scales[i]->getFactor();
             }
+
+            float srcX = spr.getX();
+            float srcY = spr.getY();
+            float srcW = spr.getWidth();
+            float srcH = spr.getHeight();
+
+            float destX = pos.getX();
+            float destY = pos.getY();
+            float destW = srcW * scaleFactor;
+            float destH = srcH * scaleFactor;
+
+            this->_graphics->drawTexture(spr.getKey(), (int)srcX, (int)srcY, (int)srcW, (int)srcH, (int)destX, (int)destY, (int)destW, (int)destH);
         }
 
         for (auto &&[_, pos, txt] : engine::ecs::Zipper(positions, texts)) {

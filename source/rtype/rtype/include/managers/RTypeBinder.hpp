@@ -17,8 +17,6 @@
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
-#include "components/Life.hpp"
-#include "components/Damage.hpp"
 #include "config/JsonObjectIterator.hpp"
 #include "managers/ComponentFactory.hpp"
 

@@ -164,14 +164,4 @@ namespace server::logic
         (void)engine;
         rtype::logic::onDamage(engine, event);
     }
-
-    auto onDeath(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DeathEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-
-        (void)engine;
-        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
-            server::protocol::handleSendDeath(handler, event);
-        }
-    }
 }

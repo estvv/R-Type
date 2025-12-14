@@ -94,16 +94,7 @@ namespace rtype::events
     {
         game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::COLLISION));
 
-        packet << event.getEntityA() << event.getEntityB();
-
-        return {{}, packet};
-    }
-
-    auto packDeathEvent(const DeathEvent &event) -> game::network::NetworkData
-    {
-        game::network::Packet packet(static_cast<uint8_t>(rtype::protocol::OpCode::DESTROY_ENTITY));
-
-        packet << event.getNetworkId();
+        packet << event.getNetworkIdA() << event.getNetworkIdB();
 
         return {{}, packet};
     }

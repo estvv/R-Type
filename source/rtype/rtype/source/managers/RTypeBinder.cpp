@@ -86,7 +86,7 @@ namespace rtype::managers
                 r.registerComponent<components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = (int)(config["damage"]);
+                int damage = (int)(config["factor"]);
 
                 builder.with<components::Damage>(damage);
             });
@@ -157,17 +157,6 @@ namespace rtype::managers
                 float maxHealth = (float)config["maxHealth"];
 
                 builder.with<components::Life>(health, maxHealth);
-            });
-
-        factory.bindComponent(
-            "damage",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Damage>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = (int)(config["damage"]);
-
-                builder.with<components::Damage>(damage);
             });
     }
 }

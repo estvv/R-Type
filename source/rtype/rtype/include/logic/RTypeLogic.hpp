@@ -21,7 +21,10 @@
 #include "components/Weapon.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
-#include "events/DeathEvent.hpp"
+#include "events/CollisionEvent.hpp"
+#include "events/InputEvent.hpp"
+#include "events/KillEntityEvent.hpp"
+#include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
 
 namespace rtype::logic

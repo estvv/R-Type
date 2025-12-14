@@ -59,6 +59,14 @@ namespace server::logic
     auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void;
 
     /**
+     * @brief Handle a INPUT event
+     *
+     * @param engine The game engine
+     * @param event The InputEvent
+     */
+    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+
+    /**
      * @brief Handle a SPAWN_ENTITY event
      *
      * @param engine The game engine
@@ -108,13 +116,4 @@ namespace server::logic
      * @param event The CollisionEvent
      */
     auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
-
-    /**
-     * @brief Handle death application on COLLISION event
-     *
-     * @param engine The game engine
-     * @param handler The server handler
-     * @param event The DeathEvent
-     */
-    auto onDeath(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DeathEvent &event) -> void;
 }
