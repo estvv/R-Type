@@ -15,7 +15,6 @@ target_include_directories(graphic PUBLIC
 
 target_link_libraries(graphic PUBLIC
     engine
-    rtype
     raylib
     glfw
 )

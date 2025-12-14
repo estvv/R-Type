@@ -11,7 +11,7 @@
 #include "components/Position.hpp"
 #include "ecs/Registry.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
     class ParallaxSystem
     {

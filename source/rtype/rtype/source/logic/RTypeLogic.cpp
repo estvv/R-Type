@@ -9,6 +9,18 @@
 
 namespace rtype::logic
 {
+    auto findEntityByNetworkID(engine::ecs::Registry &registry, int targetNetID) -> engine::ecs::Entity
+    {
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+
+        for (std::size_t i = 0; i < netIds.size(); i++) {
+            if (netIds[i] && netIds[i]->getID() == targetNetID) {
+                return engine::ecs::Entity(i);
+            }
+        }
+        throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
+    }
+
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void
     {
         try {
@@ -19,6 +31,7 @@ namespace rtype::logic
             auto &registry = engine.getEngine()->getRegistry();
 
             registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
+            registry.addComponent(entity, rtype::components::Type(event.getID()));
 
             auto &posArray = registry.getComponents<rtype::components::Position>();
 
@@ -29,6 +42,20 @@ namespace rtype::logic
 
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getID()) + ")");
 
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+        }
+    }
+
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void
+    {
+        try {
+            auto &registry = engine.getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+
+            engine.killEntity(entity);
+
+            engine::logger::Logger::debug("Logic: Kill entity with NetworkID: " + std::to_string(event.getNetworkId()));
         } catch (const std::exception &e) {
             engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
         }
@@ -53,7 +80,7 @@ namespace rtype::logic
         }
     }
 
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
+    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
@@ -132,7 +159,7 @@ namespace rtype::logic
                 netId = netIds[victim]->getID();
             }
 
-            engine.getEngine()->publish(rtype::events::DeathEvent(rtype::events::EventOrigin::LOCAL, netId));
+            engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netId));
             registry.killEntity(victim);
         }
     }
@@ -182,7 +209,7 @@ namespace rtype::logic
                 auto &netIds = r.getComponents<game::components::NetworkID>();
                 int netId = (player < netIds.size() && netIds[player].has_value()) ? netIds[player]->getID() : -1;
 
-                engine.getEngine()->publish(rtype::events::DeathEvent(rtype::events::EventOrigin::LOCAL, netId));
+                engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netId));
                 r.killEntity(player);
             }
         };
@@ -202,27 +229,25 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
-            auto entityA = event.getEntityA();
-            auto entityB = event.getEntityB();
+            int entityA = event.getNetworkIdA();
+            int entityB = event.getNetworkIdB();
             auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &positions = registry.getComponents<rtype::components::Position>();
 
-            auto applyPhysics = [&](const engine::ecs::Entity &e) -> void {
-                if (registry.isValidEntity(e) && e < velocities.size() && velocities[e].has_value()) {
-                    auto &vel = velocities[e].value();
+            auto applyPhysics = [&](engine::ecs::Entity e) -> void {
+                auto &vel = velocities[e].value();
 
-                    if (e < positions.size() && positions[e].has_value()) {
-                        auto &pos = positions[e].value();
-                        pos.setX(pos.getX() - vel.getVx());
-                        pos.setY(pos.getY() - vel.getVy());
-                    }
-                    vel.setVx(0.0F);
-                    vel.setVy(0.0F);
+                if (e < positions.size() && positions[e].has_value()) {
+                    auto &pos = positions[e].value();
+                    pos.setX(pos.getX() - vel.getVx());
+                    pos.setY(pos.getY() - vel.getVy());
                 }
+                vel.setVx(0.0F);
+                vel.setVy(0.0F);
             };
 
-            applyPhysics(entityA);
-            applyPhysics(entityB);
+            applyPhysics(findEntityByNetworkID(registry, entityA));
+            applyPhysics(findEntityByNetworkID(registry, entityB));
 
             onDamage(engine, event);
 
@@ -234,30 +259,26 @@ namespace rtype::logic
     auto onDamage(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
     {
         auto &registry = engine.getEngine()->getRegistry();
-        auto entityA = event.getEntityA();
-        auto entityB = event.getEntityB();
-
-        if (!registry.isValidEntity(entityA) || !registry.isValidEntity(entityB)) {
-            return;
-        }
-
+        auto entityA = event.getNetworkIdA();
+        auto entityB = event.getNetworkIdB();
         auto &colliders = registry.getComponents<rtype::components::Collider>();
-        if (entityA >= colliders.size() || !colliders[entityA].has_value() || entityB >= colliders.size() || !colliders[entityB].has_value()) {
-            return;
-        }
 
         HITBOX_TYPE typeA = colliders[entityA]->getType();
         HITBOX_TYPE typeB = colliders[entityB]->getType();
 
-        if (handlePlayerEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
+        if (typeA == HITBOX_TYPE::ALLY && typeB == HITBOX_TYPE::ALLY) {
             return;
         }
 
-        if (handleBulletEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
+        if (handlePlayerEnemy(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
             return;
         }
 
-        if (handlePlayerWall(engine, registry, entityA, typeA, entityB, typeB)) {
+        if (handleBulletEnemy(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
+            return;
+        }
+
+        if (handlePlayerWall(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
             return;
         }
     }

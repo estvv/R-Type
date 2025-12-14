@@ -11,41 +11,21 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const CollisionEvent &event) -> std::ostream &
     {
-        return os << "CollisionEvent(EntityA ID: " << event.getEntityA().getID() << ", EntityB ID: " << event.getEntityB().getID() << ")";
+        return os << "CollisionEvent(EntityA ID: " << event.getNetworkIdA() << ", EntityB ID: " << event.getNetworkIdB() << ")";
     }
 
-    CollisionEvent::CollisionEvent(EventOrigin origin, int networkId, const EntityId &entityA, const EntityId &entityB) :
-        Event(origin), _networkId(networkId), _entityA(entityA), _entityB(entityB)
+    CollisionEvent::CollisionEvent(EventOrigin origin, int networkIdA, int networkIdB) :
+        Event(origin), _networkIdA(networkIdA), _networkIdB(networkIdB)
     {
     }
 
-    auto CollisionEvent::getNetworkId(void) const -> int
+    auto CollisionEvent::getNetworkIdA(void) const -> int
     {
-        return this->_networkId;
+        return this->_networkIdA;
     }
 
-    auto CollisionEvent::setNetworkId(int networkId) -> void
+    auto CollisionEvent::getNetworkIdB(void) const -> int
     {
-        this->_networkId = networkId;
-    }
-
-    auto CollisionEvent::getData(void) const -> NetworkData
-    {
-        return this->_data;
-    }
-
-    auto CollisionEvent::setData(const NetworkData &data) -> void
-    {
-        this->_data = data;
-    }
-
-    auto CollisionEvent::getEntityA() const -> EntityId
-    {
-        return this->_entityA;
-    }
-
-    auto CollisionEvent::getEntityB() const -> EntityId
-    {
-        return this->_entityB;
+        return this->_networkIdB;
     }
 }

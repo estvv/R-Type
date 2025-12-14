@@ -23,7 +23,7 @@ namespace rtype::events
              * @param sender The endpoint of the sender
              * @param ms The int object
              */
-            AckConnectEvent(EventOrigin origin, const game::network::Endpoint &sender);
+            AckConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, int networkId);
 
             /**
              * @brief Destroy the Ping Event object
@@ -38,6 +38,13 @@ namespace rtype::events
             auto getSender(void) const -> game::network::Endpoint;
 
             /**
+             * @brief Get the Network Id object
+             *
+             * @return The network ID
+             */
+            auto getNetworkId(void) const -> int;
+
+            /**
              * @brief Set the Sender object
              *
              * @param sender The endpoint of the sender
@@ -49,6 +56,11 @@ namespace rtype::events
              * @brief The endpoint of the sender
              */
             game::network::Endpoint _sender;
+
+            /**
+             * @brief The network ID
+             */
+            int _networkId;
     };
 
     /**

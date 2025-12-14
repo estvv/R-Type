@@ -22,6 +22,7 @@ namespace rtype::protocol
         DESTROY_ENTITY = 0x07,
         INPUT = 0x06,
         SPAWN_ENTITY = 0x10,
+        KILL_ENTITY = 0x11,
         COLLISION = 0x12,
         MOVE_ENTITY = 0x13
     };

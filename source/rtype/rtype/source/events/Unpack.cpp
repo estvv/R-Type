@@ -41,12 +41,22 @@ namespace rtype::events
 
     auto unpackAckConnectEvent(const game::network::NetworkData &data) -> AckConnectEvent
     {
-        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint()};
+        game::network::Packet packet = data.getPacket();
+        int playerId = -1;
+
+        packet >> playerId;
+
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint(), playerId};
     }
 
     auto unpackDisconnectEvent(const game::network::NetworkData &data) -> DisconnectEvent
     {
-        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint()};
+        game::network::Packet packet = data.getPacket();
+        int networkId = -1;
+
+        packet >> networkId;
+
+        return {rtype::events::EventOrigin::NETWORK, data.getEndpoint(), networkId};
     }
 
     auto unpackSpawnEvent(const game::network::NetworkData &data) -> SpawnEvent
@@ -65,13 +75,22 @@ namespace rtype::events
     auto unpackCollisionEvent(const game::network::NetworkData &data) -> CollisionEvent
     {
         game::network::Packet packet = data.getPacket();
+        int networkIdA = -1;
+        int networkIdB = -1;
+
+        packet >> networkIdA >> networkIdB;
+
+        return {rtype::events::EventOrigin::NETWORK, networkIdA, networkIdB};
+    }
+
+    auto unpackKillEntityEvent(const game::network::NetworkData &data) -> KillEntityEvent
+    {
+        game::network::Packet packet = data.getPacket();
         int networkId = -1;
-        engine::ecs::Entity entityA{0};
-        engine::ecs::Entity entityB{0};
 
-        packet >> networkId >> entityA >> entityB;
+        packet >> networkId;
 
-        return {rtype::events::EventOrigin::NETWORK, networkId, entityA, entityB};
+        return {rtype::events::EventOrigin::NETWORK, networkId};
     }
 
     auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> MoveEntityEvent

@@ -17,6 +17,7 @@
 
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
+#include "events/KillEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -71,7 +72,15 @@ namespace client::logic
      * @param handler The client handler
      * @param event The SpawnEvent
      */
-    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event) -> void;
+    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event, int myNetworkID) -> void;
+
+    /**
+     * @brief Handle a KILL_ENTITY event
+     *
+     * @param engine The game engine
+     * @param event The KillEntityEvent
+     */
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void;
 
     /**
      * @brief Handle a MOVE_ENTITY event

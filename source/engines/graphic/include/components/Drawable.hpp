@@ -9,6 +9,7 @@
 
 #include <memory>
 #include <string>
+#include "math/Point2D.hpp"
 
 namespace graphic::components
 {
@@ -18,11 +19,13 @@ namespace graphic::components
             /**
              * @brief Construct a new Drawable object
              *
-             * @param texture The texture of the drawable
-             * @param width The width of the drawable
-             * @param height The height of the drawable
+             * @param key The key to the texture of the drawable
+             * @param x The x position of the drawable
+             * @param y The y position of the drawable
+             * @param w The width of the drawable
+             * @param h The height of the drawable
              */
-            Drawable(const std::string &key, float width, float height);
+            Drawable(const std::string &key, float x, float y, float w, float h);
 
             /**
              * @brief Construct a new Drawable object
@@ -82,7 +85,7 @@ namespace graphic::components
             /**
              * @brief Get the Texture object
              *
-             * @return std::shared_ptr<graphic::library::textures::ITexture> The texture of the drawable
+             * @return The texture of the drawable
              */
             auto getKey(void) const -> std::string;
 
@@ -101,6 +104,20 @@ namespace graphic::components
             auto getHeight(void) const -> float;
 
             /**
+             * @brief Get the X object
+             *
+             * @return float The x position of the drawable
+             */
+            auto getX(void) const -> float;
+
+            /**
+             * @brief Get the Y object
+             *
+             * @return float The y position of the drawable
+             */
+            auto getY(void) const -> float;
+
+            /**
              * @brief Set the Texture object
              *
              * @param texture The new texture of the drawable
@@ -112,16 +129,26 @@ namespace graphic::components
              *
              * @param width The new width of the drawable
              */
-            auto setWidth(float width) -> void;
+            auto setWidth(float width) -> void = delete;
 
             /**
              * @brief Set the Height object
              *
              * @param height The new height of the drawable
              */
-            auto setHeight(float height) -> void;
+            auto setHeight(float height) -> void = delete;
 
         private:
+            /**
+             * @brief The key to the texture of the drawable
+             */
+            std::string _key;
+
+            /**
+             * @brief The position of the drawable
+             */
+            engine::math::Point2D _position;
+
             /**
              * @brief The width of the drawable
              */
@@ -131,10 +158,5 @@ namespace graphic::components
              * @brief The height of the drawable
              */
             float _height;
-
-            /**
-             * @brief The key to the texture of the drawable
-             */
-            std::string _key;
     };
 }

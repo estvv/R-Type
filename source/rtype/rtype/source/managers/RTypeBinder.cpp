@@ -12,6 +12,17 @@ namespace rtype::managers
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void
     {
         factory.bindComponent(
+            "type",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Type>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int id = (int)config["ref"];
+
+                builder.with<rtype::components::Type>(id);
+            });
+
+        factory.bindComponent(
             "position",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<components::Position>();
@@ -75,7 +86,7 @@ namespace rtype::managers
                 r.registerComponent<components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = (int)(config["damage"]);
+                int damage = (int)(config["factor"]);
 
                 builder.with<components::Damage>(damage);
             });
@@ -112,6 +123,40 @@ namespace rtype::managers
                 int id = (int)(config["id"]);
 
                 builder.with<game::components::NetworkID>(id);
+            });
+
+        factory.bindComponent(
+            "weapon",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<components::Weapon>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string projectile = (std::string)config["projectile"];
+
+                builder.with<components::Weapon>(projectile);
+            });
+
+        factory.bindComponent(
+            "scale",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<game::components::Scale>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float factor = (float)config["factor"];
+
+                builder.with<game::components::Scale>(factor);
+            });
+
+        factory.bindComponent(
+            "life",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<components::Life>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float health = (float)config["health"];
+                float maxHealth = (float)config["maxHealth"];
+
+                builder.with<components::Life>(health, maxHealth);
             });
     }
 }

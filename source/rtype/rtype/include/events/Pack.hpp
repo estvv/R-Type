@@ -10,13 +10,14 @@
 #include "events/AckConnectEvent.hpp"
 #include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
-#include "events/DeathEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/InputEvent.hpp"
+#include "events/KillEntityEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
+
 #include "network/NetworkData.hpp"
 #include "protocol/GameProtocol.hpp"
 
@@ -79,6 +80,14 @@ namespace rtype::events
     auto packCollisionEvent(const CollisionEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a KillEntityEvent into NetworkData
+     *
+     * @param event The KillEntityEvent to pack
+     * @return The packed network data
+     */
+    auto packKillEntityEvent(const KillEntityEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a MoveEntityEvent into NetworkData
      *
      * @param event The MoveEntityEvent to pack
@@ -93,12 +102,4 @@ namespace rtype::events
      * @return The packed network data
      */
     auto packInputEvent(const InputEvent &event) -> game::network::NetworkData;
-
-    /**
-     * @brief Pack a DeathEvent into NetworkData
-     *
-     * @param event The DeathEvent to pack
-     * @return The packed network data
-     */
-    auto packDeathEvent(const DeathEvent &event) -> game::network::NetworkData;
 }

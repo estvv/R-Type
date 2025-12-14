@@ -7,7 +7,7 @@
 
 #include "systems/ParallaxSystem.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
     void ParallaxSystem::operator()([[maybe_unused]] engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Position> &positions,
                                     engine::ecs::SparseArray<rtype::components::ParallaxLayer> &parallaxLayers)

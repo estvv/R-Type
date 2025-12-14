@@ -42,6 +42,7 @@
 
 #include "components/NetworkDriver.hpp"
 #include "components/NetworkID.hpp"
+#include "components/Scale.hpp"
 
 #include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
@@ -152,6 +153,11 @@ namespace client::core
              * @brief Game is disconnecting flag
              */
             bool _isDisconnecting;
+
+            /**
+             * @brief Network ID of the client
+             */
+            int _myNetworkID;
 
             /**
              * @brief Game engine instance

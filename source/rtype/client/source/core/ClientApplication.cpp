@@ -10,7 +10,11 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
-        _isRunning(true), _isDisconnecting(false), _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()), _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port))
+        _isRunning(true),
+        _isDisconnecting(false),
+        _myNetworkID(-1),
+        _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
+        _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port))
     {
         this->_wrapper->init(W_WIDTH, W_HEIGHT, "R-Type - Client", MAX_FPS);
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
@@ -31,7 +35,6 @@ namespace client::core
 
     auto ClientApplication::_bindComponents(void) -> void
     {
-        // Permets de lier une string à une factory de composant
         client::managers::bindClientComponents(this->_gameEngine->getFactory());
     }
 
@@ -39,7 +42,6 @@ namespace client::core
     {
         engine::config::JsonObject rtypeConfig((std::string)(clientConfig["game"]));
 
-        // Recupération des composants et templates
         this->_gameEngine->fetchComponents(rtypeConfig);
         this->_gameEngine->addTemplates(engine::config::Parser::loadTemplates(rtypeConfig));
 
@@ -75,18 +77,20 @@ namespace client::core
             this->_gameEngine->getEngine()->publish<rtype::events::CollisionEvent>(rtype::events::unpackCollisionEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::KILL_ENTITY, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::KillEntityEvent>(rtype::events::unpackKillEntityEvent(data));
+        });
+
         auto engine = this->_gameEngine->getEngine();
 
-        // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
-        engine->registerComponent<rtype::components::Life>();
-        engine->registerComponent<rtype::components::Damage>();
         engine->registerComponent<ClientDriver>();
 
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
-        engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(graphic::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
-        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
-        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera>(graphic::systems::RenderingSystem(this->_wrapper));
+        // engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(client::systems::ParallaxSystem());
+        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
+            client::systems::RenderingSystem(this->_wrapper));
+        engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID>(rtype::systems::CollisionSystem(*engine));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
@@ -94,30 +98,44 @@ namespace client::core
     {
         auto inputSystem = client::systems::InputSystem(this->_wrapper, eventManager);
 
-        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
-        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
-        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
-        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
-        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP));
-        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN));
-        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT));
-        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT));
+        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
+        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
+        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
+        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
+        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
+        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
+        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
+        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
+        inputSystem.bindKey(engine::enums::Key::SPACE, static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), true);
 
-        // TODO: remove le '1' en dur et recuperer le networkID du joueur courant
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_UP));
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager, this]() -> void {
+            if (this->_myNetworkID != -1) {
+                eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_UP));
+            }
         });
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_DOWN));
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager, this]() -> void {
+            if (this->_myNetworkID != -1) {
+                eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_DOWN));
+            }
         });
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_LEFT));
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager, this]() -> void {
+            if (this->_myNetworkID != -1) {
+                eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_LEFT));
+            }
         });
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager]() -> void {
-            eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, 1, rtype::enums::GameAction::MOVE_RIGHT));
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager, this]() -> void {
+            if (this->_myNetworkID != -1) {
+                eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_RIGHT));
+            }
+        });
+
+        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), [eventManager, this]() -> void {
+            if (this->_myNetworkID != -1) {
+                eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::SHOOT));
+            }
         });
 
         return inputSystem;
@@ -145,7 +163,8 @@ namespace client::core
             client::logic::onConnect(this->_client, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([](const rtype::events::AckConnectEvent &event) -> void {
+        this->_gameEngine->getEngine()->subscribe<rtype::events::AckConnectEvent>([this](const rtype::events::AckConnectEvent &event) -> void {
+            this->_myNetworkID = event.getNetworkId();
             client::logic::onAckConnect(event);
         });
 
@@ -157,7 +176,11 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
-            client::logic::onSpawnEntity(*this->_gameEngine, event);
+            client::logic::onSpawnEntity(*this->_gameEngine, event, this->_myNetworkID);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::KillEntityEvent>([this](const rtype::events::KillEntityEvent &event) -> void {
+            client::logic::onKillEntity(*this->_gameEngine, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
@@ -180,10 +203,9 @@ namespace client::core
 
     auto ClientApplication::_spawnEntities(const engine::config::JsonObject &clientConfig) -> void
     {
-        // l'entity ici représente le client dans le jeu, pas le client physique / qu'on voit
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
-        this->_gameEngine->getEngine()->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
 
+        this->_gameEngine->getEngine()->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
         this->_gameEngine->spawnEntitiesFromConfig(clientConfig);
     }
 
@@ -204,7 +226,7 @@ namespace client::core
 
             if (!this->_wrapper->windowIsOpen()) {
                 this->_isDisconnecting = true;
-                this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>({rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
+                this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>({rtype::events::EventOrigin::LOCAL, this->_client->getClientEndpoint(), this->_myNetworkID});
                 continue;
             }
 

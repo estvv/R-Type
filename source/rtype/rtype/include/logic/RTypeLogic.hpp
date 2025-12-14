@@ -7,18 +7,22 @@
 
 #pragma once
 
+#include "core/GameEngine.hpp"
+#include "ecs/Zipper.hpp"
+
 #include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Type.hpp"
 #include "components/Velocity.hpp"
-#include "core/GameEngine.hpp"
-#include "ecs/Zipper.hpp"
+#include "components/Weapon.hpp"
+
 #include "events/CollisionEvent.hpp"
-#include "events/DeathEvent.hpp"
 #include "events/InputEvent.hpp"
+#include "events/KillEntityEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 #include "events/SpawnEvent.hpp"
 
@@ -34,6 +38,15 @@ namespace rtype::logic
     auto displayEvent(const EventType &event) -> void;
 
     /**
+     * @brief Find an entity by its NetworkID
+     *
+     * @param registry The ECS registry
+     * @param targetNetID The target NetworkID to find
+     * @return The entity with the specified NetworkID
+     */
+    auto findEntityByNetworkID(engine::ecs::Registry &registry, int targetNetID) -> engine::ecs::Entity;
+
+    /**
      * @brief Spawn an entity based on a SpawnEvent
      *
      * @param engine The game engine
@@ -41,6 +54,14 @@ namespace rtype::logic
      * @return The spawned entity
      */
     auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEvent event) -> void;
+
+    /**
+     * @brief Kill an entity based on a KillEntityEvent
+     *
+     * @param engine The game engine
+     * @param event The kill entity event
+     */
+    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void;
 
     /**
      * @brief Move an entity based on a MoveEntityEvent
@@ -57,7 +78,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The input event
      */
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
 
     /**
      * @brief Handle collisions based on a CollisionEvent

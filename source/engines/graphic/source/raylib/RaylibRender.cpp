@@ -59,6 +59,15 @@ namespace graphic::raylib
         }
     }
 
+    auto RaylibRender::drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void
+    {
+        if (this->_textures.find(key) != this->_textures.end()) {
+            this->_textures[key]->draw(srcX, srcY, srcW, srcH, destX, destY, destW, destH);
+        } else {
+            engine::logger::Logger::warn("Texture with key '" + key + "' not found.");
+        }
+    }
+
     auto RaylibRender::drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void
     {
         Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};

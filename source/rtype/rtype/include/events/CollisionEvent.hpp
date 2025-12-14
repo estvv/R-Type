@@ -7,25 +7,23 @@
 
 #pragma once
 
+#include <ostream>
 #include "ecs/Entity.hpp"
 #include "events/Event.hpp"
-#include "network/NetworkData.hpp"
 
 namespace rtype::events
 {
     class CollisionEvent : public Event
     {
         public:
-            using EntityId = engine::ecs::Entity;
-            using NetworkData = game::network::NetworkData;
-
             /**
              * @brief Construct a new Collision Event object
              *
-             * @param entityA
-             * @param entityB
+             * @param origin The origin of the event
+             * @param networkIdA The network ID of the first entity
+             * @param networkIdB The network ID of the second entity
              */
-            CollisionEvent(EventOrigin origin, int networkId, const EntityId &entityA, const EntityId &entityB);
+            CollisionEvent(EventOrigin origin, int networkIdA, int networkIdB);
 
             /**
              * @brief Destroy the Collision Event object
@@ -33,67 +31,29 @@ namespace rtype::events
             ~CollisionEvent() = default;
 
             /**
-             * @brief Get the Network ID object
-             *
-             * @return int The network ID
-             */
-            auto getNetworkId(void) const -> int;
-
-            /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId int
-             */
-            auto setNetworkId(int networkId) -> void;
-
-            /**
-             * @brief Get the NetworkData object
-             *
-             * @return The NetworkData object
-             */
-            auto getData(void) const -> NetworkData;
-
-            /**
-             * @brief Set the NetworkData object
-             *
-             * @param data The NetworkData object
-             */
-            auto setData(const NetworkData &data) -> void;
-
-            /**
              * @brief Get the Entity A object
              *
              * @return EntityId
              */
-            auto getEntityA() const -> EntityId;
+            auto getNetworkIdA(void) const -> int;
 
             /**
              * @brief Get the Entity B object
              *
              * @return EntityId
              */
-            auto getEntityB() const -> EntityId;
+            auto getNetworkIdB(void) const -> int;
 
         private:
             /**
-             * @brief The network ID
+             * @brief The network ID of the first entity
              */
-            int _networkId;
+            int _networkIdA;
 
             /**
-             * @brief The first entity involved in the collision
+             * @brief The network ID of the second entity
              */
-            EntityId _entityA;
-
-            /**
-             * @brief The second entity involved in the collision
-             */
-            EntityId _entityB;
-
-            /**
-             * @brief The NetworkData object
-             */
-            NetworkData _data;
+            int _networkIdB;
     };
 
     /**

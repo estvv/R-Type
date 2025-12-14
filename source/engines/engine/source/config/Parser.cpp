@@ -23,9 +23,6 @@ namespace engine::config
                 auto componentKeys = entityData.getKeys();
 
                 for (const auto &compKey : componentKeys) {
-                    if (compKey == "id") {
-                        continue;
-                    }
                     requirements.insert(compKey);
                 }
             }
@@ -48,10 +45,6 @@ namespace engine::config
                 EntityTemplate tpl;
 
                 for (const auto &key : entitiesMap[templateName].getKeys()) {
-                    if (key == "id") {
-                        tpl.setID((int)entitiesMap[templateName][key]);
-                        continue;
-                    }
                     tpl.addComponentData(key, entitiesMap[templateName][key]);
                 }
 

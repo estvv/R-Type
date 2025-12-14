@@ -26,5 +26,19 @@ namespace graphic::library::textures
              * @param h height to draw the texture
              */
             virtual auto draw(int x, int y, int w, int h) -> void = 0;
+
+            /**
+             * @brief Draw the texture with source and destination rectangles
+             *
+             * @param srcX The source x position
+             * @param srcY The source y position
+             * @param srcW The source width
+             * @param srcH The source height
+             * @param destX The destination x position
+             * @param destY The destination y position
+             * @param destW The destination width
+             * @param destH The destination height
+             */
+            virtual auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void = 0;
     };
 }

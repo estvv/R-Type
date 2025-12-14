@@ -6,8 +6,6 @@
 */
 
 #include "core/ServerApplication.hpp"
-#include <cstdint>
-#include "events/ConnectEvent.hpp"
 
 namespace server::core
 {
@@ -74,8 +72,7 @@ namespace server::core
 
         engine->addSystem<ServerDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
-
-        engine->addSystem<rtype::components::Position, rtype::components::Collider>(rtype::systems::CollisionSystem(*engine));
+        // engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID>(rtype::systems::CollisionSystem(*engine));
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void
@@ -94,10 +91,15 @@ namespace server::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
             server::logic::onDisconnect(this->_server, event);
+            this->_gameEngine->getEngine()->publish<rtype::events::KillEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkId()});
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
             server::logic::onSpawnEntity(*this->_gameEngine, this->_server, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::KillEntityEvent>([this](const rtype::events::KillEntityEvent &event) -> void {
+            server::logic::onKillEntity(*this->_gameEngine, this->_server, event);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::MoveEntityEvent>([this](const rtype::events::MoveEntityEvent &event) -> void {
@@ -115,10 +117,6 @@ namespace server::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             server::logic::onDamage(*this->_gameEngine, this->_server, event);
         });
-
-        this->_gameEngine->getEngine()->subscribe<rtype::events::DeathEvent>([this](const rtype::events::DeathEvent &event) -> void {
-            server::logic::onDeath(*this->_gameEngine, this->_server, event);
-        });
     }
 
     auto ServerApplication::_spawnEntities(const engine::config::JsonObject &serverConfig) -> void
@@ -132,7 +130,7 @@ namespace server::core
 
     auto ServerApplication::run(void) -> void
     {
-        const auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
+        const auto TICK_DURATION = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
 
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 

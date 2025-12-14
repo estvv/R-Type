@@ -101,6 +101,21 @@ namespace graphic::raylib
             auto drawTexture(const std::string &key, int x, int y, int w, int h) -> void override;
 
             /**
+             * @brief Draw a texture on the window with source and destination rectangles
+             *
+             * @param key Texture to draw
+             * @param srcX Source rectangle x position
+             * @param srcY Source rectangle y position
+             * @param srcW Source rectangle width
+             * @param srcH Source rectangle height
+             * @param destX Destination rectangle x position
+             * @param destY Destination rectangle y position
+             * @param destW Destination rectangle width
+             * @param destH Destination rectangle height
+             */
+            auto drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void override;
+
+            /**
              * @brief Draw text on the window
              *
              * @param text Text to draw

@@ -9,13 +9,13 @@
 
 namespace graphic::components
 {
-    Drawable::Drawable(const std::string &key, float width, float height) :
-        _width(width), _height(height), _key(key)
+    Drawable::Drawable(const std::string &key, float x, float y, float w, float h) :
+        _key(key), _position(x, y), _width(w), _height(h)
     {
     }
 
     Drawable::Drawable(Drawable &&other) noexcept :
-        _width(other._width), _height(other._height), _key(std::move(other._key))
+        _key(std::move(other._key)), _position(std::move(other._position)), _width(other._width), _height(other._height)
     {
     }
 
@@ -23,6 +23,7 @@ namespace graphic::components
     {
         if (this != &other) {
             this->_key = other._key;
+            this->_position = other._position;
             this->_width = other._width;
             this->_height = other._height;
         }
@@ -33,6 +34,7 @@ namespace graphic::components
     {
         if (this != &other) {
             this->_key = std::move(other._key);
+            this->_position = std::move(other._position);
             this->_width = other._width;
             this->_height = other._height;
         }
@@ -41,7 +43,7 @@ namespace graphic::components
 
     auto Drawable::operator==(const Drawable &other) const noexcept -> bool
     {
-        return this->_key == other._key && this->_width == other._width && this->_height == other._height;
+        return this->_key == other._key && this->_position == other._position && this->_width == other._width && this->_height == other._height;
     }
 
     auto Drawable::operator!=(const Drawable &other) const noexcept -> bool
@@ -54,6 +56,16 @@ namespace graphic::components
         return this->_key;
     }
 
+    auto Drawable::getX(void) const -> float
+    {
+        return this->_position.getX();
+    }
+
+    auto Drawable::getY(void) const -> float
+    {
+        return this->_position.getY();
+    }
+
     auto Drawable::getWidth(void) const -> float
     {
         return this->_width;
@@ -62,15 +74,5 @@ namespace graphic::components
     auto Drawable::getHeight(void) const -> float
     {
         return this->_height;
-    }
-
-    auto Drawable::setWidth(float width) -> void
-    {
-        this->_width = width;
-    }
-
-    auto Drawable::setHeight(float height) -> void
-    {
-        this->_height = height;
     }
 }

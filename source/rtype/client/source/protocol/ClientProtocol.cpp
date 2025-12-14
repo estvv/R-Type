@@ -53,28 +53,4 @@ namespace client::protocol
 
         client->sendTo(data);
     }
-
-    auto handleReceivedDisconnect(void) -> void
-    {
-        engine::logger::Logger::warn("Server requested DISCONNECT. Closing connection.");
-    }
-
-    auto handleReceivedSpawnEntity(const rtype::events::SpawnEvent &event) -> void
-    {
-        engine::logger::Logger::debug("Received NEW_ENTITY");
-        engine::logger::Logger::info("Spawning Entity ID: " + std::to_string(event.getID()) + " at Position: (" + std::to_string(event.getPosition().getX()) + ", " +
-                                     std::to_string(event.getPosition().getY()) + ")");
-    }
-
-    auto handleReceivedCollision(const rtype::events::CollisionEvent &event) -> void
-    {
-        engine::logger::Logger::debug("Received COLLISION_EVENT");
-        engine::logger::Logger::info("Collision between Entity A ID: " + std::to_string(event.getEntityA()) + " and Entity B ID: " + std::to_string(event.getEntityB()));
-    }
-
-    auto handleReceivedMoveEntity(const rtype::events::MoveEntityEvent &event) -> void
-    {
-        engine::logger::Logger::debug("Received MOVE_ENTITY");
-        engine::logger::Logger::info("Move Entity at Position: (" + std::to_string(event.getVelocity().getX()) + ", " + std::to_string(event.getVelocity().getY()) + ")");
-    }
 }
