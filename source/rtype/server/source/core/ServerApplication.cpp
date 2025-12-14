@@ -137,7 +137,7 @@ namespace server::core
 
     auto ServerApplication::run(void) -> void
     {
-        const auto TICK_DURATION = duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
+        const auto TICK_DURATION = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / this->_tickRate));
 
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 
