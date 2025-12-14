@@ -1,4 +1,5 @@
-FROM debian:bookworm-slim
+# Build stage
+FROM debian:bookworm-slim AS builder
 
 WORKDIR /app
 
@@ -31,18 +32,21 @@ RUN apt-get update && apt-get install -y \
 
 # Build vcpkg and install dependencies
 RUN ./vcpkg/bootstrap-vcpkg.sh
-
-# Install dependencies via vcpkg
-RUN cmake \
-    -B build \
-    -S . \
-    --preset default \
-    -DBUILD_CLIENT=off \
-    -DBUILD_SERVER=on
-
-# Build the project
+RUN cmake -B build -S . --preset default -DBUILD_CLIENT=off -DBUILD_SERVER=on
 RUN cmake --build build -j$(nproc --all)
+
+# Runtime stage
+FROM alpine:3.19
+
+WORKDIR /app
+
+# Install runtime dependencies
+RUN apk add --no-cache libstdc++ gcompat
+
+# Copy the server binary and assets from the builder stage
+COPY --from=builder /app/build/source/rtype/server/r-type_server ./r-type_server
+COPY --from=builder /app/assets/configs ./assets/configs
 
 ENV PORT=4242
 
-CMD ["bash", "-c", "stdbuf -o0 ./build/source/rtype/server/r-type_server -p $PORT -c ./assets/configs/server.json"]
+CMD ["sh", "-c", "./r-type_server -p $PORT -c ./assets/configs/server.json"]
