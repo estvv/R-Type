@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
@@ -27,10 +28,12 @@
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
 
-#include "logic/ServerLogic.hpp"
-
 #include "events/Pack.hpp"
 #include "events/Unpack.hpp"
+
+#include "logic/ServerLogic.hpp"
+
+#include "systems/MovementSystem.hpp"
 
 #include "protocol/GameProtocol.hpp"
 #include "protocol/ServerProtocol.hpp"

@@ -6,8 +6,6 @@
 */
 
 #include "core/ServerApplication.hpp"
-#include <cstdint>
-#include "events/ConnectEvent.hpp"
 
 namespace server::core
 {
@@ -73,6 +71,7 @@ namespace server::core
         engine->registerComponent<ServerDriver>();
 
         engine->addSystem<ServerDriver>(receiveSystem);
+        engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void

@@ -10,6 +10,7 @@
 #include "components/Controllable.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Velocity.hpp"
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 #include "events/InputEvent.hpp"

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "components/Controllable.hpp"
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
