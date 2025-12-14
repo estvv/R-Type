@@ -14,7 +14,8 @@ namespace rtype::systems
     {
     }
 
-    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
+    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col,
+                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
     {
         for (auto &&[i, posA, colA, netIdA] : engine::ecs::Zipper(pos, col, netIds)) {
             for (auto &&[j, posB, colB, netIdB] : engine::ecs::Zipper(pos, col, netIds)) {

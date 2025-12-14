@@ -10,8 +10,8 @@
 #include <iostream>
 
 #include "components/Collider.hpp"
-#include "components/Position.hpp"
 #include "components/NetworkID.hpp"
+#include "components/Position.hpp"
 
 #include "core/Engine.hpp"
 
@@ -46,7 +46,8 @@ namespace rtype::systems
              * @param pos
              * @param col
              */
-            auto operator()(Registry &r, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void;
+            auto operator()(Registry &, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col,
+                            engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void;
 
         private:
             /**
