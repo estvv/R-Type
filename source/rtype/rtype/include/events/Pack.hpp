@@ -10,6 +10,7 @@
 #include "events/AckConnectEvent.hpp"
 #include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
+#include "events/DeathEvent.hpp"
 #include "events/DisconnectEvent.hpp"
 #include "events/InputEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
@@ -92,4 +93,12 @@ namespace rtype::events
      * @return The packed network data
      */
     auto packInputEvent(const InputEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a DeathEvent into NetworkData
+     *
+     * @param event The DeathEvent to pack
+     * @return The packed network data
+     */
+    auto packDeathEvent(const DeathEvent &event) -> game::network::NetworkData;
 }

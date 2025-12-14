@@ -20,7 +20,6 @@
 #include "network/handlers/ServerHandler.hpp"
 #include "protocol/ServerProtocol.hpp"
 #include "systems/CollisionSystem.hpp"
-#include "systems/DamageSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 
@@ -36,8 +35,6 @@
 #include "events/Unpack.hpp"
 
 #include "logic/ServerLogic.hpp"
-
-#include "systems/MovementSystem.hpp"
 
 #include "protocol/GameProtocol.hpp"
 
@@ -133,10 +130,5 @@ namespace server::core
              * @brief The server handler
              */
             std::shared_ptr<game::network::handlers::ServerHandler> _server;
-
-            /**
-             * @brief The damage system
-             */
-            // std::shared_ptr<rtype::systems::DamageSystem> _damageSystem;
     };
 }

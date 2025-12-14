@@ -15,7 +15,9 @@ enum HITBOX_TYPE : std::uint8_t
     NONE,
     ENEMY,
     ALLY,
-    PLAYER
+    PLAYER,
+    BULLET,
+    WALL
 };
 
 namespace rtype::components

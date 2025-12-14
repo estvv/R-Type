@@ -84,4 +84,12 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendCollision(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void;
+
+    /**
+     * @brief Send a DAMAGE_EVENT command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendDeath(const std::shared_ptr<Handler> &server, const rtype::events::DeathEvent &event) -> void;
 }

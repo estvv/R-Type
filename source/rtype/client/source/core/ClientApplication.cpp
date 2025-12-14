@@ -78,6 +78,8 @@ namespace client::core
         auto engine = this->_gameEngine->getEngine();
 
         // Obligé de le mettre en 'dur' ici car c'est un peu en dehors de la config, ça permets de communiquer avec le serveur
+        engine->registerComponent<rtype::components::Life>();
+        engine->registerComponent<rtype::components::Damage>();
         engine->registerComponent<ClientDriver>();
 
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));

@@ -113,6 +113,14 @@ namespace server::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             server::logic::onCollision(*this->_gameEngine, this->_server, event);
         });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+            server::logic::onDamage(*this->_gameEngine, this->_server, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::DeathEvent>([this](const rtype::events::DeathEvent &event) -> void {
+            server::logic::onDeath(*this->_gameEngine, this->_server, event);
+        });
     }
 
     auto ServerApplication::_spawnEntities(const engine::config::JsonObject &serverConfig) -> void
