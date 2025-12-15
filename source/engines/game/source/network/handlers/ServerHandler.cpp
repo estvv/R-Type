@@ -72,6 +72,13 @@ namespace game::network::handlers
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Server receive invalid packet: " + engine::logger::Logger::coloring(e.what(), MY_RED));
                 }
+            } else {
+                if (error != asio::error::operation_aborted && error != asio::error::connection_reset) {
+                    engine::logger::Logger::warn("Server receive error: " + error.message());
+                }
+            }
+
+            if (error != asio::error::operation_aborted) {
                 this->_startReceive();
             }
         });

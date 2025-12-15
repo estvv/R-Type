@@ -39,11 +39,15 @@ namespace game::network
         }
     }
 
-    auto UDPSocket::asyncSendTo(const Packet &packet, const Endpoint &recipient, std::function<void(const std::error_code &, std::size_t)> callback) -> void
+    auto UDPSocket::asyncSendTo(const Packet &packet, const Endpoint &recipient, const std::function<void(const std::error_code &, std::size_t)> &callback) -> void
     {
-        auto data = packet.serialize();
+        auto data = std::make_shared<std::vector<uint8_t>>(packet.serialize());
 
-        this->_socket.async_send_to(asio::buffer(data), recipient.getInstance(), callback);
+        this->_socket.async_send_to(asio::buffer(*data), recipient.getInstance(), [data, callback](const std::error_code &ec, std::size_t bytes) -> void {
+            if (callback) {
+                callback(ec, bytes);
+            }
+        });
     }
 
     auto UDPSocket::asyncReceiveFrom(asio::mutable_buffer buffer, Endpoint &senderEndpoint, std::function<void(const std::error_code &, std::size_t)> callback) -> void

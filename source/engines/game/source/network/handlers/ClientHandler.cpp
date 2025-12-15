@@ -16,7 +16,7 @@ namespace game::network::handlers
 
         this->_serverEndpoint = *resolver.resolve(asio::ip::udp::v4(), host, port).begin();
 
-        this->_socket.open(asio::ip::udp::v4());
+        this->_socket.bind(0);
 
         this->_startReceive();
         this->_ioThread.start([this]() -> void {
@@ -73,6 +73,13 @@ namespace game::network::handlers
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Client receive invalid packet: " + engine::logger::Logger::coloring(e.what(), MY_RED));
                 }
+            } else {
+                if (error != asio::error::operation_aborted && error != asio::error::connection_reset) {
+                    engine::logger::Logger::warn("Client receive error: " + error.message());
+                }
+            }
+
+            if (error != asio::error::operation_aborted) {
                 this->_startReceive();
             }
         });
