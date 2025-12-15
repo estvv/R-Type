@@ -20,7 +20,7 @@ namespace engine::ecs
         return Entity(this->_nextId++);
     }
 
-    void Registry::killEntity(const Entity &e)
+    auto Registry::killEntity(const Entity &e) -> void
     {
         for (auto &eraseFunction : this->_erasers) {
             eraseFunction(e);
@@ -28,10 +28,25 @@ namespace engine::ecs
         this->_freeIds.push_back(static_cast<std::size_t>(e));
     }
 
-    void Registry::runSystems(void)
+    auto Registry::runSystems(void) -> void
     {
         for (auto &s : this->_systems) {
             s();
         }
+    }
+
+    auto Registry::isValidEntity(const Entity &e) const -> bool
+    {
+        std::size_t id = static_cast<std::size_t>(e);
+
+        if (id >= this->_nextId) {
+            return false;
+        }
+        for (const auto &freeId : this->_freeIds) {
+            if (freeId == id) {
+                return false;
+            }
+        }
+        return true;
     }
 }
