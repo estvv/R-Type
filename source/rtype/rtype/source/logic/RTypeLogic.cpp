@@ -259,8 +259,8 @@ namespace rtype::logic
                 vel.setVy(0.0F);
             };
 
-            applyPhysics(findEntityByNetworkID(registry, entityA));
-            applyPhysics(findEntityByNetworkID(registry, entityB));
+            applyPhysics(entityA);
+            applyPhysics(entityB);
 
             onDamage(engine, event);
 
@@ -296,15 +296,15 @@ namespace rtype::logic
             return;
         }
 
-        if (handlePlayerEnemy(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
+        if (handlePlayerEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
             return;
         }
 
-        if (handleBulletEnemy(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
+        if (handleBulletEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
             return;
         }
 
-        if (handlePlayerWall(engine, registry, findEntityByNetworkID(registry, entityA), typeA, findEntityByNetworkID(registry, entityB), typeB)) {
+        if (handlePlayerWall(engine, registry, entityA, typeA, entityB, typeB)) {
             return;
         }
     }
