@@ -9,6 +9,7 @@ if(MSVC)
         /W4
         /WX
     )
+    target_compile_definitions(engine PUBLIC _USE_MATH_DEFINES)
 else()
     target_compile_options(engine PRIVATE
         -W -Wall -Wextra -Werror -Wunused-result

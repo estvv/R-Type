@@ -20,10 +20,13 @@ namespace client::systems
 
         bool cameraActive = false;
 
-        for (auto &&[_, pos, cam] : engine::ecs::Zipper(positions, cameras)) {
+        auto cameraZipper = engine::ecs::Zipper(positions, cameras);
+        auto it = cameraZipper.begin();
+
+        if (it != cameraZipper.end()) {
+            auto [_, pos, cam] = *it;
             this->_graphics->beginMode2D(pos.getPos(), cam.getOffset(), cam.getRotation(), cam.getZoom());
             cameraActive = true;
-            break;
         }
 
         if (!cameraActive) {
