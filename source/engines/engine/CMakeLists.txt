@@ -4,9 +4,16 @@ file(GLOB_RECURSE ENGINE_SRC "source/*.cpp")
 
 add_library(engine STATIC ${ENGINE_SRC})
 
-target_compile_options(engine PRIVATE
-    -W -Wall -Wextra -Werror -Wunused-result
-)
+if(MSVC)
+    target_compile_options(engine PRIVATE
+        /W4
+        /WX
+    )
+else()
+    target_compile_options(engine PRIVATE
+        -W -Wall -Wextra -Werror -Wunused-result
+    )
+endif()
 
 target_include_directories(engine PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"

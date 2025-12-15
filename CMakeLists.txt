@@ -10,9 +10,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
 
-add_compile_options(
-    $<$<CONFIG:DEBUG>:-g3>
-)
+if(NOT MSVC)
+    add_compile_options(
+        $<$<CONFIG:DEBUG>:-g3>
+    )
+endif()
 
 add_subdirectory(source/engines/engine)
 add_subdirectory(source/engines/game)
@@ -34,50 +36,29 @@ file(GLOB_RECURSE ALL_SRC
 )
 
 if(WIN32)
-    target_compile_definitions(engine PUBLIC
+    set(WIN_DEFINES
         _WIN32_WINNT=0x0601
         WIN32_LEAN_AND_MEAN
         NOGDI
         NOUSER
     )
 
-    target_compile_definitions(game PUBLIC
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
+    if(MSVC)
+        list(APPEND WIN_DEFINES _CRT_SECURE_NO_WARNINGS)
+    endif()
 
-    target_compile_definitions(graphic PUBLIC
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
+    target_compile_definitions(engine PUBLIC ${WIN_DEFINES})
+    target_compile_definitions(game PUBLIC ${WIN_DEFINES})
+    target_compile_definitions(graphic PUBLIC ${WIN_DEFINES})
+    target_compile_definitions(rtype PUBLIC ${WIN_DEFINES})
 
-    target_compile_definitions(rtype PUBLIC
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
+    target_compile_definitions(r-type_client PRIVATE ${WIN_DEFINES})
+    target_compile_definitions(r-type_server PRIVATE ${WIN_DEFINES})
 
-    target_compile_definitions(r-type_client PRIVATE
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
-
-    target_compile_definitions(r-type_server PRIVATE
-        _WIN32_WINNT=0x0601
-        WIN32_LEAN_AND_MEAN
-        NOGDI
-        NOUSER
-    )
-
-    target_link_options(r-type_client PRIVATE -static)
-    target_link_options(r-type_server PRIVATE -static)
+    if(NOT MSVC)
+        target_link_options(r-type_client PRIVATE -static)
+        target_link_options(r-type_server PRIVATE -static)
+    endif()
 endif()
 
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)
