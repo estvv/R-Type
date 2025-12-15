@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** ServerLogic correction
+** ServerLogic
 */
 
 #include "logic/ServerLogic.hpp"
