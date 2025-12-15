@@ -18,7 +18,7 @@ auto main(int ac, char **av) -> int
 
         try {
             parser.parseArguments(ac, av);
-        } catch (engine::errors::MissingAttributeError &e) {
+        } catch (engine::errors::MissingAttributeError &) {
             parser.printHelp();
             return 84;
         }

@@ -102,12 +102,12 @@ namespace graphic::raylib
 
     auto RaylibRender::beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void
     {
-        Camera2D camera;
-
-        camera.target = (Vector2){target.getX(), target.getY()};
-        camera.offset = (Vector2){offset.getX(), offset.getY()};
-        camera.rotation = rotation;
-        camera.zoom = zoom;
+        Camera2D camera = {
+            .offset = Vector2{offset.getX(), offset.getY()},
+            .target = Vector2{target.getX(), target.getY()},
+            .rotation = rotation,
+            .zoom = zoom,
+        };
 
         BeginMode2D(camera);
     }

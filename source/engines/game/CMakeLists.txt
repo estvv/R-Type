@@ -4,9 +4,15 @@ file(GLOB_RECURSE GAME_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
 add_library(game STATIC ${GAME_SRC})
 
-target_compile_options(game PRIVATE
-    -W -Wall -Wextra -Werror -Wunused-result
-)
+if(MSVC)
+    target_compile_options(game PRIVATE
+        /W4 /WX
+    )
+else()
+    target_compile_options(game PRIVATE
+        -W -Wall -Wextra -Werror -Wunused-result
+    )
+endif()
 
 target_include_directories(game PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
