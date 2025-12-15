@@ -227,14 +227,27 @@ namespace rtype::logic
 
     auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
     {
+        engine::ecs::Entity entityA{0};
+        engine::ecs::Entity entityB{0};
+        auto &registry = engine.getEngine()->getRegistry();
+
         try {
-            auto &registry = engine.getEngine()->getRegistry();
-            int entityA = event.getNetworkIdA();
-            int entityB = event.getNetworkIdB();
+            entityA = findEntityByNetworkID(registry, event.getNetworkIdA());
+            entityB = findEntityByNetworkID(registry, event.getNetworkIdB());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error in Collision Handling: " + std::string(e.what()));
+            return;
+        }
+
+        try {
             auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &positions = registry.getComponents<rtype::components::Position>();
 
             auto applyPhysics = [&](engine::ecs::Entity e) -> void {
+                if (!registry.isValidEntity(e)) {
+                    return;
+                }
+
                 auto &vel = velocities[e].value();
 
                 if (e < positions.size() && positions[e].has_value()) {
@@ -259,9 +272,22 @@ namespace rtype::logic
     auto onDamage(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
     {
         auto &registry = engine.getEngine()->getRegistry();
-        auto entityA = event.getNetworkIdA();
-        auto entityB = event.getNetworkIdB();
+        engine::ecs::Entity entityA{0};
+        engine::ecs::Entity entityB{0};
+
+        try {
+            entityA = findEntityByNetworkID(registry, event.getNetworkIdA());
+            entityB = findEntityByNetworkID(registry, event.getNetworkIdB());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error in Damage Handling: " + std::string(e.what()));
+            return;
+        }
+
         auto &colliders = registry.getComponents<rtype::components::Collider>();
+
+        if (!colliders[entityA].has_value() || !colliders[entityB].has_value()) {
+            return;
+        }
 
         HITBOX_TYPE typeA = colliders[entityA]->getType();
         HITBOX_TYPE typeB = colliders[entityB]->getType();
