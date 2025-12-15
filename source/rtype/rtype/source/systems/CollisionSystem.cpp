@@ -15,31 +15,31 @@ namespace rtype::systems
     }
 
     auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col,
-                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
+                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<Scale> &scales) -> void
     {
-        for (auto &&[i, posA, colA, netIdA] : engine::ecs::Zipper(pos, col, netIds)) {
-            for (auto &&[j, posB, colB, netIdB] : engine::ecs::Zipper(pos, col, netIds)) {
+        for (auto &&[i, posA, colA, netIdA, scaleA] : engine::ecs::Zipper(pos, col, netIds, scales)) {
+            for (auto &&[j, posB, colB, netIdB, scaleB] : engine::ecs::Zipper(pos, col, netIds, scales)) {
                 if (i >= j)
                     continue;
 
-                if (this->_isColliding(posA.getPos(), colA, posB.getPos(), colB)) {
+                if (this->_isColliding(posA.getPos(), colA, scaleA.getFactor(), posB.getPos(), colB, scaleB.getFactor())) {
                     this->_eng->getEventManager()->publish<rtype::events::CollisionEvent>({rtype::events::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
                 }
             }
         }
     }
 
-    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB) -> bool
+    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, float scaleA, const Position &posB, const Collider &colB, float scaleB) -> bool
     {
-        float leftA = posA.getX() + colA.getXOffset();
-        float rightA = leftA + colA.getWidth();
-        float topA = posA.getY() + colA.getYOffset();
-        float bottomA = topA + colA.getHeight();
+        float leftA = posA.getX() + (colA.getXOffset() * scaleA);
+        float rightA = leftA + (colA.getWidth() * scaleA);
+        float topA = posA.getY() + (colA.getYOffset() * scaleA);
+        float bottomA = topA + (colA.getHeight() * scaleA);
 
-        float leftB = posB.getX() + colB.getXOffset();
-        float rightB = leftB + colB.getWidth();
-        float topB = posB.getY() + colB.getYOffset();
-        float bottomB = topB + colB.getHeight();
+        float leftB = posB.getX() + (colB.getXOffset() * scaleB);
+        float rightB = leftB + (colB.getWidth() * scaleB);
+        float topB = posB.getY() + (colB.getYOffset() * scaleB);
+        float bottomB = topB + (colB.getHeight() * scaleB);
 
         bool overlapX = leftA < rightB && rightA > leftB;
         bool overlapY = topA < bottomB && bottomA > topB;

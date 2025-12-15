@@ -18,4 +18,9 @@ namespace game::components
     {
         return this->_factor;
     }
+
+    auto Scale::operator*(float value) const -> float
+    {
+        return this->_factor * value;
+    }
 }

@@ -72,7 +72,7 @@ namespace server::core
 
         engine->addSystem<ServerDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
-        // engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID>(rtype::systems::CollisionSystem(*engine));
+        engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine));
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void
@@ -112,10 +112,6 @@ namespace server::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             server::logic::onCollision(*this->_gameEngine, this->_server, event);
-        });
-
-        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
-            server::logic::onDamage(*this->_gameEngine, this->_server, event);
         });
     }
 

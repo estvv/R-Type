@@ -16,7 +16,7 @@ enum HITBOX_TYPE : std::uint8_t
     ENEMY,
     ALLY,
     PLAYER,
-    BULLET,
+    MISSILE,
     WALL
 };
 

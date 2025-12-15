@@ -55,18 +55,16 @@ namespace rtype::managers
                 std::string typeStr = (std::string)(config["type"]);
                 HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
 
-                if (typeStr == "enemy") {
+                if (typeStr == "enemy" || typeStr == "ENEMY") {
                     hitboxType = HITBOX_TYPE::ENEMY;
-                } else if (typeStr == "ally") {
+                } else if (typeStr == "ally" || typeStr == "ALLY") {
                     hitboxType = HITBOX_TYPE::ALLY;
-                } else if (typeStr == "player") {
+                } else if (typeStr == "player" || typeStr == "PLAYER") {
                     hitboxType = HITBOX_TYPE::PLAYER;
-                } else if (typeStr == "bullet") {
-                    hitboxType = HITBOX_TYPE::BULLET;
-                } else if (typeStr == "wall") {
+                } else if (typeStr == "missile" || typeStr == "MISSILE") {
+                    hitboxType = HITBOX_TYPE::MISSILE;
+                } else if (typeStr == "wall" || typeStr == "WALL") {
                     hitboxType = HITBOX_TYPE::WALL;
-                } else {
-                    hitboxType = HITBOX_TYPE::NONE;
                 }
 
                 float width = (float)(config["size"]["w"]);

@@ -90,7 +90,7 @@ namespace client::core
         // engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(client::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
             client::systems::RenderingSystem(this->_wrapper));
-        engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID>(rtype::systems::CollisionSystem(*engine));
+        engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 

@@ -139,7 +139,7 @@ namespace rtype::logic
             return;
         }
 
-        int damageAmount = 10;
+        int damageAmount = 50;
 
         if (attacker < damages.size() && damages[attacker].has_value()) {
             damageAmount = damages[attacker]->getDamageAmount();
@@ -166,26 +166,42 @@ namespace rtype::logic
 
     static auto handlePlayerEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
     {
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+
         if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::ENEMY) {
-            applyDamageLogic(engine, r, entityA, entityB);
+            if (entityA < netIds.size() && netIds[entityA]) {
+                engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[entityA]->getID()));
+            }
+            r.killEntity(entityA);
             return true;
         }
         if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::PLAYER) {
-            applyDamageLogic(engine, r, entityB, entityA);
+            if (entityB < netIds.size() && netIds[entityB]) {
+                engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[entityB]->getID()));
+            }
+            r.killEntity(entityB);
             return true;
         }
         return false;
     }
 
-    static auto handleBulletEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    static auto handleMissileEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
     {
-        if (typeA == HITBOX_TYPE::BULLET && typeB == HITBOX_TYPE::ENEMY) {
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+
+        if (typeA == HITBOX_TYPE::MISSILE && typeB == HITBOX_TYPE::ENEMY) {
             applyDamageLogic(engine, r, entityB, entityA);
+            if (entityA < netIds.size() && netIds[entityA]) {
+                engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[entityA]->getID()));
+            }
             r.killEntity(entityA);
             return true;
         }
-        if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::BULLET) {
+        if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::MISSILE) {
             applyDamageLogic(engine, r, entityA, entityB);
+            if (entityB < netIds.size() && netIds[entityB]) {
+                engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[entityB]->getID()));
+            }
             r.killEntity(entityB);
             return true;
         }
@@ -240,11 +256,27 @@ namespace rtype::logic
         }
 
         try {
+            auto &colliders = registry.getComponents<rtype::components::Collider>();
+
+            if (entityA < colliders.size() && colliders[entityA] && entityB < colliders.size() && colliders[entityB]) {
+
+                HITBOX_TYPE typeA = colliders[entityA]->getType();
+                HITBOX_TYPE typeB = colliders[entityB]->getType();
+
+                if ((typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::MISSILE) || (typeA == HITBOX_TYPE::MISSILE && typeB == HITBOX_TYPE::PLAYER)) {
+                    return;
+                }
+            }
+
             auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &positions = registry.getComponents<rtype::components::Position>();
 
             auto applyPhysics = [&](engine::ecs::Entity e) -> void {
                 if (!registry.isValidEntity(e)) {
+                    return;
+                }
+
+                if (e >= velocities.size() || !velocities[e].has_value()) {
                     return;
                 }
 
@@ -300,7 +332,7 @@ namespace rtype::logic
             return;
         }
 
-        if (handleBulletEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
+        if (handleMissileEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
             return;
         }
 
