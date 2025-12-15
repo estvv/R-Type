@@ -68,7 +68,7 @@ namespace game::network
              * @param recipient The recipient endpoint
              * @param callback The callback function to invoke upon completion
              */
-            auto asyncSendTo(const Packet &packet, const Endpoint &recipient, std::function<void(const std::error_code &, std::size_t)> callback) -> void;
+            auto asyncSendTo(const Packet &packet, const Endpoint &recipient, const std::function<void(const std::error_code &, std::size_t)> &callback) -> void;
 
             /**
              * @brief Asynchronously receive data into a buffer from any sender

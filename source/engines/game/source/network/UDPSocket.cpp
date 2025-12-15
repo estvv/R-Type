@@ -39,7 +39,7 @@ namespace game::network
         }
     }
 
-    auto UDPSocket::asyncSendTo(const Packet &packet, const Endpoint &recipient, std::function<void(const std::error_code &, std::size_t)> callback) -> void
+    auto UDPSocket::asyncSendTo(const Packet &packet, const Endpoint &recipient, const std::function<void(const std::error_code &, std::size_t)> &callback) -> void
     {
         auto data = std::make_shared<std::vector<uint8_t>>(packet.serialize());
 
