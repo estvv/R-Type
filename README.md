@@ -24,10 +24,8 @@ R-Type is a horizontal-scrolling shoot-em-up game implemented with:
 ### 1. Install Dependencies via vcpkg
 
 ```sh
-cd vcpkg
-./bootstrap-vcpkg.sh
-./vcpkg install asio nlohmann-json raylib --triplet=x64-linux
-cd ..
+./vcpkg/vcpkg install
+./vcpkg/bootstrap-vcpkg.sh
 ```
 
 ### 2. Configure and Build
@@ -58,11 +56,11 @@ Launch multiple clients to test multiplayer functionality.
 ```
 R-Type/
 ├── source/
-│   ├── engines/
+│   ├── engines/             # Core engine layers, utilities, ECS
 │   │   ├── engine/          # Core ECS framework
-│   │   ├── game/            # Game engine and networking abstractions
+│   │   ├── game/            # Game engine and networking
 │   │   └── graphic/         # Rendering and input systems
-│   ├── rtype/
+│   ├── rtype/               # Game logic and components
 │   │   ├── rtype/           # Shared game logic and events
 │   │   ├── client/          # Client application (game client)
 │   │   └── server/          # Server application (game server)
@@ -269,7 +267,3 @@ This project is part of the EPITECH curriculum.
 Developed as a team project at EPITECH.
 
 ---
-
-**Last Updated** : December 2025
-**Project Status** : In Development
-**Current Branch** : feat/client/graphic-missile (Missile Shooting System)
