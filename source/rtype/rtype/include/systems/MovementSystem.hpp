@@ -9,9 +9,11 @@
 
 #include "components/Controllable.hpp"
 #include "components/Position.hpp"
+#include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
+#include "enums/EntityType.hpp"
 
 namespace rtype::systems
 {
@@ -38,6 +40,6 @@ namespace rtype::systems
              * @param pos SparseArray of Position components
              * @param vel SparseArray of Velocity components
              */
-            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Velocity> &vel) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Velocity> &vel, engine::ecs::SparseArray<components::Type> &types) -> void;
     };
 }

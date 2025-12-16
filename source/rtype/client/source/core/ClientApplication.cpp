@@ -86,7 +86,7 @@ namespace client::core
         engine->registerComponent<ClientDriver>();
 
         engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
-        engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
+        engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
         // engine->addSystem<rtype::components::Position, rtype::components::ParallaxLayer>(client::systems::ParallaxSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
             client::systems::RenderingSystem(this->_wrapper));

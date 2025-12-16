@@ -9,8 +9,8 @@
 
 namespace rtype::systems
 {
-    auto MovementSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Velocity> &velocities)
-        -> void
+    auto MovementSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Velocity> &velocities,
+                                    engine::ecs::SparseArray<rtype::components::Type> &types) -> void
     {
         for (auto &&[i, pos, vel] : engine::ecs::Zipper(positions, velocities)) {
             float dx = vel.getVx();
@@ -21,9 +21,13 @@ namespace rtype::systems
 
             pos.setX(pos.getX() + dx);
             pos.setY(pos.getY() + dy);
+        }
 
-            vel.setVx(0.F);
-            vel.setVy(0.F);
+        for (auto &&[_, vel, type] : engine::ecs::Zipper(velocities, types)) {
+            if (type.getType() == static_cast<int>(rtype::enums::EntityType::PLAYER)) {
+                vel.setVx(0);
+                vel.setVy(0);
+            }
         }
     }
 }

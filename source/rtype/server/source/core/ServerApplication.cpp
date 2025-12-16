@@ -71,7 +71,7 @@ namespace server::core
         engine->registerComponent<ServerDriver>();
 
         engine->addSystem<ServerDriver>(receiveSystem);
-        engine->addSystem<rtype::components::Position, rtype::components::Velocity>(rtype::systems::MovementSystem());
+        engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine));
     }
 
