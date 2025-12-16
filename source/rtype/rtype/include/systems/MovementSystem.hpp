@@ -38,6 +38,6 @@ namespace rtype::systems
              * @param pos SparseArray of Position components
              * @param vel SparseArray of Velocity components
              */
-            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Velocity> &vel) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Velocity> &vel) -> void;
     };
 }
