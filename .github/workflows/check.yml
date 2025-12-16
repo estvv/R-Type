@@ -64,7 +64,7 @@ jobs:
           extensions: "cpp,hpp"
           verbosity: "debug"
           extra-args: "-std=c++20 -Wall -Wextra -Werror"
-          ignore: "''|build|!source|!source/**"
+          ignore: "tests|build|vcpkg"
           format-review: true
           tidy-review: true
           passive-reviews: true

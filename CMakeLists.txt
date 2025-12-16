@@ -29,6 +29,13 @@ if (BUILD_SERVER)
     add_subdirectory(source/rtype/server)
 endif()
 
+option(BUILD_TESTS "Build unit tests" OFF)
+
+if (BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 file(GLOB_RECURSE ALL_SRC
     "${CMAKE_SOURCE_DIR}/source/*.hpp"
     # "${CMAKE_SOURCE_DIR}/source/*.tpp"
