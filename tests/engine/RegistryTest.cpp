@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2025
-** R-Type Tests
+** R-Type
 ** File description:
-** Registry Tests
+** RegistryTest
 */
 
 #include <gtest/gtest.h>
@@ -13,15 +13,15 @@ using namespace engine::ecs;
 
 // Test fixture for Registry tests
 class RegistryTest : public ::testing::Test {
-protected:
-    Registry registry;
+    protected:
+        Registry registry;
 };
 
 // Test: Spawn entities
 TEST_F(RegistryTest, SpawnEntity) {
     Entity e1 = registry.spawnEntity();
     Entity e2 = registry.spawnEntity();
-    
+
     EXPECT_EQ(static_cast<int>(e1), 0);
     EXPECT_EQ(static_cast<int>(e2), 1);
 }
@@ -30,9 +30,10 @@ TEST_F(RegistryTest, SpawnEntity) {
 TEST_F(RegistryTest, KillEntity) {
     Entity e1 = registry.spawnEntity();
     Entity e2 = registry.spawnEntity();
-    
+    (void)e2;
+
     registry.killEntity(e1);
-    
+
     Entity e3 = registry.spawnEntity();
     EXPECT_EQ(static_cast<int>(e3), static_cast<int>(e1));
 }
@@ -43,8 +44,8 @@ TEST_F(RegistryTest, RegisterComponent) {
         int value;
         TestComponent(int v = 0) : value(v) {}
     };
-    
-    auto& components = registry.registerComponent<TestComponent>();
+
+    auto &components = registry.registerComponent<TestComponent>();
     EXPECT_EQ(components.size(), 0);
 }
 
@@ -54,13 +55,13 @@ TEST_F(RegistryTest, AddComponent) {
         int value;
         TestComponent(int v = 0) : value(v) {}
     };
-    
+
     registry.registerComponent<TestComponent>();
     Entity e = registry.spawnEntity();
-    
+
     registry.addComponent(e, TestComponent(42));
-    
-    auto& components = registry.getComponents<TestComponent>();
+
+    auto &components = registry.getComponents<TestComponent>();
     ASSERT_TRUE(components[static_cast<size_t>(e)].has_value());
     EXPECT_EQ(components[static_cast<size_t>(e)]->value, 42);
 }
@@ -71,14 +72,14 @@ TEST_F(RegistryTest, RemoveComponent) {
         int value;
         TestComponent(int v = 0) : value(v) {}
     };
-    
+
     registry.registerComponent<TestComponent>();
     Entity e = registry.spawnEntity();
-    
+
     registry.addComponent(e, TestComponent(42));
     registry.removeComponent<TestComponent>(e);
-    
-    auto& components = registry.getComponents<TestComponent>();
+
+    auto &components = registry.getComponents<TestComponent>();
     EXPECT_FALSE(components[static_cast<size_t>(e)].has_value());
 }
 
@@ -88,13 +89,13 @@ TEST_F(RegistryTest, EmplaceComponent) {
         int x, y;
         TestComponent(int a, int b) : x(a), y(b) {}
     };
-    
+
     registry.registerComponent<TestComponent>();
     Entity e = registry.spawnEntity();
-    
+
     registry.emplaceComponent<TestComponent>(e, 10, 20);
-    
-    auto& components = registry.getComponents<TestComponent>();
+
+    auto &components = registry.getComponents<TestComponent>();
     ASSERT_TRUE(components[static_cast<size_t>(e)].has_value());
     EXPECT_EQ(components[static_cast<size_t>(e)]->x, 10);
     EXPECT_EQ(components[static_cast<size_t>(e)]->y, 20);

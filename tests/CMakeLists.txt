@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(RTypeTests CXX)
+project(rtype-tests CXX)
 
 find_package(GTest CONFIG REQUIRED)
 
@@ -57,4 +57,4 @@ target_link_libraries(rtype_tests
     engine
 )
 
-add_test(NAME RTypeTests COMMAND rtype_tests)
+add_test(NAME rtype-tests COMMAND rtype_tests)
