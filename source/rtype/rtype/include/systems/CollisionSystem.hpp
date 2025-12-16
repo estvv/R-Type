@@ -12,6 +12,7 @@
 #include "components/Collider.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Scale.hpp"
 
 #include "core/Engine.hpp"
 
@@ -28,6 +29,8 @@ namespace rtype::systems
             using Registry = engine::ecs::Registry;
             using Position = rtype::components::Position;
             using Collider = rtype::components::Collider;
+            using NetworkID = game::components::NetworkID;
+            using Scale = game::components::Scale;
 
             /**
              * @brief Construct a new Collision System object
@@ -47,7 +50,7 @@ namespace rtype::systems
              * @param col
              */
             auto operator()(Registry &, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col,
-                            engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void;
+                            engine::ecs::SparseArray<NetworkID> &netIds, engine::ecs::SparseArray<Scale> &scales) -> void;
 
         private:
             /**
@@ -65,6 +68,6 @@ namespace rtype::systems
              * @return true
              * @return false
              */
-            auto _isColliding(const Position &posA, const Collider &colA, const Position &posB, const Collider &colB) -> bool;
+            auto _isColliding(const Position &posA, const Collider &colA, float scaleA, const Position &posB, const Collider &colB, float scaleB) -> bool;
     };
 }

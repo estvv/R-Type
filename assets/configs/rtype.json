@@ -35,14 +35,20 @@
             }
         },
         "SKIMMER": {
+            "type": {
+                "ref": 1
+            },
+            "network": {
+                "id": -1
+            },
             "position": {
                 "x": 0,
                 "y": 0
             },
             "collider": {
                 "type": "enemy",
-                "size": { "w": 30, "h": 27 },
-                "offset": { "x": 2, "y": 5 }
+                "size": { "w": 32, "h": 32 },
+                "offset": { "x": 0, "y": 0 }
             },
             "life": {
                 "health": 20,
@@ -68,7 +74,7 @@
                 "y": 0
             },
             "collider": {
-                "type": "ENTITY",
+                "type": "bullet",
                 "size": { "w": 8, "h": 4 },
                 "offset": { "x": 0, "y": 0 }
             },

@@ -15,6 +15,7 @@
 #include "components/Damage.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
+#include "components/Scale.hpp"
 
 #include "ecs/Registry.hpp"
 #include "network/handlers/ClientHandler.hpp"

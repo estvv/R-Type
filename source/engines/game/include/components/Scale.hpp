@@ -38,6 +38,15 @@ namespace game::components
              */
             auto setFactor(float factor) -> void = delete;
 
+            /**
+             * @brief Overload the multiplication operator to scale a value
+             *
+             * @param value The value to be scaled
+             * @param scale The Scale component
+             * @return float The scaled value
+             */
+            auto operator*(float value) const -> float;
+
         private:
             /**
              * @brief Scaling factor
