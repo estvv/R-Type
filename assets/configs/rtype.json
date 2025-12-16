@@ -84,6 +84,75 @@
             "damage": {
                 "factor": 25
             }
+        },
+        "ENEMY_MISSILE": {
+            "type": {
+                "ref": 4
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "velocity": {
+                "x": -10,
+                "y": 0
+            },
+            "collider": {
+                "type": "enemy",
+                "size": {
+                    "w": 8,
+                    "h": 4
+                },
+                "offset": {
+                    "x": 0,
+                    "y": 0
+                }
+            },
+            "scale": {
+                "factor": 2.5
+            },
+            "damage": {
+                "factor": 10
+            }
+        },
+        "SUTRON": {
+            "type": {
+                "ref": 3
+            },
+            "collider": {
+                "type": "enemy",
+                "size": {
+                    "w": 30,
+                    "h": 30
+                },
+                "offset": {
+                    "x": 0,
+                    "y": 0
+                }
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "velocity": {
+                "x": 0,
+                "y": 2
+            },
+            "life": {
+                "health": 30,
+                "maxHealth": 30
+            },
+            "entity_ai": {
+                "min_y": 50,
+                "max_y": 450,
+                "frequency": 1.5
+            },
+            "weapon": {
+                "projectile": "ENEMY_MISSILE"
+            },
+            "scale": {
+                "factor": 2.5
+            }
         }
     }
 }

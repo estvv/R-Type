@@ -3,7 +3,8 @@
     "sprites": {
         "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",
-        "MISSILE": "assets/sprites/shoots.png"
+        "MISSILE": "assets/sprites/shoots.png",
+        "SUTRON": "assets/sprites/suotron.png"
     },
     "entities": {
         "PLAYER": {
@@ -12,7 +13,12 @@
             },
             "render": {
                 "key": "PLAYER",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 32,
+                    "h": 32
+                },
                 "layer": 1
             },
             "animator": {
@@ -28,7 +34,12 @@
         "SKIMMER": {
             "render": {
                 "key": "SKIMMER",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 32,
+                    "h": 32
+                },
                 "layer": 1
             },
             "animator": {
@@ -38,42 +49,104 @@
                         "frames": 1,
                         "duration": 0.1
                     },
-                    "origin": { "x": 0, "y": 0 },
-                    "size": { "w": 32, "h": 32 },
-                    "offset": { "x": 2, "y": 0 }
+                    "origin": {
+                        "x": 0,
+                        "y": 0
+                    },
+                    "size": {
+                        "w": 32,
+                        "h": 32
+                    },
+                    "offset": {
+                        "x": 2,
+                        "y": 0
+                    }
                 }
             }
         },
         "CAMERA": {
-            "position": { "x": 400, "y": 300 },
-            "velocity": { "x": 1, "y": 0 },
+            "position": {
+                "x": 400,
+                "y": 300
+            },
+            "velocity": {
+                "x": 1,
+                "y": 0
+            },
             "camera": {
                 "zoom": 1.0,
-                "offset": { "x": 400, "y": 300 }
+                "offset": {
+                    "x": 400,
+                    "y": 300
+                }
             }
         },
         "MISSILE": {
             "render": {
                 "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 16,
+                    "h": 16
+                },
                 "layer": 1
+            }
+        },
+        "ENEMY_MISSILE": {
+            "render": {
+                "key": "MISSILE",
+                "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 16,
+                    "h": 16
+                },
+                "layer": 1
+            }
+        },
+        "SUTRON": {
+            "render": {
+                "key": "SUTRON",
+                "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 32,
+                    "h": 32
+                },
+                "layer": 1
+            },
+            "animator": {
+                "IDLE": {
+                    "loop": true,
+                    "animation": {
+                        "frames": 4,
+                        "duration": 0.2
+                    }
+                }
             }
         }
     },
     "spawns": [
         {
             "entity": "BACKGROUND"
-        },
-        {
-            "entity": "SKIMMER",
-            "position": { "x": 400, "y": 100 }
         }
     ],
     "keybinds": [
-        { "move_up": "KEY_Z" },
-        { "move_left": "KEY_Q" },
-        { "move_down": "KEY_S" },
-        { "move_right": "KEY_D" },
-        { "shoot": "SPACE" }
+        {
+            "move_up": "KEY_Z"
+        },
+        {
+            "move_left": "KEY_Q"
+        },
+        {
+            "move_down": "KEY_S"
+        },
+        {
+            "move_right": "KEY_D"
+        },
+        {
+            "shoot": "SPACE"
+        }
     ]
 }
