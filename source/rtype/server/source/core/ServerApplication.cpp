@@ -73,6 +73,7 @@ namespace server::core
         engine->addSystem<ServerDriver>(receiveSystem);
         engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine));
+        engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::EntityAI, rtype::components::Weapon>(rtype::systems::AISystem(*engine));
     }
 
     auto ServerApplication::_setupSubscribers(void) -> void
@@ -113,15 +114,22 @@ namespace server::core
         this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
             server::logic::onCollision(*this->_gameEngine, this->_server, event);
         });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+            server::logic::onDamage(*this->_gameEngine, this->_server, event);
+        });
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::EnemyShootEvent>([this](const rtype::events::EnemyShootEvent &event) -> void {
+            server::logic::onEnemyShoot(*this->_gameEngine, event);
+        });
     }
 
     auto ServerApplication::_spawnEntities(const engine::config::JsonObject &serverConfig) -> void
     {
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
-        this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
 
-        (void)serverConfig;
-        // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
+        this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
+        this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
     }
 
     auto ServerApplication::run(void) -> void
