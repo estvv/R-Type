@@ -120,43 +120,21 @@ namespace server::logic
         auto &netIds = registry.getComponents<game::components::NetworkID>();
         auto &weapons = registry.getComponents<rtype::components::Weapon>();
 
-        bool playerFound = false;
-        float playerX = 0.0F;
-        float playerY = 0.0F;
-        std::string projectileName;
-        int playerNetIdVal = 0;
-
         for (auto &&[i, pos, netId, weapon] : engine::ecs::Zipper(positions, netIds, weapons)) {
             if (netId.getID() == event.getNetworkId()) {
-                playerX = pos.getX();
-                playerY = pos.getY();
-                projectileName = weapon.getProjectileRef();
-                playerNetIdVal = netId.getID();
-                playerFound = true;
+                float playerX = pos.getX();
+                float playerY = pos.getY();
+                std::string projectileName = weapon.getProjectileRef();
+                int bulletNetId = getNextNetworkId();
+
+                float spawnX = playerX + 10.0F;
+                float spawnY = playerY;
+
+                engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, bulletNetId, engine.getTemplateId(projectileName), spawnX, spawnY});
+
+                engine::logger::Logger::info("Player " + std::to_string(netId.getID()) + " fired " + projectileName);
                 break;
             }
-        }
-
-        if (playerFound) {
-            int bulletNetId = getNextNetworkId();
-
-            auto bulletEntity = engine.spawnEntity(projectileName);
-
-            auto &bulletPosArray = registry.getComponents<rtype::components::Position>();
-
-            float spawnX = playerX + 10.0F;
-            float spawnY = playerY;
-
-            if (bulletEntity < bulletPosArray.size() && bulletPosArray[bulletEntity]) {
-                bulletPosArray[bulletEntity]->setX(spawnX);
-                bulletPosArray[bulletEntity]->setY(spawnY);
-            }
-
-            registry.addComponent(bulletEntity, game::components::NetworkID(bulletNetId));
-
-            engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::events::EventOrigin::LOCAL, bulletNetId, engine.getTemplateId(projectileName), spawnX, spawnY});
-
-            engine::logger::Logger::info("Player " + std::to_string(playerNetIdVal) + " fired " + projectileName);
         }
     }
 
