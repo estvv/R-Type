@@ -4,7 +4,7 @@
         "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",
         "MISSILE": "assets/sprites/shoots.png",
-        "SUTRON": "assets/sprites/suotron.png"
+        "SUOTRON": "assets/sprites/suotron.png"
     },
     "entities": {
         "PLAYER": {
@@ -105,9 +105,9 @@
                 "layer": 1
             }
         },
-        "SUTRON": {
+        "SUOTRON": {
             "render": {
-                "key": "SUTRON",
+                "key": "SUOTRON",
                 "rect": {
                     "x": 0,
                     "y": 0,

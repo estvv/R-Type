@@ -7,16 +7,5 @@
     },
     "components": [],
     "entities": {},
-    "spawns": [
-        {
-            "entity": "SUTRON",
-            "position": {
-                "x": 400,
-                "y": 100
-            },
-            "network": {
-                "id": 100
-            }
-        }
-    ]
+    "spawns": []
 }

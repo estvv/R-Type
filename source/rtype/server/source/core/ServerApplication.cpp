@@ -129,7 +129,12 @@ namespace server::core
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
-        this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
+        // this->_gameEngine->spawnEntitiesFromConfig(serverConfig);
+
+        (void)serverConfig;
+
+        this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(
+            {rtype::events::EventOrigin::LOCAL, server::logic::getNextNetworkId(), this->_gameEngine->getTemplateId("SUOTRON"), 400.0F, 100.0F});
     }
 
     auto ServerApplication::run(void) -> void

@@ -28,6 +28,13 @@ namespace server::logic
     using Handler = game::network::handlers::ServerHandler;
 
     /**
+     * @brief Return next network id
+     *
+     * @return network id
+     */
+    auto getNextNetworkId(void) -> int;
+
+    /**
      * @brief Handle a received CONNECT event
      *
      * @param handler The server handler

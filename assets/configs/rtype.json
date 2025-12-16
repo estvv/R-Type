@@ -20,8 +20,14 @@
             },
             "collider": {
                 "type": "player",
-                "size": { "w": 28, "h": 25 },
-                "offset": { "x": 4, "y": 7 }
+                "size": {
+                    "w": 28,
+                    "h": 25
+                },
+                "offset": {
+                    "x": 4,
+                    "y": 7
+                }
             },
             "controllable": {
                 "speed": 10
@@ -47,8 +53,14 @@
             },
             "collider": {
                 "type": "enemy",
-                "size": { "w": 32, "h": 32 },
-                "offset": { "x": 0, "y": 0 }
+                "size": {
+                    "w": 32,
+                    "h": 32
+                },
+                "offset": {
+                    "x": 0,
+                    "y": 0
+                }
             },
             "life": {
                 "health": 20,
@@ -75,8 +87,14 @@
             },
             "collider": {
                 "type": "bullet",
-                "size": { "w": 8, "h": 4 },
-                "offset": { "x": 0, "y": 0 }
+                "size": {
+                    "w": 8,
+                    "h": 4
+                },
+                "offset": {
+                    "x": 0,
+                    "y": 0
+                }
             },
             "scale": {
                 "factor": 2.5
@@ -115,7 +133,7 @@
                 "factor": 10
             }
         },
-        "SUTRON": {
+        "SUOTRON": {
             "type": {
                 "ref": 3
             },
@@ -139,8 +157,8 @@
                 "y": 2
             },
             "life": {
-                "health": 30,
-                "maxHealth": 30
+                "health": 25,
+                "maxHealth": 25
             },
             "entity_ai": {
                 "min_y": 50,
@@ -152,6 +170,9 @@
             },
             "scale": {
                 "factor": 2.5
+            },
+            "network": {
+                "id": -1
             }
         }
     }
