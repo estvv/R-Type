@@ -18,6 +18,7 @@
 #include "events/CollisionEvent.hpp"
 #include "events/ConnectEvent.hpp"
 #include "events/DisconnectEvent.hpp"
+#include "events/EnemyShootEvent.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
@@ -25,6 +26,13 @@
 namespace server::logic
 {
     using Handler = game::network::handlers::ServerHandler;
+
+    /**
+     * @brief Return next network id
+     *
+     * @return network id
+     */
+    auto getNextNetworkId(void) -> int;
 
     /**
      * @brief Handle a received CONNECT event
@@ -116,4 +124,12 @@ namespace server::logic
      * @param event The CollisionEvent
      */
     auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
+
+    /**
+     * @brief Handle enemy shoot on ENEMY_SHOOT event
+     *
+     * @param engine The game engine
+     * @param event The EnemyShootEvent
+     */
+    auto onEnemyShoot(game::core::GameEngine &engine, const rtype::events::EnemyShootEvent &event) -> void;
 }

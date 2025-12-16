@@ -7,14 +7,5 @@
     },
     "components": [],
     "entities": {},
-    "spawns": [
-        {
-            "entity": "PLAYER",
-            "position": { "x": 100, "y": 100 }
-        },
-        {
-            "entity": "SKIMMER",
-            "position": { "x": 400, "y": 100 }
-        }
-    ]
+    "spawns": []
 }

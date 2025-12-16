@@ -1,0 +1,53 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** AISystem.cpp
+*/
+
+#include "systems/AISystem.hpp"
+
+namespace rtype::systems
+{
+    AISystem::AISystem(engine::core::Engine &engine) :
+        _engine(&engine)
+    {
+    }
+
+    auto AISystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Velocity> &velocities,
+                              engine::ecs::SparseArray<rtype::components::EntityAI> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons) -> void
+    {
+        auto &types = r.getComponents<rtype::components::Type>();
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+
+        float dt = static_cast<float>(this->_timer.getSeconds());
+        this->_timer.restart();
+
+        for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
+            bool changedDirection = false;
+
+            if ((pos.getY() <= ai.getMinY() && vel.getVy() < 0) || (pos.getY() >= ai.getMaxY() && vel.getVy() > 0)) {
+                vel.setVy(pos.getY() <= ai.getMinY() && vel.getVy() < 0 ? std::abs(vel.getVy()) : -std::abs(vel.getVy()));
+                changedDirection = true;
+            }
+
+            if (changedDirection && i < netIds.size() && netIds[i]) {
+                this->_engine->publish(rtype::events::MoveEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[i]->getID(), vel.getVx(), vel.getVy()));
+            }
+
+            ai.decreaseTimer(dt);
+
+            if (ai.getTimer() <= 0 && weapons[i] && netIds[i]) {
+                for (auto &&[j, playerPos, type] : engine::ecs::Zipper(positions, types)) {
+                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60.0F) {
+                        this->_engine->publish(rtype::events::EnemyShootEvent(rtype::events::EventOrigin::LOCAL, netIds[i]->getID()));
+
+                        ai.setTimer(ai.getFrequency());
+
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}

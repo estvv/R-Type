@@ -156,5 +156,18 @@ namespace rtype::managers
 
                 builder.with<components::Life>(health, maxHealth);
             });
+
+        factory.bindComponent(
+            "entity_ai",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::EntityAI>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float minY = (float)(config["min_y"]);
+                float maxY = (float)(config["max_y"]);
+                float freq = (float)(config["frequency"]);
+
+                builder.with<rtype::components::EntityAI>(minY, maxY, freq);
+            });
     }
 }
