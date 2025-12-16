@@ -61,8 +61,8 @@ namespace rtype::managers
                     hitboxType = HITBOX_TYPE::ALLY;
                 } else if (typeStr == "player" || typeStr == "PLAYER") {
                     hitboxType = HITBOX_TYPE::PLAYER;
-                } else if (typeStr == "missile" || typeStr == "MISSILE") {
-                    hitboxType = HITBOX_TYPE::MISSILE;
+                } else if (typeStr == "bullet" || typeStr == "BULLET") {
+                    hitboxType = HITBOX_TYPE::BULLET;
                 } else if (typeStr == "wall" || typeStr == "WALL") {
                     hitboxType = HITBOX_TYPE::WALL;
                 }
