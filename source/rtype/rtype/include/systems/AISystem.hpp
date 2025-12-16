@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Timer.hpp"
 #include "components/EntityAI.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
@@ -24,5 +25,6 @@ namespace rtype::systems
 
         private:
             engine::core::Engine *_engine;
+            engine::Timer _timer;
     };
 }
