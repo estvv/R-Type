@@ -5,8 +5,8 @@
 ** PacketTest
 */
 
-#include <gtest/gtest.h>
 #include "network/Packet.hpp"
+#include <gtest/gtest.h>
 
 using namespace game::network;
 

@@ -5,10 +5,10 @@
 ** NetworkData Tests
 */
 
-#include <gtest/gtest.h>
 #include "network/NetworkData.hpp"
-#include "network/Packet.hpp"
+#include <gtest/gtest.h>
 #include "network/Endpoint.hpp"
+#include "network/Packet.hpp"
 
 using namespace game::network;
 

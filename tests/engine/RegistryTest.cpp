@@ -5,20 +5,22 @@
 ** RegistryTest
 */
 
-#include <gtest/gtest.h>
 #include "ecs/Registry.hpp"
+#include <gtest/gtest.h>
 #include "ecs/Entity.hpp"
 
 using namespace engine::ecs;
 
 // Test fixture for Registry tests
-class RegistryTest : public ::testing::Test {
+class RegistryTest : public ::testing::Test
+{
     protected:
         Registry registry;
 };
 
 // Test: Spawn entities
-TEST_F(RegistryTest, SpawnEntity) {
+TEST_F(RegistryTest, SpawnEntity)
+{
     Entity e1 = registry.spawnEntity();
     Entity e2 = registry.spawnEntity();
 
@@ -27,7 +29,8 @@ TEST_F(RegistryTest, SpawnEntity) {
 }
 
 // Test: Kill entity
-TEST_F(RegistryTest, KillEntity) {
+TEST_F(RegistryTest, KillEntity)
+{
     Entity e1 = registry.spawnEntity();
     Entity e2 = registry.spawnEntity();
     (void)e2;
@@ -39,10 +42,15 @@ TEST_F(RegistryTest, KillEntity) {
 }
 
 // Test: Register component
-TEST_F(RegistryTest, RegisterComponent) {
-    struct TestComponent {
-        int value;
-        TestComponent(int v = 0) : value(v) {}
+TEST_F(RegistryTest, RegisterComponent)
+{
+    struct TestComponent
+    {
+            int value;
+            TestComponent(int v = 0) :
+                value(v)
+            {
+            }
     };
 
     auto &components = registry.registerComponent<TestComponent>();
@@ -50,10 +58,15 @@ TEST_F(RegistryTest, RegisterComponent) {
 }
 
 // Test: Add component to entity
-TEST_F(RegistryTest, AddComponent) {
-    struct TestComponent {
-        int value;
-        TestComponent(int v = 0) : value(v) {}
+TEST_F(RegistryTest, AddComponent)
+{
+    struct TestComponent
+    {
+            int value;
+            TestComponent(int v = 0) :
+                value(v)
+            {
+            }
     };
 
     registry.registerComponent<TestComponent>();
@@ -67,10 +80,15 @@ TEST_F(RegistryTest, AddComponent) {
 }
 
 // Test: Remove component from entity
-TEST_F(RegistryTest, RemoveComponent) {
-    struct TestComponent {
-        int value;
-        TestComponent(int v = 0) : value(v) {}
+TEST_F(RegistryTest, RemoveComponent)
+{
+    struct TestComponent
+    {
+            int value;
+            TestComponent(int v = 0) :
+                value(v)
+            {
+            }
     };
 
     registry.registerComponent<TestComponent>();
@@ -84,10 +102,15 @@ TEST_F(RegistryTest, RemoveComponent) {
 }
 
 // Test: Emplace component
-TEST_F(RegistryTest, EmplaceComponent) {
-    struct TestComponent {
-        int x, y;
-        TestComponent(int a, int b) : x(a), y(b) {}
+TEST_F(RegistryTest, EmplaceComponent)
+{
+    struct TestComponent
+    {
+            int x, y;
+            TestComponent(int a, int b) :
+                x(a), y(b)
+            {
+            }
     };
 
     registry.registerComponent<TestComponent>();
