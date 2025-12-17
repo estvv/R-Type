@@ -5,15 +5,15 @@
 ** Pack/Unpack Tests
 */
 
-#include <gtest/gtest.h>
+#include "events/Pack.hpp"
 #include <asio.hpp>
-#include "network/Endpoint.hpp"
+#include <gtest/gtest.h>
+#include "events/EventOrigin.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
-#include "events/EventOrigin.hpp"
-#include "events/Pack.hpp"
 #include "events/Unpack.hpp"
+#include "network/Endpoint.hpp"
 
 using namespace rtype::events;
 using namespace game::network;

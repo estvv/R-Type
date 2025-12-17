@@ -58,3 +58,25 @@ target_link_libraries(rtype_tests
 )
 
 add_test(NAME rtype-tests COMMAND rtype_tests)
+
+add_executable(all_tests
+    engine/RegistryTest.cpp
+    engine/SparseArrayTest.cpp
+    engine/EntityTest.cpp
+    game/PacketTest.cpp
+    game/NetworkDataTest.cpp
+    rtype/ComponentsTest.cpp
+    rtype/EventsTest.cpp
+    rtype/PackUnpackTest.cpp
+)
+
+target_link_libraries(all_tests
+    PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    engine
+    game
+    rtype
+)
+
+add_test(NAME AllTests COMMAND all_tests)

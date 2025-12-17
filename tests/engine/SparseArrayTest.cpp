@@ -5,17 +5,22 @@
 ** SparseArray Tests
 */
 
-#include <gtest/gtest.h>
 #include "ecs/SparseArray.hpp"
+#include <gtest/gtest.h>
 
 using namespace engine::ecs;
 
 // Test fixture for SparseArray tests
-class SparseArrayTest : public ::testing::Test {
+class SparseArrayTest : public ::testing::Test
+{
     protected:
-        struct TestComponent {
-            int value;
-            TestComponent(int v = 0) : value(v) {}
+        struct TestComponent
+        {
+                int value;
+                TestComponent(int v = 0) :
+                    value(v)
+                {
+                }
         };
 
         SparseArray<TestComponent> array;

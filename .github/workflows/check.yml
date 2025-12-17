@@ -76,6 +76,49 @@ jobs:
           echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
           exit 1
 
+  tests-checks:
+    name: "Project Tests Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Setup CMake
+        run: |
+          cmake --preset default -B build -DBUILD_TESTS=on -DBUILD_CLIENT=off -DBUILD_SERVER=off
+
+      - name: Build Project Tests
+        run: cmake --build build --parallel
+
+      - name: Run Tests
+        run: ./build/tests/all_tests
+
   build-checks:
     name: "Project Build Checks (Linux and Windows)"
     runs-on: self-hosted
@@ -114,7 +157,7 @@ jobs:
         run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
 
       - name: Build Linux Project
-        run: cmake --build build -j$(nproc --all)
+        run: cmake --build build --parallel
 
       - name: Setup Windows Build
         run: |
@@ -127,4 +170,4 @@ jobs:
            	-DVCPKG_APPLOCAL_DEPS=OFF
 
       - name: Build Windows Project
-        run: cmake --build build_windows -j$(nproc --all)
+        run: cmake --build build_windows --parallel

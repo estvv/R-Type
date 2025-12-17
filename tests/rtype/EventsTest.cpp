@@ -5,14 +5,14 @@
 ** Events Tests
 */
 
-#include <gtest/gtest.h>
 #include <asio.hpp>
-#include "network/Endpoint.hpp"
+#include <gtest/gtest.h>
+#include "components/Position.hpp"
+#include "events/EventOrigin.hpp"
 #include "events/PingEvent.hpp"
 #include "events/PongEvent.hpp"
 #include "events/SpawnEvent.hpp"
-#include "events/EventOrigin.hpp"
-#include "components/Position.hpp"
+#include "network/Endpoint.hpp"
 
 using namespace rtype::events;
 using namespace rtype::components;

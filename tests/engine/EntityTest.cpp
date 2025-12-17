@@ -5,8 +5,8 @@
 ** Entity Tests
 */
 
-#include <gtest/gtest.h>
 #include "ecs/Entity.hpp"
+#include <gtest/gtest.h>
 
 using namespace engine::ecs;
 
@@ -18,7 +18,8 @@ TEST(EntityTest, Creation)
 }
 
 // Test: Entity comparison
-TEST(EntityTest, Comparison) {
+TEST(EntityTest, Comparison)
+{
     Entity e1(10);
     Entity e2(20);
     Entity e3(10);
