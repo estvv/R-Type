@@ -1,0 +1,49 @@
+/*
+** EPITECH PROJECT, 2025
+** r-type
+** File description:
+** CollisionSystem
+*/
+
+#include "systems/CollisionSystem.hpp"
+
+namespace rtype::systems
+{
+    CollisionSystem::CollisionSystem(engine::core::Engine &eng) :
+        _eng(&eng)
+    {
+    }
+
+    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col,
+                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<Scale> &scales) -> void
+    {
+        for (auto &&[i, posA, colA, netIdA, scaleA] : engine::ecs::Zipper(pos, col, netIds, scales)) {
+            for (auto &&[j, posB, colB, netIdB, scaleB] : engine::ecs::Zipper(pos, col, netIds, scales)) {
+                if (i >= j)
+                    continue;
+
+                if (this->_isColliding(posA.getPos(), colA, scaleA.getFactor(), posB.getPos(), colB, scaleB.getFactor())) {
+                    this->_eng->getEventManager()->publish<rtype::events::CollisionEvent>({rtype::events::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
+                }
+            }
+        }
+    }
+
+    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, float scaleA, const Position &posB, const Collider &colB, float scaleB) -> bool
+    {
+        float leftA = posA.getX() + (colA.getXOffset() * scaleA);
+        float rightA = leftA + (colA.getWidth() * scaleA);
+        float topA = posA.getY() + (colA.getYOffset() * scaleA);
+        float bottomA = topA + (colA.getHeight() * scaleA);
+
+        float leftB = posB.getX() + (colB.getXOffset() * scaleB);
+        float rightB = leftB + (colB.getWidth() * scaleB);
+        float topB = posB.getY() + (colB.getYOffset() * scaleB);
+        float bottomB = topB + (colB.getHeight() * scaleB);
+
+        bool overlapX = leftA < rightB && rightA > leftB;
+        bool overlapY = topA < bottomB && bottomA > topB;
+
+        return overlapX && overlapY;
+    }
+}

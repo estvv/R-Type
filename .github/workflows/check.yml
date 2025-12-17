@@ -1,0 +1,130 @@
+name: Project Build & Quality Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  format-lint-checks:
+    name: "Project Code Quality Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            software-properties-common \
+            gnupg \
+            nodejs \
+            npm
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Setup CMake
+        run: |
+          cmake -B build --preset default
+
+      - uses: cpp-linter/cpp-linter-action@v2
+        id: linter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          version: 21
+          style: "file"
+          tidy-checks: ""
+          database: "build"
+          extensions: "cpp,hpp"
+          verbosity: "debug"
+          extra-args: "-std=c++20 -Wall -Wextra -Werror"
+          ignore: "tests|build|vcpkg"
+          format-review: true
+          tidy-review: true
+          passive-reviews: true
+          no-lgtm: false
+
+      - name: Fail if any check failed
+        if: steps.linter.outputs.checks-failed > 0
+        run: |
+          echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
+          exit 1
+
+  build-checks:
+    name: "Project Build Checks (Linux and Windows)"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
+            mingw-w64 \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Configure Linux Build
+        run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
+
+      - name: Build Linux Project
+        run: cmake --build build -j$(nproc --all)
+
+      - name: Setup Windows Build
+        run: |
+          cmake -B build_windows -S . \
+           	-DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
+           	-DVCPKG_TARGET_TRIPLET=x64-mingw-static \
+           	-DCMAKE_SYSTEM_NAME=Windows \
+           	-DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
+           	-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
+           	-DVCPKG_APPLOCAL_DEPS=OFF
+
+      - name: Build Windows Project
+        run: cmake --build build_windows -j$(nproc --all)

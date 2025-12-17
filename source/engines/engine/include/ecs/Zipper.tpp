@@ -1,0 +1,49 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Zipper
+*/
+
+#include <algorithm>
+
+namespace engine::ecs
+{
+    //! ici en gros on mets en lien tout les tuples
+    //! tout le début / fin des containers, la taille minimale, et les containers eux mêmes
+    template <class... Containers>
+    Zipper<Containers...>::Zipper(Containers &...cs) :
+        _size(this->_computeSize(cs...)), _containers(cs...), _begin(this->_computeBegin(cs...)), _end(this->_computeEnd(cs...))
+    {
+    }
+
+    template <class... Containers>
+    auto Zipper<Containers...>::begin(void) -> iterator
+    {
+        return iterator(this->_begin, this->_size);
+    }
+
+    template <class... Containers>
+    auto Zipper<Containers...>::end(void) -> iterator
+    {
+        return iterator(this->_end, this->_size, this->_size);
+    }
+
+    template <class... Containers>
+    auto Zipper<Containers...>::_computeSize(Containers &...cs) -> std::size_t
+    {
+        return std::min({cs.size()...});
+    }
+
+    template <class... Containers>
+    auto Zipper<Containers...>::_computeBegin(Containers &...cs) -> iterator_tuple
+    {
+        return std::make_tuple(cs.begin()...);
+    }
+
+    template <class... Containers>
+    auto Zipper<Containers...>::_computeEnd(Containers &...cs) -> iterator_tuple
+    {
+        return std::make_tuple(cs.end()...);
+    }
+}

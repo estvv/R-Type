@@ -1,0 +1,60 @@
+cmake_minimum_required(VERSION 3.10)
+
+project(rtype-tests CXX)
+
+find_package(GTest CONFIG REQUIRED)
+
+include_directories(
+    ${CMAKE_SOURCE_DIR}/source/engines/engine/include
+    ${CMAKE_SOURCE_DIR}/source/engines/game/include
+    ${CMAKE_SOURCE_DIR}/source/engines/graphic/include
+    ${CMAKE_SOURCE_DIR}/source/rtype/rtype/include
+)
+
+enable_testing()
+
+add_executable(engine_tests
+    engine/RegistryTest.cpp
+    engine/SparseArrayTest.cpp
+    engine/EntityTest.cpp
+)
+
+target_link_libraries(engine_tests
+    PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    engine
+)
+
+add_test(NAME EngineTests COMMAND engine_tests)
+
+add_executable(game_tests
+    game/PacketTest.cpp
+    game/NetworkDataTest.cpp
+)
+
+target_link_libraries(game_tests
+    PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    game
+)
+
+add_test(NAME GameTests COMMAND game_tests)
+
+add_executable(rtype_tests
+    rtype/ComponentsTest.cpp
+    rtype/EventsTest.cpp
+    rtype/PackUnpackTest.cpp
+)
+
+target_link_libraries(rtype_tests
+    PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    rtype
+    game
+    engine
+)
+
+add_test(NAME rtype-tests COMMAND rtype_tests)

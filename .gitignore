@@ -1,0 +1,29 @@
+compile_commands.json
+
+# Binaries
+r-type_client
+r-type_server
+
+# IDE
+.vscode/
+.idea/
+
+# Objects
+*.o
+*.a
+vgcore.*
+
+# Build
+/build*/
+/*.exe
+
+# Compilations
+Makefile
+CMakeCache.txt
+*.cmake
+CMakeFiles/
+.cache
+
+# Vcpkg
+!vcpkg/vcpkg.json
+vcpkg_installed/

@@ -1,0 +1,42 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Main
+*/
+
+#include "arguments/ArgumentParser.hpp"
+#include "core/ServerApplication.hpp"
+#include "logger/Logger.hpp"
+
+using namespace server;
+
+auto main(int ac, char **av) -> int
+{
+    try {
+        engine::arguments::ArgumentParser parser("R-Type Server", "R-Type Game Server Application");
+
+        parser.addArgument("-p", "--port", "Port number to connect to").addArgument("-c", "--config", "Path to the configuration file");
+
+        try {
+            parser.parseArguments(ac, av);
+        } catch (engine::errors::MissingAttributeError &) {
+            parser.printHelp();
+            return 84;
+        }
+
+        if (parser.getHelp()) {
+            parser.printHelp();
+            return 0;
+        }
+
+        core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")));
+
+        app.init(std::any_cast<std::string>(parser.getArgumentValue("-c")));
+        app.run();
+    } catch (const std::exception &e) {
+        engine::logger::Logger::error("Error: " + engine::logger::Logger::coloring(e.what(), MY_RED));
+        return 84;
+    }
+    return 0;
+}
