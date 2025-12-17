@@ -157,7 +157,7 @@ jobs:
         run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
 
       - name: Build Linux Project
-        run: cmake --build build -j$(nproc --all)
+        run: cmake --build build --parallel
 
       - name: Setup Windows Build
         run: |
@@ -170,4 +170,4 @@ jobs:
            	-DVCPKG_APPLOCAL_DEPS=OFF
 
       - name: Build Windows Project
-        run: cmake --build build_windows -j$(nproc --all)
+        run: cmake --build build_windows --parallel
