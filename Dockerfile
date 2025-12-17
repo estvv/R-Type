@@ -33,7 +33,7 @@ RUN apt-get update && apt-get install -y \
 # Build vcpkg and install dependencies
 RUN ./vcpkg/bootstrap-vcpkg.sh
 RUN cmake -B build -S . --preset default -DBUILD_CLIENT=off -DBUILD_SERVER=on
-RUN cmake --build build -j$(nproc --all)
+RUN cmake --build build --parallel
 
 # Runtime stage
 FROM alpine:3.19
