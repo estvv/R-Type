@@ -10,7 +10,7 @@
 #include "core/Engine.hpp"
 #include "ecs/Zipper.hpp"
 #include "enums/EntityType.hpp"
-#include "events/EnemyShootEvent.hpp"
+// #include "events/EnemyShootEvent.hpp"
 #include "events/MoveEntityEvent.hpp"
 
 namespace rtype::systems

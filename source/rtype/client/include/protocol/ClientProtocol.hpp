@@ -13,20 +13,12 @@
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
 
-#include "network/Endpoint.hpp"
-#include "network/NetworkData.hpp"
-#include "network/Packet.hpp"
+#include "enums/OpCode.hpp"
+
 #include "network/handlers/ClientHandler.hpp"
 
-#include "protocol/GameProtocol.hpp"
-
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/Pack.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-#include "events/Unpack.hpp"
+#include "events/Events.hpp"
+#include "network/Pack.hpp"
 
 namespace client::protocol
 {
@@ -63,19 +55,12 @@ namespace client::protocol
      * @param data The network data
      */
     auto handleSendPong(const std::shared_ptr<Handler> &client, const rtype::events::PongEvent &event) -> void;
-    /**
-     * @brief Send a SPAWN_ENTITY command
-     *
-     * @param client The client handler
-     * @param data The network data
-     */
-    auto handleSendMoveEntity(const std::shared_ptr<Handler> &client, const rtype::events::MoveEntityEvent &event) -> void;
 
     /**
-     * @brief Send a INPUT command
+     * @brief Send a CLIENT_ACTION command
      *
      * @param client The client handler
      * @param data The network data
      */
-    auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void;
+    auto handleSendClientActionEvent(const std::shared_ptr<Handler> &client, const rtype::events::ClientActionEvent &event) -> void;
 }

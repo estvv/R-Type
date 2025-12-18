@@ -147,7 +147,7 @@ namespace graphic::components
             /**
              * @brief The position of the drawable
              */
-            engine::math::Point2D _position;
+            engine::math::Point2D<float> _position;
 
             /**
              * @brief The width of the drawable

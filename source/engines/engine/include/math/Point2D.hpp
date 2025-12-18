@@ -13,6 +13,7 @@
 
 namespace engine::math
 {
+    template <typename T>
     class Point2D
     {
         public:
@@ -27,7 +28,7 @@ namespace engine::math
              * @param x The x coordinate of the point
              * @param y The y coordinate of the point
              */
-            Point2D(float x, float y);
+            Point2D(T x, T y);
 
             /**
              * @brief Construct a new Point2D object (copy constructor)
@@ -86,7 +87,7 @@ namespace engine::math
              * @param vector The vector to add
              * @return A new Point2D object after addition
              */
-            auto operator+(const Vector2D &vector) const -> Point2D;
+            auto operator+(const Vector2D<T> &vector) const -> Point2D;
 
             /**
              * @brief Addition assignment operator with a vector
@@ -94,7 +95,7 @@ namespace engine::math
              * @param vector The vector to add
              * @return Reference to the modified Point2D object
              */
-            auto operator+=(const Vector2D &vector) -> Point2D &;
+            auto operator+=(const Vector2D<T> &vector) -> Point2D &;
 
             /**
              * @brief Subtraction operator with a vector
@@ -102,7 +103,7 @@ namespace engine::math
              * @param vector The vector to subtract
              * @return A new Point2D object after subtraction
              */
-            auto operator-(const Vector2D &vector) const -> Point2D;
+            auto operator-(const Vector2D<T> &vector) const -> Point2D;
 
             /**
              * @brief Subtraction assignment operator with a vector
@@ -110,35 +111,35 @@ namespace engine::math
              * @param vector The vector to subtract
              * @return Reference to the modified Point2D object
              */
-            auto operator-=(const Vector2D &vector) -> Point2D &;
+            auto operator-=(const Vector2D<T> &vector) -> Point2D &;
 
             /**
              * @brief Get the x coordinate of the point
              *
              * @return The x coordinate of the point
              */
-            auto getX(void) const -> float;
+            auto getX(void) const -> T;
 
             /**
              * @brief Get the y coordinate of the point
              *
              * @return The y coordinate of the point
              */
-            auto getY(void) const -> float;
+            auto getY(void) const -> T;
 
             /**
              * @brief Set the x coordinate of the point
              *
              * @param x The new x coordinate
              */
-            auto setX(float x) -> void;
+            auto setX(T x) -> void;
 
             /**
              * @brief Set the y coordinate of the point
              *
              * @param y The new y coordinate
              */
-            auto setY(float y) -> void;
+            auto setY(T y) -> void;
 
             /**
              * @brief Calculate the distance between this point and another point
@@ -154,7 +155,7 @@ namespace engine::math
              * @param point The other point
              * @return The squared distance between the two points
              */
-            auto distanceSquared(const Point2D &point) const -> float;
+            auto distanceSquared(const Point2D &point) const -> T;
 
             /**
              * @brief Move the point by a given offset
@@ -162,18 +163,18 @@ namespace engine::math
              * @param dx The offset in the x direction
              * @param dy The offset in the y direction
              */
-            auto move(float dx, float dy) -> void;
+            auto move(T dx, T dy) -> void;
 
         private:
             /**
              * @brief The x coordinate of the point
              */
-            float _x;
+            T _x;
 
             /**
              * @brief The y coordinate of the point
              */
-            float _y;
+            T _y;
     };
 
     /**
@@ -183,5 +184,8 @@ namespace engine::math
      * @param point The point to insert into the stream
      * @return Reference to the output stream
      */
-    auto operator<<(std::ostream &os, const Point2D &point) -> std::ostream &;
+    template <typename T>
+    auto operator<<(std::ostream &os, const Point2D<T> &point) -> std::ostream &;
 }
+
+#include "math/Point2D.tpp"

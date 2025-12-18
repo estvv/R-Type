@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include "math/Point2D.hpp"
 
 namespace rtype::components
@@ -23,7 +24,7 @@ namespace rtype::components
              * @param x new x position
              * @param y new y position
              */
-            Position(const engine::math::Point2D &point);
+            Position(const engine::math::Point2D<uint16_t> &point);
 
             /**
              * @brief Construct a new Position object
@@ -31,7 +32,7 @@ namespace rtype::components
              * @param x new x position
              * @param y new y position
              */
-            Position(float x, float y);
+            Position(uint16_t x, uint16_t y);
 
             /**
              * @brief Destroy the Position object
@@ -91,44 +92,47 @@ namespace rtype::components
              *
              * @return position x
              */
-            auto getX(void) const noexcept -> float;
+            auto getX(void) const noexcept -> uint16_t;
 
             /**
              * @brief Get the Y object
              *
              * @return position y
              */
-            auto getY(void) const noexcept -> float;
+            auto getY(void) const noexcept -> uint16_t;
 
             /**
              * @brief Get the Pos object
              *
              * @return position as Point2D
              */
-            auto getPos(void) const noexcept -> engine::math::Point2D;
+            auto getPosition(void) const noexcept -> engine::math::Point2D<uint16_t>;
 
             /**
              * @brief Set the X object
              *
              * @param x new x position
              */
-            auto setX(float x) -> void;
+            auto setX(uint16_t x) -> void;
 
             /**
              * @brief Set the Y object
              *
              * @param y new y position
              */
-            auto setY(float y) -> void;
+            auto setY(uint16_t y) -> void;
 
             /**
              * @brief Get the Pos object
              *
              * @return position as Point2D
              */
-            auto setPos(const engine::math::Point2D &point) -> void;
+            auto setPosition(const engine::math::Point2D<uint16_t> &point) -> void;
 
         private:
-            engine::math::Point2D _point;
+            /**
+             * @brief The position point
+             */
+            engine::math::Point2D<uint16_t> _point;
     };
 }

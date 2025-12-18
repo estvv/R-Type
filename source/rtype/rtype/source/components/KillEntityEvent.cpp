@@ -15,12 +15,12 @@ namespace rtype::events
         return os;
     }
 
-    KillEntityEvent::KillEntityEvent(EventOrigin origin, int networkId) :
+    KillEntityEvent::KillEntityEvent(enums::EventOrigin origin, uint32_t networkId) :
         Event(origin), _networkId(networkId)
     {
     }
 
-    auto KillEntityEvent::getNetworkId(void) const -> int
+    auto KillEntityEvent::getNetworkId(void) const -> uint32_t
     {
         return this->_networkId;
     }

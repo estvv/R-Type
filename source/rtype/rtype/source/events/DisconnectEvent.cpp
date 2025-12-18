@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "DisconnectEvent { sender: " << event.getSender() << " }";
     }
 
-    DisconnectEvent::DisconnectEvent(EventOrigin origin, const game::network::Endpoint &sender, int networkId) :
+    DisconnectEvent::DisconnectEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, uint32_t networkId) :
         Event(origin), _sender(sender), _networkId(networkId)
     {
     }
@@ -24,7 +24,7 @@ namespace rtype::events
         return this->_sender;
     }
 
-    auto DisconnectEvent::getNetworkId(void) const -> int
+    auto DisconnectEvent::getNetworkId(void) const -> uint32_t
     {
         return this->_networkId;
     }

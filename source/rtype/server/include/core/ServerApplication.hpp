@@ -28,19 +28,11 @@
 
 #include "managers/EventManager.hpp"
 
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/EnemyShootEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-
-#include "events/Pack.hpp"
-#include "events/Unpack.hpp"
+#include "events/Events.hpp"
 
 #include "logic/ServerLogic.hpp"
 
-#include "protocol/GameProtocol.hpp"
+#include "enums/OpCode.hpp"
 
 #include "logic/RTypeLogic.hpp"
 
@@ -49,6 +41,9 @@
 #include "managers/ServerBinder.hpp"
 
 #include "application/IApplication.hpp"
+
+#include "network/Unpack.hpp"
+#include "network/Pack.hpp"
 
 namespace server::core
 {

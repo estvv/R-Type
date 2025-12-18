@@ -32,7 +32,7 @@ namespace rtype::systems
             }
 
             if (changedDirection && i < netIds.size() && netIds[i]) {
-                this->_engine->publish(rtype::events::MoveEntityEvent(rtype::events::EventOrigin::LOCAL, netIds[i]->getID(), vel.getVx(), vel.getVy()));
+                this->_engine->publish(rtype::events::MoveEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), pos.getX(), pos.getY(), vel.getVx(), vel.getVy()));
             }
 
             ai.decreaseTimer(dt);
@@ -40,7 +40,7 @@ namespace rtype::systems
             if (ai.getTimer() <= 0 && weapons[i] && netIds[i]) {
                 for (auto &&[j, playerPos, type] : engine::ecs::Zipper(positions, types)) {
                     if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60.0F) {
-                        this->_engine->publish(rtype::events::EnemyShootEvent(rtype::events::EventOrigin::LOCAL, netIds[i]->getID()));
+                        // this->_engine->publish(rtype::events::EnemyShootEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID()));
 
                         ai.setTimer(ai.getFrequency());
 

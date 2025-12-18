@@ -11,20 +11,15 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const AckConnectEvent &event) -> std::ostream &
     {
-        return os << "AckConnectEvent { sender: " << event.getSender() << ", networkId: " << event.getNetworkId() << " }";
+        return os << "AckConnectEvent { networkId: " << event.getNetworkId() << " }";
     }
 
-    AckConnectEvent::AckConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, int networkId) :
-        Event(origin), _sender(sender), _networkId(networkId)
+    AckConnectEvent::AckConnectEvent(enums::EventOrigin origin, uint32_t networkId) :
+        Event(origin), _networkId(networkId)
     {
     }
 
-    auto AckConnectEvent::getSender(void) const -> game::network::Endpoint
-    {
-        return this->_sender;
-    }
-
-    auto AckConnectEvent::getNetworkId(void) const -> int
+    auto AckConnectEvent::getNetworkId(void) const -> uint32_t
     {
         return this->_networkId;
     }

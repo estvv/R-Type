@@ -23,9 +23,6 @@
 
 #include "logger/Logger.hpp"
 
-#include "network/Packet.hpp"
-#include "network/handlers/ClientHandler.hpp"
-
 #include "protocol/ClientProtocol.hpp"
 
 #include "logic/RTypeLogic.hpp"
@@ -44,14 +41,7 @@
 #include "components/NetworkID.hpp"
 #include "components/Scale.hpp"
 
-#include "events/InputEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-
-#include "events/Pack.hpp"
-#include "events/Unpack.hpp"
+#include "events/Events.hpp"
 
 #include "logic/ClientLogic.hpp"
 
@@ -59,6 +49,9 @@
 
 #include "managers/AssetLoader.hpp"
 #include "managers/ClientBinder.hpp"
+
+#include "network/Pack.hpp"
+#include "network/Unpack.hpp"
 
 #define W_WIDTH 768
 #define W_HEIGHT 512
@@ -157,7 +150,7 @@ namespace client::core
             /**
              * @brief Network ID of the client
              */
-            int _myNetworkID;
+            uint32_t _myNetworkID;
 
             /**
              * @brief Game engine instance

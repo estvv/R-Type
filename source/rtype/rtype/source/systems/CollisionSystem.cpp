@@ -22,8 +22,8 @@ namespace rtype::systems
                 if (i >= j)
                     continue;
 
-                if (this->_isColliding(posA.getPos(), colA, scaleA.getFactor(), posB.getPos(), colB, scaleB.getFactor())) {
-                    this->_eng->getEventManager()->publish<rtype::events::CollisionEvent>({rtype::events::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
+                if (this->_isColliding(posA.getPosition(), colA, scaleA.getFactor(), posB.getPosition(), colB, scaleB.getFactor())) {
+                    this->_eng->getEventManager()->publish<rtype::events::CollisionEntityEvent>({rtype::enums::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
                 }
             }
         }

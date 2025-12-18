@@ -9,17 +9,17 @@
 
 namespace game::components
 {
-    NetworkID::NetworkID(int id) :
+    NetworkID::NetworkID(uint32_t id) :
         _id(id)
     {
     }
 
-    auto NetworkID::getID(void) const -> int
+    auto NetworkID::getID(void) const -> uint32_t
     {
         return this->_id;
     }
 
-    auto NetworkID::setID(int id) -> void
+    auto NetworkID::setID(uint32_t id) -> void
     {
         this->_id = id;
     }

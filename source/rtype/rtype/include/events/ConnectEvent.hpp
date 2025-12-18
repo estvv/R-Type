@@ -23,7 +23,7 @@ namespace rtype::events
              * @param sender The endpoint of the sender
              * @param ms The int object
              */
-            ConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername);
+            ConnectEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername);
 
             /**
              * @brief Destroy the Ping Event object

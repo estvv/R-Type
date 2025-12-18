@@ -21,7 +21,7 @@ namespace rtype::events
              * @param origin The origin of the event
              * @param networkId The network ID of the entity to kill
              */
-            KillEntityEvent(EventOrigin origin, int networkId);
+            KillEntityEvent(enums::EventOrigin origin, uint32_t networkId);
 
             /**
              * @brief Destroy the Kill Entity Event object
@@ -31,22 +31,22 @@ namespace rtype::events
             /**
              * @brief Get the Network ID object
              *
-             * @return int The network ID
+             * @return The network ID
              */
-            auto getNetworkId(void) const -> int;
+            auto getNetworkId(void) const -> uint32_t;
 
             /**
              * @brief Set the Network ID object
              *
-             * @param networkId int
+             * @param networkId The new network ID
              */
-            auto setNetworkId(int networkId) -> void = delete;
+            auto setNetworkId(uint32_t networkId) -> void = delete;
 
         private:
             /**
              * @brief The network ID of the entity to kill
              */
-            int _networkId;
+            uint32_t _networkId;
     };
 
     /**

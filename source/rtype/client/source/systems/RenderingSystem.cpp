@@ -25,7 +25,7 @@ namespace client::systems
 
         if (it != cameraZipper.end()) {
             auto [_, pos, cam] = *it;
-            this->_graphics->beginMode2D(pos.getPos(), cam.getOffset(), cam.getRotation(), cam.getZoom());
+            this->_graphics->beginMode2D(engine::math::Point2D<float>(pos.getX(), pos.getY()), cam.getOffset(), cam.getRotation(), cam.getZoom());
             cameraActive = true;
         }
 

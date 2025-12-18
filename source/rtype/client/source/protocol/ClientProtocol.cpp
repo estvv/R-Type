@@ -13,7 +13,7 @@ namespace client::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " CONNECT");
 
-        game::network::NetworkData data = rtype::events::packConnectEvent(event);
+        game::network::NetworkData data = rtype::network::packConnectEvent(event);
 
         client->sendTo(data);
     }
@@ -22,7 +22,7 @@ namespace client::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " DISCONNECT");
 
-        game::network::NetworkData data = rtype::events::packDisconnectEvent(event);
+        game::network::NetworkData data = rtype::network::packDisconnectEvent(event);
 
         client->sendTo(data, closeCallback);
     }
@@ -31,7 +31,7 @@ namespace client::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PING");
 
-        game::network::NetworkData data = rtype::events::packPingEvent(event);
+        game::network::NetworkData data = rtype::network::packPingEvent(event);
 
         client->sendTo(data);
     }
@@ -40,16 +40,16 @@ namespace client::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PONG");
 
-        game::network::NetworkData data = rtype::events::packPongEvent(event);
+        game::network::NetworkData data = rtype::network::packPongEvent(event);
 
         client->sendTo(data);
     }
 
-    auto handleSendInput(const std::shared_ptr<Handler> &client, const rtype::events::InputEvent &event) -> void
+    auto handleSendClientActionEvent(const std::shared_ptr<Handler> &client, const rtype::events::ClientActionEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " INPUT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " CLIENT_ACTION");
 
-        game::network::NetworkData data = rtype::events::packInputEvent(event);
+        game::network::NetworkData data = rtype::network::packClientActionEvent(event);
 
         client->sendTo(data);
     }

@@ -20,7 +20,7 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendDisconnect(handler, event, closeCallback);
         } else {
             closeCallback();
@@ -38,8 +38,8 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::events::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::PongEvent>({rtype::events::EventOrigin::LOCAL, event.getSender(), event.getMS()});
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            engine.getEngine()->publish<rtype::events::PongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
         } else {
             client::protocol::handleSendPing(handler, event);
         }
@@ -49,12 +49,24 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::events::EventOrigin::LOCAL) {
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendPong(handler, event);
         }
     }
 
-    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event, int myNetworkID) -> void
+
+    auto onClientAction(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::ClientActionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        client::protocol::handleSendClientActionEvent(handler, event);
+
+        if (event.getAction() != rtype::enums::GameAction::SHOOT) {
+            rtype::logic::onMoveInput(engine, event);
+        }
+    }
+
+    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEntityEvent &event, uint32_t myNetworkID) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -89,21 +101,10 @@ namespace client::logic
         rtype::logic::onMoveEntity(engine, event);
     }
 
-    auto onInput(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::InputEvent &event) -> void
+    auto onCollisionEntity(game::core::GameEngine &engine, const rtype::events::CollisionEntityEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        client::protocol::handleSendInput(handler, event);
-
-        if (event.getAction() != rtype::enums::GameAction::SHOOT) {
-            rtype::logic::onMoveInput(engine, event);
-        }
-    }
-
-    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-
-        rtype::logic::onCollision(engine, event);
+        rtype::logic::onCollisionEntity(engine, event);
     }
 }

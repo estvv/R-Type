@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "ConnectEvent { sender: " << event.getSender() << ", playerUsername: " << event.getPlayerUsername() << " }";
     }
 
-    ConnectEvent::ConnectEvent(EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername) :
+    ConnectEvent::ConnectEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername) :
         Event(origin), _sender(sender), _playerUsername(playerUsername)
     {
     }

@@ -51,19 +51,19 @@ namespace server::core
         auto receiveSystem = ServerReceiveSystem(this->_server);
 
         receiveSystem.setHandler(rtype::protocol::OpCode::PING, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(rtype::events::unpackPingEvent(data));
+            this->_gameEngine->getEngine()->publish<rtype::events::PingEvent>(rtype::network::unpackPingEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::CONNECT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(rtype::events::unpackConnectEvent(data));
+            this->_gameEngine->getEngine()->publish<rtype::events::ConnectEvent>(rtype::network::unpackConnectEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::DISCONNECT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>(rtype::events::unpackDisconnectEvent(data));
+            this->_gameEngine->getEngine()->publish<rtype::events::DisconnectEvent>(rtype::network::unpackDisconnectEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::INPUT, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
-            this->_gameEngine->getEngine()->publish<rtype::events::InputEvent>(rtype::events::unpackInputEvent(data));
+        receiveSystem.setHandler(rtype::protocol::OpCode::CLIENT_ACTION, [this](engine::ecs::Registry &, const auto &, game::network::NetworkData &data) -> void {
+            this->_gameEngine->getEngine()->publish<rtype::events::ClientActionEvent>(rtype::network::unpackClientActionEvent(data));
         });
 
         auto engine = this->_gameEngine->getEngine();
@@ -92,10 +92,10 @@ namespace server::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::DisconnectEvent>([this](const rtype::events::DisconnectEvent &event) -> void {
             server::logic::onDisconnect(this->_server, event);
-            this->_gameEngine->getEngine()->publish<rtype::events::KillEntityEvent>({rtype::events::EventOrigin::LOCAL, event.getNetworkId()});
+            this->_gameEngine->getEngine()->publish<rtype::events::KillEntityEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId()});
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEvent>([this](const rtype::events::SpawnEvent &event) -> void {
+        this->_gameEngine->getEngine()->subscribe<rtype::events::SpawnEntityEvent>([this](const rtype::events::SpawnEntityEvent &event) -> void {
             server::logic::onSpawnEntity(*this->_gameEngine, this->_server, event);
         });
 
@@ -107,21 +107,21 @@ namespace server::core
             server::logic::onMoveEntity(*this->_gameEngine, this->_server, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::InputEvent>([this](const rtype::events::InputEvent &event) -> void {
-            server::logic::onInput(*this->_gameEngine, event);
+        this->_gameEngine->getEngine()->subscribe<rtype::events::ClientActionEvent>([this](const rtype::events::ClientActionEvent &event) -> void {
+            server::logic::onClientAction(*this->_gameEngine, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
-            server::logic::onCollision(*this->_gameEngine, this->_server, event);
+        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEntityEvent>([this](const rtype::events::CollisionEntityEvent &event) -> void {
+            server::logic::onCollisionEntity(*this->_gameEngine, this->_server, event);
         });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
-            server::logic::onDamage(*this->_gameEngine, this->_server, event);
-        });
+        // this->_gameEngine->getEngine()->subscribe<rtype::events::CollisionEvent>([this](const rtype::events::CollisionEvent &event) -> void {
+        //     server::logic::onDamage(*this->_gameEngine, this->_server, event);
+        // });
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::EnemyShootEvent>([this](const rtype::events::EnemyShootEvent &event) -> void {
-            server::logic::onEnemyShoot(*this->_gameEngine, event);
-        });
+        // this->_gameEngine->getEngine()->subscribe<rtype::events::EnemyShootEvent>([this](const rtype::events::EnemyShootEvent &event) -> void {
+        //     server::logic::onEnemyShoot(*this->_gameEngine, event);
+        // });
     }
 
     auto ServerApplication::_spawnEntities(const engine::config::JsonObject &serverConfig) -> void
@@ -133,8 +133,8 @@ namespace server::core
 
         (void)serverConfig;
 
-        this->_gameEngine->getEngine()->publish<rtype::events::SpawnEvent>(
-            {rtype::events::EventOrigin::LOCAL, server::logic::getNextNetworkId(), this->_gameEngine->getTemplateId("SUOTRON"), 400.0F, 100.0F});
+        // this->_gameEngine->getEngine()->publish<rtype::events::SpawnEntityEvent>(
+        //     {rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), this->_gameEngine->getTemplateId("SUOTRON"), 400, 100});
     }
 
     auto ServerApplication::run(void) -> void

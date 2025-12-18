@@ -23,7 +23,7 @@ namespace rtype::events
              * @param sender The endpoint of the sender
              * @param ms The int object
              */
-            PingEvent(EventOrigin origin, const game::network::Endpoint &sender, int ms);
+            PingEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, uint8_t value);
 
             /**
              * @brief Destroy the Ping Event object
@@ -38,11 +38,11 @@ namespace rtype::events
             auto getSender(void) const -> game::network::Endpoint;
 
             /**
-             * @brief Get the Data object
+             * @brief Get the Value object
              *
-             * @return The string object
+             * @return The value object
              */
-            auto getMS(void) const -> int;
+            auto getValue(void) const -> uint8_t;
 
             /**
              * @brief Set the Sender object
@@ -52,11 +52,11 @@ namespace rtype::events
             auto setSender(const game::network::Endpoint &sender) -> void = delete;
 
             /**
-             * @brief Set the Data object
+             * @brief Set the Value object
              *
-             * @param data The string object
+             * @param value The value object
              */
-            auto setMS(int ms) -> void = delete;
+            auto setValue(uint8_t value) -> void = delete;
 
         private:
             /**
@@ -67,7 +67,7 @@ namespace rtype::events
             /**
              * @brief The string object
              */
-            int _ms;
+            uint8_t _value;
     };
 
     /**

@@ -6,7 +6,6 @@
 */
 
 #include "protocol/ServerProtocol.hpp"
-#include "events/ConnectEvent.hpp"
 
 namespace server::protocol
 {
@@ -14,7 +13,7 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PONG");
 
-        game::network::NetworkData data = rtype::events::packPongEvent(event);
+        game::network::NetworkData data = rtype::network::packPongEvent(event);
 
         server->sendTo(data);
     }
@@ -23,7 +22,7 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PING");
 
-        game::network::NetworkData data = rtype::events::packPingEvent(event);
+        game::network::NetworkData data = rtype::network::packPingEvent(event);
 
         server->sendTo(data);
     }
@@ -32,7 +31,7 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ACK_CONNECT");
 
-        game::network::NetworkData data = rtype::events::packAckConnectEvent(event);
+        game::network::NetworkData data = rtype::network::packAckConnectEvent(event);
 
         server->sendTo(data);
     }
@@ -41,16 +40,16 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " DISCONNECT");
 
-        game::network::NetworkData data = rtype::events::packDisconnectEvent(event);
+        game::network::NetworkData data = rtype::network::packDisconnectEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
+    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEntityEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " SPAWN_ENTITY");
 
-        game::network::NetworkData data = rtype::events::packSpawnEvent(event);
+        game::network::NetworkData data = rtype::network::packSpawnEntityEvent(event);
 
         server->broadcast(data.getPacket());
     }
@@ -59,7 +58,7 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " KILL_ENTITY");
 
-        game::network::NetworkData data = rtype::events::packKillEntityEvent(event);
+        game::network::NetworkData data = rtype::network::packKillEntityEvent(event);
 
         server->broadcast(data.getPacket());
     }
@@ -68,16 +67,16 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " MOVE_ENTITY");
 
-        game::network::NetworkData data = rtype::events::packMoveEntityEvent(event);
+        game::network::NetworkData data = rtype::network::packMoveEntityEvent(event);
 
         server->broadcast(data.getPacket());
     }
 
-    auto handleSendCollision(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void
+    auto handleSendCollisionEntity(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEntityEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " COLLISION_EVENT");
 
-        game::network::NetworkData data = rtype::events::packCollisionEvent(event);
+        game::network::NetworkData data = rtype::network::packCollisionEntityEvent(event);
 
         server->broadcast(data.getPacket());
     }

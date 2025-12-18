@@ -19,7 +19,7 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "events/CollisionEvent.hpp"
+#include "events/CollisionEntityEvent.hpp"
 
 namespace rtype::systems
 {

@@ -11,7 +11,7 @@
 
 namespace engine::enums
 {
-    enum class Key : std::uint16_t
+    enum class Key : uint16_t
     {
         A = 65,
         B = 66,

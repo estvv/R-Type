@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <atomic>
+
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
@@ -15,13 +17,7 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ServerProtocol.hpp"
 
-#include "events/CollisionEvent.hpp"
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/EnemyShootEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
+#include "events/Events.hpp"
 
 namespace server::logic
 {
@@ -32,7 +28,7 @@ namespace server::logic
      *
      * @return network id
      */
-    auto getNextNetworkId(void) -> int;
+    auto getNextNetworkId(void) -> uint32_t;
 
     /**
      * @brief Handle a received CONNECT event
@@ -67,21 +63,21 @@ namespace server::logic
     auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void;
 
     /**
-     * @brief Handle a INPUT event
+     * @brief Handle a CLIENT_ACTION event
      *
      * @param engine The game engine
      * @param event The InputEvent
      */
-    auto onInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+    auto onClientAction(game::core::GameEngine &engine, const rtype::events::ClientActionEvent &event) -> void;
 
     /**
      * @brief Handle a SPAWN_ENTITY event
      *
      * @param engine The game engine
      * @param handler The server handler
-     * @param event The SpawnEvent
+     * @param event The SpawnEntityEvent
      */
-    auto onSpawnEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::SpawnEvent &event) -> void;
+    auto onSpawnEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::SpawnEntityEvent &event) -> void;
 
     /**
      * @brief Handle a KILL_ENTITY event
@@ -107,14 +103,15 @@ namespace server::logic
      * @param engine The game engine
      * @param event The InputEvent
      */
-    auto onShootInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+    // auto onShootInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void;
+
     /**
      * @brief Handle a COLLISION event
      *
      * @param engine The game engine
-     * @param event The CollisionEvent
+     * @param event The CollisionEntityEvent
      */
-    auto onCollision(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
+    auto onCollisionEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEntityEvent &event) -> void;
 
     /**
      * @brief Handle damage application on COLLISION event
@@ -123,7 +120,7 @@ namespace server::logic
      * @param handler The server handler
      * @param event The CollisionEvent
      */
-    auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
+    // auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
 
     /**
      * @brief Handle enemy shoot on ENEMY_SHOOT event
@@ -131,5 +128,5 @@ namespace server::logic
      * @param engine The game engine
      * @param event The EnemyShootEvent
      */
-    auto onEnemyShoot(game::core::GameEngine &engine, const rtype::events::EnemyShootEvent &event) -> void;
+    // auto onEnemyShoot(game::core::GameEngine &engine, const rtype::events::EnemyShootEvent &event) -> void;
 }

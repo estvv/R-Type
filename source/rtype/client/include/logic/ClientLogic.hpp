@@ -15,32 +15,11 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/KillEntityEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
+#include "events/Events.hpp"
 
 namespace client::logic
 {
     using Handler = game::network::handlers::ClientHandler;
-
-    /**
-     * @brief Handle a received PING event
-     *
-     * @param engine The game engine
-     * @param event The PingEvent
-     */
-    auto onPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::PingEvent &event) -> void;
-
-    /**
-     * @brief Handle a received PONG event
-     *
-     * @param handler The server handler
-     * @param event The PongEvent
-     */
-    auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void;
 
     /**
      * @brief Handle a received CONNECT event
@@ -66,13 +45,38 @@ namespace client::logic
     auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
 
     /**
+     * @brief Handle a received PING event
+     *
+     * @param engine The game engine
+     * @param event The PingEvent
+     */
+    auto onPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::PingEvent &event) -> void;
+
+    /**
+     * @brief Handle a received PONG event
+     *
+     * @param handler The server handler
+     * @param event The PongEvent
+     */
+    auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void;
+
+    /**
+     * @brief Handle an CLIENT_ACTION event
+     *
+     * @param engine The game engine
+     * @param handler The client handler
+     * @param event The ClientActionEvent
+     */
+    auto onClientAction(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::ClientActionEvent &event) -> void;
+
+    /**
      * @brief Handle a SPAWN_ENTITY event
      *
      * @param engine The game engine
      * @param handler The client handler
      * @param event The SpawnEvent
      */
-    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event, int myNetworkID) -> void;
+    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEntityEvent &event, uint32_t myNetworkID) -> void;
 
     /**
      * @brief Handle a KILL_ENTITY event
@@ -91,19 +95,10 @@ namespace client::logic
     auto onMoveEntity(game::core::GameEngine &engine, const rtype::events::MoveEntityEvent &event) -> void;
 
     /**
-     * @brief Handle an INPUT event
-     *
-     * @param engine The game engine
-     * @param handler The client handler
-     * @param event The InputEvent
-     */
-    auto onInput(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::InputEvent &event) -> void;
-
-    /**
      * @brief Handle a COLLISION event
      *
      * @param engine The game engine
      * @param event The CollisionEvent
      */
-    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
+    auto onCollisionEntity(game::core::GameEngine &engine, const rtype::events::CollisionEntityEvent &event) -> void;
 }
