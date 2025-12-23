@@ -13,22 +13,32 @@ namespace rtype::protocol
 {
     enum class OpCode : uint8_t
     {
-        CONNECT = 0x01,
-        CONNECT_ACK = 0x02,
-        DISCONNECT = 0x03,
-        PING = 0x04,
-        PONG = 0x05,
-        CLIENT_ACTION = 0x06,
+        NETWORK_CONNECT = 0x01,
+        NETWORK_CONNECT_ACK = 0x02,
+        NETWORK_DISCONNECT = 0x03,
+        NETWORK_PING = 0x04,
+        NETWORK_PONG = 0x05,
 
-        READY = 0x10,
-        START_GAME = 0x11,
-        FINISHED_GAME = 0x12,
-        UPDATE_METADATA = 0x13,
-        SEND_MESSAGE = 0x14,
+        LOBBY_AVAILABLE = 0x10,
+        LOBBY_CREATE = 0x11,
+        LOBBY_CREATE_ACK = 0x12,
+        LOBBY_DELETE = 0x13,
+        LOBBY_JOIN = 0x14,
+        LOBBY_JOIN_ACK = 0x15,
+        LOBBY_LEAVE = 0x16,
+        LOBBY_PLAYER_JOINED = 0x17,
+        LOBBY_PLAYER_LEFT = 0x18,
+        LOBBY_READY = 0x19,
+        LOBBY_MESSAGE = 0x1A,
 
-        SPAWN_ENTITY = 0x20,
-        KILL_ENTITY = 0x21,
-        COLLISION_ENTITY = 0x22,
-        MOVE_ENTITY = 0x23
+        GAME_START = 0x20,
+        GAME_UPDATE_METADATA = 0x21,
+        GAME_CLIENT_ACTION = 0x22,
+        GAME_FINISHED = 0x23,
+
+        ENTITY_SPAWN = 0x30,
+        ENTITY_KILL = 0x31,
+        ENTITY_MOVE = 0x32,
+        ENTITY_COLLISION = 0x33
     };
 }

@@ -1,26 +1,40 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Events
 */
 
 #pragma once
 
-#include "events/ConnectEvent.hpp"
-#include "events/AckConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/ClientActionEvent.hpp"
+// Network Events
+#include "events/network/NetworkConnectEvent.hpp"
+#include "events/network/NetworkConnectAckEvent.hpp"
+#include "events/network/NetworkDisconnectEvent.hpp"
+#include "events/network/NetworkPingEvent.hpp"
+#include "events/network/NetworkPongEvent.hpp"
 
-#include "events/ReadyEvent.hpp"
-#include "events/StartGameEvent.hpp"
-#include "events/FinishedGameEvent.hpp"
-#include "events/UpdateMetadataEvent.hpp"
-#include "events/SendMessageEvent.hpp"
+// Lobby Events
+#include "events/lobby/LobbyAvailableEvent.hpp"
+#include "events/lobby/LobbyCreateEvent.hpp"
+#include "events/lobby/LobbyCreateAckEvent.hpp"
+#include "events/lobby/LobbyDeleteEvent.hpp"
+#include "events/lobby/LobbyJoinEvent.hpp"
+#include "events/lobby/LobbyJoinAckEvent.hpp"
+#include "events/lobby/LobbyLeaveEvent.hpp"
+#include "events/lobby/LobbyPlayerJoinedEvent.hpp"
+#include "events/lobby/LobbyPlayerLeftEvent.hpp"
+#include "events/lobby/LobbyReadyEvent.hpp"
+#include "events/lobby/LobbyMessageEvent.hpp"
 
-#include "events/SpawnEntityEvent.hpp"
-#include "events/KillEntityEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
-#include "events/CollisionEntityEvent.hpp"
+// Game Events
+#include "events/game/GameStartEvent.hpp"
+#include "events/game/GameUpdateMetadataEvent.hpp"
+#include "events/game/GameClientActionEvent.hpp"
+#include "events/game/GameFinishedEvent.hpp"
+
+// Entity Events
+#include "events/entity/EntitySpawnEvent.hpp"
+#include "events/entity/EntityKillEvent.hpp"
+#include "events/entity/EntityMoveEvent.hpp"
+#include "events/entity/EntityCollisionEvent.hpp"
