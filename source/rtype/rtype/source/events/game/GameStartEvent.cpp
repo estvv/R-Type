@@ -9,18 +9,18 @@
 
 namespace rtype::events
 {
-    GameStartEvent::GameStartEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t playerCounter) :
-        Event(origin), _networkId(networkId), _playerCounter(playerCounter)
+    auto operator<<(std::ostream &os, const GameStartEvent &event) -> std::ostream &
+    {
+        return os << "GameStartEvent { mapId: " << static_cast<int>(event.getMapId()) << " }";
+    }
+
+    GameStartEvent::GameStartEvent(enums::EventOrigin origin, uint8_t mapId) :
+        Event(origin), _mapId(mapId)
     {
     }
 
-    auto GameStartEvent::getNetworkId(void) const -> uint32_t
+    auto GameStartEvent::getMapId(void) const -> uint8_t
     {
-        return this->_networkId;
-    }
-
-    auto GameStartEvent::getPlayerCounter(void) const -> uint8_t
-    {
-        return this->_playerCounter;
+        return _mapId;
     }
 }

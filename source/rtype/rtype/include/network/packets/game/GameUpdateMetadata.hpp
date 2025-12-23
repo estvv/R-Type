@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** DisconnectPacket
+** GameUpdateMetadata
 */
 
 #pragma once
@@ -11,9 +11,11 @@
 
 namespace rtype::network
 {
-    struct DisconnectPacket
+    struct GameUpdateMetadata
     {
         public:
-            uint32_t networkId;
+            uint32_t playerNetworkId;
+            uint32_t score;
+            uint16_t latency;
     };
 }

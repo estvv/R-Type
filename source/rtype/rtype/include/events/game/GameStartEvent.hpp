@@ -19,11 +19,9 @@ namespace rtype::events
              * @brief Construct a new Game Start Event object
              *
              * @param origin The origin of the event
-             * @param networkId The network ID of the entity
-             * @param x The x value
-             * @param y The y value
+             * @param mapId The ID of the map to start
              */
-            GameStartEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t playerCounter);
+            GameStartEvent(enums::EventOrigin origin, uint8_t mapId);
 
             /**
              * @brief Destroy the Game Start Event object
@@ -31,43 +29,24 @@ namespace rtype::events
             ~GameStartEvent() = default;
 
             /**
-             * @brief Get the Network ID object
+             * @brief Get the Map ID object
              *
-             * @return int The network ID
+             * @return The map ID
              */
-            auto getNetworkId(void) const -> uint32_t;
+            auto getMapId(void) const -> uint8_t;
 
             /**
-             * @brief Get the Player Counter object
+             * @brief Set the Map ID object
              *
-             * @return uint8_t The player counter
+             * @param mapId The map ID to set
              */
-            auto getPlayerCounter(void) const -> uint8_t;
-
-            /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId int
-             */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
-
-            /**
-             * @brief Set the Player Counter object
-             *
-             * @param playerCounter uint8_t
-             */
-            auto setPlayerCounter(uint8_t playerCounter) -> void = delete;
+            auto setMapId(uint8_t mapId) -> void = delete;
 
         private:
             /**
-             * @brief The network ID of the entity
+             * @brief The ID of the map to start
              */
-            uint32_t _networkId;
-
-            /**
-             * @brief The player counter
-             */
-            uint8_t _playerCounter;
+            uint8_t _mapId;
     };
 
     /**

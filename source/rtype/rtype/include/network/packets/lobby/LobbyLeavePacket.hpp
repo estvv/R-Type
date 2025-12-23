@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** UpdateMetadata
+** LobbyLeavePacket
 */
 
 #pragma once
@@ -11,11 +11,9 @@
 
 namespace rtype::network
 {
-    struct UpdateMetadataPacket
+    struct LobbyLeavePacket
     {
         public:
-            uint32_t playerNetworkId;
-            uint32_t score;
-            uint16_t latency;
+            uint32_t networkId;
     };
 }

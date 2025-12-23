@@ -21,9 +21,8 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              * @param networkId The network ID
-             * @param lobbyId The lobby ID
              */
-            LobbyDeleteEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t lobbyId);
+            LobbyDeleteEvent(enums::EventOrigin origin, uint32_t networkId);
 
             /**
              * @brief Destroy the Lobby Delete Event object
@@ -38,36 +37,17 @@ namespace rtype::events
             auto getNetworkId(void) const -> uint32_t;
 
             /**
-             * @brief Get the Lobby ID object
-             *
-             * @return The lobby ID
-             */
-            auto getLobbyId(void) const -> uint8_t;
-
-            /**
              * @brief Set the Network ID object
              *
              * @param networkId The network ID
              */
             auto setNetworkId(uint32_t networkId) -> void = delete;
 
-            /**
-             * @brief Set the Lobby ID object
-             *
-             * @param lobbyId The lobby ID
-             */
-            auto setLobbyId(uint8_t lobbyId) -> void = delete;
-
         private:
             /**
              * @brief The network ID
              */
             uint32_t _networkId;
-
-            /**
-             * @brief The lobby ID
-             */
-            uint8_t _lobbyId;
     };
 
     /**

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** FinishedGamePacket
+** NetworkDisconnectPacket
 */
 
 #pragma once
@@ -11,8 +11,9 @@
 
 namespace rtype::network
 {
-    struct FinishedGamePacket
+    struct NetworkDisconnectPacket
     {
         public:
+            uint32_t networkId;
     };
 }

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** CollisionEntity
+** LobbyJoinPacket
 */
 
 #pragma once
@@ -11,10 +11,11 @@
 
 namespace rtype::network
 {
-    struct CollisionEntityPacket
+    struct LobbyJoinPacket
     {
         public:
-            uint32_t networkIdA;
-            uint32_t networkIdB;
+            uint32_t networkId;
+            uint8_t lobbyId;
+            char password[32];
     };
 }

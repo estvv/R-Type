@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** ClientActionPacket
+** GameClientActionPacket
 */
 
 #pragma once
@@ -11,7 +11,7 @@
 
 namespace rtype::network
 {
-    struct ClientActionPacket
+    struct GameClientActionPacket
     {
         public:
             uint32_t networkId;

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** MoveEntity
+** EntitySpawnPacket
 */
 
 #pragma once
@@ -11,13 +11,12 @@
 
 namespace rtype::network
 {
-    struct MoveEntityPacket
+    struct EntitySpawnPacket
     {
         public:
             uint32_t networkId;
+            uint8_t ref;
             uint16_t x;
             uint16_t y;
-            int8_t vx;
-            int8_t vy;
     };
 }

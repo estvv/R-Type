@@ -17,7 +17,6 @@ namespace rtype::network
     {
         public:
             uint32_t playerNetworkId;
-            uint8_t size;
             char message[MAX_MESSAGE_LENGTH];
     };
 }

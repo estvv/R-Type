@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** ConnectPacket
+** GameStartPacket
 */
 
 #pragma once
@@ -11,10 +11,9 @@
 
 namespace rtype::network
 {
-    struct ConnectPacket
+    struct GameStartPacket
     {
         public:
-            uint8_t size;
-            char username[32];
+            uint8_t mapId;
     };
 }

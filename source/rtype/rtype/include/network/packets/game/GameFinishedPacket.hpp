@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** KillEntity
+** GameFinishedPacket
 */
 
 #pragma once
@@ -11,9 +11,8 @@
 
 namespace rtype::network
 {
-    struct KillEntityPacket
+    struct GameFinishedPacket
     {
         public:
-            uint32_t networkId;
     };
 }

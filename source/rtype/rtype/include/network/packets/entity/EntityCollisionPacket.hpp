@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** ReadyPacket
+** EntityCollisionPacket
 */
 
 #pragma once
@@ -11,8 +11,10 @@
 
 namespace rtype::network
 {
-    struct ReadyPacket
+    struct EntityCollisionPacket
     {
         public:
+            uint32_t networkIdA;
+            uint32_t networkIdB;
     };
 }

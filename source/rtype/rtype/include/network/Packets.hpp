@@ -7,23 +7,37 @@
 
 #pragma once
 
-#include "network/packets/Connect.hpp"
-#include "network/packets/AckConnect.hpp"
-#include "network/packets/Disconnect.hpp"
-#include "network/packets/Ping.hpp"
-#include "network/packets/Pong.hpp"
-#include "network/packets/ClientAction.hpp"
+// Network Packets
+#include "network/packets/network/NetworkConnectPacket.hpp"
+#include "network/packets/network/NetworkConnectAckPacket.hpp"
+#include "network/packets/network/NetworkDisconnectPacket.hpp"
+#include "network/packets/network/NetworkPingPacket.hpp"
+#include "network/packets/network/NetworkPongPacket.hpp"
 
-#include "network/packets/Ready.hpp"
-#include "network/packets/StartGame.hpp"
-#include "network/packets/FinishedGame.hpp"
-#include "network/packets/UpdateMetadata.hpp"
-#include "network/packets/SendMessage.hpp"
+// Lobby Packets
+#include "network/packets/lobby/LobbyAvailablePacket.hpp"
+#include "network/packets/lobby/LobbyCreatePacket.hpp"
+#include "network/packets/lobby/LobbyCreateAckPacket.hpp"
+#include "network/packets/lobby/LobbyDeletePacket.hpp"
+#include "network/packets/lobby/LobbyJoinPacket.hpp"
+#include "network/packets/lobby/LobbyJoinAckPacket.hpp"
+#include "network/packets/lobby/LobbyLeavePacket.hpp"
+#include "network/packets/lobby/LobbyPlayerJoinedPacket.hpp"
+#include "network/packets/lobby/LobbyPlayerLeftPacket.hpp"
+#include "network/packets/lobby/LobbyReadyPacket.hpp"
+#include "network/packets/lobby/LobbyMessagePacket.hpp"
 
-#include "network/packets/SpawnEntity.hpp"
-#include "network/packets/KillEntity.hpp"
-#include "network/packets/CollisionEntity.hpp"
-#include "network/packets/MoveEntity.hpp"
+// Game Packets
+#include "network/packets/game/GameStartPacket.hpp"
+#include "network/packets/game/GameUpdateMetadataPacket.hpp"
+#include "network/packets/game/GameClientActionPacket.hpp"
+#include "network/packets/game/GameFinishedPacket.hpp"
+
+// Entity Packets
+#include "network/packets/entity/EntitySpawnPacket.hpp"
+#include "network/packets/entity/EntityKillPacket.hpp"
+#include "network/packets/entity/EntityMovePacket.hpp"
+#include "network/packets/entity/EntityCollisionPacket.hpp"
 
 namespace rtype::network
 {
@@ -31,4 +45,4 @@ namespace rtype::network
     auto empty(void) -> Packet;
 }
 
-#include "network/Packets.tpp"
+#include "network/packets/Packets.tpp"

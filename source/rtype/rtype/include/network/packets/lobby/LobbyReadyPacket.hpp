@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** AckConnectPacket
+** ReadyPacket
 */
 
 #pragma once
@@ -11,9 +11,10 @@
 
 namespace rtype::network
 {
-    struct AckConnectPacket
+    struct ReadyPacket
     {
         public:
             uint32_t networkId;
+            uint8_t isReady;
     };
 }
