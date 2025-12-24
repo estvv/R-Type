@@ -73,8 +73,10 @@ namespace server::managers
 
         engine->getEngine()->addSystem<ServerDriver>(receiveSystem);
         engine->getEngine()->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
-        engine->getEngine()->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine->getEngine()));
-        engine->getEngine()->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::EntityAI, rtype::components::Weapon>(rtype::systems::AISystem(*engine->getEngine()));
+        engine->getEngine()->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(
+            rtype::systems::CollisionSystem(*engine->getEngine()));
+        engine->getEngine()->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::EntityAI, rtype::components::Weapon>(
+            rtype::systems::AISystem(*engine->getEngine()));
     }
 
     auto setupSubscribers(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ServerHandler> handler) -> void

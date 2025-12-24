@@ -91,7 +91,8 @@ namespace client::managers
 
         // engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
         engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
-        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(client::systems::RenderingSystem(wrapper));
+        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
+            client::systems::RenderingSystem(wrapper));
         engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine->getEngine()));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
@@ -182,8 +183,8 @@ namespace client::managers
             client::logic::onGameFinished(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([engine](const rtype::events::EntitySpawnEvent &event) -> void {
-            client::logic::onEntitySpawn(*engine, event);
+        engine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([engine, &clientId](const rtype::events::EntitySpawnEvent &event) -> void {
+            client::logic::onEntitySpawn(*engine, event, clientId);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine](const rtype::events::EntityKillEvent &event) -> void {

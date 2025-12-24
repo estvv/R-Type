@@ -19,15 +19,14 @@
 
 #include "components/NetworkDriver.hpp"
 
-#include "systems/NetworkReceiveSystem.hpp"
 #include "systems/AISystem.hpp"
 #include "systems/CollisionSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
-#include "network/Unpack.hpp"
 #include "network/Pack.hpp"
+#include "network/Unpack.hpp"
 
 namespace client::managers
 {

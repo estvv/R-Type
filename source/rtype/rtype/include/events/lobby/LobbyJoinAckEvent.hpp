@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include <string>
 #include <ostream>
+#include <string>
 #include <vector>
 #include "events/Event.hpp"
 

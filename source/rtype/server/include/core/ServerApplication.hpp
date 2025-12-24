@@ -34,11 +34,11 @@
 
 #include "logic/RTypeLogic.hpp"
 
-#include "core/GameEngine.hpp"
 #include "application/IApplication.hpp"
+#include "core/GameEngine.hpp"
 
-#include "network/Unpack.hpp"
 #include "network/Pack.hpp"
+#include "network/Unpack.hpp"
 
 namespace server::core
 {

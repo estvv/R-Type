@@ -7,10 +7,10 @@
 
 #pragma once
 
-#include "events/Events.hpp"
-#include "network/Packets.hpp"
 #include "enums/OpCode.hpp"
+#include "events/Events.hpp"
 #include "network/NetworkData.hpp"
+#include "network/Packets.hpp"
 
 namespace rtype::network
 {

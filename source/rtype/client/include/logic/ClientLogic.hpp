@@ -194,8 +194,9 @@ namespace client::logic
      * @param engine The game engine
      * @param handler The client handler
      * @param event The EntitySpawnEvent
+     * @param myNetworkID The client's network ID
      */
-    auto onEntitySpawn(game::core::GameEngine &engine, const rtype::events::EntitySpawnEvent &event) -> void;
+    auto onEntitySpawn(game::core::GameEngine &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void;
 
     /**
      * @brief Handle a ENTITY_KILL event

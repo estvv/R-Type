@@ -18,9 +18,9 @@
 
 #include "raylib/RaylibWrapper.hpp"
 
+#include "managers/ClientSetup.hpp"
 #include "managers/ComponentFactory.hpp"
 #include "managers/EventManager.hpp"
-#include "managers/ClientSetup.hpp"
 
 #include "logger/Logger.hpp"
 

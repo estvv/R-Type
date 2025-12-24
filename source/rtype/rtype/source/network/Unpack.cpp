@@ -112,6 +112,16 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.status, pkt.lobbyId};
     }
 
+    auto unpackLobbyDeleteEvent(const game::network::NetworkData &data) -> events::LobbyDeleteEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        LobbyDeletePacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+    }
+
     auto unpackLobbyJoinEvent(const game::network::NetworkData &data) -> events::LobbyJoinEvent
     {
         game::network::Packet packet = data.getPacket();
@@ -184,7 +194,7 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
     }
 
-    auto packLobbyReadyEvent(const game::network::NetworkData &data) -> events::LobbyReadyEvent
+    auto unpackLobbyReadyEvent(const game::network::NetworkData &data) -> events::LobbyReadyEvent
     {
         game::network::Packet packet = data.getPacket();
         LobbyReadyPacket pkt = {};
@@ -194,7 +204,7 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.isReady != 0};
     }
 
-    auto packLobbyMessageEvent(const game::network::NetworkData &data) -> events::LobbyMessageEvent
+    auto unpackLobbyMessageEvent(const game::network::NetworkData &data) -> events::LobbyMessageEvent
     {
         game::network::Packet packet = data.getPacket();
         LobbyMessagePacket pkt = {};

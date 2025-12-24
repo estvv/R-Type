@@ -9,8 +9,8 @@
 
 #include <cstdint>
 
-#include "logger/Logger.hpp"
 #include "ecs/Registry.hpp"
+#include "logger/Logger.hpp"
 
 #include "enums/OpCode.hpp"
 

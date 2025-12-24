@@ -106,13 +106,14 @@ namespace server::logic
 
     auto onLobbyJoin(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
     {
-       rtype::logic::displayEvent(event);
+        rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             // TODO implémenter la logique de mettre un joueur dans un lobby
             //! On a son networkId, le lobbyId et le password
             engine.getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 0, 0, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
-            engine.getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
+            engine.getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(
+                {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
         }
     }
 

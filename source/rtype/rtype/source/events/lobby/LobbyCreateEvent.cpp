@@ -11,7 +11,8 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyCreateEvent &event) -> std::ostream &
     {
-        return os << "LobbyCreateEvent { networkId: " << event.getNetworkId() << ", maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName() << ", lobbyPassword: " << event.getLobbyPassword() << " }";
+        return os << "LobbyCreateEvent { networkId: " << event.getNetworkId() << ", maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName()
+                  << ", lobbyPassword: " << event.getLobbyPassword() << " }";
     }
 
     LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword) :
