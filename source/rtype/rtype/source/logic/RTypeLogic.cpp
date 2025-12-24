@@ -21,8 +21,7 @@ namespace rtype::logic
         throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
     }
 
-
-    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::ClientActionEvent &event) -> void
+    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         (void)engine;
         (void)event;
@@ -68,7 +67,7 @@ namespace rtype::logic
         // }
     }
 
-    auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEntityEvent event) -> void
+    auto onEntitySpawn(game::core::GameEngine &engine, rtype::events::EntitySpawnEvent event) -> void
     {
         try {
             std::string templateName = engine.getTemplateName(event.getRef());
@@ -94,7 +93,7 @@ namespace rtype::logic
         }
     }
 
-    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void
+    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
@@ -108,7 +107,7 @@ namespace rtype::logic
         }
     }
 
-    auto onMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void
+    auto onEntityMove(game::core::GameEngine &engine, rtype::events::EntityMoveEvent event) -> void
     {
         try {
             auto &registry = engine.getEngine()->getRegistry();
@@ -244,7 +243,7 @@ namespace rtype::logic
     //     return false;
     // }
 
-    auto onCollisionEntity(game::core::GameEngine &engine, const rtype::events::CollisionEntityEvent &event) -> void
+    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void
     {
         engine::ecs::Entity entityA{0};
         engine::ecs::Entity entityB{0};

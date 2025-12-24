@@ -15,6 +15,6 @@ namespace rtype::network
     {
         public:
             uint32_t networkId;
-            char name[32];
+            char username[32];
     };
 }

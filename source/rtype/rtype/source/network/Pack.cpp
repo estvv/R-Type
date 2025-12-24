@@ -9,121 +9,292 @@
 
 namespace rtype::network
 {
-    auto packConnectEvent(const events::ConnectEvent &event) -> game::network::NetworkData
+    auto packNetworkConnectEvent(const events::NetworkConnectEvent &event) -> game::network::NetworkData
     {
-        ConnectPacket connectPacket = empty<ConnectPacket>();
+        NetworkConnectPacket packet = empty<NetworkConnectPacket>();
 
-        if (event.getPlayerUsername().length() > 32) {
-            connectPacket.size = 32;
-        } else {
-            connectPacket.size = event.getPlayerUsername().length();
+        std::strncpy(packet.username, event.getPlayerUsername().c_str(), sizeof(packet.username) - 1);
+        packet.username[sizeof(packet.username) - 1] = '\0';
+
+        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT), packet}};
+    }
+
+    auto packNetworkConnectAckEvent(const events::NetworkConnectAckEvent &event) -> game::network::NetworkData
+    {
+        NetworkConnectAckPacket packet = empty<NetworkConnectAckPacket>();
+
+        packet.networkId = event.getNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
+    }
+
+    auto packNetworkDisconnectEvent(const events::NetworkDisconnectEvent &event) -> game::network::NetworkData
+    {
+        NetworkDisconnectPacket packet = empty<NetworkDisconnectPacket>();
+
+        packet.networkId = event.getNetworkId();
+
+        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+    }
+
+    auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData
+    {
+        NetworkPingPacket packet = empty<NetworkPingPacket>();
+
+        packet.value = event.getValue();
+
+        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_PING), packet}};
+    }
+
+    auto packNetworkPongEvent(const events::NetworkPongEvent &event) -> game::network::NetworkData
+    {
+        NetworkPongPacket packet = empty<NetworkPongPacket>();
+
+        packet.value = event.getValue();
+
+        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_PONG), packet}};
+    }
+
+    auto packLobbyFetchEvent(const events::LobbyFetchEvent &event) -> game::network::NetworkData
+    {
+        LobbyFetchPacket packet = empty<LobbyFetchPacket>();
+
+        packet.networkId = event.getNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH), packet}};
+    }
+
+    auto packLobbyAvailableEvent(const events::LobbyAvailableEvent &event) -> game::network::NetworkData
+    {
+        LobbyAvailablePacket packet = empty<LobbyAvailablePacket>();
+
+        packet.lobbyCount = event.getLobbyCounter();
+
+        for (auto &lobby : event.getLobbies()) {
+            LobbyInfoPacket info = empty<LobbyInfoPacket>();
+
+            info.id = lobby.id;
+            info.currentPlayers = lobby.currentPlayers;
+            info.maxPlayers = lobby.maxPlayers;
+
+            std::strncpy(info.name, lobby.name.c_str(), sizeof(info.name) - 1);
+            info.name[sizeof(info.name) - 1] = '\0';
+
+            std::memcpy(&packet.lobbies[packet.lobbyCount - 1], &info, sizeof(LobbyInfoPacket)); // TODO malloc ?
         }
-        std::memcpy(connectPacket.username, event.getPlayerUsername().c_str(), connectPacket.size);
 
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::CONNECT), connectPacket}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_AVAILABLE), packet}};
     }
 
-    auto packAckConnectEvent(const events::AckConnectEvent &event) -> game::network::NetworkData
+    auto packLobbyCreateEvent(const events::LobbyCreateEvent &event) -> game::network::NetworkData
     {
-        AckConnectPacket ackConnectPacket = empty<AckConnectPacket>();
+        LobbyCreatePacket packet = empty<LobbyCreatePacket>();
 
-        ackConnectPacket.networkId = event.getNetworkId();
+        packet.networkId = event.getNetworkId();
+        packet.maxPlayers = event.getMaxPlayers();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::CONNECT_ACK), ackConnectPacket}};
+        std::strncpy(packet.name, event.getLobbyName().c_str(), sizeof(packet.name) - 1);
+        packet.name[sizeof(packet.name) - 1] = '\0';
+
+        std::strncpy(packet.password, event.getLobbyPassword().c_str(), sizeof(packet.password) - 1);
+        packet.password[sizeof(packet.password) - 1] = '\0';
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE), packet}};
     }
 
-    auto packDisconnectEvent(const events::DisconnectEvent &event) -> game::network::NetworkData
+    auto packLobbyCreateAckEvent(const events::LobbyCreateAckEvent &event) -> game::network::NetworkData
     {
-        DisconnectPacket disconnectPacket = empty<DisconnectPacket>();
+        LobbyCreateAckPacket packet = empty<LobbyCreateAckPacket>();
 
-        disconnectPacket.networkId = event.getNetworkId();
+        packet.status = event.getStatus();
+        packet.lobbyId = event.getLobbyId();
 
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::DISCONNECT), disconnectPacket}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE_ACK), packet}};
     }
 
-    auto packPingEvent(const events::PingEvent &event) -> game::network::NetworkData
+    auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &event) -> game::network::NetworkData
     {
-        PingPacket pingPacket = empty<PingPacket>();
+        LobbyDeletePacket packet = empty<LobbyDeletePacket>();
 
-        pingPacket.value = event.getValue();
-
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::PING), pingPacket}};
+        packet.networkId = event.getNetworkId();
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DELETE), packet}};
     }
 
-    auto packPongEvent(const events::PongEvent &event) -> game::network::NetworkData
+    auto packLobbyJoinEvent(const events::LobbyJoinEvent &event) -> game::network::NetworkData
     {
-        PongPacket pongPacket = empty<PongPacket>();
+        LobbyJoinPacket packet = empty<LobbyJoinPacket>();
 
-        pongPacket.value = event.getValue();
+        packet.networkId = event.getNetworkId();
+        packet.lobbyId = event.getLobbyId();
 
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::PONG), pongPacket}};
+        std::strncpy(packet.password, event.getLobbyPassword().c_str(), sizeof(packet.password) - 1);
+        packet.password[sizeof(packet.password) - 1] = '\0';
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN), packet}};
     }
 
-    auto packClientActionEvent(const events::ClientActionEvent &event) -> game::network::NetworkData
+    auto packLobbyJoinAckEvent(const events::LobbyJoinAckEvent &event) -> game::network::NetworkData
     {
-        ClientActionPacket clientActionPacket = empty<ClientActionPacket>();
+        LobbyJoinAckPacket packet = empty<LobbyJoinAckPacket>();
 
-        clientActionPacket.networkId = event.getNetworkId();
-        clientActionPacket.gameAction = static_cast<uint8_t>(event.getAction());
+        packet.status = event.getStatus();
+        packet.ownerNetworkId = event.getOwnerNetworkId();
+        packet.lobbyId = event.getLobbyId();
+        packet.playerCount = event.getCurrentPlayers();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::CLIENT_ACTION), clientActionPacket}};
+        for (auto &player : event.getPlayers()) {
+            PlayerInfo info = empty<PlayerInfo>();
+
+            info.networkId = player.networkId;
+            info.isReady = player.isReady ? 1 : 0;
+
+            std::strncpy(info.username, player.name.c_str(), sizeof(info.username) - 1);
+            info.username[sizeof(info.username) - 1] = '\0';
+
+            std::memcpy(&packet.players[&player - &event.getPlayers().front()], &info, sizeof(PlayerInfo));
+        }
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN_ACK), packet}};
     }
 
-    auto packReadyEvent(const events::ReadyEvent &) -> game::network::NetworkData
+    auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &event) -> game::network::NetworkData
     {
-        ReadyPacket readyPacket = empty<ReadyPacket>();
+        LobbyLeavePacket packet = empty<LobbyLeavePacket>();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::READY), readyPacket}};
+        packet.networkId = event.getNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_LEAVE), packet}};
     }
 
-    // auto packStartGame(const events::ReadyEvent &event) -> game::network::NetworkData
-    // {
-    //     ReadyPacket readyPacket = empty<ReadyPacket>();
-
-    //     return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::READY), readyPacket}};
-    // }
-
-    auto packSpawnEntityEvent(const events::SpawnEntityEvent &event) -> game::network::NetworkData
+    auto packLobbyKickEvent(const events::LobbyKickEvent &event) -> game::network::NetworkData
     {
-        SpawnEntityPacket spawnEntityPacket = empty<SpawnEntityPacket>();
+        LobbyKickPacket packet = empty<LobbyKickPacket>();
 
-        spawnEntityPacket.networkId = event.getNetworkId();
-        spawnEntityPacket.ref = event.getRef();
-        spawnEntityPacket.x = static_cast<int16_t>(event.getPosition().getX());
-        spawnEntityPacket.y = static_cast<int16_t>(event.getPosition().getY());
+        packet.ownerNetworkId = event.getOwnerNetworkId();
+        packet.kickedNetworkId = event.getKickedNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::SPAWN_ENTITY), spawnEntityPacket}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_KICK), packet}};
     }
 
-    auto packKillEntityEvent(const events::KillEntityEvent &event) -> game::network::NetworkData
+    auto packLobbyPlayerJoinedEvent(const events::LobbyPlayerJoinedEvent &event) -> game::network::NetworkData
     {
-        KillEntityPacket killEntityPacket = empty<KillEntityPacket>();
+        LobbyPlayerJoinedPacket packet = empty<LobbyPlayerJoinedPacket>();
 
-        killEntityPacket.networkId = event.getNetworkId();
+        packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::KILL_ENTITY), killEntityPacket}};
+        std::strncpy(packet.username, event.getUsername().c_str(), sizeof(packet.username) - 1);
+        packet.username[sizeof(packet.username) - 1] = '\0';
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_PLAYER_JOINED), packet}};
     }
 
-    auto packCollisionEntityEvent(const events::CollisionEntityEvent &event) -> game::network::NetworkData
+    auto packLobbyPlayerLeftEvent(const events::LobbyPlayerLeftEvent &event) -> game::network::NetworkData
     {
-        CollisionEntityPacket collisionEntityPacket = empty<CollisionEntityPacket>();
+        LobbyPlayerLeftPacket packet = empty<LobbyPlayerLeftPacket>();
 
-        collisionEntityPacket.networkIdA = event.getNetworkIdA();
-        collisionEntityPacket.networkIdB = event.getNetworkIdB();
+        packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::COLLISION_ENTITY), collisionEntityPacket}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_PLAYER_LEFT), packet}};
     }
 
-    auto packMoveEntityEvent(const events::MoveEntityEvent &event) -> game::network::NetworkData
+    auto packLobbyReadyEvent(const events::LobbyReadyEvent &event) -> game::network::NetworkData
     {
-        MoveEntityPacket moveEntityPacket = empty<MoveEntityPacket>();
+        LobbyReadyPacket packet = empty<LobbyReadyPacket>();
 
-        moveEntityPacket.networkId = event.getNetworkId();
-        moveEntityPacket.x = event.getPosition().getX();
-        moveEntityPacket.y = event.getPosition().getY();
-        moveEntityPacket.vx = event.getVelocity().getX();
-        moveEntityPacket.vy = event.getVelocity().getY();
+        packet.networkId = event.getNetworkId();
+        packet.isReady = event.getIsReady() ? 1 : 0;
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::MOVE_ENTITY), moveEntityPacket}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_READY), packet}};
+    }
+
+    auto packLobbyMessageEvent(const events::LobbyMessageEvent &event) -> game::network::NetworkData
+    {
+        LobbyMessagePacket packet = empty<LobbyMessagePacket>();
+
+        packet.playerNetworkId = event.getSenderNetworkId();
+
+        std::strncpy(packet.message, event.getMessage().c_str(), sizeof(packet.message) - 1);
+        packet.message[sizeof(packet.message) - 1] = '\0';
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_MESSAGE), packet}};
+    }
+
+    auto packGameStartEvent(const events::GameStartEvent &event) -> game::network::NetworkData
+    {
+        GameStartPacket packet = empty<GameStartPacket>();
+
+        packet.mapId = event.getMapId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_START), packet}};
+    }
+
+    auto packGameUpdateMetadataEvent(const events::GameUpdateMetadataEvent &event) -> game::network::NetworkData
+    {
+        GameUpdateMetadataPacket packet = empty<GameUpdateMetadataPacket>();
+
+        packet.playerNetworkId = event.getNetworkId();
+        packet.latency = event.getLatency();
+        packet.score = event.getScore();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
+    }
+
+    auto packGameClientActionEvent(const events::GameClientActionEvent &event) -> game::network::NetworkData
+    {
+        GameClientActionPacket packet = empty<GameClientActionPacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.gameAction = static_cast<uint8_t>(event.getAction());
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_CLIENT_ACTION), packet}};
+    }
+
+    auto packGameFinishedEvent(const events::GameFinishedEvent &) -> game::network::NetworkData
+    {
+        GameFinishedPacket packet = empty<GameFinishedPacket>();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_FINISHED), packet}};
+    }
+
+    auto packEntitySpawnEvent(const events::EntitySpawnEvent &event) -> game::network::NetworkData
+    {
+        EntitySpawnPacket packet = empty<EntitySpawnPacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.ref = event.getRef();
+        packet.x = static_cast<int16_t>(event.getPosition().getX());
+        packet.y = static_cast<int16_t>(event.getPosition().getY());
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_SPAWN), packet}};
+    }
+
+    auto packEntityKillEvent(const events::EntityKillEvent &event) -> game::network::NetworkData
+    {
+        EntityKillPacket packet = empty<EntityKillPacket>();
+
+        packet.networkId = event.getNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_KILL), packet}};
+    }
+
+    auto packEntityCollisionEvent(const events::EntityCollisionEvent &event) -> game::network::NetworkData
+    {
+        EntityCollisionPacket packet = empty<EntityCollisionPacket>();
+
+        packet.networkIdA = event.getNetworkIdA();
+        packet.networkIdB = event.getNetworkIdB();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_COLLISION), packet}};
+    }
+
+    auto packEntityMoveEvent(const events::EntityMoveEvent &event) -> game::network::NetworkData
+    {
+        EntityMovePacket packet = empty<EntityMovePacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.x = static_cast<int16_t>(event.getPosition().getX());
+        packet.y = static_cast<int16_t>(event.getPosition().getY());
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_MOVE), packet}};
     }
 }

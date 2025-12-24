@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** SendMessage
+** LobbyMessagePacket
 */
 
 #pragma once
@@ -13,7 +13,7 @@ namespace rtype::network
 {
     constexpr int MAX_MESSAGE_LENGTH = 256;
 
-    struct SendMessagePacket
+    struct LobbyMessagePacket
     {
         public:
             uint32_t playerNetworkId;

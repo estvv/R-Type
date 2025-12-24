@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** GameUpdateMetadata
+** LobbyKickPacket
 */
 
 #pragma once
@@ -11,11 +11,10 @@
 
 namespace rtype::network
 {
-    struct GameUpdateMetadata
+    struct LobbyKickPacket
     {
         public:
-            uint32_t playerNetworkId;
-            uint32_t score;
-            uint16_t latency;
+            uint32_t ownerNetworkId;
+            uint32_t kickedNetworkId;
     };
 }

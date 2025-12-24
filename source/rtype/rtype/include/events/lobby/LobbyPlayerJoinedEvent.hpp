@@ -23,7 +23,7 @@ namespace rtype::events
              * @param networkId The network ID
              * @param username The username of the player who joined
              */
-            LobbyPlayerJoinedEvent(enums::EventOrigin origin, uint32_t networkId, std::string &username);
+            LobbyPlayerJoinedEvent(enums::EventOrigin origin, uint32_t networkId, const std::string &username);
 
             /**
              * @brief Destroy the Lobby Player Joined Event object

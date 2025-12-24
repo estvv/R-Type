@@ -34,7 +34,7 @@ namespace client::systems
                 }
 
                 if (triggered) {
-                    this->_eventManager->publish(rtype::events::ClientActionEvent(rtype::enums::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action)));
+                    this->_eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action)));
                 }
             }
         }

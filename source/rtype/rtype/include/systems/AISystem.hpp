@@ -11,7 +11,7 @@
 #include "ecs/Zipper.hpp"
 #include "enums/EntityType.hpp"
 // #include "events/EnemyShootEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
+#include "events/Events.hpp"
 
 namespace rtype::systems
 {

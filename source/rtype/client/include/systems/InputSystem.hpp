@@ -17,7 +17,7 @@
 
 #include "managers/EventManager.hpp"
 
-#include "events/ClientActionEvent.hpp"
+#include "events/Events.hpp"
 
 namespace client::systems
 {

@@ -43,46 +43,44 @@ namespace rtype::logic
     auto findEntityByNetworkID(engine::ecs::Registry &registry, uint32_t targetNetID) -> engine::ecs::Entity;
 
     /**
-     * @brief Handle an input event
+     * @brief Handle an GameClientAction event
      *
      * @param engine The game engine
-     * @param event The input event
+     * @param event The GameClientAction event
      */
-    auto onMoveInput(game::core::GameEngine &engine, const rtype::events::ClientActionEvent &event) -> void;
+    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void;
 
     /**
      * @brief Spawn an entity based on a SpawnEvent
      *
      * @param engine The game engine
-     * @param event The spawn event
-     * @return The spawned entity
+     * @param event The entity spawn event
      */
-    auto onSpawnEntity(game::core::GameEngine &engine, rtype::events::SpawnEntityEvent event) -> void;
+    auto onEntitySpawn(game::core::GameEngine &engine, rtype::events::EntitySpawnEvent event) -> void;
 
     /**
-     * @brief Kill an entity based on a KillEntityEvent
+     * @brief Kill an entity based on a EntityKillEvent
      *
      * @param engine The game engine
-     * @param event The kill entity event
+     * @param event The entity kill event
      */
-    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void;
+    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Move an entity based on a MoveEntityEvent
+     * @brief Move an entity based on a EntityMoveEvent
      *
      * @param engine The game engine
-     * @param event The move entity event
-     * @return The moved entity
+     * @param event The entity move event
      */
-    auto onMoveEntity(game::core::GameEngine &engine, rtype::events::MoveEntityEvent event) -> void;
+    auto onEntityMove(game::core::GameEngine &engine, rtype::events::EntityMoveEvent event) -> void;
 
     /**
-     * @brief Handle collisions based on a CollisionEvent
+     * @brief Handle collisions based on a EntityCollisionEvent
      *
      * @param engine The game engine
-     * @param event The collision event
+     * @param event The entity collision event
      */
-    auto onCollisionEntity(game::core::GameEngine &engine, const rtype::events::CollisionEntityEvent &event) -> void;
+    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

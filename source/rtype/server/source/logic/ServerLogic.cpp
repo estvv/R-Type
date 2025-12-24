@@ -16,74 +16,196 @@ namespace server::logic
         return nextNetworkId++;
     }
 
-    auto onConnect(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::ConnectEvent &event) -> void
+    auto onNetworkConnect(game::core::GameEngine &engine, const rtype::events::NetworkConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         uint32_t networkId = getNextNetworkId();
 
-        server::protocol::handleSendAckConnect(handler, {rtype::enums::EventOrigin::NETWORK, networkId});
-
-        // auto &registry = engine.getEngine()->getRegistry();
-        // auto &netIds = registry.getComponents<game::components::NetworkID>();
-        // auto &positions = registry.getComponents<rtype::components::Position>();
-        // auto &types = registry.getComponents<rtype::components::Type>();
-        // auto &velocities = registry.getComponents<rtype::components::Velocity>();
-
-        // for (auto &&[i, netId, pos, type] : engine::ecs::Zipper(netIds, positions, types)) {
-        //     rtype::events::SpawnEntityEvent spawnCtx(rtype::enums::EventOrigin::LOCAL, netId.getID(), type.getType(), pos.getX(), pos.getY());
-        //     game::network::NetworkData data = rtype::network::packSpawnEntityEvent(spawnCtx);
-        //     engine::logger::Logger::debug("");
-
-        // handler->sendTo(data.getPacket(), event.getSender());
-
-        //     auto &vel = velocities[i].value();
-        //     rtype::events::MoveEntityEvent moveEvt(rtype::enums::EventOrigin::LOCAL, netId.getID(), pos vel.getVx(), vel.getVy());
-        //     game::network::NetworkData moveData = rtype::network::packMoveEntityEvent(moveEvt);
-
-        //     handler->sendTo(moveData.getPacket(), event.getSender());
-        // }
-
-        engine.getEngine()->publish<rtype::events::SpawnEntityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, engine.getTemplateId("PLAYER"), 100, 100});
+        engine.getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
     }
 
-    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event) -> void
+    auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendDisconnect(handler, event);
+            server::protocol::handleSendNetworkConnectAck(handler, event);
+        }
+    }
+
+    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendNetworkDisconnect(handler, event);
         }
         handler->removeClient(event.getSender());
     }
 
-    auto onPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::PingEvent &event) -> void
+    auto onNetworkPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::PongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
+            engine.getEngine()->publish<rtype::events::NetworkPongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
         } else {
-            server::protocol::handleSendPing(handler, event);
+            server::protocol::handleSendNetworkPing(handler, event);
         }
     }
 
-    auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void
+    auto onNetworkPong(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPongEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendPong(handler, event);
+            server::protocol::handleSendNetworkPong(handler, event);
         }
     }
 
-
-    auto onClientAction(game::core::GameEngine &engine, const rtype::events::ClientActionEvent &event) -> void
+    auto onLobbyFetch(game::core::GameEngine &engine, const rtype::events::LobbyFetchEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            rtype::logic::onMoveInput(engine, event);
+            engine.getEngine()->publish<rtype::events::LobbyAvailableEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+        }
+    }
+
+    auto onLobbyAvailable(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyAvailableEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyAvailable(handler, event);
+        }
+    }
+
+    auto onLobbyCreate(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        engine.getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 1}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+    }
+
+    auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            // TODO: send ack to client
+            server::protocol::handleSendLobbyCreateAck(handler, event);
+        }
+    }
+
+    auto onLobbyDelete(game::core::GameEngine &, const std::shared_ptr<Handler> &, const rtype::events::LobbyDeleteEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+    }
+
+    auto onLobbyJoin(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
+    {
+       rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            // TODO implémenter la logique de mettre un joueur dans un lobby
+            //! On a son networkId, le lobbyId et le password
+            engine.getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 0, 0, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            engine.getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
+        }
+    }
+
+    auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyJoinAck(handler, event);
+        }
+    }
+
+    auto onLobbyLeave(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        // TODO implémenter la logique de faire sortir un joueur d'un lobby
+        //! On a son networkId
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyLeave(handler, event);
+        }
+        engine.getEngine()->publish<rtype::events::LobbyPlayerLeftEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId()}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
+    }
+
+    auto onLobbyKick(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        // TODO implémenter la logique de kicker un joueur d'un lobby
+        //! On a son networkId
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            engine.getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, event.getKickedNetworkId()});
+        }
+    }
+
+    auto onLobbyPlayerJoined(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyPlayerJoined(handler, event);
+        }
+    }
+
+    auto onLobbyPlayerLeft(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyPlayerLeft(handler, event);
+        }
+    }
+
+    auto onLobbyReady(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            server::protocol::handleSendLobbyReady(handler, event);
+        }
+    }
+
+    auto onLobbyMessage(game::core::GameEngine &, const std::shared_ptr<Handler> &, const rtype::events::LobbyMessageEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
+    }
+
+    auto onGameStart(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendGameStart(handler, event);
+        }
+    }
+
+    auto onGameUpdateMetadata(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendGameUpdateMetadata(handler, event);
+        }
+    }
+
+    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            rtype::logic::onGameClientAction(engine, event);
             // if (event.getAction() == rtype::enums::GameAction::SHOOT) {
             //     server::logic::onShootInput(engine, event);
             // } else {
@@ -91,37 +213,46 @@ namespace server::logic
         }
     }
 
-    auto onSpawnEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::SpawnEntityEvent &event) -> void
+    auto onGameFinished(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendSpawnEntity(handler, event);
-            rtype::logic::onSpawnEntity(engine, event);
+            server::protocol::handleSendGameFinished(handler, event);
         }
     }
 
-    auto onKillEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void
+    auto onEntitySpawn(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntitySpawnEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendKillEntity(server, event);
-            rtype::logic::onKillEntity(engine, event);
+            server::protocol::handleSendEntitySpawn(handler, event);
+            rtype::logic::onEntitySpawn(engine, event);
         }
     }
 
-    auto onMoveEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::MoveEntityEvent &event) -> void
+    auto onEntityKill(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendMoveEntity(handler, event);
-            rtype::logic::onMoveEntity(engine, event);
+            server::protocol::handleSendEntityKill(handler, event);
+            rtype::logic::onEntityKill(engine, event);
         }
     }
 
-    // auto onShootInput(game::core::GameEngine &engine, const rtype::events::InputEvent &event) -> void
+    auto onEntityMove(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendEntityMove(handler, event);
+            rtype::logic::onEntityMove(engine, event);
+        }
+    }
+
+    // auto onShootInput(game::core::GameEngine &engine, const rtype::events::EntityInputEvent &event) -> void
     // {
     //     auto &registry = engine.getEngine()->getRegistry();
     //     auto &positions = registry.getComponents<rtype::components::Position>();
@@ -137,7 +268,7 @@ namespace server::logic
     //             float spawnX = playerX + 10.0F;
     //             float spawnY = playerY;
 
-    //             engine.getEngine()->publish<rtype::events::SpawnEntityEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine.getTemplateId(projectileName), spawnX, spawnY});
+    //             engine.getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine.getTemplateId(projectileName), spawnX, spawnY});
 
     //             engine::logger::Logger::info("Player " + std::to_string(netId.getID()) + " fired " + projectileName);
     //             break;
@@ -145,13 +276,13 @@ namespace server::logic
     //     }
     // }
 
-    auto onCollisionEntity(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEntityEvent &event) -> void
+    auto onEntityCollision(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendCollisionEntity(handler, event);
-            rtype::logic::onCollisionEntity(engine, event);
+            server::protocol::handleSendEntityCollision(handler, event);
+            rtype::logic::onEntityCollision(engine, event);
         }
     }
 

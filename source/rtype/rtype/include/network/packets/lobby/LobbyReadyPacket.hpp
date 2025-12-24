@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** ReadyPacket
+** LobbyReadyPacket
 */
 
 #pragma once
@@ -11,7 +11,7 @@
 
 namespace rtype::network
 {
-    struct ReadyPacket
+    struct LobbyReadyPacket
     {
         public:
             uint32_t networkId;

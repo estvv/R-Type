@@ -15,6 +15,7 @@
 #include "network/packets/network/NetworkPongPacket.hpp"
 
 // Lobby Packets
+#include "network/packets/lobby/LobbyFetchPacket.hpp"
 #include "network/packets/lobby/LobbyAvailablePacket.hpp"
 #include "network/packets/lobby/LobbyCreatePacket.hpp"
 #include "network/packets/lobby/LobbyCreateAckPacket.hpp"
@@ -22,6 +23,7 @@
 #include "network/packets/lobby/LobbyJoinPacket.hpp"
 #include "network/packets/lobby/LobbyJoinAckPacket.hpp"
 #include "network/packets/lobby/LobbyLeavePacket.hpp"
+#include "network/packets/lobby/LobbyKickPacket.hpp"
 #include "network/packets/lobby/LobbyPlayerJoinedPacket.hpp"
 #include "network/packets/lobby/LobbyPlayerLeftPacket.hpp"
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
@@ -45,4 +47,4 @@ namespace rtype::network
     auto empty(void) -> Packet;
 }
 
-#include "network/packets/Packets.tpp"
+#include "network/Packets.tpp"

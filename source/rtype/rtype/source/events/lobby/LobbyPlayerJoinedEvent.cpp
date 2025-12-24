@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "LobbyPlayerJoinedEvent { networkId: " << event.getNetworkId() << ", username: " << event.getUsername() << " }";
     }
 
-    LobbyPlayerJoinedEvent::LobbyPlayerJoinedEvent(enums::EventOrigin origin, uint32_t networkId, std::string &username) :
+    LobbyPlayerJoinedEvent::LobbyPlayerJoinedEvent(enums::EventOrigin origin, uint32_t networkId, const std::string &username) :
         Event(origin), _networkId(networkId), _username(username)
     {
     }

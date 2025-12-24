@@ -14,7 +14,6 @@ namespace rtype::network
     struct NetworkConnectPacket
     {
         public:
-            uint8_t size;
             char username[32];
     };
 }

@@ -15,6 +15,7 @@
 #include "events/network/NetworkPongEvent.hpp"
 
 // Lobby Events
+#include "events/lobby/LobbyFetchEvent.hpp"
 #include "events/lobby/LobbyAvailableEvent.hpp"
 #include "events/lobby/LobbyCreateEvent.hpp"
 #include "events/lobby/LobbyCreateAckEvent.hpp"
@@ -22,6 +23,7 @@
 #include "events/lobby/LobbyJoinEvent.hpp"
 #include "events/lobby/LobbyJoinAckEvent.hpp"
 #include "events/lobby/LobbyLeaveEvent.hpp"
+#include "events/lobby/LobbyKickEvent.hpp"
 #include "events/lobby/LobbyPlayerJoinedEvent.hpp"
 #include "events/lobby/LobbyPlayerLeftEvent.hpp"
 #include "events/lobby/LobbyReadyEvent.hpp"

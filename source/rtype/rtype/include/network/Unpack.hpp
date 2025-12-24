@@ -15,122 +15,210 @@
 namespace rtype::network
 {
     /**
-     * @brief Unpack NetworkData into a ConnectEvent
+     * @brief Unpack NetworkData into a NetworkConnectEvent
      *
      * @param data The network data to unpack
-     * @return ConnectEvent The unpacked ConnectEvent
+     * @return The unpacked NetworkConnectEvent
      */
-    auto unpackConnectEvent(const game::network::NetworkData &data) -> events::ConnectEvent;
+    auto unpackNetworkConnectEvent(const game::network::NetworkData &data) -> events::NetworkConnectEvent;
 
     /**
-     * @brief Unpack NetworkData into an AckConnectEvent
+     * @brief Unpack NetworkData into an NetworkConnectAckEvent
      *
      * @param data The network data to unpack
-     * @return AckConnectEvent The unpacked AckConnectEvent
+     * @return The unpacked NetworkConnectAckEvent
      */
-    auto unpackAckConnectEvent(const game::network::NetworkData &data) -> events::AckConnectEvent;
+    auto unpackNetworkConnectAckEvent(const game::network::NetworkData &data) -> events::NetworkConnectAckEvent;
 
     /**
-     * @brief Unpack NetworkData into a DisconnectEvent
+     * @brief Unpack NetworkData into a NetworkDisconnectEvent
      *
      * @param data The network data to unpack
-     * @return DisconnectEvent The unpacked DisconnectEvent
+     * @return The unpacked NetworkDisconnectEvent
      */
-    auto unpackDisconnectEvent(const game::network::NetworkData &data) -> events::DisconnectEvent;
+    auto unpackNetworkDisconnectEvent(const game::network::NetworkData &data) -> events::NetworkDisconnectEvent;
 
     /**
-     * @brief Unpack NetworkData into a PingEvent
+     * @brief Unpack NetworkData into a NetworkPingEvent
      *
      * @param data The network data to unpack
-     * @return PingEvent The unpacked PingEvent
+     * @return The unpacked NetworkPingEvent
      */
-    auto unpackPingEvent(const game::network::NetworkData &data) -> events::PingEvent;
+    auto unpackNetworkPingEvent(const game::network::NetworkData &data) -> events::NetworkPingEvent;
 
     /**
-     * @brief Unpack NetworkData into a PongEvent
+     * @brief Unpack NetworkData into a NetworkPongEvent
      *
      * @param data The network data to unpack
-     * @return PongEvent The unpacked PongEvent
+     * @return The unpacked NetworkPongEvent
      */
-    auto unpackPongEvent(const game::network::NetworkData &data) -> events::PongEvent;
+    auto unpackNetworkPongEvent(const game::network::NetworkData &data) -> events::NetworkPongEvent;
 
     /**
-     * @brief Unpack NetworkData into a ClientActionEvent
+     * @brief Unpack NetworkData into a LobbyFetchEvent
      *
      * @param data The network data to unpack
-     * @return ClientActionEvent The unpacked ClientActionEvent
+     * @return The unpacked LobbyFetchEvent
      */
-    auto unpackClientActionEvent(const game::network::NetworkData &data) -> events::ClientActionEvent;
+    auto unpackLobbyFetchEvent(const game::network::NetworkData &data) -> events::LobbyFetchEvent;
 
     /**
-     * @brief Unpack NetworkData into a ReadyEvent
+     * @brief Unpack NetworkData into a LobbyAvailableEvent
      *
      * @param data The network data to unpack
-     * @return ReadyEvent The unpacked ReadyEvent
+     * @return The unpacked LobbyAvailableEvent
      */
-    auto unpackReadyEvent(const game::network::NetworkData &data) -> events::ReadyEvent;
+    auto unpackLobbyAvailableEvent(const game::network::NetworkData &data) -> events::LobbyAvailableEvent;
 
     /**
-     * @brief Unpack NetworkData into a StartGameEvent
+     * @brief Unpack NetworkData into a LobbyCreateEvent
      *
      * @param data The network data to unpack
-     * @return StartGameEvent The unpacked StartGameEvent
+     * @return The unpacked LobbyCreateEvent
      */
-    auto unpackStartGameEvent(const game::network::NetworkData &data) -> events::StartGameEvent;
+    auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent;
 
     /**
-     * @brief Unpack NetworkData into a FinishedGameEvent
+     * @brief Unpack NetworkData into a LobbyCreateAckEvent
      *
      * @param data The network data to unpack
-     * @return FinishedGameEvent The unpacked FinishedGameEvent
+     * @return The unpacked LobbyCreateAckEvent
      */
-    auto unpackFinishedGameEvent(const game::network::NetworkData &data) -> events::FinishedGameEvent;
+    auto unpackLobbyCreateAckEvent(const game::network::NetworkData &data) -> events::LobbyCreateAckEvent;
 
     /**
-     * @brief Unpack NetworkData into an UpdateMetadataEvent
+     * @brief Unpack NetworkData into a LobbyDeleteEvent
      *
      * @param data The network data to unpack
-     * @return UpdateMetadataEvent The unpacked UpdateMetadataEvent
+     * @return The unpacked LobbyDeleteEvent
      */
-    auto unpackUpdateMetadataEvent(const game::network::NetworkData &data) -> events::UpdateMetadataEvent;
+    auto unpackLobbyDeleteEvent(const game::network::NetworkData &data) -> events::LobbyDeleteEvent;
 
     /**
-     * @brief Unpack NetworkData into a SendMessageEvent
+     * @brief Unpack NetworkData into a LobbyJoinEvent
      *
      * @param data The network data to unpack
-     * @return SendMessageEvent The unpacked SendMessageEvent
+     * @return The unpacked LobbyJoinEvent
      */
-    auto unpackSendMessageEvent(const game::network::NetworkData &data) -> events::SendMessageEvent;
+    auto unpackLobbyJoinEvent(const game::network::NetworkData &data) -> events::LobbyJoinEvent;
 
     /**
-     * @brief Unpack NetworkData into a SpawnEvent
+     * @brief Unpack NetworkData into a LobbyJoinAckEvent
      *
      * @param data The network data to unpack
-     * @return SpawnEvent The unpacked SpawnEvent
+     * @return The unpacked LobbyJoinAckEvent
      */
-    auto unpackSpawnEntityEvent(const game::network::NetworkData &data) -> events::SpawnEntityEvent;
+    auto unpackLobbyJoinAckEvent(const game::network::NetworkData &data) -> events::LobbyJoinAckEvent;
 
     /**
-     * @brief Unpack NetworkData into a CollisionEvent
+     * @brief Unpack NetworkData into a LobbyLeaveEvent
      *
      * @param data The network data to unpack
-     * @return CollisionEvent The unpacked CollisionEvent
+     * @return The unpacked LobbyLeaveEvent
      */
-    auto unpackCollisionEntityEvent(const game::network::NetworkData &data) -> events::CollisionEntityEvent;
+    auto unpackLobbyLeaveEvent(const game::network::NetworkData &data) -> events::LobbyLeaveEvent;
 
     /**
-     * @brief Unpack NetworkData into a KillEntityEvent
+     * @brief Unpack NetworkData into a LobbyKickEvent
      *
      * @param data The network data to unpack
-     * @return KillEntityEvent The unpacked KillEntityEvent
+     * @return The unpacked LobbyKickEvent
      */
-    auto unpackKillEntityEvent(const game::network::NetworkData &data) -> events::KillEntityEvent;
+    auto unpackLobbyKickEvent(const game::network::NetworkData &data) -> events::LobbyKickEvent;
 
     /**
-     * @brief Unpack NetworkData into a MoveEntityEvent
+     * @brief Unpack NetworkData into a LobbyPlayerJoinedEvent
      *
      * @param data The network data to unpack
-     * @return MoveEntityEvent The unpacked MoveEntityEvent
+     * @return The unpacked LobbyPlayerJoinedEvent
      */
-    auto unpackMoveEntityEvent(const game::network::NetworkData &data) -> events::MoveEntityEvent;
+    auto unpackLobbyPlayerJoinedEvent(const game::network::NetworkData &data) -> events::LobbyPlayerJoinedEvent;
+
+    /**
+     * @brief Unpack NetworkData into a LobbyPlayerLeftEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked LobbyPlayerLeftEvent
+     */
+    auto unpackLobbyPlayerLeftEvent(const game::network::NetworkData &data) -> events::LobbyPlayerLeftEvent;
+
+    /**
+     * @brief Unpack NetworkData into a LobbyReadyEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked LobbyReadyEvent
+     */
+    auto unpackLobbyReadyEvent(const game::network::NetworkData &data) -> events::LobbyReadyEvent;
+
+    /**
+     * @brief Unpack NetworkData into a LobbyMessageEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked LobbyMessageEvent
+     */
+    auto unpackLobbyMessageEvent(const game::network::NetworkData &data) -> events::LobbyMessageEvent;
+
+    /**
+     * @brief Unpack NetworkData into a GameStartEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked GameStartEvent
+     */
+    auto unpackGameStartEvent(const game::network::NetworkData &data) -> events::GameStartEvent;
+
+    /**
+     * @brief Unpack NetworkData into a GameUpdateMetadataEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked GameUpdateMetadataEvent
+     */
+    auto unpackGameUpdateMetadataEvent(const game::network::NetworkData &data) -> events::GameUpdateMetadataEvent;
+
+    /**
+     * @brief Unpack NetworkData into a GameClientActionEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked GameClientActionEvent
+     */
+    auto unpackGameClientActionEvent(const game::network::NetworkData &data) -> events::GameClientActionEvent;
+
+    /**
+     * @brief Unpack NetworkData into a GameFinishedEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked GameFinishedEvent
+     */
+    auto unpackGameFinishedEvent(const game::network::NetworkData &data) -> events::GameFinishedEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntitySpawnEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntitySpawnEvent
+     */
+    auto unpackEntitySpawnEvent(const game::network::NetworkData &data) -> events::EntitySpawnEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntityCollisionEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityCollisionEvent
+     */
+    auto unpackEntityCollisionEvent(const game::network::NetworkData &data) -> events::EntityCollisionEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntityKillEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityKillEvent
+     */
+    auto unpackEntityKillEvent(const game::network::NetworkData &data) -> events::EntityKillEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntityMoveEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityMoveEvent
+     */
+    auto unpackEntityMoveEvent(const game::network::NetworkData &data) -> events::EntityMoveEvent;
 }

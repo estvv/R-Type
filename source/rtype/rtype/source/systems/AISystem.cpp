@@ -32,7 +32,7 @@ namespace rtype::systems
             }
 
             if (changedDirection && i < netIds.size() && netIds[i]) {
-                this->_engine->publish(rtype::events::MoveEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), pos.getX(), pos.getY(), vel.getVx(), vel.getVy()));
+                this->_engine->publish(rtype::events::EntityMoveEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), pos.getX(), pos.getY(), vel.getVx(), vel.getVy()));
             }
 
             ai.decreaseTimer(dt);

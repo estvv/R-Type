@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** PongPacket
+** NetworkPongPacket
 */
 
 #pragma once
@@ -11,7 +11,7 @@
 
 namespace rtype::network
 {
-    struct PongPacket
+    struct NetworkPongPacket
     {
         public:
             uint8_t value;
