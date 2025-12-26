@@ -102,6 +102,8 @@ namespace client::core
     auto ClientApplication::_loadAssets(const engine::config::JsonObject &clientConfig) -> void
     {
         graphic::managers::AssetLoader::loadTextures(this->_wrapper, clientConfig);
+
+        graphic::managers::AssetLoader::loadSounds(this->_wrapper, clientConfig);
     }
 
     auto ClientApplication::run(void) -> void
