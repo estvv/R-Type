@@ -28,6 +28,18 @@ namespace graphic::raylib::audio
              */
             ~RaylibSound() override = default;
 
+            /**
+             * @brief Get the Sound object
+             *
+             * @return Sound& The Raylib Sound object
+             */
+            auto getSound(void) -> Sound;
+
+            /**
+             * @brief Play the sound
+             */
+            auto play(void) -> void;
+
         private:
             /**
              * @brief The Raylib Sound instance
