@@ -27,14 +27,10 @@ namespace graphic::raylib
 
     auto RaylibAudio::playSound(const std::string &id) -> void
     {
-        std::cout << "JE SUIS DANS PLAY SOUND DANS RAYLIB AUDIO: " << id << std::endl;
         auto it = this->_sounds.find(id);
 
         if (it != this->_sounds.end()) {
-            std::cout << "[AUDIO] Playing sound: " << id << std::endl;
             it->second->play();
-        } else {
-            std::cout << "[AUDIO] Sound ID not found: " << id << std::endl;
         }
     }
 }

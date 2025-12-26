@@ -6,9 +6,9 @@
 */
 
 #pragma once
+#include "enums/SoundType.hpp"
 #include "events/Event.hpp"
 #include "math/Point2D.hpp"
-#include "enums/SoundType.hpp"
 
 namespace rtype::events
 {
@@ -19,9 +19,9 @@ namespace rtype::events
              * @brief Construct a new Sound Event object
              *
              * @param soundId The ID of the sound to play
-             * @param volume The volume of the sound (default is 1.0f)
+             * @param volume The volume of the sound (default is 1.0F)
              */
-            SoundEvent(EventOrigin origin, rtype::enums::SoundType soundType, float volume = 1.0f);
+            SoundEvent(EventOrigin origin, rtype::enums::SoundType soundType, float volume = 1.0F);
 
             /**
              * @brief Destroy the Sound Event object
@@ -61,5 +61,5 @@ namespace rtype::events
      * @param event The SoundEvent to insert
      * @return std::ostream& The output stream
      */
-    std::ostream &operator<<(std::ostream &os, const SoundEvent &event);
+    auto operator<<(std::ostream &os, const SoundEvent &event) -> std::ostream &;
 }

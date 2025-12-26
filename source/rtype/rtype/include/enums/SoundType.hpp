@@ -6,10 +6,11 @@
 */
 
 #pragma once
+#include <cstdint>
 
 namespace rtype::enums
 {
-    enum class SoundType
+    enum class SoundType : std::uint8_t
     {
         SHOOT,
         EXPLOSION,

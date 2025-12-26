@@ -10,9 +10,9 @@
 #include <memory>
 #include <string>
 #include "config/JsonObject.hpp"
+#include "library/IAudio.hpp"
 #include "library/IRender.hpp"
 #include "logger/Logger.hpp"
-#include "library/IAudio.hpp"
 
 namespace graphic::managers
 {
