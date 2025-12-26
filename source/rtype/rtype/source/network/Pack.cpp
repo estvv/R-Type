@@ -142,7 +142,7 @@ namespace rtype::network
         packet.lobbyId = event.getLobbyId();
         packet.playerCount = event.getCurrentPlayers();
 
-        for (auto &player : event.getPlayers()) {
+        for (const auto &player : event.getPlayers()) {
             PlayerInfo info = empty<PlayerInfo>();
 
             info.networkId = player.networkId;

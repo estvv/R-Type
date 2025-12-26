@@ -45,7 +45,7 @@ namespace client::managers
      *
      * @param engine The game engine
      */
-    auto setupComponents(std::shared_ptr<game::core::GameEngine> engine) -> void;
+    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
 
     /**
      * @brief Setup all client-related systems
@@ -53,7 +53,7 @@ namespace client::managers
      * @param engine The game engine
      * @param handler The client network handler
      */
-    auto setupSystems(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ClientHandler> handler, std::shared_ptr<graphic::raylib::RaylibWrapper> wrapper) -> void;
+    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void;
 
     /**
      * @brief Subscribe to all client-related events
@@ -61,5 +61,5 @@ namespace client::managers
      * @param engine The game engine
      * @param handler The client network handler
      */
-    auto setupSubscribers(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ClientHandler> handler, uint32_t &clientId, bool &isRunning) -> void;
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, uint32_t &clientId, bool &isRunning) -> void;
 }

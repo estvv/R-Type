@@ -9,13 +9,13 @@
 
 namespace client::managers
 {
-    auto setupComponents(std::shared_ptr<game::core::GameEngine> engine) -> void
+    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void
     {
         client::managers::bindClientComponents(engine->getFactory());
         engine->getEngine()->registerComponent<ClientDriver>();
     }
 
-    auto setupSystems(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ClientHandler> handler, std::shared_ptr<graphic::raylib::RaylibWrapper> wrapper) -> void
+    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void
     {
         auto receiveSystem = ClientReceiveSystem(handler);
 
@@ -97,7 +97,7 @@ namespace client::managers
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
-    auto setupSubscribers(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ClientHandler> handler, uint32_t &clientId, bool &isRunning) -> void
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, uint32_t &clientId, bool &isRunning) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine, handler](const rtype::events::NetworkConnectEvent &event) -> void {
             client::logic::onNetworkConnect(handler, event);

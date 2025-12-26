@@ -145,7 +145,11 @@ namespace rtype::network
             rtype::events::PlayerInfo info;
 
             info.networkId = pkt.players[i].networkId;
-            info.isReady = pkt.players[i].isReady;
+            if (pkt.players[i].isReady) {
+                info.isReady = true;
+            } else {
+                info.isReady = false;
+            }
             info.name = std::string(pkt.players[i].username);
 
             players.push_back(info);

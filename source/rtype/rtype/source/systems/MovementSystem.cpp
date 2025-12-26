@@ -19,8 +19,8 @@ namespace rtype::systems
             vel.setDx(dx);
             vel.setDy(dy);
 
-            pos.setX(static_cast<float>(pos.getX()) + dx);
-            pos.setY(static_cast<float>(pos.getY()) + dy);
+            pos.setX(pos.getX() + static_cast<uint16_t>(dx));
+            pos.setY(pos.getY() + static_cast<uint16_t>(dy));
         }
 
         for (auto &&[_, vel, type] : engine::ecs::Zipper(velocities, types)) {
