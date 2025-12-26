@@ -64,37 +64,36 @@ namespace client::core
 
     auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem
     {
-        auto inputSystem = client::systems::InputSystem(this->_wrapper, eventManager);
+        client::systems::InputSystem inputSystem(this->_wrapper, eventManager);
 
-        inputSystem.bindKey(engine::enums::Key::UP, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
-        inputSystem.bindKey(engine::enums::Key::DOWN, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
-        inputSystem.bindKey(engine::enums::Key::LEFT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
-        inputSystem.bindKey(engine::enums::Key::RIGHT, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
-        inputSystem.bindKey(engine::enums::Key::Z, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), false);
-        inputSystem.bindKey(engine::enums::Key::S, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), false);
-        inputSystem.bindKey(engine::enums::Key::Q, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), false);
-        inputSystem.bindKey(engine::enums::Key::D, static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), false);
-        inputSystem.bindKey(engine::enums::Key::SPACE, static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), true);
+        for (const auto &keybind : clientConfig["keybinds"].getArray()) {
+            auto keys = keybind.getKeys();
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_UP));
-        });
+            if (keys.empty()) {
+                continue;
+            }
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_DOWN));
-        });
+            const std::string &actionStr = keys[0];
+            const std::string KEY_STR = static_cast<std::string>(keybind[actionStr]);
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_LEFT));
-        });
+            if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(KEY_STR) == STRING_TO_KEY.end()) {
+                engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + KEY_STR);
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_RIGHT));
-        });
+                continue;
+            }
 
-        inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::SHOOT));
-        });
+            auto action = STRING_TO_ACTION.at(actionStr);
+            auto key = STRING_TO_KEY.at(KEY_STR);
+
+            inputSystem.bindKey(key, static_cast<unsigned int>(action), ACTION_TRIGGER_TYPE.find(action) != ACTION_TRIGGER_TYPE.end() && ACTION_TRIGGER_TYPE.at(action));
+            inputSystem.bindAction(static_cast<unsigned int>(action), [this, eventManager, action]() -> void {
+                if (this->_myNetworkID != -1) {
+                    eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, action));
+                }
+            });
+
+            engine::logger::Logger::debug("Keybind loaded: " + actionStr + " (" + KEY_STR + ")");
+        }
 
         return inputSystem;
     }
