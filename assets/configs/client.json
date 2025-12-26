@@ -6,6 +6,10 @@
         "MISSILE": "assets/sprites/shoots.png",
         "SUOTRON": "assets/sprites/suotron.png"
     },
+    "sounds": {
+        "shoot": "assets/sounds/shot.mp3",
+        "explosion": "assets/sounds/explosion.mp3"
+    },
     "entities": {
         "PLAYER": {
             "tag": {
