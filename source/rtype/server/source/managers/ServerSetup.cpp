@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** ServerSetup
 */
@@ -69,6 +69,10 @@ namespace server::managers
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_MESSAGE, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::LobbyMessageEvent>(rtype::network::unpackLobbyMessageEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::DEV_DIRECT_CONNECT, [engine](game::network::NetworkData &data) {
+            engine->getEngine()->publish<rtype::events::DevDirectConnectEvent>(rtype::network::unpackDevDirectConnectEvent(data));
         });
 
         engine->getEngine()->addSystem<ServerDriver>(receiveSystem);
@@ -180,6 +184,10 @@ namespace server::managers
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {
             server::logic::onEntityCollision(*engine, handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine](const rtype::events::DevDirectConnectEvent &event) -> void {
+            server::logic::onDevDirectConnect(*engine, nullptr, event);
         });
     }
 }

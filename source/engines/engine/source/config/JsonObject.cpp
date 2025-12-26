@@ -117,6 +117,24 @@ namespace engine::config
         }
     }
 
+    JsonObject::operator uint16_t(void) const
+    {
+        try {
+            return this->_json.get<uint16_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "uint16_t");
+        }
+    }
+
+    JsonObject::operator uint32_t(void) const
+    {
+        try {
+            return this->_json.get<uint32_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "uint32_t");
+        }
+    }
+
     JsonObject::operator float(void) const
     {
         try {

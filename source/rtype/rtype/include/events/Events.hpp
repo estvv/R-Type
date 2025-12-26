@@ -40,3 +40,6 @@
 #include "events/entity/EntityKillEvent.hpp"
 #include "events/entity/EntityMoveEvent.hpp"
 #include "events/entity/EntitySpawnEvent.hpp"
+
+// Dev Events
+#include "events/dev/DevDirectConnectEvent.hpp"

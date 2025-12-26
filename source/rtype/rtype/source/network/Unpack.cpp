@@ -293,4 +293,14 @@ namespace rtype::network
 
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.x, pkt.y, pkt.vx, pkt.vy};
     }
+
+    auto unpackDevDirectConnectEvent(const game::network::NetworkData &data) -> events::DevDirectConnectEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        DevDirectConnectPacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId};
+    }
 }

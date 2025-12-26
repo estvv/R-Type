@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** ServerSetup
 */
@@ -22,6 +22,7 @@
 #include "systems/CollisionSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
+#include "systems/WaveSystem.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"

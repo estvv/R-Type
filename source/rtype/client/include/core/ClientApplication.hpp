@@ -79,7 +79,7 @@ namespace client::core
              * @param ac Argument count
              * @param av Argument vector
              */
-            ClientApplication(const std::string &host, const std::string &port);
+            ClientApplication(const std::string &host, const std::string &port, bool isDevMode = false);
 
             /**
              * @brief Run the ClientApplication

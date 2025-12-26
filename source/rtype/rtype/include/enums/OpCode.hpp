@@ -41,6 +41,10 @@ namespace rtype::protocol
         ENTITY_SPAWN = 0x30,
         ENTITY_KILL = 0x31,
         ENTITY_MOVE = 0x32,
-        ENTITY_COLLISION = 0x33
+        ENTITY_COLLISION = 0x33,
+
+        DEV_DIRECT_CONNECT = 0x90,
+        DEV_GOD_MODE = 0x91,
+        DEV_FREEZE_GAME = 0x92
     };
 }

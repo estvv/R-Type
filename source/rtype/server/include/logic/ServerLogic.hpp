@@ -268,4 +268,13 @@ namespace server::logic
      * @param event The EnemyShootEvent
      */
     // auto onEnemyShoot(game::core::GameEngine &engine, const rtype::events::EnemyShootEvent &event) -> void;
+
+    /**
+     * @brief Handle a DEV_DIRECT_CONNECT event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The DevDirectConnectEvent
+     */
+    auto onDevDirectConnect(game::core::GameEngine &engine, std::shared_ptr<Handler> handler, const rtype::events::DevDirectConnectEvent &event) -> void;
 }

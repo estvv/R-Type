@@ -9,7 +9,7 @@
 
 namespace client::core
 {
-    ClientApplication::ClientApplication(const std::string &host, const std::string &port) :
+    ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
         _myNetworkID(-1),
         _isRunning(true),
         _isDisconnecting(false),
@@ -18,6 +18,10 @@ namespace client::core
     {
         this->_wrapper->init(W_WIDTH, W_HEIGHT, "R-Type - Client", MAX_FPS);
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
+        if (isDevMode) {
+            engine::logger::Logger::info("Developer mode enabled");
+            // TODO envoyer op code de dev au serveur
+        }
     }
 
     auto ClientApplication::init(const std::string &configPath) -> void

@@ -314,4 +314,15 @@ namespace server::logic
     //         engine::logger::Logger::debug("Enemy " + std::to_string(event.getShooterNetworkId()) + " fired " + projectileName);
     //     }
     // }
+
+    auto onDevDirectConnect(game::core::GameEngine &engine, std::shared_ptr<Handler>, const rtype::events::DevDirectConnectEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            uint32_t networkId = getNextNetworkId();
+
+            engine.getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
+        }
+    }
 }

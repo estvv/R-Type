@@ -41,6 +41,9 @@
 #include "network/packets/entity/EntityMovePacket.hpp"
 #include "network/packets/entity/EntitySpawnPacket.hpp"
 
+// Dev Packets
+#include "network/packets/dev/DevDirectConnectPacket.hpp"
+
 namespace rtype::network
 {
     template <typename Packet>

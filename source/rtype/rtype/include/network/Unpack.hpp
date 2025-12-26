@@ -221,4 +221,12 @@ namespace rtype::network
      * @return The unpacked EntityMoveEvent
      */
     auto unpackEntityMoveEvent(const game::network::NetworkData &data) -> events::EntityMoveEvent;
+
+    /**
+     * @brief Unpack NetworkData into a DevDirectConnectEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked DevDirectConnectEvent
+     */
+    auto unpackDevDirectConnectEvent(const game::network::NetworkData &data) -> events::DevDirectConnectEvent;
 }

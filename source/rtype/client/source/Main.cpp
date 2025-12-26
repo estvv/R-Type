@@ -14,7 +14,10 @@ auto main(int ac, char **av) -> int
     try {
         engine::arguments::ArgumentParser parser("R-Type Client", "R-Type Game Client Application");
 
-        parser.addArgument("-h", "--host", "Server address to connect to").addArgument("-p", "--port", "Port number to connect to").addArgument("-c", "--config", "Path to the config file");
+        parser.addArgument("-h", "--host", "Server address to connect to")
+            .addArgument("-p", "--port", "Port number to connect to")
+            .addArgument("-c", "--config", "Path to the config file")
+            .addArgument("-d", "--dev", "Enable developer mode", true);
 
         try {
             parser.parseArguments(ac, av);
@@ -28,7 +31,8 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
-        client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgument("-h").getValue()), std::any_cast<std::string>(parser.getArgument("-p").getValue()));
+        client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgument("-h").getValue()), std::any_cast<std::string>(parser.getArgument("-p").getValue()),
+                                            std::any_cast<bool>(parser.getArgument("-d").getValue()));
 
         app.init(std::any_cast<std::string>(parser.getArgument("-c").getValue()));
         app.run();

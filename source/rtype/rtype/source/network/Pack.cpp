@@ -297,4 +297,13 @@ namespace rtype::network
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_MOVE), packet}};
     }
+
+    auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData
+    {
+        DevDirectConnectPacket packet = empty<DevDirectConnectPacket>();
+
+        packet.mapId = event.getMapId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::DEV_DIRECT_CONNECT), packet}};
+    }
 }

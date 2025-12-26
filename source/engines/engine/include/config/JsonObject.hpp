@@ -129,6 +129,16 @@ namespace engine::config
             explicit operator uint8_t(void) const;
 
             /**
+             * @brief Construct a new operator uint16_t object
+             */
+            explicit operator uint16_t(void) const;
+
+            /**
+             * @brief Construct a new operator uint32_t object
+             */
+            explicit operator uint32_t(void) const;
+
+            /**
              * @brief Construct a new operator float object
              */
             explicit operator float(void) const;
