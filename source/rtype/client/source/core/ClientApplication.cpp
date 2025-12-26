@@ -10,8 +10,8 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
-        _myNetworkID(-1),
-        _isRunning(true),
+        myNetworkID(-1),
+        isRunning(true),
         _isDisconnecting(false),
         _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
         _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port))
@@ -32,8 +32,8 @@ namespace client::core
 
         this->_initConfig(clientConfig);
         client::managers::setupSystems(this->_gameEngine, this->_client, this->_wrapper);
-        bool isRunning = this->_isRunning.load();
-        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->_myNetworkID, isRunning);
+        bool isRunning = this->isRunning.load();
+        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->myNetworkID, isRunning);
         this->_loadAssets(clientConfig);
 
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
@@ -67,32 +67,32 @@ namespace client::core
         inputSystem.bindKey(engine::enums::Key::SPACE, static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), true);
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_UP), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_UP));
-            // if (this->_myNetworkID != -1) {
+            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->myNetworkID, rtype::enums::GameAction::MOVE_UP));
+            // if (this->myNetworkID != -1) {
             // }
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_DOWN), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_DOWN));
-            // if (this->_myNetworkID != -1) {
+            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->myNetworkID, rtype::enums::GameAction::MOVE_DOWN));
+            // if (this->myNetworkID != -1) {
             // }
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_LEFT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_LEFT));
-            // if (this->_myNetworkID != -1) {
+            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->myNetworkID, rtype::enums::GameAction::MOVE_LEFT));
+            // if (this->myNetworkID != -1) {
             // }
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::MOVE_RIGHT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::MOVE_RIGHT));
-            // if (this->_myNetworkID != -1) {
+            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->myNetworkID, rtype::enums::GameAction::MOVE_RIGHT));
+            // if (this->myNetworkID != -1) {
             // }
         });
 
         inputSystem.bindAction(static_cast<unsigned int>(rtype::enums::GameAction::SHOOT), [eventManager, this]() -> void {
-            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->_myNetworkID, rtype::enums::GameAction::SHOOT));
-            // if (this->_myNetworkID != -1) {
+            eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, this->myNetworkID, rtype::enums::GameAction::SHOOT));
+            // if (this->myNetworkID != -1) {
             // }
         });
 
@@ -106,14 +106,14 @@ namespace client::core
 
     auto ClientApplication::run(void) -> void
     {
-        while (this->_isRunning) {
+        while (this->isRunning) {
             if (this->_isDisconnecting) {
                 continue;
             }
 
             if (!this->_wrapper->windowIsOpen()) {
                 this->_isDisconnecting = true;
-                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint(), this->_myNetworkID});
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint(), this->myNetworkID});
                 continue;
             }
 

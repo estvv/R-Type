@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const EntitySpawnEvent &event) -> std::ostream &
     {
-        return os << "EntitySpawnEvent { networkID: " << event.getNetworkId() << ", ref: " << event.getRef() << ", position: (" << event.getPosition() << ") }";
+        return os << "EntitySpawnEvent { networkID: " << event.getNetworkId() << ", ref: " << static_cast<unsigned int>(event.getRef()) << ", position: (" << event.getPosition() << ") }";
     }
 
     EntitySpawnEvent::EntitySpawnEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t ref, uint16_t x, uint16_t y) :

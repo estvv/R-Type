@@ -9,13 +9,13 @@
 
 namespace server::managers
 {
-    auto setupComponents(std::shared_ptr<game::core::GameEngine> engine) -> void
+    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void
     {
         server::managers::bindServerComponents(engine->getFactory());
         engine->getEngine()->registerComponent<ServerDriver>();
     }
 
-    auto setupSystems(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ServerHandler> handler) -> void
+    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         auto receiveSystem = ServerReceiveSystem(handler);
 
@@ -71,7 +71,7 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::LobbyMessageEvent>(rtype::network::unpackLobbyMessageEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::DEV_DIRECT_CONNECT, [engine](game::network::NetworkData &data) {
+        receiveSystem.setHandler(rtype::protocol::OpCode::DEV_DIRECT_CONNECT, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::DevDirectConnectEvent>(rtype::network::unpackDevDirectConnectEvent(data));
         });
 
@@ -83,7 +83,7 @@ namespace server::managers
             rtype::systems::AISystem(*engine->getEngine()));
     }
 
-    auto setupSubscribers(std::shared_ptr<game::core::GameEngine> engine, std::shared_ptr<game::network::handlers::ServerHandler> handler) -> void
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine](const rtype::events::NetworkConnectEvent &event) -> void {
             server::logic::onNetworkConnect(*engine, event);

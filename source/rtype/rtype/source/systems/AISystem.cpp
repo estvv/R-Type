@@ -26,20 +26,20 @@ namespace rtype::systems
         for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
             bool changedDirection = false;
 
-            if ((pos.getY() <= ai.getMinY() && vel.getVy() < 0) || (pos.getY() >= ai.getMaxY() && vel.getVy() > 0)) {
-                vel.setVy(pos.getY() <= ai.getMinY() && vel.getVy() < 0 ? std::abs(vel.getVy()) : -std::abs(vel.getVy()));
+            if ((static_cast<float>(pos.getY()) <= ai.getMinY() && vel.getVy() < 0) || (static_cast<float>(pos.getY()) >= ai.getMaxY() && vel.getVy() > 0)) {
+                // vel.setVy(pos.getY() <= ai.getMinY() && vel.getVy() < 0 ? std::abs(vel.getVy()) : -std::abs(vel.getVy()));
                 changedDirection = true;
             }
 
             if (changedDirection && i < netIds.size() && netIds[i]) {
-                this->_engine->publish(rtype::events::EntityMoveEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), pos.getX(), pos.getY(), vel.getVx(), vel.getVy()));
+                this->_engine->publish(rtype::events::EntityMoveEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), pos.getX(), pos.getY(), static_cast<uint8_t>(vel.getVx()), static_cast<uint8_t>(vel.getVy())));
             }
 
             ai.decreaseTimer(dt);
 
             if (ai.getTimer() <= 0 && weapons[i] && netIds[i]) {
                 for (auto &&[j, playerPos, type] : engine::ecs::Zipper(positions, types)) {
-                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60.0F) {
+                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60) {
                         // this->_engine->publish(rtype::events::EnemyShootEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID()));
 
                         ai.setTimer(ai.getFrequency());

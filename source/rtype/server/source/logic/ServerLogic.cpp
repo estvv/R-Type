@@ -315,7 +315,7 @@ namespace server::logic
     //     }
     // }
 
-    auto onDevDirectConnect(game::core::GameEngine &engine, std::shared_ptr<Handler>, const rtype::events::DevDirectConnectEvent &event) -> void
+    auto onDevDirectConnect(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::DevDirectConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 

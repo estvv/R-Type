@@ -225,7 +225,7 @@ namespace server::logic
      * @param handler The server handler
      * @param event The EntityKillEvent
      */
-    auto onEntityKill(game::core::GameEngine &engine, const std::shared_ptr<Handler> &server, const rtype::events::EntityKillEvent &event) -> void;
+    auto onEntityKill(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_MOVE event
@@ -276,5 +276,5 @@ namespace server::logic
      * @param handler The server handler
      * @param event The DevDirectConnectEvent
      */
-    auto onDevDirectConnect(game::core::GameEngine &engine, std::shared_ptr<Handler> handler, const rtype::events::DevDirectConnectEvent &event) -> void;
+    auto onDevDirectConnect(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void;
 }

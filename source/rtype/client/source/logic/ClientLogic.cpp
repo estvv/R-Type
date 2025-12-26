@@ -173,17 +173,12 @@ namespace client::logic
         rtype::logic::onEntitySpawn(engine, event);
 
         if (event.getNetworkId() != myNetworkID) {
-            try {
-                auto &registry = engine.getEngine()->getRegistry();
-                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+            auto &registry = engine.getEngine()->getRegistry();
+            auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
 
-                registry.removeComponent<rtype::components::Controllable>(entity);
+            registry.removeComponent<rtype::components::Controllable>(entity);
 
-                engine::logger::Logger::debug("Removed control on: " + std::to_string(event.getNetworkId()));
-
-            } catch (const std::exception &e) {
-                engine::logger::Logger::warn("failed to remove component: " + std::string(e.what()));
-            }
+            engine::logger::Logger::debug("Removed control on: " + std::to_string(event.getNetworkId()));
         }
     }
 

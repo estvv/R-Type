@@ -286,8 +286,8 @@ namespace rtype::logic
 
                 if (e < positions.size() && positions[e].has_value()) {
                     auto &pos = positions[e].value();
-                    pos.setX(pos.getX() - vel.getVx());
-                    pos.setY(pos.getY() - vel.getVy());
+                    pos.setX(pos.getX() - static_cast<uint16_t>(vel.getVx()));
+                    pos.setY(pos.getY() - static_cast<uint16_t>(vel.getVy()));
                 }
                 vel.setVx(0.0F);
                 vel.setVy(0.0F);

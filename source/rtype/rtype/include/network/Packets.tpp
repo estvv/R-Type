@@ -12,7 +12,7 @@ namespace rtype::network
     {
         Packet packet;
 
-        std::memset(&packet, 0, sizeof(Packet));
+        memset(&packet, 0, sizeof(Packet));
         return packet;
     }
 }

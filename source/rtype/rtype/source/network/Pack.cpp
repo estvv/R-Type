@@ -70,7 +70,7 @@ namespace rtype::network
 
         packet.lobbyCount = event.getLobbyCounter();
 
-        for (auto &lobby : event.getLobbies()) {
+        for (const auto &lobby : event.getLobbies()) {
             LobbyInfoPacket info = empty<LobbyInfoPacket>();
 
             info.id = lobby.id;

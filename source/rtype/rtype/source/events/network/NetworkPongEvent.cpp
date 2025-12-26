@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const NetworkPongEvent &event) -> std::ostream &
     {
-        return os << "NetworkPongEvent { sender: " << event.getSender() << ", value: " << event.getValue() << " }";
+        return os << "NetworkPongEvent { sender: " << event.getSender() << ", value: " << static_cast<unsigned int>(event.getValue()) << " }";
     }
 
     NetworkPongEvent::NetworkPongEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, uint8_t value) :

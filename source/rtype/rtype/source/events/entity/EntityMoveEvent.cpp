@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const EntityMoveEvent &event) -> std::ostream &
     {
-        return os << "EntityMoveEvent {" << " networkId: " << event.getNetworkId() << ", velocity: (" << event.getVelocity().getX() << ", " << event.getVelocity().getY() << ") }";
+        return os << "EntityMoveEvent {" << " networkId: " << event.getNetworkId() << ", velocity: (" << static_cast<int>(event.getVelocity().getX()) << ", " << static_cast<int>(event.getVelocity().getY()) << ") }";
     }
 
     EntityMoveEvent::EntityMoveEvent(enums::EventOrigin origin, uint32_t networkId, uint16_t x, uint16_t y, int8_t vx, int8_t vy) :

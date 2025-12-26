@@ -94,12 +94,12 @@ namespace client::core
             /**
              * @brief Network ID of the client
              */
-            uint32_t _myNetworkID;
+            uint32_t myNetworkID;
 
             /**
              * @brief Flag to indicate if the application is running
              */
-            std::atomic<bool> _isRunning;
+            std::atomic<bool> isRunning;
 
         private:
             /**
