@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Camera
 */
@@ -22,7 +22,7 @@ namespace graphic::components
              * @param offsetY The y offset (usually screenHeight / 2)
              * @param rotation The rotation in degrees
              */
-            Camera(float zoom, const engine::math::Vector2D &offset, float rotation = 0.0F);
+            Camera(float zoom, const engine::math::Vector2D<float> &offset, float rotation = 0.0F);
 
             /**
              * @brief Construct a new Camera object
@@ -81,7 +81,7 @@ namespace graphic::components
              *
              * @return offset vector
              */
-            auto getOffset(void) const -> engine::math::Vector2D;
+            auto getOffset(void) const -> engine::math::Vector2D<float>;
 
             /**
              * @brief Get the Rotation object
@@ -102,7 +102,7 @@ namespace graphic::components
              *
              * @param offset new offset vector
              */
-            auto setOffset(const engine::math::Vector2D &offset) -> void;
+            auto setOffset(const engine::math::Vector2D<float> &offset) -> void;
 
             /**
              * @brief Set the Rotation object
@@ -120,7 +120,7 @@ namespace graphic::components
             /**
              * @brief The offset vector
              */
-            engine::math::Vector2D _offset;
+            engine::math::Vector2D<float> _offset;
 
             /**
              * @brief The rotation in degrees

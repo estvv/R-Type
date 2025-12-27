@@ -100,7 +100,7 @@ namespace graphic::raylib
         EndDrawing();
     }
 
-    auto RaylibRender::beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void
+    auto RaylibRender::beginMode2D(const engine::math::Point2D<float> &target, const engine::math::Vector2D<float> &offset, float rotation, float zoom) -> void
     {
         Camera2D camera = {
             .offset = Vector2{offset.getX(), offset.getY()},

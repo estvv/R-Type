@@ -19,7 +19,8 @@ namespace graphic::systems
         engine::math::ColorRGBA debugColor(1.0F, 0.0F, 0.0F, 0.4F);
 
         for (auto &&[i, pos, hit] : engine::ecs::Zipper(positions, colliders)) {
-            auto rect = this->_graphics->createRectangle(pos.getX() + colliders[i]->getXOffset(), pos.getY() + colliders[i]->getYOffset(), hit.getWidth(), hit.getHeight());
+            auto rect = this->_graphics->createRectangle(static_cast<float>(pos.getX()) + colliders[i]->getXOffset(), static_cast<float>(pos.getY()) + colliders[i]->getYOffset(), hit.getWidth(),
+                                                         hit.getHeight());
 
             rect->draw(debugColor);
         }

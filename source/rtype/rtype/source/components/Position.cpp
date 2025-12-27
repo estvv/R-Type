@@ -9,12 +9,12 @@
 
 namespace rtype::components
 {
-    Position::Position(const engine::math::Point2D &point) :
+    Position::Position(const engine::math::Point2D<uint16_t> &point) :
         _point(point)
     {
     }
 
-    Position::Position(float x, float y) :
+    Position::Position(uint16_t x, uint16_t y) :
         _point(x, y)
     {
     }
@@ -45,32 +45,32 @@ namespace rtype::components
         return !(*this == other);
     }
 
-    auto Position::getX(void) const noexcept -> float
+    auto Position::getX(void) const noexcept -> uint16_t
     {
         return this->_point.getX();
     }
 
-    auto Position::getY(void) const noexcept -> float
+    auto Position::getY(void) const noexcept -> uint16_t
     {
         return this->_point.getY();
     }
 
-    auto Position::getPos(void) const noexcept -> engine::math::Point2D
+    auto Position::getPosition(void) const noexcept -> engine::math::Point2D<uint16_t>
     {
         return this->_point;
     }
 
-    auto Position::setX(float x) -> void
+    auto Position::setX(uint16_t x) -> void
     {
         this->_point.setX(x);
     }
 
-    auto Position::setY(float y) -> void
+    auto Position::setY(uint16_t y) -> void
     {
         this->_point.setY(y);
     }
 
-    auto Position::setPos(const engine::math::Point2D &point) -> void
+    auto Position::setPosition(const engine::math::Point2D<uint16_t> &point) -> void
     {
         this->_point = point;
     }

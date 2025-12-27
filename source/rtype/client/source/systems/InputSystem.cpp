@@ -22,7 +22,7 @@ namespace client::systems
             }
 
             for (const auto &[key, bindData] : this->_keybinds) {
-                unsigned int action = bindData.first;
+                uint8_t action = bindData.first;
                 bool triggerOnPress = bindData.second;
 
                 bool triggered = false;
@@ -34,13 +34,13 @@ namespace client::systems
                 }
 
                 if (triggered) {
-                    this->_eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action)));
+                    this->_eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action)));
                 }
             }
         }
     }
 
-    auto InputSystem::bindKey(engine::enums::Key key, unsigned int action, bool triggerOnPress) -> void
+    auto InputSystem::bindKey(engine::enums::Key key, uint8_t action, bool triggerOnPress) -> void
     {
         this->_keybinds[key] = {action, triggerOnPress};
     }

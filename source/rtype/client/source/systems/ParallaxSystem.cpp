@@ -18,7 +18,7 @@ namespace client::systems
                 auto &parallax = parallaxLayers[i];
 
                 if (pos && parallax) {
-                    pos->setX(pos->getX() - (parallax->getSpeed() * 0.1F));
+                    pos->setX(pos->getX() - static_cast<uint16_t>(parallax->getSpeed() * 0.1F));
                 }
             }
         }

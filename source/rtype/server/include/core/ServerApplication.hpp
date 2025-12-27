@@ -21,53 +21,38 @@
 #include "network/handlers/ClientHandler.hpp"
 #include "network/handlers/ServerHandler.hpp"
 #include "protocol/ServerProtocol.hpp"
-#include "systems/AISystem.hpp"
-#include "systems/CollisionSystem.hpp"
-#include "systems/MovementSystem.hpp"
-#include "systems/NetworkReceiveSystem.hpp"
 
 #include "managers/EventManager.hpp"
+#include "managers/ServerBinder.hpp"
+#include "managers/ServerSetup.hpp"
 
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/EnemyShootEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-
-#include "events/Pack.hpp"
-#include "events/Unpack.hpp"
+#include "events/Events.hpp"
 
 #include "logic/ServerLogic.hpp"
 
-#include "protocol/GameProtocol.hpp"
+#include "enums/OpCode.hpp"
 
 #include "logic/RTypeLogic.hpp"
 
+#include "application/IApplication.hpp"
 #include "core/GameEngine.hpp"
 
-#include "managers/ServerBinder.hpp"
-
-#include "application/IApplication.hpp"
+#include "network/Pack.hpp"
+#include "network/Unpack.hpp"
 
 namespace server::core
 {
+    /**
+     * @brief Type aliases for better readability
+     */
+    using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+
     /**
      * @brief ServerApplication class
      */
     class ServerApplication : virtual public game::application::IApplication
     {
         public:
-            /**
-             * @brief Type aliases for better readability
-             */
-            using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
-
-            /**
-             * @brief Type alias for the server receive system
-             */
-            using ServerReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
-
             /**
              * @brief Construct a new Server Application object
              *
@@ -87,33 +72,11 @@ namespace server::core
 
         private:
             /**
-             * @brief Bind all client components to the factory
-             */
-            auto _bindComponents(void) -> void override;
-
-            /**
              * @brief Initialize configuration from JSON object
              *
              * @param serverConfig Configuration JSON object
              */
             auto _initConfig(const engine::config::JsonObject &serverConfig) -> void override;
-
-            /**
-             * @brief Register the systems of ECS
-             */
-            auto _setupSystems(void) -> void override;
-
-            /**
-             * @brief Setup the subscriber for network events
-             */
-            auto _setupSubscribers(void) -> void override;
-
-            /**
-             * @brief Spawn entities from configuration
-             *
-             * @param serverConfig Configuration JSON object
-             */
-            auto _spawnEntities(const engine::config::JsonObject &serverConfig) -> void override;
 
             /**
              * @brief Is the server running
@@ -128,7 +91,7 @@ namespace server::core
             /**
              * @brief The ECS registry
              */
-            std::unique_ptr<game::core::GameEngine> _gameEngine;
+            std::shared_ptr<game::core::GameEngine> _gameEngine;
 
             /**
              * @brief The server handler

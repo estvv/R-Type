@@ -7,13 +7,17 @@
 
 #pragma once
 
-#include "components/Controllable.hpp"
-#include "components/NetworkID.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "events/InputEvent.hpp"
+
+#include "components/Controllable.hpp"
+#include "components/NetworkID.hpp"
+
 #include "library/IInput.hpp"
+
 #include "managers/EventManager.hpp"
+
+#include "events/Events.hpp"
 
 namespace client::systems
 {
@@ -38,7 +42,7 @@ namespace client::systems
             /**
              * @brief Bind a key to an action name
              */
-            auto bindKey(engine::enums::Key key, unsigned int action, bool triggerOnPress = false) -> void;
+            auto bindKey(engine::enums::Key key, uint8_t action, bool triggerOnPress = false) -> void;
 
             /**
              * @brief Bind an action name to a callback
@@ -68,7 +72,7 @@ namespace client::systems
             /**
              * @brief Map of keybinds (KEY_Z -> "move_up")
              */
-            std::unordered_map<engine::enums::Key, std::pair<unsigned int, bool>> _keybinds;
+            std::unordered_map<engine::enums::Key, std::pair<uint8_t, bool>> _keybinds;
 
             /**
              * @brief Map of action ("move_up" -> function)

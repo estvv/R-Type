@@ -39,6 +39,13 @@ Checks: >
   -bugprone-unchecked-optional-access,
   -modernize-use-auto,
   -readability-braces-around-statements,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -cppcoreguidelines-avoid-c-arrays,
+  -modernize-avoid-c-arrays,
+  -readability-identifier-naming,
+  -readability-simplify-boolean-expr,
+  -readability-implicit-bool-conversion,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

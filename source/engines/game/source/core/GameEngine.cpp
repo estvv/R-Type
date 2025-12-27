@@ -46,14 +46,14 @@ namespace game::core
         throw std::runtime_error("No template found for Entity ID: " + std::to_string(id));
     }
 
-    auto GameEngine::getTemplateId(const std::string &name) const -> int
+    auto GameEngine::getTemplateId(const std::string &name) const -> uint8_t
     {
         if (this->_templates.find(name) != this->_templates.end()) {
             const auto &components = this->_templates.at(name).getComponentsData();
 
             if (components.find("type") != components.end()) {
                 try {
-                    return (int)components.at("type")["ref"];
+                    return (uint8_t)components.at("type")["ref"];
                 } catch (const std::exception &e) {
                     engine::logger::Logger::warn("Template " + name + " has invalid type id format: " + e.what());
                 }

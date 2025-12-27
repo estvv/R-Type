@@ -10,6 +10,13 @@
 namespace game::network
 {
     template <typename T>
+    Packet::Packet(uint8_t op, const T &packetData) :
+        Packet(op)
+    {
+        *this << packetData;
+    }
+
+    template <typename T>
     auto Packet::operator<<(const T &data) -> Packet &
     {
         if (this->_payload.size() + sizeof(T) > PACKET_MAX_SIZE) {

@@ -9,12 +9,12 @@
 
 namespace rtype::events
 {
-    Event::Event(EventOrigin origin) :
+    Event::Event(enums::EventOrigin origin) :
         _origin(origin)
     {
     }
 
-    auto Event::getOrigin(void) const -> EventOrigin
+    auto Event::getOrigin(void) const -> enums::EventOrigin
     {
         return this->_origin;
     }

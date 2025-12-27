@@ -43,6 +43,15 @@ namespace game::network
             explicit Packet(uint8_t op);
 
             /**
+             * @brief Construct a Packet with a specific opcode and data
+             * @tparam T Data type
+             * @param op The operation code
+             * @param packetData The data to include in the packet
+             */
+            template <typename T>
+            Packet(uint8_t op, const T &packetData);
+
+            /**
              * @brief Serialize the packet into a byte buffer
              * @return std::vector<uint8_t> The raw bytes ready to be sent
              */

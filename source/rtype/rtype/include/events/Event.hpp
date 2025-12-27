@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "events/EventOrigin.hpp"
+#include "enums/EventOrigin.hpp"
 
 namespace rtype::events
 {
@@ -19,7 +19,7 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              */
-            Event(EventOrigin origin);
+            Event(enums::EventOrigin origin);
 
             /**
              * @brief Destroy the Event object
@@ -31,19 +31,19 @@ namespace rtype::events
              *
              * @return EventOrigin
              */
-            auto getOrigin(void) const -> EventOrigin;
+            auto getOrigin(void) const -> enums::EventOrigin;
 
             /**
              * @brief Set the origin of the event
              *
              * @param origin EventOrigin
              */
-            auto setOrigin(EventOrigin origin) -> void = delete;
+            auto setOrigin(enums::EventOrigin origin) -> void = delete;
 
         protected:
             /**
              * @brief The origin of the event
              */
-            EventOrigin _origin;
+            enums::EventOrigin _origin;
     };
 }

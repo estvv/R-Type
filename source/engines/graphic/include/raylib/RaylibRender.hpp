@@ -151,7 +151,7 @@ namespace graphic::raylib
              * @param rotation Rotation of the camera
              * @param zoom Zoom of the camera
              */
-            auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void override;
+            auto beginMode2D(const engine::math::Point2D<float> &target, const engine::math::Vector2D<float> &offset, float rotation, float zoom) -> void override;
 
             /**
              * @brief End 2D mode

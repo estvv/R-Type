@@ -14,22 +14,22 @@ using namespace rtype::components;
 // Test: Position creation
 TEST(PositionTest, Creation)
 {
-    Position pos(10.0F, 20.0F);
+    Position pos(10, 20);
 
-    EXPECT_FLOAT_EQ(pos.getX(), 10.0F);
-    EXPECT_FLOAT_EQ(pos.getY(), 20.0F);
+    EXPECT_EQ(pos.getX(), 10);
+    EXPECT_EQ(pos.getY(), 20);
 }
 
 // Test: Position setters
 TEST(PositionTest, Setters)
 {
-    Position pos(0.0F, 0.0F);
+    Position pos(0, 0);
 
-    pos.setX(15.5F);
-    pos.setY(25.5F);
+    pos.setX(15);
+    pos.setY(25);
 
-    EXPECT_FLOAT_EQ(pos.getX(), 15.5f);
-    EXPECT_FLOAT_EQ(pos.getY(), 25.5f);
+    EXPECT_EQ(pos.getX(), 15);
+    EXPECT_EQ(pos.getY(), 25);
 }
 
 // Test: Velocity creation
@@ -65,9 +65,9 @@ TEST(VelocityTest, ZeroVelocity)
 // Test: Position copy constructor
 TEST(PositionTest, CopyConstructor)
 {
-    Position pos1(100.0F, 200.0F);
+    Position pos1(100, 200);
     Position pos2(pos1);
 
-    EXPECT_FLOAT_EQ(pos2.getX(), 100.0F);
-    EXPECT_FLOAT_EQ(pos2.getY(), 200.0F);
+    EXPECT_EQ(pos2.getX(), 100);
+    EXPECT_EQ(pos2.getY(), 200);
 }

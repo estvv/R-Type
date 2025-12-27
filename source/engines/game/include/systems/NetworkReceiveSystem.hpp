@@ -35,7 +35,7 @@ namespace game::systems
             /**
              * @brief Type definition for packet handler functions
              */
-            using PacketHandler = std::function<void(engine::ecs::Registry &, const std::shared_ptr<game::network::handlers::ANetworkHandler<BufferSize>> &, game::network::NetworkData &)>;
+            using PacketHandler = std::function<void(game::network::NetworkData &)>;
 
             /**
              * @brief Construct a new Network Receive System object

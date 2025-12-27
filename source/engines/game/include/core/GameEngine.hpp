@@ -56,7 +56,7 @@ namespace game::core
              * @param name Name of the template
              * @return ID of the template
              */
-            auto getTemplateId(const std::string &name) const -> int;
+            auto getTemplateId(const std::string &name) const -> uint8_t;
 
             /**
              * @brief Add a system to the engine

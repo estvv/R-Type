@@ -11,86 +11,167 @@
 
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
-#include "network/Endpoint.hpp"
-#include "network/NetworkData.hpp"
-#include "network/Packet.hpp"
+
+#include "enums/OpCode.hpp"
+
+#include "network/Pack.hpp"
 #include "network/handlers/ServerHandler.hpp"
-#include "protocol/GameProtocol.hpp"
 
-#include "events/Pack.hpp"
-
-#include "events/AckConnectEvent.hpp"
-#include "events/ConnectEvent.hpp"
-#include "events/KillEntityEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
+#include "events/Events.hpp"
 
 namespace server::protocol
 {
     using Handler = game::network::handlers::ServerHandler;
 
     /**
-     * @brief Send a PONG command
+     * @brief Send an NETWORK_CONNECT_ACK command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void;
+    auto handleSendNetworkConnectAck(const std::shared_ptr<Handler> &server, const rtype::events::NetworkConnectAckEvent &event) -> void;
 
     /**
-     * @brief Send a PING command
+     * @brief Send a NETWORK_DISCONNECT command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendPing(const std::shared_ptr<Handler> &server, const rtype::events::PingEvent &event) -> void;
+    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::NetworkDisconnectEvent &event) -> void;
 
     /**
-     * @brief Send an ACK_CONNECT command
+     * @brief Send a NETWORK_PING command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void;
+    auto handleSendNetworkPing(const std::shared_ptr<Handler> &server, const rtype::events::NetworkPingEvent &event) -> void;
 
     /**
-     * @brief Send a DISCONNECT command
+     * @brief Send a NETWORK_PONG command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::DisconnectEvent &event) -> void;
+    auto handleSendNetworkPong(const std::shared_ptr<Handler> &server, const rtype::events::NetworkPongEvent &event) -> void;
 
     /**
-     * @brief Send a SPAWN_ENTITY command
+     * @brief Send a LOBBY_AVAILABLE command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void;
+    auto handleSendLobbyAvailable(const std::shared_ptr<Handler> &server, const rtype::events::LobbyAvailableEvent &event) -> void;
 
     /**
-     * @brief Send a KILL_ENTITY command
+     * @brief Send a LOBBY_CREATE_ACK command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendKillEntity(const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void;
+    auto handleSendLobbyCreateAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyCreateAckEvent &event) -> void;
 
     /**
-     * @brief Send a MOVE_ENTITY command
+     * @brief Send a LOBBY_JOIN_ACK command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void;
+    auto handleSendLobbyJoinAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyJoinAckEvent &event) -> void;
 
     /**
-     * @brief Send a COLLISION_EVENT command
+     * @brief Send a LOBBY_LEAVE command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendCollision(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void;
+    auto handleSendLobbyLeave(const std::shared_ptr<Handler> &server, const rtype::events::LobbyLeaveEvent &event) -> void;
+
+    /**
+     * @brief Send a LOBBY_PLAYER_JOINED command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendLobbyPlayerJoined(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerJoinedEvent &event) -> void;
+
+    /**
+     * @brief Send a LOBBY_PLAYER_LEFT command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendLobbyPlayerLeft(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerLeftEvent &event) -> void;
+
+    /**
+     * @brief Send a LOBBY_READY command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendLobbyReady(const std::shared_ptr<Handler> &server, const rtype::events::LobbyReadyEvent &event) -> void;
+
+    /**
+     * @brief Send a LOBBY_MESSAGE command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendLobbyMessage(const std::shared_ptr<Handler> &server, const rtype::events::LobbyMessageEvent &event) -> void;
+
+    /**
+     * @brief Send a GAME_START command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendGameStart(const std::shared_ptr<Handler> &server, const rtype::events::GameStartEvent &event) -> void;
+
+    /**
+     * @brief Send a GAME_UPDATE_METADATA command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendGameUpdateMetadata(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateMetadataEvent &event) -> void;
+
+    /**
+     * @brief Send a GAME_FINISHED command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendGameFinished(const std::shared_ptr<Handler> &server, const rtype::events::GameFinishedEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_SPAWN command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntitySpawn(const std::shared_ptr<Handler> &server, const rtype::events::EntitySpawnEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_KILL command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityKill(const std::shared_ptr<Handler> &server, const rtype::events::EntityKillEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_MOVE command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityMove(const std::shared_ptr<Handler> &server, const rtype::events::EntityMoveEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_COLLISION command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityCollision(const std::shared_ptr<Handler> &server, const rtype::events::EntityCollisionEvent &event) -> void;
 }

@@ -144,7 +144,7 @@ namespace graphic::library
              * @param rotation Rotation of the camera
              * @param zoom Zoom of the camera
              */
-            virtual auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void = 0;
+            virtual auto beginMode2D(const engine::math::Point2D<float> &target, const engine::math::Vector2D<float> &offset, float rotation, float zoom) -> void = 0;
 
             /**
              * @brief End 2D mode
