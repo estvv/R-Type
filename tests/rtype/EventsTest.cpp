@@ -5,11 +5,11 @@
 ** Events Tests
 */
 
+#include "events/Events.hpp"
 #include <asio.hpp>
 #include <gtest/gtest.h>
 #include "components/Position.hpp"
 #include "enums/EventOrigin.hpp"
-#include "events/Events.hpp"
 #include "network/Endpoint.hpp"
 
 using namespace rtype::events;
@@ -33,18 +33,18 @@ TEST(PongEventTest, Creation)
     asio::io_context io;
     asio::ip::udp::endpoint asioEndpoint(asio::ip::address::from_string("127.0.0.1"), 8080);
     Endpoint endpoint(asioEndpoint);
-    NetworkPongEvent event(rtype::enums::EventOrigin::NETWORK, endpoint, 456);
+    NetworkPongEvent event(rtype::enums::EventOrigin::NETWORK, endpoint, 100);
 
-    EXPECT_EQ(event.getValue(), 456);
+    EXPECT_EQ(event.getValue(), 100);
 }
 
 // Test: SpawnEvent creation
 TEST(SpawnEventTest, Creation)
 {
-    EntitySpawnEvent event(rtype::enums::EventOrigin::NETWORK, 42, 100, 150.0F, 200.0F);
+    EntitySpawnEvent event(rtype::enums::EventOrigin::NETWORK, 42, 100, 150, 200);
 
     EXPECT_EQ(event.getNetworkId(), 42);
     EXPECT_EQ(event.getRef(), 100);
-    EXPECT_FLOAT_EQ(event.getPosition().getX(), 150.0F);
-    EXPECT_FLOAT_EQ(event.getPosition().getY(), 200.0F);
+    EXPECT_FLOAT_EQ(event.getPosition().getX(), 150);
+    EXPECT_FLOAT_EQ(event.getPosition().getY(), 200);
 }
