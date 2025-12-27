@@ -15,7 +15,8 @@ namespace client::managers
         engine->getEngine()->registerComponent<ClientDriver>();
     }
 
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void
+    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
+                      const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void
     {
         auto receiveSystem = ClientReceiveSystem(handler);
 

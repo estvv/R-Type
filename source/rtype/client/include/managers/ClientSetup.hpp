@@ -53,7 +53,8 @@ namespace client::managers
      * @param engine The game engine
      * @param handler The client network handler
      */
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void;
+    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
+                      const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void;
 
     /**
      * @brief Subscribe to all client-related events
