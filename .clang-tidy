@@ -45,6 +45,7 @@ Checks: >
   -modernize-avoid-c-arrays,
   -readability-identifier-naming,
   -readability-simplify-boolean-expr,
+  -readability-implicit-bool-conversion,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'
