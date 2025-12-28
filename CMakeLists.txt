@@ -77,7 +77,7 @@ if(CLANG_TIDY_EXE)
 
     add_custom_target(
         linter-dev
-        COMMAND ${CMAKE_SOURCE_DIR}/linter_dev.sh ${CLANG_TIDY_EXE} ${CMAKE_BINARY_DIR}
+        COMMAND ${CMAKE_SOURCE_DIR}/scripts/linter_dev.sh ${CLANG_TIDY_EXE} ${CMAKE_BINARY_DIR}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     )
 endif()
