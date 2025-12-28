@@ -23,6 +23,7 @@ CMakeCache.txt
 *.cmake
 CMakeFiles/
 .cache
+__cmake*/
 
 # Vcpkg
 !vcpkg/vcpkg.json

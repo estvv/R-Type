@@ -4,12 +4,15 @@ file(GLOB_RECURSE ENGINE_SRC "source/*.cpp")
 
 add_library(engine STATIC ${ENGINE_SRC})
 
+if(WIN32)
+    target_compile_definitions(engine PUBLIC _USE_MATH_DEFINES)
+endif()
+
 if(MSVC)
     target_compile_options(engine PRIVATE
         /W4
         /WX
     )
-    target_compile_definitions(engine PUBLIC _USE_MATH_DEFINES)
 else()
     target_compile_options(engine PRIVATE
         -W -Wall -Wextra -Werror -Wunused-result

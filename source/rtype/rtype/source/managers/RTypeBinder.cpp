@@ -28,8 +28,8 @@ namespace rtype::managers
                 r.registerComponent<components::Position>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = (float)(config["x"]);
-                float y = (float)(config["y"]);
+                auto x = (uint16_t)config["x"];
+                auto y = (uint16_t)config["y"];
 
                 builder.with<components::Position>(x, y);
             });
@@ -143,18 +143,6 @@ namespace rtype::managers
                 float factor = (float)config["factor"];
 
                 builder.with<game::components::Scale>(factor);
-            });
-
-        factory.bindComponent(
-            "life",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Life>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float health = (float)config["health"];
-                float maxHealth = (float)config["maxHealth"];
-
-                builder.with<components::Life>(health, maxHealth);
             });
 
         factory.bindComponent(

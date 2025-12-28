@@ -48,11 +48,9 @@ if(WIN32)
         WIN32_LEAN_AND_MEAN
         NOGDI
         NOUSER
+        _CRT_SECURE_NO_WARNINGS
     )
 
-    if(MSVC)
-        list(APPEND WIN_DEFINES _CRT_SECURE_NO_WARNINGS)
-    endif()
 
     target_compile_definitions(engine PUBLIC ${WIN_DEFINES})
     target_compile_definitions(game PUBLIC ${WIN_DEFINES})
