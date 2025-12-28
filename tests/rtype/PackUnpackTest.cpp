@@ -6,12 +6,11 @@
 */
 
 #include "network/Pack.hpp"
-#include "network/Unpack.hpp"
 #include <asio.hpp>
 #include <gtest/gtest.h>
 #include "enums/EventOrigin.hpp"
-#include "events/Events.hpp"
 #include "network/Endpoint.hpp"
+#include "network/Unpack.hpp"
 
 using namespace rtype::events;
 using namespace game::network;
@@ -37,7 +36,7 @@ TEST(PackUnpackTest, PongEventRoundTrip)
     asio::io_context io;
     asio::ip::udp::endpoint asioEndpoint(asio::ip::address::from_string("127.0.0.1"), 8080);
     Endpoint endpoint(asioEndpoint);
-    NetworkPongEvent originalEvent(rtype::enums::EventOrigin::NETWORK, endpoint, 456);
+    NetworkPongEvent originalEvent(rtype::enums::EventOrigin::NETWORK, endpoint, 123);
 
     NetworkData networkData = rtype::network::packNetworkPongEvent(originalEvent);
 
@@ -49,7 +48,7 @@ TEST(PackUnpackTest, PongEventRoundTrip)
 // Test: Pack and unpack SpawnEvent
 TEST(PackUnpackTest, SpawnEventRoundTrip)
 {
-    EntitySpawnEvent originalEvent(rtype::enums::EventOrigin::NETWORK, 42, 2, 100.5F, 200.5F);
+    EntitySpawnEvent originalEvent(rtype::enums::EventOrigin::NETWORK, 42, 2, 100, 200);
 
     NetworkData networkData = rtype::network::packEntitySpawnEvent(originalEvent);
 
