@@ -98,9 +98,24 @@ if(CLANG_FORMAT_EXE)
     )
 endif()
 
+# Release packaging
 set(CPACK_PACKAGE_NAME "R-Type")
 set(CPACK_PACKAGE_VERSION ${RTYPE_VERSION})
 set(CPACK_GENERATOR "ZIP")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "RType")
 
 include(CPack)
+
+if(WIN32)
+    file(GLOB VCPKG_BIN_DIRS "${CMAKE_BINARY_DIR}/vcpkg_installed/*/bin")
+
+    foreach(DIR ${VCPKG_BIN_DIRS})
+        install(DIRECTORY "${DIR}/"
+                DESTINATION bin
+                FILES_MATCHING
+                PATTERN "*.dll"
+                PATTERN "*gtest*" EXCLUDE
+                PATTERN "*gmock*" EXCLUDE
+        )
+    endforeach()
+endif()
