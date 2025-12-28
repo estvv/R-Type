@@ -19,7 +19,7 @@ namespace rtype::systems
     {
         auto &types = r.getComponents<rtype::components::Type>();
         auto &netIds = r.getComponents<game::components::NetworkID>();
-        std::vector<int> enemiesShooting;
+        std::vector<uint32_t> enemiesShooting;
 
         float dt = static_cast<float>(this->_timer.getSeconds());
         this->_timer.restart();
@@ -42,7 +42,7 @@ namespace rtype::systems
             if (ai.getTimer() <= 0 && weapons[i] && netIds[i]) {
                 for (auto &&[j, playerPos, type] : engine::ecs::Zipper(positions, types)) {
 
-                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60.0F) {
+                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60) {
                         enemiesShooting.push_back(netIds[i]->getID());
 
                         ai.setTimer(ai.getFrequency());
