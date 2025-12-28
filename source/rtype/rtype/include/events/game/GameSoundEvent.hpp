@@ -2,31 +2,30 @@
 ** EPITECH PROJECT, 2025
 ** RTYPE_second
 ** File description:
-** SoundEvent
+** GameSoundEvent
 */
 
 #pragma once
 #include "enums/SoundType.hpp"
 #include "events/Event.hpp"
 #include "math/Point2D.hpp"
-
 namespace rtype::events
 {
-    class SoundEvent : public Event
+    class GameSoundEvent : public Event
     {
         public:
             /**
-             * @brief Construct a new Sound Event object
+             * @brief Construct a new Game Sound Event object
              *
              * @param soundId The ID of the sound to play
              * @param volume The volume of the sound (default is 1.0F)
              */
-            SoundEvent(EventOrigin origin, rtype::enums::SoundType soundType, float volume = 1.0F);
+            GameSoundEvent(enums::EventOrigin origin, rtype::enums::SoundType soundType, float volume = 1.0F);
 
             /**
-             * @brief Destroy the Sound Event object
+             * @brief Destroy the Game Sound Event object
              */
-            ~SoundEvent() = default;
+            ~GameSoundEvent() = default;
 
             /**
              * @brief Get the Sound ID object
@@ -55,11 +54,11 @@ namespace rtype::events
     };
 
     /**
-     * @brief Stream insertion operator for SoundEvent
+     * @brief Stream insertion operator for GameSoundEvent
      *
      * @param os The output stream
-     * @param event The SoundEvent to insert
+     * @param event The GameSoundEvent to insert
      * @return std::ostream& The output stream
      */
-    auto operator<<(std::ostream &os, const SoundEvent &event) -> std::ostream &;
+    auto operator<<(std::ostream &os, const GameSoundEvent &event) -> std::ostream &;
 }

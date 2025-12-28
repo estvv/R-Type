@@ -5,26 +5,26 @@
 ** SoundEvent
 */
 
-#include "events/SoundEvent.hpp"
+#include "events/game/GameSoundEvent.hpp"
 
 namespace rtype::events
 {
-    auto operator<<(std::ostream &os, const SoundEvent &event) -> std::ostream &
+    auto operator<<(std::ostream &os, const GameSoundEvent &event) -> std::ostream &
     {
-        return os << "SoundEvent {" << " soundType: " << static_cast<int>(event.getSoundType()) << ", volume: " << event.getVolume() << " }";
+        return os << "GameSoundEvent {" << " soundType: " << static_cast<int>(event.getSoundType()) << ", volume: " << event.getVolume() << " }";
     }
 
-    SoundEvent::SoundEvent(EventOrigin origin, rtype::enums::SoundType soundType, float volume) :
+    GameSoundEvent::GameSoundEvent(enums::EventOrigin origin, rtype::enums::SoundType soundType, float volume) :
         Event(origin), _soundType{soundType}, _volume{volume}
     {
     }
 
-    auto SoundEvent::getSoundType(void) const -> rtype::enums::SoundType
+    auto GameSoundEvent::getSoundType(void) const -> rtype::enums::SoundType
     {
         return this->_soundType;
     }
 
-    auto SoundEvent::getSoundKey(void) const -> std::string
+    auto GameSoundEvent::getSoundKey(void) const -> std::string
     {
         switch (this->_soundType) {
             case rtype::enums::SoundType::SHOOT:
@@ -40,7 +40,7 @@ namespace rtype::events
         }
     }
 
-    auto SoundEvent::getVolume(void) const -> float
+    auto GameSoundEvent::getVolume(void) const -> float
     {
         return this->_volume;
     }

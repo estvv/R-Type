@@ -188,7 +188,7 @@ namespace client::logic
 
         rtype::logic::onEntityKill(engine, event);
 
-        engine.getEngine()->publish(rtype::events::SoundEvent(rtype::events::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
+        engine.getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
     auto onEntityMove(game::core::GameEngine &engine, const rtype::events::EntityMoveEvent &event) -> void
