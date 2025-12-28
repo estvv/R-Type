@@ -51,7 +51,6 @@ if(WIN32)
         _CRT_SECURE_NO_WARNINGS
     )
 
-
     target_compile_definitions(engine PUBLIC ${WIN_DEFINES})
     target_compile_definitions(game PUBLIC ${WIN_DEFINES})
     target_compile_definitions(graphic PUBLIC ${WIN_DEFINES})
