@@ -32,9 +32,9 @@
 // Game Events
 #include "events/game/GameClientActionEvent.hpp"
 #include "events/game/GameFinishedEvent.hpp"
+#include "events/game/GameSoundEvent.hpp"
 #include "events/game/GameStartEvent.hpp"
 #include "events/game/GameUpdateMetadataEvent.hpp"
-#include "events/game/GameSoundEvent.hpp"
 
 // Entity Events
 #include "events/entity/EntityCollisionEvent.hpp"
