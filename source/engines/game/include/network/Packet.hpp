@@ -132,7 +132,7 @@ namespace game::network
             /**
              * @brief Sequence ID for ordering packets
              */
-            uint32_t _sequenceID;
+            // uint32_t _sequenceID; // Currently unused
 
             /**
              * @brief Size of the payload

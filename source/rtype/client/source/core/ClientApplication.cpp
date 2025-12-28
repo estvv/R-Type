@@ -10,7 +10,7 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
-        myNetworkID(-1),
+        myNetworkID(static_cast<uint32_t>(-1)),
         isRunning(true),
         _isDisconnecting(false),
         _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
@@ -32,8 +32,10 @@ namespace client::core
 
         this->_initConfig(clientConfig);
         client::managers::setupSystems(this->_gameEngine, this->_client, this->_wrapper);
-        bool isRunning = this->isRunning.load();
-        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->myNetworkID, isRunning);
+
+        bool running = this->isRunning.load();
+        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->myNetworkID, running);
+
         this->_loadAssets(clientConfig);
 
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();

@@ -10,12 +10,12 @@
 namespace game::network
 {
     Packet::Packet() :
-        _magic(PACKET_MAGIC_BYTE), _opcode(0), _sequenceID(0), _payloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(0), /* _sequenceID(0), */ _payloadSize(0), _extractOffset(0)
     {
     }
 
     Packet::Packet(uint8_t op) :
-        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceID(0), _payloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(op), /* _sequenceID(0), */ _payloadSize(0), _extractOffset(0)
     {
     }
 

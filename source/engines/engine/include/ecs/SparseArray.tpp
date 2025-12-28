@@ -20,7 +20,7 @@ namespace engine::ecs
     auto SparseArray<Component>::operator[](std::size_t i) const -> const value_type &
     {
         //! Obliger de passer par une variable temporaire car on ne peut pas return un élément par référence car fonction const
-        const value_type empty{};
+        static const value_type empty{};
 
         if (i >= this->_data.size()) {
             return empty;
