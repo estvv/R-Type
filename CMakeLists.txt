@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(RTypeProject CXX)
+set(RTYPE_VERSION "0.1")
+project(RTypeProject VERSION ${RTYPE_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -76,7 +77,7 @@ if(CLANG_TIDY_EXE)
 
     add_custom_target(
         linter-dev
-        COMMAND ${CMAKE_SOURCE_DIR}/linter_dev.sh ${CLANG_TIDY_EXE} ${CMAKE_BINARY_DIR}
+        COMMAND ${CMAKE_SOURCE_DIR}/scripts/linter_dev.sh ${CLANG_TIDY_EXE} ${CMAKE_BINARY_DIR}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     )
 endif()
@@ -95,4 +96,26 @@ if(CLANG_FORMAT_EXE)
         COMMAND ${CLANG_FORMAT_EXE} --dry-run --Werror ${ALL_SRC}
         COMMENT "Checking code formatting..."
     )
+endif()
+
+# Release packaging
+set(CPACK_PACKAGE_NAME "R-Type")
+set(CPACK_PACKAGE_VERSION ${RTYPE_VERSION})
+set(CPACK_GENERATOR "ZIP")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "RType")
+
+include(CPack)
+
+if(WIN32)
+    file(GLOB VCPKG_BIN_DIRS "${CMAKE_BINARY_DIR}/vcpkg_installed/*/bin")
+
+    foreach(DIR ${VCPKG_BIN_DIRS})
+        install(DIRECTORY "${DIR}/"
+                DESTINATION bin
+                FILES_MATCHING
+                PATTERN "*.dll"
+                PATTERN "*gtest*" EXCLUDE
+                PATTERN "*gmock*" EXCLUDE
+        )
+    endforeach()
 endif()
