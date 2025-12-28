@@ -1,0 +1,65 @@
+name: Build releases
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-release:
+    name: Build & Release
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install System Dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y \
+            build-essential \
+            cmake \
+            git \
+            curl \
+            zip \
+            unzip \
+            pkg-config \
+            mingw-w64 \
+            libx11-dev \
+            libxrandr-dev \
+            libxi-dev \
+            libudev-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libxcursor-dev \
+            libxinerama-dev \
+            nodejs \
+            npm
+
+      - name: Bootstrap vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Make Build Script Executable
+        run: chmod +x ./scripts/build_release.sh
+
+      - name: Run Build Script
+        run: ./scripts/build_release.sh
+
+      - name: Upload Linux Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-Type-Linux-Build-${{ github.run_number }}
+          path: build_linux/*.zip
+
+      - name: Upload Windows Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-Type-Windows-Build-${{ github.run_number }}
+          path: build_windows/*.zip
