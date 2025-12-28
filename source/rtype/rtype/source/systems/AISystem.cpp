@@ -19,6 +19,7 @@ namespace rtype::systems
     {
         auto &types = r.getComponents<rtype::components::Type>();
         auto &netIds = r.getComponents<game::components::NetworkID>();
+        std::vector<int> enemiesShooting;
 
         float dt = static_cast<float>(this->_timer.getSeconds());
         this->_timer.restart();
@@ -40,8 +41,9 @@ namespace rtype::systems
 
             if (ai.getTimer() <= 0 && weapons[i] && netIds[i]) {
                 for (auto &&[j, playerPos, type] : engine::ecs::Zipper(positions, types)) {
-                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60) {
-                        // this->_engine->publish(rtype::events::EnemyShootEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID()));
+
+                    if (type.getType() == (int)rtype::enums::EntityType::PLAYER && playerPos.getX() < pos.getX() && std::abs(pos.getY() - playerPos.getY()) < 60.0F) {
+                        enemiesShooting.push_back(netIds[i]->getID());
 
                         ai.setTimer(ai.getFrequency());
 
@@ -50,5 +52,9 @@ namespace rtype::systems
                 }
             }
         }
+
+        // for (auto id : enemiesShooting) {
+        //     this->_engine->publish(rtype::events::EnemyShootEvent(rtype::enums::EventOrigin::LOCAL, id));
+        // }
     }
 }
