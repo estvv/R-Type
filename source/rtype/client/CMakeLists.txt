@@ -30,3 +30,7 @@ add_custom_command(TARGET r-type_client POST_BUILD
     ${CMAKE_SOURCE_DIR}/assets
     $<TARGET_FILE_DIR:r-type_client>/assets
 )
+
+install(TARGETS r-type_client RUNTIME DESTINATION bin)
+
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/assets" DESTINATION bin)

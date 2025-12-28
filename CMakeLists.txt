@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(RTypeProject CXX)
+set(RTYPE_VERSION "0.1")
+project(RTypeProject VERSION ${RTYPE_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -96,3 +97,10 @@ if(CLANG_FORMAT_EXE)
         COMMENT "Checking code formatting..."
     )
 endif()
+
+set(CPACK_PACKAGE_NAME "R-Type")
+set(CPACK_PACKAGE_VERSION ${RTYPE_VERSION})
+set(CPACK_GENERATOR "ZIP")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "RType")
+
+include(CPack)
