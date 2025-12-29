@@ -9,6 +9,7 @@
 
 #include <functional>
 #include <string>
+#include <set>
 #include <unordered_map>
 #include "config/EntityTemplate.hpp"
 #include "config/JsonObject.hpp"
@@ -49,5 +50,14 @@ namespace engine::config
              * @return Vector of JsonObject representing spawn configurations
              */
             static auto parseSpawns(const JsonObject &config) -> std::vector<JsonObject>;
+
+            /**
+             * @brief Parse a map of string key-value pairs from the JSON object
+             *
+             * @param config Configuration JSON object
+             * @param key Key in the JSON object to parse the map from
+             * @return Unordered map of string key-value pairs
+             */
+            static auto parseMap(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, std::string>;
     };
 }

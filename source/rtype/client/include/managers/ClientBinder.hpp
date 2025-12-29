@@ -11,6 +11,7 @@
 #include "components/Drawable.hpp"
 #include "components/ParallaxLayer.hpp"
 #include "components/Text.hpp"
+#include "components/Clickable.hpp"
 #include "managers/ComponentFactory.hpp"
 #include "managers/RTypeBinder.hpp"
 

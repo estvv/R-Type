@@ -6,7 +6,6 @@
 */
 
 #include "config/Parser.hpp"
-#include <set>
 
 namespace engine::config
 {
@@ -68,5 +67,23 @@ namespace engine::config
             engine::logger::Logger::warn("Could not parse spawns: " + std::string(e.what()));
             return {};
         }
+    }
+
+    auto Parser::parseMap(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, std::string>
+    {
+        std::unordered_map<std::string, std::string> result;
+
+        try {
+            auto object = config[key];
+            auto keys = object.getKeys();
+
+            for (const auto &k : keys) {
+                result[k] = static_cast<std::string>(object[k]["path"]);
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Parser map error: " + std::string(e.what()));
+        }
+
+        return result;
     }
 }

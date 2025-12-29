@@ -50,6 +50,7 @@
 
 #include "managers/AssetLoader.hpp"
 #include "managers/ClientBinder.hpp"
+#include "managers/SceneManager.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"
