@@ -14,6 +14,8 @@ set(CMAKE_INSTALL_RPATH "$ORIGIN")
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
 
+option(BUILD_SDK "Install development files (.lib, headers)" OFF)
+
 if(NOT MSVC)
     add_compile_options(
         $<$<CONFIG:DEBUG>:-g3>

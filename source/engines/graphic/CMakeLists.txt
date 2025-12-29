@@ -39,5 +39,10 @@ add_custom_command(TARGET graphic POST_BUILD
 install(TARGETS graphic
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION bin
-    ARCHIVE DESTINATION lib
 )
+
+if(BUILD_SDK)
+    install(TARGETS engine
+        ARCHIVE DESTINATION lib
+    )
+endif()

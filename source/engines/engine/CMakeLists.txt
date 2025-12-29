@@ -30,5 +30,10 @@ target_link_libraries(engine PUBLIC
 install(TARGETS engine
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION bin
-    ARCHIVE DESTINATION lib
 )
+
+if(BUILD_SDK)
+    install(TARGETS engine
+        ARCHIVE DESTINATION lib
+    )
+endif()

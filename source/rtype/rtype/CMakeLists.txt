@@ -24,5 +24,10 @@ target_link_libraries(rtype PRIVATE
 install(TARGETS rtype
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION bin
-    ARCHIVE DESTINATION lib
 )
+
+if(BUILD_SDK)
+    install(TARGETS engine
+        ARCHIVE DESTINATION lib
+    )
+endif()
