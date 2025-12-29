@@ -6,6 +6,7 @@
 */
 
 #include "raylib/RaylibAudio.hpp"
+#include <iostream>
 
 namespace graphic::raylib
 {
@@ -17,5 +18,19 @@ namespace graphic::raylib
     auto RaylibAudio::closeAudioDevice(void) -> void
     {
         CloseAudioDevice();
+    }
+
+    auto RaylibAudio::loadSound(const std::string &id, const std::string &filePath) -> void
+    {
+        this->_sounds[id] = std::make_shared<audio::RaylibSound>(filePath);
+    }
+
+    auto RaylibAudio::playSound(const std::string &id) -> void
+    {
+        auto it = this->_sounds.find(id);
+
+        if (it != this->_sounds.end()) {
+            it->second->play();
+        }
     }
 }

@@ -7,8 +7,12 @@
 
 #pragma once
 
+#include <memory>
+#include <string>
+#include <unordered_map>
 #include "library/IAudio.hpp"
 #include "raylib.h"
+#include "raylib/audio/RaylibSound.hpp"
 
 namespace graphic::raylib
 {
@@ -29,5 +33,26 @@ namespace graphic::raylib
              * @brief Close the audio device
              */
             auto closeAudioDevice(void) -> void override;
+
+            /**
+             * @brief Load a sound from a file
+             *
+             * @param filePath The path to the sound file
+             * @return unsigned int The ID of the loaded sound
+             */
+            auto loadSound(const std::string &id, const std::string &filePath) -> void override;
+
+            /**
+             * @brief Play a sound
+             *
+             * @param id The ID of the sound to play
+             */
+            auto playSound(const std::string &id) -> void override;
+
+        private:
+            /**
+             * @brief A map of loaded sounds
+             */
+            std::unordered_map<std::string, std::shared_ptr<audio::RaylibSound>> _sounds;
     };
 }
