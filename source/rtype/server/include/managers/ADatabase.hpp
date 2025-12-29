@@ -47,6 +47,11 @@ namespace server::managers
             sqlite3 *_db;
 
             /**
+             * @brief Non-virtual internal close helper to be safe in destructors
+             */
+            void _closeInternal();
+
+            /**
              * @brief Execute a raw SQL query that does not return data (INSERT, UPDATE, CREATE)
              */
             void _execute(const std::string &sql);

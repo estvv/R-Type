@@ -16,21 +16,27 @@ namespace server::managers
 
     ADatabase::~ADatabase()
     {
-        close();
+        this->_closeInternal();
     }
 
     auto ADatabase::init(const std::string &path) -> void
     {
         if (sqlite3_open(path.c_str(), &(this->_db)) != SQLITE_OK) {
+            this->_closeInternal();
             throw std::runtime_error("Can't open database: " + std::string(sqlite3_errmsg(this->_db)));
         }
     }
 
     auto ADatabase::close() -> void
     {
-        if (this->_db) {
-            sqlite3_close(this->_db);
-            this->_db = nullptr;
+        this->_closeInternal();
+    }
+
+    void ADatabase::_closeInternal()
+    {
+        if (_db) {
+            sqlite3_close(_db);
+            _db = nullptr;
         }
     }
 
