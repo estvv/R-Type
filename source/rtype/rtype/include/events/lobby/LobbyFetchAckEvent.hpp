@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** LobbyAvailableEvent
+** LobbyFetchAckEvent
 */
 
 #pragma once
@@ -24,22 +24,22 @@ namespace rtype::events
             uint8_t maxPlayers;
     };
 
-    class LobbyAvailableEvent : public Event
+    class LobbyFetchAckEvent : public Event
     {
         public:
             /**
-             * @brief Construct a new Lobby Available Event object
+             * @brief Construct a new Lobby Fetch Ack Event object
              *
              * @param origin The origin of the event
              * @param lobbyCounter The lobby counter
              * @param lobbies The lobbies
              */
-            LobbyAvailableEvent(enums::EventOrigin origin, uint8_t lobbyCounter, std::vector<LobbyInfo> lobbies);
+            LobbyFetchAckEvent(enums::EventOrigin origin, uint8_t lobbyCounter, std::vector<LobbyInfo> lobbies);
 
             /**
-             * @brief Destroy the Lobby Available Event object
+             * @brief Destroy the Lobby Fetch Ack Event object
              */
-            ~LobbyAvailableEvent() = default;
+            ~LobbyFetchAckEvent() = default;
 
             /**
              * @brief Get the Lobby Counter object
@@ -82,11 +82,11 @@ namespace rtype::events
     };
 
     /**
-     * @brief Overload the << operator for LobbyAvailableEvent
+     * @brief Overload the << operator for LobbyFetchAckEvent
      *
      * @param os The output stream
-     * @param event The LobbyAvailableEvent to output
+     * @param event The LobbyFetchAckEvent to output
      * @return The output stream
      */
-    auto operator<<(std::ostream &os, const LobbyAvailableEvent &event) -> std::ostream &;
+    auto operator<<(std::ostream &os, const LobbyFetchAckEvent &event) -> std::ostream &;
 }

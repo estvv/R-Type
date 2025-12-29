@@ -65,12 +65,12 @@ namespace client::logic
         }
     }
 
-    auto onLobbyAvailable(const rtype::events::LobbyAvailableEvent &event) -> void
+    auto onLobbyFetchAck(const rtype::events::LobbyFetchAckEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            // TODO Handle lobby available event (e.g., update UI)
+            // TODO Handle lobby fetch ack event (update UI)
         }
     }
 
