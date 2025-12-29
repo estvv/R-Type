@@ -8,8 +8,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+set(CMAKE_INSTALL_RPATH "$ORIGIN")
+
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
+
+option(BUILD_SDK "Install development files (.lib, headers)" OFF)
 
 if(NOT MSVC)
     add_compile_options(
@@ -118,4 +123,12 @@ if(WIN32)
                 PATTERN "*gmock*" EXCLUDE
         )
     endforeach()
+
+    if(EXISTS "/usr/x86_64-w64-mingw32/bin/")
+        install(DIRECTORY "/usr/x86_64-w64-mingw32/bin/"
+                DESTINATION bin
+                FILES_MATCHING
+                PATTERN "*.dll"
+        )
+    endif()
 endif()
