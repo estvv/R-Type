@@ -1,6 +1,6 @@
 file(GLOB_RECURSE RTYPE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
-add_library(rtype STATIC ${RTYPE_SRC})
+add_library(rtype SHARED ${RTYPE_SRC})
 
 if(MSVC)
     target_compile_options(rtype PRIVATE
@@ -19,4 +19,10 @@ target_include_directories(rtype PUBLIC
 
 target_link_libraries(rtype PRIVATE
     game
+)
+
+install(TARGETS rtype
+    RUNTIME DESTINATION bin
+    LIBRARY DESTINATION bin
+    ARCHIVE DESTINATION lib
 )

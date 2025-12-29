@@ -23,6 +23,7 @@ target_include_directories(r-type_client PRIVATE
 target_link_libraries(r-type_client PRIVATE
     game
     graphic
+    rtype
 )
 
 add_custom_command(TARGET r-type_client POST_BUILD

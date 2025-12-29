@@ -3,7 +3,7 @@ find_package(glfw3 CONFIG REQUIRED)
 
 file(GLOB_RECURSE GRAPHIC_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
-add_library(graphic STATIC ${GRAPHIC_SRC})
+add_library(graphic SHARED ${GRAPHIC_SRC})
 
 if(MSVC)
     target_compile_options(graphic PRIVATE
@@ -34,4 +34,10 @@ add_custom_command(TARGET graphic POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${CMAKE_SOURCE_DIR}/assets
     $<TARGET_FILE_DIR:graphic>/assets
+)
+
+install(TARGETS graphic
+    RUNTIME DESTINATION bin
+    LIBRARY DESTINATION bin
+    ARCHIVE DESTINATION lib
 )
