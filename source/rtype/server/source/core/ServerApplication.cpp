@@ -35,9 +35,9 @@ namespace server::core
 
         this->_initConfig(serverConfig);
         try {
-            _database->init("rtype.db");
+            this->_database->init("rtype.db");
         } catch (const std::exception &e) {
-            std::cerr << "Database Warning: " << e.what() << "\n";
+            engine::logger::Logger::error(e.what());
         }
     }
 

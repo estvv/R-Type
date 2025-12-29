@@ -12,6 +12,7 @@
 #include <sqlite3.h>
 #include <stdexcept>
 #include "IDatabase.hpp"
+#include "logger/Logger.hpp"
 
 namespace server::managers
 {
