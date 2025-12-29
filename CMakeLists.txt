@@ -123,4 +123,12 @@ if(WIN32)
                 PATTERN "*gmock*" EXCLUDE
         )
     endforeach()
+
+    if(EXISTS "/usr/x86_64-w64-mingw32/bin/")
+        install(DIRECTORY "/usr/x86_64-w64-mingw32/bin/"
+                DESTINATION bin
+                FILES_MATCHING
+                PATTERN "*.dll"
+        )
+    endif()
 endif()
