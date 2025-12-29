@@ -1,0 +1,30 @@
+{
+    "game": "./config/game/client-rtype.json",
+    "maps": {
+        "level_1": {
+            "id": 3,
+            "path": "./config/scenes/maps/level1-client.json"
+        }
+    },
+    "scenes": {
+        "home": {
+            "id": 0,
+            "path": "./config/scenes/menus/home.json"
+        },
+        "lobby_browser": {
+            "id": 1,
+            "path": "./config/scenes/menus/lobby_browser.json"
+        },
+        "game_lobby": {
+            "id": 2,
+            "path": "./config/scenes/menus/game_lobby.json"
+        }
+    },
+    "keybinds": {
+        "MOVE_UP": "KEY_Z",
+        "MOVE_LEFT": "KEY_Q",
+        "MOVE_DOWN": "KEY_S",
+        "MOVE_RIGHT": "KEY_D",
+        "SHOOT": "SPACE"
+    }
+}
