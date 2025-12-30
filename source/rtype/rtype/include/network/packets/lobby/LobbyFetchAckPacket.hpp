@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** LobbyAvailablePacket
+** LobbyFetchAckPacket
 */
 
 #pragma once
@@ -23,7 +23,7 @@ namespace rtype::network
             uint8_t maxPlayers;
     };
 
-    struct LobbyAvailablePacket
+    struct LobbyFetchAckPacket
     {
         public:
             uint8_t lobbyCount;

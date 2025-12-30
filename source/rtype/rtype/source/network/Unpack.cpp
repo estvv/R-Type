@@ -69,10 +69,10 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
     }
 
-    auto unpackLobbyAvailableEvent(const game::network::NetworkData &data) -> events::LobbyAvailableEvent
+    auto unpackLobbyFetchAckEvent(const game::network::NetworkData &data) -> events::LobbyFetchAckEvent
     {
         game::network::Packet packet = data.getPacket();
-        LobbyAvailablePacket pkt = {};
+        LobbyFetchAckPacket pkt = {};
 
         packet >> pkt;
 
@@ -139,23 +139,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        std::vector<rtype::events::PlayerInfo> players;
-
-        for (std::uint8_t i = 0; i < pkt.playerCount; i++) {
-            rtype::events::PlayerInfo info;
-
-            info.networkId = pkt.players[i].networkId;
-            if (pkt.players[i].isReady) {
-                info.isReady = true;
-            } else {
-                info.isReady = false;
-            }
-            info.name = std::string(pkt.players[i].username);
-
-            players.push_back(info);
-        }
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.status, pkt.ownerNetworkId, pkt.lobbyId, pkt.playerCount, players};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.status};
     }
 
     auto unpackLobbyLeaveEvent(const game::network::NetworkData &data) -> events::LobbyLeaveEvent
@@ -216,6 +200,42 @@ namespace rtype::network
         packet >> pkt;
 
         return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, std::string(pkt.message)};
+    }
+
+    auto unpackLobbyStatusEvent(const game::network::NetworkData &data) -> events::LobbyStatusEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        LobbyStatusPacket pkt = {};
+
+        packet >> pkt;
+
+        std::vector<events::PlayerInfo> players;
+        std::vector<events::MessageInfo> messages;
+
+        for (std::uint8_t i = 0; i < pkt.playerCount; i++) {
+            events::PlayerInfo info;
+
+            info.networkId = pkt.players[i].networkId;
+            if (pkt.players[i].isReady) {
+                info.isReady = true;
+            } else {
+                info.isReady = false;
+            }
+            info.name = std::string(pkt.players[i].username);
+
+            players.push_back(info);
+        }
+
+        for (std::uint8_t i = 0; i < pkt.messageCount; i++) {
+            events::MessageInfo info;
+
+            info.senderNetworkId = pkt.messages[i].senderNetworkId;
+            info.message = std::string(pkt.messages[i].message);
+
+            messages.push_back(info);
+        }
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.ownerNetworkId, pkt.lobbyId, pkt.playerCount, players, messages};
     }
 
     auto unpackGameStartEvent(const game::network::NetworkData &data) -> events::GameStartEvent

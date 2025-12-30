@@ -69,16 +69,16 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::LobbyAvailableEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            engine.getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
         }
     }
 
-    auto onLobbyAvailable(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyAvailableEvent &event) -> void
+    auto onLobbyFetchAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchAckEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyAvailable(handler, event);
+            server::protocol::handleSendLobbyFetchAck(handler, event);
         }
     }
 
@@ -111,9 +111,11 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             // TODO implémenter la logique de mettre un joueur dans un lobby
             //! On a son networkId, le lobbyId et le password
-            engine.getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 0, 0, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            engine.getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
             engine.getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(
                 {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
+            engine.getEngine()->publish<rtype::events::LobbyStatusEvent>(
+                {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), event.getLobbyId(), {}, {}, {}}); //! TODO METTRE LE VRAI STATUS DU LOBBY
         }
     }
 
@@ -181,6 +183,15 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
+    }
+
+    auto onLobbyStatus(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLobbyStatus(handler, event);
+        }
     }
 
     auto onGameStart(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void

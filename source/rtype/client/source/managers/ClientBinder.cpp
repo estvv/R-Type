@@ -60,14 +60,25 @@ namespace client::managers
             });
 
         factory.bindComponent(
-            "tag",
+            "text",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Text>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string text = (std::string)(config["text"]);
+                std::string text = (std::string)(config["value"]);
 
                 builder.with<graphic::components::Text>(text, 10, engine::math::DEFAULT_BLACK, engine::math::ColorRGBA(255, 255, 255, 200));
+            });
+
+        factory.bindComponent(
+            "callback",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<client::components::Clickable>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string action = (std::string)(config["action"]);
+
+                builder.with<client::components::Clickable>(action);
             });
     }
 }

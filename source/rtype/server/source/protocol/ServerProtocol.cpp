@@ -45,11 +45,11 @@ namespace server::protocol
         server->sendTo(data);
     }
 
-    auto handleSendLobbyAvailable(const std::shared_ptr<Handler> &server, const rtype::events::LobbyAvailableEvent &event) -> void
+    auto handleSendLobbyFetchAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyFetchAckEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_AVAILABLE");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_FETCH_ACK");
 
-        game::network::NetworkData data = rtype::network::packLobbyAvailableEvent(event);
+        game::network::NetworkData data = rtype::network::packLobbyFetchAckEvent(event);
 
         server->sendTo(data);
     }
@@ -113,6 +113,15 @@ namespace server::protocol
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_MESSAGE");
 
         game::network::NetworkData data = rtype::network::packLobbyMessageEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendLobbyStatus(const std::shared_ptr<Handler> &server, const rtype::events::LobbyStatusEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_STATUS");
+
+        game::network::NetworkData data = rtype::network::packLobbyStatusEvent(event);
 
         server->broadcast(data.getPacket());
     }

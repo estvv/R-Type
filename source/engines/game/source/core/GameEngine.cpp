@@ -128,21 +128,17 @@ namespace game::core
         for (const auto &spawnData : spawnObjects) {
             try {
                 std::string templateName = static_cast<std::string>(spawnData["entity"]);
+                engine::ecs::Entity entity = this->spawnEntity(templateName);
 
-                auto entity = this->spawnEntity(templateName);
-                engine::logger::Logger::debug("Spawned entity: " + templateName);
+                engine::logger::Logger::debug("Spawned entity from template: " + templateName);
 
                 engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
-                auto keys = spawnData.getKeys();
-                for (const auto &key : keys) {
-                    if (key == "entity") {
+                for (const auto &key : spawnData.getKeys()) {
+                    if (key == "ref") {
                         continue;
                     }
-
                     this->_factory->attachComponent(builder, key, spawnData[key]);
-
-                    engine::logger::Logger::debug("  -> Overriding component: " + key);
                 }
 
             } catch (const std::exception &e) {

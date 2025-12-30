@@ -20,7 +20,7 @@ namespace rtype::protocol
         NETWORK_PONG = 0x05,
 
         LOBBY_FETCH = 0x10,
-        LOBBY_AVAILABLE = 0x11,
+        LOBBY_FETCH_ACK = 0x11,
         LOBBY_CREATE = 0x12,
         LOBBY_CREATE_ACK = 0x13,
         LOBBY_DELETE = 0x14,
@@ -32,6 +32,7 @@ namespace rtype::protocol
         LOBBY_PLAYER_LEFT = 0x1A,
         LOBBY_READY = 0x1B,
         LOBBY_MESSAGE = 0x1C,
+        LOBBY_STATUS = 0x1D,
 
         GAME_START = 0x20,
         GAME_UPDATE_METADATA = 0x21,

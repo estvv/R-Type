@@ -41,6 +41,11 @@ namespace client::core
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
         this->_gameEngine->getEngine()->getRegistry().addComponent(clientEntity, ClientDriver{this->_client});
+
+        managers::SceneManager manager(this->_gameEngine);
+
+        manager.init(configPath);
+        manager.changeScene(10);
     }
 
     auto ClientApplication::_initConfig(const engine::config::JsonObject &clientConfig) -> void

@@ -39,8 +39,8 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>(rtype::network::unpackLobbyFetchEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_AVAILABLE, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::LobbyAvailableEvent>(rtype::network::unpackLobbyAvailableEvent(data));
+        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_FETCH_ACK, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>(rtype::network::unpackLobbyFetchAckEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_CREATE, [engine](game::network::NetworkData &data) -> void {
@@ -110,8 +110,8 @@ namespace server::managers
             server::logic::onLobbyFetch(*engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyAvailableEvent>([handler](const rtype::events::LobbyAvailableEvent &event) -> void {
-            server::logic::onLobbyAvailable(handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyFetchAckEvent>([handler](const rtype::events::LobbyFetchAckEvent &event) -> void {
+            server::logic::onLobbyFetchAck(handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler](const rtype::events::LobbyCreateEvent &event) -> void {
@@ -152,6 +152,10 @@ namespace server::managers
 
         engine->getEngine()->subscribe<rtype::events::LobbyMessageEvent>([engine, handler](const rtype::events::LobbyMessageEvent &event) -> void {
             server::logic::onLobbyMessage(*engine, handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::LobbyStatusEvent>([engine, handler](const rtype::events::LobbyStatusEvent &event) -> void {
+            server::logic::onLobbyStatus(*engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler](const rtype::events::GameStartEvent &event) -> void {

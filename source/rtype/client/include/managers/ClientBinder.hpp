@@ -8,6 +8,7 @@
 #pragma once
 
 #include "components/Camera.hpp"
+#include "components/Clickable.hpp"
 #include "components/Drawable.hpp"
 #include "components/ParallaxLayer.hpp"
 #include "components/Text.hpp"
