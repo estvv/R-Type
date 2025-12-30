@@ -5,7 +5,6 @@ WORKDIR /app
 
 # Copy source files
 COPY ./source /app/source
-COPY ./assets /app/assets
 COPY ./CMakeLists.txt /app/CMakeLists.txt
 COPY ./CMakePresets.json /app/CMakePresets.json
 COPY ./vcpkg.json /app/vcpkg.json
@@ -36,17 +35,18 @@ RUN cmake -B build -S . --preset default -DBUILD_CLIENT=off -DBUILD_SERVER=on
 RUN cmake --build build --parallel
 
 # Runtime stage
-FROM alpine:3.19
+FROM debian:bookworm-slim
 
 WORKDIR /app
 
-# Install runtime dependencies
-RUN apk add --no-cache libstdc++ gcompat
-
-# Copy the server binary and assets from the builder stage
-COPY --from=builder /app/build/source/rtype/server/r-type_server ./r-type_server
-COPY --from=builder /app/assets/configs ./assets/configs
+COPY --from=builder /app/build/source/rtype/server/r-type_server /app/r-type_server
+COPY --from=builder /app/build/source/rtype/rtype/librtype.so /app/librtype.so
+COPY --from=builder /app/build/source/engines/game/libgame.so /app/libgame.so
+COPY --from=builder /app/build/source/engines/engine/libengine.so /app/libengine.so
+COPY ./config /app/config
 
 ENV PORT=4242
 
-CMD ["sh", "-c", "./r-type_server -p $PORT -c ./assets/configs/server.json"]
+ENV LD_LIBRARY_PATH=/app:$LD_LIBRARY_PATH
+
+CMD ["sh", "-c", "stdbuf -oL -eL ./r-type_server -p $PORT -c ./config/server-config.json"]

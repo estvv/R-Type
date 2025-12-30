@@ -11,7 +11,7 @@ env:
   MIRROR_REPO: "EpitechPGE3-2025/G-CPP-500-LYN-5-2-rtype-2"
 
 jobs:
-  abort_if_not_mirror:
+  abort-if-not-mirror:
     name: Abort if this is the mirror repo
     runs-on: self-hosted
     outputs:
@@ -30,8 +30,8 @@ jobs:
   build-and-push-image:
     name: Build and Push Docker Image
     runs-on: self-hosted
-    needs: abort_if_not_mirror
-    if: ${{ needs.abort_if_not_mirror.outputs.skip == 'false' }}
+    needs: abort-if-not-mirror
+    if: ${{ needs.abort-if-not-mirror.outputs.skip == 'false' }}
     permissions:
       contents: read
       packages: write
