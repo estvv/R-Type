@@ -121,11 +121,6 @@ namespace rtype::events
 
         private:
             /**
-             * @brief The status of the join request
-             */
-            uint8_t _status;
-
-            /**
              * @brief The network ID of the lobby owner
              */
             uint32_t _ownerNetworkId;
