@@ -12,7 +12,7 @@ env:
   SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
 
 jobs:
-  abort_if_mirror:
+  abort-if-mirror:
     name: Abort if this is the mirror repo
     runs-on: self-hosted
     outputs:
@@ -28,10 +28,10 @@ jobs:
             echo "skip=false" >> $GITHUB_OUTPUT
           fi
 
-  push_to_mirror:
+  push-to-mirror:
     name: Push to mirror
-    needs: abort_if_mirror
-    if: ${{ needs.abort_if_mirror.outputs.skip == 'false' }}
+    needs: abort-if-mirror
+    if: ${{ needs.abort-if-mirror.outputs.skip == 'false' }}
     runs-on: ubuntu-latest
 
     steps:
