@@ -15,6 +15,7 @@ namespace server::core
         this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
         this->_sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
+        this->_database = std::make_shared<server::managers::ServerDatabase>();
     }
 
     auto ServerApplication::init(const std::string &configPath) -> void
@@ -33,6 +34,11 @@ namespace server::core
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
 
         this->_initConfig(serverConfig);
+        try {
+            this->_database->init("rtype.db");
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error(e.what());
+        }
     }
 
     auto ServerApplication::_initConfig(const engine::config::JsonObject &serverConfig) -> void
