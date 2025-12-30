@@ -49,4 +49,4 @@ ENV PORT=4242
 
 ENV LD_LIBRARY_PATH=/app:$LD_LIBRARY_PATH
 
-CMD ["sh", "-c", "./r-type_server -p $PORT -c ./config/server-config.json"]
+CMD ["sh", "-c", "stdbuf -oL -eL ./r-type_server -p $PORT -c ./config/server-config.json"]
