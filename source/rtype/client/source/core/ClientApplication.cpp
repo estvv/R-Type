@@ -19,7 +19,6 @@ namespace client::core
     {
         this->_wrapper->init(W_WIDTH, W_HEIGHT, "R-Type - Client", MAX_FPS);
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
-        this->_isDevMode = isDevMode;
     }
 
     auto ClientApplication::init(const std::string &configPath) -> void
