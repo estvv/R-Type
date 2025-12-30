@@ -9,8 +9,8 @@
 
 namespace client::components
 {
-    Clickable::Clickable(const std::string &callback)
-        : _callback(callback)
+    Clickable::Clickable(const std::string &callback) :
+        _callback(callback)
     {
     }
 

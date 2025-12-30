@@ -8,8 +8,8 @@
 #pragma once
 
 #include <functional>
-#include <string>
 #include <set>
+#include <string>
 #include <unordered_map>
 #include "config/EntityTemplate.hpp"
 #include "config/JsonObject.hpp"

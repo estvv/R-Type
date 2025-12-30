@@ -7,14 +7,14 @@
 
 #pragma once
 
-#include <string>
-#include <unordered_map>
-#include <memory>
 #include <iostream>
+#include <memory>
+#include <string>
 #include <tuple>
-#include "logger/Logger.hpp"
-#include "core/GameEngine.hpp"
+#include <unordered_map>
 #include "config/JsonObject.hpp"
+#include "core/GameEngine.hpp"
+#include "logger/Logger.hpp"
 
 namespace client::managers
 {

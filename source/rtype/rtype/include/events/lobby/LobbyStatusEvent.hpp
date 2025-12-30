@@ -29,7 +29,6 @@ namespace rtype::events
             std::string message;
     };
 
-
     class LobbyStatusEvent : public Event
     {
         public:

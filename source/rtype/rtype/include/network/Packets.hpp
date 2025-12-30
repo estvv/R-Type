@@ -15,19 +15,19 @@
 #include "network/packets/network/NetworkPongPacket.hpp"
 
 // Lobby Packets
-#include "network/packets/lobby/LobbyFetchPacket.hpp"
-#include "network/packets/lobby/LobbyFetchAckPacket.hpp"
-#include "network/packets/lobby/LobbyCreatePacket.hpp"
 #include "network/packets/lobby/LobbyCreateAckPacket.hpp"
+#include "network/packets/lobby/LobbyCreatePacket.hpp"
 #include "network/packets/lobby/LobbyDeletePacket.hpp"
-#include "network/packets/lobby/LobbyJoinPacket.hpp"
+#include "network/packets/lobby/LobbyFetchAckPacket.hpp"
+#include "network/packets/lobby/LobbyFetchPacket.hpp"
 #include "network/packets/lobby/LobbyJoinAckPacket.hpp"
-#include "network/packets/lobby/LobbyLeavePacket.hpp"
+#include "network/packets/lobby/LobbyJoinPacket.hpp"
 #include "network/packets/lobby/LobbyKickPacket.hpp"
+#include "network/packets/lobby/LobbyLeavePacket.hpp"
+#include "network/packets/lobby/LobbyMessagePacket.hpp"
 #include "network/packets/lobby/LobbyPlayerJoinedPacket.hpp"
 #include "network/packets/lobby/LobbyPlayerLeftPacket.hpp"
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
-#include "network/packets/lobby/LobbyMessagePacket.hpp"
 #include "network/packets/lobby/LobbyStatusPacket.hpp"
 
 // Game Packets

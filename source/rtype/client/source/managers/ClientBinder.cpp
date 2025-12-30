@@ -79,7 +79,6 @@ namespace client::managers
                 std::string action = (std::string)(config["action"]);
 
                 builder.with<client::components::Clickable>(action);
-            }
-        );
+            });
     }
 }

@@ -15,7 +15,8 @@ namespace rtype::events
                   << ", currentPlayers: " << static_cast<int>(event.getCurrentPlayers()) << " }";
     }
 
-    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint32_t ownerNetworkId, uint8_t lobbyId, uint8_t currentPlayers, std::vector<PlayerInfo> players, std::vector<MessageInfo> messages) :
+    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint32_t ownerNetworkId, uint8_t lobbyId, uint8_t currentPlayers, std::vector<PlayerInfo> players,
+                                       std::vector<MessageInfo> messages) :
         Event(origin), _ownerNetworkId(ownerNetworkId), _lobbyId(lobbyId), _currentPlayers(currentPlayers), _players(std::move(players)), _messages(std::move(messages))
     {
     }
