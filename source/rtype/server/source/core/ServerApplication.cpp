@@ -10,10 +10,11 @@
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _tickRate(64), _gameEngine(nullptr), _server(nullptr)
+        _isRunning(true), _tickRate(64), _sceneManager(nullptr), _gameEngine(nullptr), _server(nullptr)
     {
         this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
+        this->_sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
     }
 
     auto ServerApplication::init(const std::string &configPath) -> void
@@ -24,24 +25,19 @@ namespace server::core
 
         this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
 
-        this->_initConfig(serverConfig);
         server::managers::setupSystems(this->_gameEngine, this->_server);
-        server::managers::setupSubscribers(this->_gameEngine, this->_server);
+        server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager);
 
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
         this->_gameEngine->getEngine()->getRegistry().addComponent(serverEntity, ServerDriver{this->_server});
+
+        this->_initConfig(serverConfig);
     }
 
     auto ServerApplication::_initConfig(const engine::config::JsonObject &serverConfig) -> void
     {
-        engine::config::JsonObject rtypeConfig((std::string)(serverConfig["game"]));
-
-        this->_gameEngine->fetchComponents(rtypeConfig);
-        this->_gameEngine->addTemplates(engine::config::Parser::loadTemplates(rtypeConfig));
-
-        this->_gameEngine->fetchComponents(serverConfig);
-        this->_gameEngine->addTemplates(engine::config::Parser::loadTemplates(serverConfig));
+        this->_sceneManager->init(serverConfig);
     }
 
     auto ServerApplication::run(void) -> void

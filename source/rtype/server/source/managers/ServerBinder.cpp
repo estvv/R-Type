@@ -12,5 +12,18 @@ namespace server::managers
     auto bindServerComponents(engine::managers::ComponentFactory &factory) -> void
     {
         rtype::managers::bindRTypeComponents(factory);
+
+        factory.bindComponent(
+            "behavior",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::EntityAI>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float minY = (float)(config["min_y"]);
+                float maxY = (float)(config["max_y"]);
+                float freq = (float)(config["frequency"]);
+
+                builder.with<rtype::components::EntityAI>(minY, maxY, freq);
+            });
     }
 }

@@ -92,16 +92,6 @@ namespace client::core
              */
             auto init(const std::string &configPath) -> void override;
 
-            /**
-             * @brief Network ID of the client
-             */
-            uint32_t myNetworkID;
-
-            /**
-             * @brief Flag to indicate if the application is running
-             */
-            std::atomic<bool> isRunning;
-
         private:
             /**
              * @brief Initialize configuration from JSON object
@@ -123,6 +113,16 @@ namespace client::core
             auto _loadAssets(const engine::config::JsonObject &clientConfig) -> void;
 
             /**
+             * @brief Network ID of the client
+             */
+            uint32_t _myNetworkID;
+
+            /**
+             * @brief Flag to indicate if the application is running
+             */
+            bool _isRunning;
+
+            /**
              * @brief Game is disconnecting flag
              */
             bool _isDisconnecting;
@@ -141,5 +141,10 @@ namespace client::core
              * @brief Shared pointer to the network client
              */
             std::shared_ptr<::game::network::handlers::ClientHandler> _client;
+
+            /**
+             * @brief Developer mode flag
+             */
+            bool _isDevMode;
     };
 }

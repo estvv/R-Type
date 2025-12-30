@@ -16,13 +16,13 @@ namespace server::logic
         return nextNetworkId++;
     }
 
-    auto onNetworkConnect(game::core::GameEngine &engine, const rtype::events::NetworkConnectEvent &event) -> void
+    auto onNetworkConnect(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::NetworkConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         uint32_t networkId = getNextNetworkId();
 
-        engine.getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
+        engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
     }
 
     auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void
@@ -44,12 +44,12 @@ namespace server::logic
         handler->removeClient(event.getSender());
     }
 
-    auto onNetworkPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
+    auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::NetworkPongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
+            engine->getEngine()->publish<rtype::events::NetworkPongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
         } else {
             server::protocol::handleSendNetworkPing(handler, event);
         }
@@ -64,12 +64,12 @@ namespace server::logic
         }
     }
 
-    auto onLobbyFetch(game::core::GameEngine &engine, const rtype::events::LobbyFetchEvent &event) -> void
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyFetchEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
         }
     }
 
@@ -82,11 +82,11 @@ namespace server::logic
         }
     }
 
-    auto onLobbyCreate(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event) -> void
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        engine.getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 1}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 1}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void
@@ -99,22 +99,22 @@ namespace server::logic
         }
     }
 
-    auto onLobbyDelete(game::core::GameEngine &, const std::shared_ptr<Handler> &, const rtype::events::LobbyDeleteEvent &event) -> void
+    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyDeleteEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
     }
 
-    auto onLobbyJoin(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
+    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             // TODO implémenter la logique de mettre un joueur dans un lobby
             //! On a son networkId, le lobbyId et le password
-            engine.getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
-            engine.getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
+            engine->getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(
                 {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
-            engine.getEngine()->publish<rtype::events::LobbyStatusEvent>(
+            engine->getEngine()->publish<rtype::events::LobbyStatusEvent>(
                 {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), event.getLobbyId(), {}, {}, {}}); //! TODO METTRE LE VRAI STATUS DU LOBBY
         }
     }
@@ -128,7 +128,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyLeave(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -137,21 +137,21 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendLobbyLeave(handler, event);
         }
-        engine.getEngine()->publish<rtype::events::LobbyPlayerLeftEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId()}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
+        engine->getEngine()->publish<rtype::events::LobbyPlayerLeftEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId()}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
     }
 
-    auto onLobbyKick(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
+    auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         // TODO implémenter la logique de kicker un joueur d'un lobby
         //! On a son networkId
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, event.getKickedNetworkId()});
+            engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, event.getKickedNetworkId()});
         }
     }
 
-    auto onLobbyPlayerJoined(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
+    auto onLobbyPlayerJoined(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -160,7 +160,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyPlayerLeft(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void
+    auto onLobbyPlayerLeft(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -169,7 +169,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyReady(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -178,14 +178,14 @@ namespace server::logic
         }
     }
 
-    auto onLobbyMessage(game::core::GameEngine &, const std::shared_ptr<Handler> &, const rtype::events::LobbyMessageEvent &event) -> void
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyMessageEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
     }
 
-    auto onLobbyStatus(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void
+    auto onLobbyStatus(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -194,7 +194,7 @@ namespace server::logic
         }
     }
 
-    auto onGameStart(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void
+    auto onGameStart(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -203,7 +203,7 @@ namespace server::logic
         }
     }
 
-    auto onGameUpdateMetadata(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void
+    auto onGameUpdateMetadata(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -212,7 +212,7 @@ namespace server::logic
         }
     }
 
-    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -225,7 +225,7 @@ namespace server::logic
         }
     }
 
-    auto onGameFinished(game::core::GameEngine &, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -234,7 +234,7 @@ namespace server::logic
         }
     }
 
-    auto onEntitySpawn(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntitySpawnEvent &event) -> void
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntitySpawnEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -244,7 +244,7 @@ namespace server::logic
         }
     }
 
-    auto onEntityKill(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -254,7 +254,7 @@ namespace server::logic
         }
     }
 
-    auto onEntityMove(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void
+    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -264,9 +264,9 @@ namespace server::logic
         }
     }
 
-    // auto onShootInput(game::core::GameEngine &engine, const rtype::events::EntityInputEvent &event) -> void
+    // auto onShootInput(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityInputEvent &event) -> void
     // {
-    //     auto &registry = engine.getEngine()->getRegistry();
+    //     auto &registry = engine->getEngine()->getRegistry();
     //     auto &positions = registry.getComponents<rtype::components::Position>();
     //     auto &netIds = registry.getComponents<game::components::NetworkID>();
     //     auto &weapons = registry.getComponents<rtype::components::Weapon>();
@@ -280,7 +280,7 @@ namespace server::logic
     //             float spawnX = playerX + 10.0F;
     //             float spawnY = playerY;
 
-    //             engine.getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine.getTemplateId(projectileName), spawnX, spawnY});
+    //             engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine->getTemplateId(projectileName), spawnX, spawnY});
 
     //             engine::logger::Logger::info("Player " + std::to_string(netId.getID()) + " fired " + projectileName);
     //             break;
@@ -288,7 +288,7 @@ namespace server::logic
     //     }
     // }
 
-    auto onEntityCollision(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -298,7 +298,7 @@ namespace server::logic
         }
     }
 
-    // auto onDamage(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void
+    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void
     // {
     //     rtype::logic::displayEvent(event);
 
@@ -307,9 +307,9 @@ namespace server::logic
     //     rtype::logic::onDamage(engine, event);
     // }
 
-    // auto onEnemyShoot(game::core::GameEngine &engine, const rtype::events::EnemyShootEvent &event) -> void
+    // auto onEnemyShoot(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EnemyShootEvent &event) -> void
     // {
-    //     auto &registry = engine.getEngine()->getRegistry();
+    //     auto &registry = engine->getEngine()->getRegistry();
     //     auto shooterEntity = rtype::logic::findEntityByNetworkID(registry, event.getShooterNetworkId());
 
     //     auto &positions = registry.getComponents<rtype::components::Position>();
@@ -320,20 +320,50 @@ namespace server::logic
     //         float spawnY = positions[shooterEntity]->getY();
     //         std::string projectileName = weapons[shooterEntity]->getProjectileRef();
 
-    //         engine.getEngine()->publish<rtype::events::SpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine.getTemplateId(projectileName), spawnX, spawnY});
+    //         engine->getEngine()->publish<rtype::events::SpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine->getTemplateId(projectileName), spawnX, spawnY});
 
     //         engine::logger::Logger::debug("Enemy " + std::to_string(event.getShooterNetworkId()) + " fired " + projectileName);
     //     }
     // }
 
-    auto onDevDirectConnect(game::core::GameEngine &engine, const std::shared_ptr<Handler> &, const rtype::events::DevDirectConnectEvent &event) -> void
+    auto onDevDirectConnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event,
+                            const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            engine::logger::Logger::info("Dev Direct Connect received for Map ID: " + std::to_string(event.getMapId()));
+
             uint32_t networkId = getNextNetworkId();
 
-            engine.getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
+            server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId});
+
+            std::string mapPath = "";
+
+            engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
+
+            engine::config::JsonObject scenesConfig = serverConfig["scenes"];
+
+            for (auto &key : scenesConfig.getKeys()) {
+                auto sceneData = scenesConfig[key];
+                if (static_cast<int>(sceneData["id"]) == event.getMapId()) {
+                    mapPath = static_cast<std::string>(sceneData["path"]);
+                    break;
+                }
+            }
+
+            if (mapPath.empty()) {
+                engine::logger::Logger::error("Map ID " + std::to_string(event.getMapId()) + " not found in config.");
+                return;
+            }
+
+            sceneManager->init(serverConfig);
+
+            networkId = getNextNetworkId();
+
+            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 500});
+
+            server::protocol::handleSendGameStart(handler, {rtype::enums::EventOrigin::LOCAL, 1});
         }
     }
 }

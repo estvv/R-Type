@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace rtype::components
 {
     /**
@@ -21,7 +23,7 @@ namespace rtype::components
              * @param vx new x velocity
              * @param vy new y velocity
              */
-            Velocity(float vx, float vy);
+            Velocity(int8_t vx, int8_t vy);
 
             /**
              * @brief Destroy the Velocity object
@@ -81,76 +83,76 @@ namespace rtype::components
              *
              * @return velocity x
              */
-            auto getVx(void) const -> float;
+            auto getVx(void) const -> int8_t;
 
             /**
              * @brief Get the Vy object
              *
              * @return velocity y
              */
-            auto getVy(void) const -> float;
+            auto getVy(void) const -> int8_t;
 
             /**
              * @brief Get the Dx object
              *
-             * @return float
+             * @return int8_t
              */
-            auto getDx(void) const -> float;
+            auto getDx(void) const -> int8_t;
 
             /**
              * @brief Get the Dy object
              *
-             * @return float
+             * @return int8_t
              */
-            auto getDy(void) const -> float;
+            auto getDy(void) const -> int8_t;
 
             /**
              * @brief Set the Vx object
              *
              * @param vx new x velocity
              */
-            auto setVx(float vx) -> void;
+            auto setVx(int8_t vx) -> void;
 
             /**
              * @brief Set the Vy object
              *
              * @param vy new y velocity
              */
-            auto setVy(float vy) -> void;
+            auto setVy(int8_t vy) -> void;
 
             /**
              * @brief Set the Dx object
              *
              * @param dx new delta x
              */
-            auto setDx(float dx) -> void;
+            auto setDx(int8_t dx) -> void;
 
             /**
              * @brief Set the Dy object
              *
              * @param dy new delta y
              */
-            auto setDy(float dy) -> void;
+            auto setDy(int8_t dy) -> void;
 
         private:
             /**
              * @brief x velocity
              */
-            float _vx;
+            int8_t _vx;
 
             /**
              * @brief y velocity
              */
-            float _vy;
+            int8_t _vy;
 
             /**
              * @brief delta x
              */
-            float _dx;
+            int8_t _dx;
 
             /**
              * @brief delta y
              */
-            float _dy;
+            int8_t _dy;
     };
 }

@@ -43,7 +43,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The NetworkDisconnectEvent
      */
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
+    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void;
 
     /**
      * @brief Handle a NETWORK_PING event
@@ -51,7 +51,7 @@ namespace client::logic
      * @param engine The game engine
      * @param event The NetworkPingEvent
      */
-    auto onNetworkPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void;
+    auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void;
 
     /**
      * @brief Handle a NETWORK_PONG event
@@ -178,7 +178,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The GameClientActionEvent
      */
-    auto onGameClientAction(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void;
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_FINISHED event
@@ -196,7 +196,7 @@ namespace client::logic
      * @param event The EntitySpawnEvent
      * @param myNetworkID The client's network ID
      */
-    auto onEntitySpawn(game::core::GameEngine &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void;
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void;
 
     /**
      * @brief Handle a ENTITY_KILL event
@@ -204,7 +204,7 @@ namespace client::logic
      * @param engine The game engine
      * @param event The EntityKillEvent
      */
-    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void;
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_MOVE event
@@ -212,7 +212,7 @@ namespace client::logic
      * @param engine The game engine
      * @param event The EntityMoveEvent
      */
-    auto onEntityMove(game::core::GameEngine &engine, const rtype::events::EntityMoveEvent &event) -> void;
+    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityMoveEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_COLLISION event
@@ -220,5 +220,13 @@ namespace client::logic
      * @param engine The game engine
      * @param event The EntityCollisionEvent
      */
-    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
+
+    /**
+     * @brief Handle a DEV_DIRECT_CONNECT event
+     *
+     * @param handler The client handler
+     * @param event The DevDirectConnectEvent
+     */
+    auto onDevDirectConnect(const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void;
 }

@@ -90,7 +90,6 @@ namespace client::managers
 
         engine->getEngine()->addSystem<ClientDriver>(receiveSystem);
 
-        // engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(engine->getEventManager()));
         engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
         engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
             client::systems::RenderingSystem(wrapper));
@@ -98,26 +97,18 @@ namespace client::managers
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 
-    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, uint32_t &clientId, bool &isRunning) -> void
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine, handler](const rtype::events::NetworkConnectEvent &event) -> void {
             client::logic::onNetworkConnect(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([&clientId, handler](const rtype::events::NetworkConnectAckEvent &event) -> void {
-            clientId = event.getNetworkId();
-            client::logic::onNetworkConnectAck(handler, event);
-        });
-
-        engine->getEngine()->subscribe<rtype::events::NetworkDisconnectEvent>([&isRunning, engine, handler](const rtype::events::NetworkDisconnectEvent &event) -> void {
-            auto closeCallback = [&isRunning]() -> void {
-                isRunning = false;
-            };
-            client::logic::onNetworkDisconnect(handler, event, closeCallback);
+        engine->getEngine()->subscribe<rtype::events::NetworkDisconnectEvent>([engine, handler](const rtype::events::NetworkDisconnectEvent &event) -> void {
+            client::logic::onNetworkDisconnect(handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::NetworkPingEvent>([engine, handler](const rtype::events::NetworkPingEvent &event) -> void {
-            client::logic::onNetworkPing(*engine, handler, event);
+            client::logic::onNetworkPing(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::NetworkPongEvent>([handler](const rtype::events::NetworkPongEvent &event) -> void {
@@ -177,27 +168,27 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine, handler](const rtype::events::GameClientActionEvent &event) -> void {
-            client::logic::onGameClientAction(*engine, handler, event);
+            client::logic::onGameClientAction(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, handler](const rtype::events::GameFinishedEvent &event) -> void {
             client::logic::onGameFinished(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([engine, &clientId](const rtype::events::EntitySpawnEvent &event) -> void {
-            client::logic::onEntitySpawn(*engine, event, clientId);
-        });
-
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine](const rtype::events::EntityKillEvent &event) -> void {
-            client::logic::onEntityKill(*engine, event);
+            client::logic::onEntityKill(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityMoveEvent>([engine](const rtype::events::EntityMoveEvent &event) -> void {
-            client::logic::onEntityMove(*engine, event);
+            client::logic::onEntityMove(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine](const rtype::events::EntityCollisionEvent &event) -> void {
-            client::logic::onEntityCollision(*engine, event);
+            client::logic::onEntityCollision(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {
+            client::logic::onDevDirectConnect(handler, event);
         });
     }
 }

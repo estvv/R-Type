@@ -21,60 +21,59 @@ namespace rtype::logic
         throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
     }
 
-    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void
-    {
-        (void)engine;
-        (void)event;
-        // try {
-        //     auto &registry = engine.getEngine()->getRegistry();
-        //     auto &velocities = registry.getComponents<rtype::components::Velocity>();
-        //     auto &netIds = registry.getComponents<game::components::NetworkID>();
-        //     auto &controllables = registry.getComponents<rtype::components::Controllable>();
-
-        //     for (auto &&[i, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
-        //         if (netId.getID() == event.getNetworkId()) {
-        //             if (ctrl.isFrozen()) {
-        //                 continue;
-        //             }
-
-        //             float newX = vel.getVx();
-        //             float newY = vel.getVy();
-        //             float speed = ctrl.getSpeed();
-
-        //             switch (event.getAction()) {
-        //                 case rtype::enums::GameAction::MOVE_UP:
-        //                     newY = -speed;
-        //                     break;
-        //                 case rtype::enums::GameAction::MOVE_DOWN:
-        //                     newY = speed;
-        //                     break;
-        //                 case rtype::enums::GameAction::MOVE_LEFT:
-        //                     newX = -speed;
-        //                     break;
-        //                 case rtype::enums::GameAction::MOVE_RIGHT:
-        //                     newX = speed;
-        //                     break;
-        //                 default:
-        //                     break;
-        //             }
-
-        //             // engine.getEngine()->publish<rtype::events::MoveEntityEvent>({rtype::enums::EventOrigin::LOCAL, netId.getID(), newX, newY});
-        //             break;
-        //         }
-        //     }
-        // } catch (const std::exception &e) {
-        //     engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
-        // }
-    }
-
-    auto onEntitySpawn(game::core::GameEngine &engine, rtype::events::EntitySpawnEvent event) -> void
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         try {
-            std::string templateName = engine.getTemplateName(event.getRef());
+            auto &registry = engine->getEngine()->getRegistry();
+            auto &positions = registry.getComponents<rtype::components::Position>();
+            auto &velocities = registry.getComponents<rtype::components::Velocity>();
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
+            auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
-            auto entity = engine.spawnEntity(templateName);
+            for (auto &&[i, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
+                if (netId.getID() == event.getNetworkId()) {
+                    if (ctrl.isFrozen()) {
+                        continue;
+                    }
 
-            auto &registry = engine.getEngine()->getRegistry();
+                    int8_t newX = vel.getVx();
+                    int8_t newY = vel.getVy();
+                    float speed = ctrl.getSpeed();
+
+                    switch (event.getAction()) {
+                        case rtype::enums::GameAction::MOVE_UP:
+                            newY = static_cast<int8_t>(-speed);
+                            break;
+                        case rtype::enums::GameAction::MOVE_DOWN:
+                            newY = static_cast<int8_t>(speed);
+                            break;
+                        case rtype::enums::GameAction::MOVE_LEFT:
+                            newX = static_cast<int8_t>(-speed);
+                            break;
+                        case rtype::enums::GameAction::MOVE_RIGHT:
+                            newX = static_cast<int8_t>(speed);
+                            break;
+                        default:
+                            break;
+                    }
+
+                    engine->getEngine()->publish<rtype::events::EntityMoveEvent>({rtype::enums::EventOrigin::LOCAL, netId.getID(), pos.getX(), pos.getY(), newX, newY});
+                    break;
+                }
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+        }
+    }
+
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntitySpawnEvent event) -> void
+    {
+        try {
+            std::string templateName = engine->getTemplateName(event.getRef());
+
+            auto entity = engine->spawnEntity(templateName);
+
+            auto &registry = engine->getEngine()->getRegistry();
 
             registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
             registry.addComponent(entity, rtype::components::Type(event.getRef()));
@@ -93,13 +92,13 @@ namespace rtype::logic
         }
     }
 
-    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void
     {
         try {
-            auto &registry = engine.getEngine()->getRegistry();
+            auto &registry = engine->getEngine()->getRegistry();
             auto entity = findEntityByNetworkID(registry, event.getNetworkId());
 
-            engine.killEntity(entity);
+            engine->killEntity(entity);
 
             engine::logger::Logger::debug("Logic: Kill entity with NetworkID: " + std::to_string(event.getNetworkId()));
         } catch (const std::exception &e) {
@@ -107,10 +106,10 @@ namespace rtype::logic
         }
     }
 
-    auto onEntityMove(game::core::GameEngine &engine, rtype::events::EntityMoveEvent event) -> void
+    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntityMoveEvent event) -> void
     {
         try {
-            auto &registry = engine.getEngine()->getRegistry();
+            auto &registry = engine->getEngine()->getRegistry();
 
             auto &velocities = registry.getComponents<rtype::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
@@ -126,7 +125,7 @@ namespace rtype::logic
         }
     }
 
-    // static auto applyDamageLogic(game::core::GameEngine &engine, engine::ecs::Registry &registry, engine::ecs::Entity victim, engine::ecs::Entity attacker) -> void
+    // static auto applyDamageLogic(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &registry, engine::ecs::Entity victim, engine::ecs::Entity attacker) -> void
     // {
     //     auto &lifes = registry.getComponents<rtype::components::Life>();
     //     auto &damages = registry.getComponents<rtype::components::Damage>();
@@ -161,25 +160,26 @@ namespace rtype::logic
     //             netId = netIds[victim]->getID();
     //         }
 
-    //         engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
+    //         engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
     //         registry.killEntity(victim);
     //     }
     // }
 
-    // static auto handlePlayerEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    // static auto handlePlayerEnemy(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
+    // HITBOX_TYPE typeB) -> bool
     // {
     //     auto &netIds = r.getComponents<game::components::NetworkID>();
 
     //     if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::ENEMY) {
     //         if (entityA < netIds.size() && netIds[entityA]) {
-    //             engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
+    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
     //         }
     //         r.killEntity(entityA);
     //         return true;
     //     }
     //     if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::PLAYER) {
     //         if (entityB < netIds.size() && netIds[entityB]) {
-    //             engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
+    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
     //         }
     //         r.killEntity(entityB);
     //         return true;
@@ -187,14 +187,15 @@ namespace rtype::logic
     //     return false;
     // }
 
-    // static auto handleBulletEnemy(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    // static auto handleBulletEnemy(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
+    // HITBOX_TYPE typeB) -> bool
     // {
     //     auto &netIds = r.getComponents<game::components::NetworkID>();
 
     //     if (typeA == HITBOX_TYPE::BULLET && typeB == HITBOX_TYPE::ENEMY) {
     //         applyDamageLogic(engine, r, entityB, entityA);
     //         if (entityA < netIds.size() && netIds[entityA]) {
-    //             engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
+    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
     //         }
     //         r.killEntity(entityA);
     //         return true;
@@ -202,7 +203,7 @@ namespace rtype::logic
     //     if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::BULLET) {
     //         applyDamageLogic(engine, r, entityA, entityB);
     //         if (entityB < netIds.size() && netIds[entityB]) {
-    //             engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
+    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
     //         }
     //         r.killEntity(entityB);
     //         return true;
@@ -210,7 +211,8 @@ namespace rtype::logic
     //     return false;
     // }
 
-    // static auto handlePlayerWall(game::core::GameEngine &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB, HITBOX_TYPE typeB) -> bool
+    // static auto handlePlayerWall(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
+    // HITBOX_TYPE typeB) -> bool
     // {
     //     auto &lifes = r.getComponents<rtype::components::Life>();
     //     auto checkWallDeath = [&](engine::ecs::Entity player) -> void {
@@ -227,7 +229,7 @@ namespace rtype::logic
     //             auto &netIds = r.getComponents<game::components::NetworkID>();
     //             int netId = (player < netIds.size() && netIds[player].has_value()) ? netIds[player]->getID() : -1;
 
-    //             engine.getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
+    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
     //             r.killEntity(player);
     //         }
     //     };
@@ -243,11 +245,11 @@ namespace rtype::logic
     //     return false;
     // }
 
-    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
     {
         engine::ecs::Entity entityA{0};
         engine::ecs::Entity entityB{0};
-        auto &registry = engine.getEngine()->getRegistry();
+        auto &registry = engine->getEngine()->getRegistry();
 
         try {
             entityA = findEntityByNetworkID(registry, event.getNetworkIdA());
@@ -303,9 +305,9 @@ namespace rtype::logic
         }
     }
 
-    // auto onDamage(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void
+    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::CollisionEvent &event) -> void
     // {
-    //     auto &registry = engine.getEngine()->getRegistry();
+    //     auto &registry = engine->getEngine()->getRegistry();
     //     engine::ecs::Entity entityA{0};
     //     engine::ecs::Entity entityB{0};
 

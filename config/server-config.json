@@ -1,5 +1,11 @@
 {
     "game": "./config/game/server-rtype.json",
+    "scenes": {
+        "level_1": {
+            "id": 1,
+            "path": "./config/scenes/maps/level_1-server.json"
+        }
+    },
     "network": {
         "host": "127.0.0.1",
         "port": 4242,

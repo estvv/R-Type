@@ -17,7 +17,7 @@ auto main(int ac, char **av) -> int
         parser.addArgument("-h", "--host", "Server address to connect to")
             .addArgument("-p", "--port", "Port number to connect to")
             .addArgument("-c", "--config", "Path to the config file")
-            .addArgument("-d", "--dev", "Enable developer mode", true);
+            .addArgument("-d", "--dev", "Enable developer mode", std::string("false"));
 
         try {
             parser.parseArguments(ac, av);
@@ -31,8 +31,13 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
-        client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgument("-h").getValue()), std::any_cast<std::string>(parser.getArgument("-p").getValue()),
-                                            std::any_cast<bool>(parser.getArgument("-d").getValue()));
+        bool isDevMode = true;
+
+        if (std::any_cast<std::string>(parser.getArgumentValue("-d")) != "true") {
+            isDevMode = false;
+        }
+
+        client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgumentValue("-h")), std::any_cast<std::string>(parser.getArgumentValue("-p")), isDevMode);
 
         app.init(std::any_cast<std::string>(parser.getArgument("-c").getValue()));
         app.run();

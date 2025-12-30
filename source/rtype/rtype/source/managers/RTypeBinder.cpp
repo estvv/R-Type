@@ -129,9 +129,9 @@ namespace rtype::managers
                 r.registerComponent<components::Weapon>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string projectile = (std::string)config["projectile"];
+                int projectile_ref = (int)config["projectile_ref"];
 
-                builder.with<components::Weapon>(projectile);
+                builder.with<components::Weapon>(projectile_ref);
             });
 
         factory.bindComponent(
@@ -143,19 +143,6 @@ namespace rtype::managers
                 float factor = (float)config["factor"];
 
                 builder.with<game::components::Scale>(factor);
-            });
-
-        factory.bindComponent(
-            "entity_ai",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<rtype::components::EntityAI>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float minY = (float)(config["min_y"]);
-                float maxY = (float)(config["max_y"]);
-                float freq = (float)(config["frequency"]);
-
-                builder.with<rtype::components::EntityAI>(minY, maxY, freq);
             });
     }
 }
