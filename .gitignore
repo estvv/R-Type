@@ -28,3 +28,6 @@ __cmake*/
 # Vcpkg
 !vcpkg/vcpkg.json
 vcpkg_installed/
+
+# Runtime files
+rtype.db

@@ -25,6 +25,7 @@
 #include "managers/EventManager.hpp"
 #include "managers/SceneManager.hpp"
 #include "managers/ServerBinder.hpp"
+#include "managers/ServerDatabase.hpp"
 #include "managers/ServerSetup.hpp"
 
 #include "events/Events.hpp"
@@ -103,5 +104,10 @@ namespace server::core
              * @brief The server handler
              */
             std::shared_ptr<game::network::handlers::ServerHandler> _server;
+
+            /**
+             * @brief The server database manager
+             */
+            std::shared_ptr<server::managers::ServerDatabase> _database;
     };
 }
