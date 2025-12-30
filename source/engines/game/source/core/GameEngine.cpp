@@ -14,9 +14,9 @@ namespace game::core
     {
         this->_factory->bindComponent(
             "ref",
-            [](engine::ecs::Registry &) {
+            [](engine::ecs::Registry &) -> void {
             },
-            [this](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) {
+            [this](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 this->applyTemplate(builder, this->getTemplateName(static_cast<int>(config)));
             });
     }

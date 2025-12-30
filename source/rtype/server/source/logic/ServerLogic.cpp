@@ -338,7 +338,7 @@ namespace server::logic
 
             server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId});
 
-            std::string mapPath = "";
+            std::string mapPath;
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 

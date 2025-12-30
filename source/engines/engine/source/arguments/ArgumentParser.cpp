@@ -106,6 +106,7 @@ namespace engine::arguments
 
     auto ArgumentParser::parseArguments(int ac, char **av) -> void
     {
+        // NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic)
         for (int i = 1; i < ac; i++) {
             if (ArgumentParser::isFlag(av[i]) && (std::string(av[i]) == "-help" || std::string(av[i]) == "--help")) {
                 this->_help = true;
