@@ -1,5 +1,5 @@
 {
-   "game": "./configs/game/rtype.json",
+   "game": "./config/game/rtype.json",
    "entities": {
         "SUOTRON": {
             "behavior": { "pattern" : "vertical" }

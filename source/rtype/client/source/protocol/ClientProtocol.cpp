@@ -18,13 +18,13 @@ namespace client::protocol
         client->sendTo(data);
     }
 
-    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::NetworkDisconnectEvent &event, const std::function<void()> &closeCallback) -> void
+    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::NetworkDisconnectEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " NETWORK_DISCONNECT");
 
         game::network::NetworkData data = rtype::network::packNetworkDisconnectEvent(event);
 
-        client->sendTo(data, closeCallback);
+        client->sendTo(data);
     }
 
     auto handleSendNetworkPing(const std::shared_ptr<Handler> &client, const rtype::events::NetworkPingEvent &event) -> void
@@ -122,6 +122,15 @@ namespace client::protocol
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_CLIENT_ACTION");
 
         game::network::NetworkData data = rtype::network::packGameClientActionEvent(event);
+
+        client->sendTo(data);
+    }
+
+    auto handleSendDevDirectConnect(const std::shared_ptr<Handler> &client, const rtype::events::DevDirectConnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " DEV_DIRECT_CONNECT");
+
+        game::network::NetworkData data = rtype::network::packDevDirectConnectEvent(event);
 
         client->sendTo(data);
     }

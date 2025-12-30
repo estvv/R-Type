@@ -46,6 +46,7 @@ Checks: >
   -readability-identifier-naming,
   -readability-simplify-boolean-expr,
   -readability-implicit-bool-conversion,
+  -modernize-use-integer-sign-comparison,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

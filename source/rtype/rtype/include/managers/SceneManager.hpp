@@ -16,7 +16,7 @@
 #include "core/GameEngine.hpp"
 #include "logger/Logger.hpp"
 
-namespace client::managers
+namespace rtype::managers
 {
     class SceneManager
     {
@@ -38,14 +38,14 @@ namespace client::managers
              *
              * @param config Configuration JSON object
              */
-            void init(const engine::config::JsonObject &config);
+            auto init(const engine::config::JsonObject &config) -> void;
 
             /**
              * @brief Change the current scene to the specified scene ID
              *
              * @param sceneId ID of the scene to change to
              */
-            void changeScene(int sceneId);
+            auto changeScene(int sceneId) -> void;
 
         private:
             /**

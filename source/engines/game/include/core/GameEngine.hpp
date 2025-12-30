@@ -111,6 +111,14 @@ namespace game::core
 
         private:
             /**
+             * @brief Apply a template to an entity builder
+             *
+             * @param builder The entity builder
+             * @param templateName Name of the template
+             */
+            auto applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void;
+
+            /**
              * @brief Shared pointer to the underlying engine
              */
             std::shared_ptr<engine::core::Engine> _engine;

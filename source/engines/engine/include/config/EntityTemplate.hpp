@@ -51,6 +51,9 @@ namespace engine::config
             auto addComponentData(const std::string &compName, const engine::config::JsonObject &compData) -> void;
 
         private:
+            /**
+             * @brief Components data of the Entity Template
+             */
             std::unordered_map<std::string, engine::config::JsonObject> _componentsData;
     };
 

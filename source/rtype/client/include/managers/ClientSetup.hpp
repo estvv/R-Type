@@ -62,5 +62,5 @@ namespace client::managers
      * @param engine The game engine
      * @param handler The client network handler
      */
-    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler, uint32_t &clientId, bool &isRunning) -> void;
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void;
 }

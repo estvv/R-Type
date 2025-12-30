@@ -48,7 +48,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The GameClientAction event
      */
-    auto onGameClientAction(game::core::GameEngine &engine, const rtype::events::GameClientActionEvent &event) -> void;
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
 
     /**
      * @brief Spawn an entity based on a SpawnEvent
@@ -56,7 +56,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity spawn event
      */
-    auto onEntitySpawn(game::core::GameEngine &engine, rtype::events::EntitySpawnEvent event) -> void;
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntitySpawnEvent event) -> void;
 
     /**
      * @brief Kill an entity based on a EntityKillEvent
@@ -64,7 +64,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity kill event
      */
-    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void;
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
      * @brief Move an entity based on a EntityMoveEvent
@@ -72,7 +72,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity move event
      */
-    auto onEntityMove(game::core::GameEngine &engine, rtype::events::EntityMoveEvent event) -> void;
+    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntityMoveEvent event) -> void;
 
     /**
      * @brief Handle collisions based on a EntityCollisionEvent
@@ -80,7 +80,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity collision event
      */
-    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

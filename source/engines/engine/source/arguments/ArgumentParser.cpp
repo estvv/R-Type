@@ -112,22 +112,27 @@ namespace engine::arguments
                 this->_help = true;
                 break;
             }
-            if (ArgumentParser::isFlag(av[i]) && i + 1 >= ac) {
-                throw engine::errors::MissingArgumentValueError(av[i]);
-            }
-            if (ArgumentParser::isFlag(av[i]) && i + 1 < ac) {
+
+            if (ArgumentParser::isFlag(av[i])) {
+                if (i + 1 >= ac) {
+                    throw engine::errors::MissingArgumentValueError(av[i]);
+                }
                 this->setArgumentValue(std::string(av[i]), std::string(av[i + 1]));
+                i++;
+                continue;
             }
             if (this->isArgument(i)) {
                 this->setArgumentValue(i, std::string(av[i]));
             }
         }
-        // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+
         for (auto &arg : this->_arguments) {
-            if (!arg.isFill() && !arg.getValue().has_value()) {
-                throw engine::errors::MissingArgumentError(arg.getShortFlag());
+            if (!arg.isFill()) {
+                if (!arg.getValue().has_value()) {
+                    throw engine::errors::MissingArgumentError(arg.getShortFlag());
+                }
             }
         }
+        // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
     }
-
 }

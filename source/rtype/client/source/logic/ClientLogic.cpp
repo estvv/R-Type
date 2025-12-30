@@ -23,25 +23,23 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event, const std::function<void()> &closeCallback) -> void
+    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            client::protocol::handleSendNetworkDisconnect(handler, event, closeCallback);
-        } else {
-            closeCallback();
+            client::protocol::handleSendNetworkDisconnect(handler, event);
         }
 
         rtype::logic::displayEvent(event);
     }
 
-    auto onNetworkPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
+    auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine.getEngine()->publish<rtype::events::NetworkPongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
+            engine->getEngine()->publish<rtype::events::NetworkPongEvent>({rtype::enums::EventOrigin::LOCAL, event.getSender(), event.getValue()});
         } else {
             client::protocol::handleSendNetworkPing(handler, event);
         }
@@ -150,7 +148,7 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
-    auto onGameClientAction(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -166,42 +164,43 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
-    auto onEntitySpawn(game::core::GameEngine &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void
     {
+        (void)myNetworkID;
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntitySpawn(engine, event);
-
-        if (event.getNetworkId() != myNetworkID) {
-            auto &registry = engine.getEngine()->getRegistry();
-            auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
-
-            registry.removeComponent<rtype::components::Controllable>(entity);
-
-            engine::logger::Logger::debug("Removed control on: " + std::to_string(event.getNetworkId()));
-        }
     }
 
-    auto onEntityKill(game::core::GameEngine &engine, const rtype::events::EntityKillEvent &event) -> void
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityKill(engine, event);
 
-        engine.getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
+        engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
-    auto onEntityMove(game::core::GameEngine &engine, const rtype::events::EntityMoveEvent &event) -> void
+    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityMoveEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityMove(engine, event);
     }
 
-    auto onEntityCollision(game::core::GameEngine &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityCollision(engine, event);
+    }
+
+    auto onDevDirectConnect(const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendDevDirectConnect(handler, event);
+        }
     }
 }

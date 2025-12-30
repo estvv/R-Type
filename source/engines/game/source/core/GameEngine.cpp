@@ -12,6 +12,13 @@ namespace game::core
     GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> engine) :
         _engine(std::move(engine)), _factory(std::make_unique<engine::managers::ComponentFactory>())
     {
+        this->_factory->bindComponent(
+            "ref",
+            [](engine::ecs::Registry &) -> void {
+            },
+            [this](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                this->applyTemplate(builder, this->getTemplateName(static_cast<int>(config)));
+            });
     }
 
     auto GameEngine::getEngine(void) -> std::shared_ptr<engine::core::Engine>
@@ -126,24 +133,26 @@ namespace game::core
         auto spawnObjects = engine::config::Parser::parseSpawns(config);
 
         for (const auto &spawnData : spawnObjects) {
-            try {
-                std::string templateName = static_cast<std::string>(spawnData["entity"]);
-                engine::ecs::Entity entity = this->spawnEntity(templateName);
+            engine::ecs::Entity entity = this->_engine->getRegistry().spawnEntity();
+            engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
-                engine::logger::Logger::debug("Spawned entity from template: " + templateName);
-
-                engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
-
-                for (const auto &key : spawnData.getKeys()) {
-                    if (key == "ref") {
-                        continue;
-                    }
-                    this->_factory->attachComponent(builder, key, spawnData[key]);
-                }
-
-            } catch (const std::exception &e) {
-                engine::logger::Logger::warn("Failed to spawn entity: " + std::string(e.what()));
+            for (const auto &key : spawnData.getKeys()) {
+                this->_factory->attachComponent(builder, key, spawnData[key]);
             }
+        }
+    }
+
+    auto GameEngine::applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void
+    {
+        if (this->_templates.find(templateName) == this->_templates.end()) {
+            engine::logger::Logger::warn("Unknown template: " + templateName);
+            return;
+        }
+
+        const auto &tpl = this->_templates.at(templateName);
+
+        for (const auto &[compName, compConfig] : tpl.getComponentsData()) {
+            this->_factory->attachComponent(builder, compName, compConfig);
         }
     }
 }

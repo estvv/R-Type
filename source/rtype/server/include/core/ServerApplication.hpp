@@ -23,6 +23,7 @@
 #include "protocol/ServerProtocol.hpp"
 
 #include "managers/EventManager.hpp"
+#include "managers/SceneManager.hpp"
 #include "managers/ServerBinder.hpp"
 #include "managers/ServerSetup.hpp"
 
@@ -87,6 +88,11 @@ namespace server::core
              * @brief The tick rate of the server
              */
             uint8_t _tickRate;
+
+            /**
+             * @brief The scene manager
+             */
+            std::shared_ptr<rtype::managers::SceneManager> _sceneManager;
 
             /**
              * @brief The ECS registry

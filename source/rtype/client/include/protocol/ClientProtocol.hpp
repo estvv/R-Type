@@ -38,7 +38,7 @@ namespace client::protocol
      * @param client The client handler
      * @param data The network data
      */
-    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::NetworkDisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
+    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &client, const rtype::events::NetworkDisconnectEvent &event) -> void;
 
     /**
      * @brief Send a NETWORK_PING command
@@ -127,4 +127,12 @@ namespace client::protocol
      * @param event The game client action event
      */
     auto handleSendGameClientAction(const std::shared_ptr<Handler> &client, const rtype::events::GameClientActionEvent &event) -> void;
+
+    /**
+     * @brief Send a DEV_DIRECT_CONNECT command
+     *
+     * @param client The client handler
+     * @param event The dev direct connect event
+     */
+    auto handleSendDevDirectConnect(const std::shared_ptr<Handler> &client, const rtype::events::DevDirectConnectEvent &event) -> void;
 }
