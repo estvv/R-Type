@@ -133,5 +133,6 @@ namespace engine::arguments
                 }
             }
         }
+        // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic)
     }
 }
