@@ -25,6 +25,6 @@ namespace server::managers
             /**
              * @brief Close the database connection
              */
-            virtual auto close() -> void = 0;
+            virtual auto close(void) -> void = 0;
     };
 }

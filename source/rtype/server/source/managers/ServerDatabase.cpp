@@ -15,7 +15,7 @@ namespace server::managers
         this->_createTables();
     }
 
-    auto ServerDatabase::_createTables() -> void
+    auto ServerDatabase::_createTables(void) -> void
     {
         // Placeholder SQL for creating necessary tables
     }

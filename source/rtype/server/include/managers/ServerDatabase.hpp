@@ -26,6 +26,6 @@ namespace server::managers
             /**
              * @brief Create necessary tables in the database
              */
-            auto _createTables() -> void;
+            auto _createTables(void) -> void;
     };
 }

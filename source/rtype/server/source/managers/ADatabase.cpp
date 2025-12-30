@@ -27,16 +27,16 @@ namespace server::managers
         }
     }
 
-    auto ADatabase::close() -> void
+    auto ADatabase::close(void) -> void
     {
         this->_closeInternal();
     }
 
-    void ADatabase::_closeInternal()
+    void ADatabase::_closeInternal(void)
     {
-        if (_db) {
-            sqlite3_close(_db);
-            _db = nullptr;
+        if (this->_db) {
+            sqlite3_close(this->_db);
+            this->_db = nullptr;
         }
     }
 

@@ -38,7 +38,7 @@ namespace server::managers
             /**
              * @brief Close the database connection
              */
-            void close() override;
+            void close(void) override;
 
         protected:
             /**
