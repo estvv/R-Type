@@ -41,7 +41,7 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkDisconnect(handler, event);
         }
-        handler->removeClient(event.getSender());
+        handler->removeClient(event.getEndpoint());
     }
 
     auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
@@ -69,7 +69,7 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, {}}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
         }
     }
 
@@ -112,10 +112,6 @@ namespace server::logic
             // TODO implémenter la logique de mettre un joueur dans un lobby
             //! On a son networkId, le lobbyId et le password
             engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
-            engine->getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(
-                {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), std::string("Player")}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
-            engine->getEngine()->publish<rtype::events::LobbyStatusEvent>(
-                {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), event.getLobbyId(), {}, {}, {}}); //! TODO METTRE LE VRAI STATUS DU LOBBY
         }
     }
 
@@ -128,7 +124,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -137,7 +133,6 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendLobbyLeave(handler, event);
         }
-        engine->getEngine()->publish<rtype::events::LobbyPlayerLeftEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId()}); //! TODO METTRE LE VRAI USERNAME, A RECUPERER AUPARAVANT
     }
 
     auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
@@ -151,21 +146,12 @@ namespace server::logic
         }
     }
 
-    auto onLobbyPlayerJoined(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
+    auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyPlayerJoined(handler, event);
-        }
-    }
-
-    auto onLobbyPlayerLeft(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-
-        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyPlayerLeft(handler, event);
+            server::protocol::handleSendLobbyPlayer(handler, event);
         }
     }
 

@@ -14,40 +14,47 @@
 
 namespace rtype::events
 {
-    struct PlayerInfo
-    {
-        public:
-            uint32_t networkId;
-            bool isReady;
-            std::string name;
-    };
-
-    struct MessageInfo
-    {
-        public:
-            uint32_t senderNetworkId;
-            std::string message;
-    };
-
     class LobbyStatusEvent : public Event
     {
         public:
             /**
-             * @brief Construct a new Lobby Join Ack Event object
+             * @brief Construct a new Lobby Status Event object
              *
              * @param origin The origin of the event
+             * @param lobbyId The ID of the lobby
+             * @param lobbyName The name of the lobby
+             * @param isPrivate Whether the lobby is private or not
              * @param ownerNetworkId The network ID of the lobby owner
-             * @param lobbyId The ID of the joined lobby
              * @param currentPlayers The current number of players in the lobby
-             * @param players The list of players in the lobby
-             * @param messages The list of messages in the lobby
              */
-            LobbyStatusEvent(enums::EventOrigin origin, uint32_t ownerNetworkId, uint8_t lobbyId, uint8_t currentPlayers, std::vector<PlayerInfo> players, std::vector<MessageInfo> messages);
+            LobbyStatusEvent(enums::EventOrigin origin, uint8_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
 
             /**
              * @brief Destroy the Lobby Join Ack Event object
              */
             ~LobbyStatusEvent() = default;
+
+            /**
+             * @brief Get the Lobby ID object
+             *
+             * @return The ID of the lobby
+             */
+            auto getLobbyId(void) const -> uint8_t;
+
+            /**
+             * @brief Get the Lobby Name object
+             *
+             * @return The Name of the lobby
+             */
+            auto getLobbyName(void) const -> std::string;
+
+            /**
+             * @brief Tell if the lobby is private
+             *
+             * @return true If the lobby is private
+             * @return false If the lobby is public
+             */
+            auto isPrivate(void) const -> bool;
 
             /**
              * @brief Get the Owner Network ID object
@@ -57,13 +64,6 @@ namespace rtype::events
             auto getOwnerNetworkId(void) const -> uint32_t;
 
             /**
-             * @brief Get the Lobby ID object
-             *
-             * @return The ID of the joined lobby
-             */
-            auto getLobbyId(void) const -> uint8_t;
-
-            /**
              * @brief Get the Current Players object
              *
              * @return The current number of players in the lobby
@@ -71,18 +71,25 @@ namespace rtype::events
             auto getCurrentPlayers(void) const -> uint8_t;
 
             /**
-             * @brief Get the Players object
+             * @brief Set the Lobby ID object
              *
-             * @return The list of players in the lobby
+             * @param lobbyId The ID of the lobby
              */
-            auto getPlayers(void) const -> const std::vector<PlayerInfo> &;
+            auto setLobbyId(uint8_t lobbyId) -> void = delete;
 
             /**
-             * @brief Get the Messages object
+             * @brief Set the Name object
              *
-             * @return The list of messages in the lobby
+             * @param name The name of the lobby
              */
-            auto getMessages(void) const -> const std::vector<MessageInfo> &;
+            auto setLobbyName(const std::string &name) -> void = delete;
+
+            /**
+             * @brief Set the Is Private object
+             *
+             * @param isPrivate Whether the lobby is private or not
+             */
+            auto setIsPrivate(bool isPrivate) -> void = delete;
 
             /**
              * @brief Set the Owner Network ID object
@@ -92,58 +99,37 @@ namespace rtype::events
             auto setOwnerNetworkId(uint32_t ownerNetworkId) -> void = delete;
 
             /**
-             * @brief Set the Lobby ID object
-             *
-             * @param lobbyId The ID of the joined lobby
-             */
-            auto setLobbyId(uint8_t lobbyId) -> void = delete;
-
-            /**
              * @brief Set the Current Players object
              *
              * @param currentPlayers The current number of players in the lobby
              */
             auto setCurrentPlayers(uint8_t currentPlayers) -> void = delete;
 
-            /**
-             * @brief Set the Players object
-             *
-             * @param players The list of players in the lobby
-             */
-            auto setPlayers(std::vector<PlayerInfo> players) -> void = delete;
-
-            /**
-             * @brief Set the Messages object
-             *
-             * @param messages The list of messages in the lobby
-             */
-            auto setMessages(const std::vector<MessageInfo> &messages) -> void = delete;
-
         private:
+            /**
+             * @brief The ID of the lobby
+             */
+            uint8_t _lobbyId;
+
+            /**
+             * @brief The name of the lobby
+             */
+            std::string _lobbyName;
+
+            /**
+             * @brief Whether the lobby is private or not
+             */
+            bool _isPrivate;
+
             /**
              * @brief The network ID of the lobby owner
              */
             uint32_t _ownerNetworkId;
 
             /**
-             * @brief The ID of the joined lobby
-             */
-            uint8_t _lobbyId;
-
-            /**
              * @brief The current number of players in the lobby
              */
             uint8_t _currentPlayers;
-
-            /**
-             * @brief The list of players in the lobby
-             */
-            std::vector<PlayerInfo> _players;
-
-            /**
-             * @brief The list of messages in the lobby
-             */
-            std::vector<MessageInfo> _messages;
     };
 
     /**

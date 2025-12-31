@@ -25,8 +25,7 @@
 #include "network/packets/lobby/LobbyKickPacket.hpp"
 #include "network/packets/lobby/LobbyLeavePacket.hpp"
 #include "network/packets/lobby/LobbyMessagePacket.hpp"
-#include "network/packets/lobby/LobbyPlayerJoinedPacket.hpp"
-#include "network/packets/lobby/LobbyPlayerLeftPacket.hpp"
+#include "network/packets/lobby/LobbyPlayerPacket.hpp"
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
 #include "network/packets/lobby/LobbyStatusPacket.hpp"
 

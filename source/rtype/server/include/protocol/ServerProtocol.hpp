@@ -88,20 +88,12 @@ namespace server::protocol
     auto handleSendLobbyLeave(const std::shared_ptr<Handler> &server, const rtype::events::LobbyLeaveEvent &event) -> void;
 
     /**
-     * @brief Send a LOBBY_PLAYER_JOINED command
+     * @brief Send a LOBBY_PLAYER command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendLobbyPlayerJoined(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerJoinedEvent &event) -> void;
-
-    /**
-     * @brief Send a LOBBY_PLAYER_LEFT command
-     *
-     * @param server The server network handler
-     * @param data The network data
-     */
-    auto handleSendLobbyPlayerLeft(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerLeftEvent &event) -> void;
+    auto handleSendLobbyPlayer(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerEvent &event) -> void;
 
     /**
      * @brief Send a LOBBY_READY command

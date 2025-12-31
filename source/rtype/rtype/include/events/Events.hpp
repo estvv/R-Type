@@ -25,8 +25,7 @@
 #include "events/lobby/LobbyKickEvent.hpp"
 #include "events/lobby/LobbyLeaveEvent.hpp"
 #include "events/lobby/LobbyMessageEvent.hpp"
-#include "events/lobby/LobbyPlayerJoinedEvent.hpp"
-#include "events/lobby/LobbyPlayerLeftEvent.hpp"
+#include "events/lobby/LobbyPlayerEvent.hpp"
 #include "events/lobby/LobbyReadyEvent.hpp"
 #include "events/lobby/LobbyStatusEvent.hpp"
 

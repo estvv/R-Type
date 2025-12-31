@@ -81,20 +81,11 @@ namespace server::protocol
         server->sendTo(data);
     }
 
-    auto handleSendLobbyPlayerJoined(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
+    auto handleSendLobbyPlayer(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_PLAYER_JOINED");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_PLAYER");
 
-        game::network::NetworkData data = rtype::network::packLobbyPlayerJoinedEvent(event);
-
-        server->broadcast(data.getPacket());
-    }
-
-    auto handleSendLobbyPlayerLeft(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerLeftEvent &event) -> void
-    {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_PLAYER_LEFT");
-
-        game::network::NetworkData data = rtype::network::packLobbyPlayerLeftEvent(event);
+        game::network::NetworkData data = rtype::network::packLobbyPlayerEvent(event);
 
         server->broadcast(data.getPacket());
     }
