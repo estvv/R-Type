@@ -84,4 +84,9 @@ namespace graphic::components
     {
         return this->_height;
     }
+
+    auto Drawable::setX(float x) -> void
+    {
+        this->_position.setX(x);
+    }
 }

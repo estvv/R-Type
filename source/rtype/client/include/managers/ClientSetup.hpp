@@ -19,6 +19,10 @@
 
 #include "components/NetworkDriver.hpp"
 
+#include "systems/AISystem.hpp"
+#include "systems/AnimationSystem.hpp"
+#include "systems/CollisionSystem.hpp"
+#include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/game/ClientPredictionSystem.hpp"
 

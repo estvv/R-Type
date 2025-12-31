@@ -182,5 +182,12 @@ namespace graphic::library
              * @brief End 2D mode
              */
             virtual auto endMode2D(void) -> void = 0;
+
+            /**
+             * @brief Get the frame time (delta time)
+             *
+             * @return float Frame time in seconds
+             */
+            virtual auto getFrameTime(void) const -> float = 0;
     };
 }

@@ -134,6 +134,13 @@ namespace graphic::components
              */
             auto setHeight(float height) -> void = delete;
 
+            /**
+             * @brief Set the X object
+             *
+             * @param x The new x position of the drawable
+             */
+            auto setX(float x) -> void;
+
         private:
             /**
              * @brief The key to the texture of the drawable

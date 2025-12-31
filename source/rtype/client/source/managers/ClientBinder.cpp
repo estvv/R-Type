@@ -26,6 +26,22 @@ namespace client::managers
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Client", MY_YELLOW) + " Systems");
+        factory.bindComponent(
+            "animator",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Animation>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int frameWidth = (int)config["frameWidth"];
+                int frameHeight = (int)config["frameHeight"];
+                const auto &animConfig = config["IDLE"]["animation"];
+                int nbFrame = (int)animConfig["frames"];
+                float duration = (float)animConfig["duration"];
+                float speed = (float)nbFrame / duration;
+                bool loop = (bool)config["IDLE"]["loop"];
+
+                builder.with<rtype::components::Animation>(frameWidth, frameHeight, nbFrame, speed, loop);
+            });
 
         factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             client::systems::GameInteractionSystem gameInteractionSystem(input, e);

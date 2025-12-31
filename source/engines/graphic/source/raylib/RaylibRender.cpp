@@ -139,4 +139,9 @@ namespace graphic::raylib
     {
         EndMode2D();
     }
+
+    auto RaylibRender::getFrameTime(void) const -> float
+    {
+        return GetFrameTime();
+    }
 }

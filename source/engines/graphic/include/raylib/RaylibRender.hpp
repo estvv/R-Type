@@ -190,6 +190,13 @@ namespace graphic::raylib
              */
             auto endMode2D(void) -> void override;
 
+            /**
+             * @brief Get the frame time (delta time)
+             *
+             * @return float Frame time in seconds
+             */
+            auto getFrameTime(void) const -> float override;
+
         private:
             /**
              * @brief Map of loaded textures
