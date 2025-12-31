@@ -15,7 +15,7 @@ namespace rtype::events
     }
 
     NetworkConnectEvent::NetworkConnectEvent(enums::EventOrigin origin, const std::string &username) :
-        Event(origin), _username(std::move(username))
+        Event(origin), _username(username)
     {
     }
 
