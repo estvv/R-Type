@@ -19,9 +19,10 @@ namespace rtype::events
              * @brief Construct a new Network Disconnect Event object
              *
              * @param origin The origin of the event
-             * @param sender The endpoint of the sender
+             * @param endpoint The endpoint of the disconnected client
+             * @param networkId The network ID of the disconnected entity
              */
-            NetworkDisconnectEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, uint32_t networkId);
+            NetworkDisconnectEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint, uint32_t networkId);
 
             /**
              * @brief Destroy the Network Disconnect Event object
@@ -29,11 +30,11 @@ namespace rtype::events
             ~NetworkDisconnectEvent() = default;
 
             /**
-             * @brief Get the Sender object
+             * @brief Get the Endpoint object
              *
-             * @return The endpoint of the sender
+             * @return The endpoint of the disconnected client
              */
-            auto getSender(void) const -> game::network::Endpoint;
+            auto getEndpoint(void) const -> game::network::Endpoint;
 
             /**
              * @brief Get the Network Id object
@@ -43,11 +44,11 @@ namespace rtype::events
             auto getNetworkId(void) const -> uint32_t;
 
             /**
-             * @brief Set the Sender object
+             * @brief Set the Endpoint object
              *
-             * @param sender The endpoint of the sender
+             * @param endpoint The endpoint of the disconnected client
              */
-            auto setSender(const game::network::Endpoint &sender) -> void = delete;
+            auto setEndpoint(const game::network::Endpoint &endpoint) -> void = delete;
 
             /**
              * @brief Set the Network Id object
@@ -58,9 +59,9 @@ namespace rtype::events
 
         private:
             /**
-             * @brief The endpoint of the sender
+             * @brief The endpoint of the disconnected client
              */
-            game::network::Endpoint _sender;
+            game::network::Endpoint _endpoint;
 
             /**
              * @brief The network ID of the disconnected entity

@@ -23,7 +23,7 @@ namespace game::network
     /**
      * @brief Maximum size of a packet in bytes
      */
-    constexpr uint16_t PACKET_MAX_SIZE = 512;
+    constexpr uint16_t PACKET_MAX_SIZE = 1024;
 
     /**
      * @brief Strict Network Packet structure implementation

@@ -114,12 +114,7 @@ namespace client::logic
         client::protocol::handleSendLobbyLeave(handler, event);
     }
 
-    auto onLobbyPlayerJoined(const std::shared_ptr<Handler> &, const rtype::events::LobbyPlayerJoinedEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-    }
-
-    auto onLobbyPlayerLeft(const std::shared_ptr<Handler> &, const rtype::events::LobbyPlayerLeftEvent &event) -> void
+    auto onLobbyPlayer(const std::shared_ptr<Handler> &, const rtype::events::LobbyPlayerEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
     }

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** LobbyPlayerJoinedPacket
+** LobbyPlayerPacket
 */
 
 #pragma once
@@ -11,10 +11,11 @@
 
 namespace rtype::network
 {
-    struct LobbyPlayerJoinedPacket
+    struct LobbyPlayerPacket
     {
         public:
             uint32_t networkId;
+            uint8_t state;
             char username[32];
     };
 }

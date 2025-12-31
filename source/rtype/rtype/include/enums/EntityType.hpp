@@ -13,7 +13,7 @@ namespace rtype::enums
 {
     enum class EntityType : uint8_t
     {
-        PLAYER = 0x01,
-        WALL = 0x02
+        PLAYER = 1,
+        WALL = 2
     };
 }

@@ -142,21 +142,12 @@ namespace server::logic
     auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void;
 
     /**
-     * @brief Handle a LOBBY_LEAVE_ACK event
+     * @brief Handle a LOBBY_PLAYER event
      *
      * @param handler The server handler
-     * @param event The LobbyLeaveAckEvent
+     * @param event The LobbyPlayerEvent
      */
-    auto onLobbyPlayerJoined(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void;
-
-    /**
-     * @brief Handle a LOBBY_PLAYER_LEFT event
-     *
-     * @param engine The game engine
-     * @param handler The server handler
-     * @param event The LobbyPlayerLeftEvent
-     */
-    auto onLobbyPlayerLeft(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void;
+    auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_READY event

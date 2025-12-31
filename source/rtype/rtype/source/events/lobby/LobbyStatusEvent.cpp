@@ -11,19 +11,15 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyStatusEvent &event) -> std::ostream &
     {
-        return os << "LobbyStatusEvent { ownerNetworkId: " << event.getOwnerNetworkId() << ", lobbyId: " << static_cast<int>(event.getLobbyId())
-                  << ", currentPlayers: " << static_cast<int>(event.getCurrentPlayers()) << " }";
+        return os << "LobbyStatusEvent { " << "lobbyId: " << static_cast<int>(event.getLobbyId()) << ", " << "lobbyName: " << event.getLobbyName() << ", "
+                  << "isPrivate: " << (event.isPrivate() ? "true" : "false") << ", " << "ownerNetworkId: " << event.getOwnerNetworkId() << ", "
+                  << "currentPlayers: " << static_cast<int>(event.getCurrentPlayers()) << " }";
+        ;
     }
 
-    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint32_t ownerNetworkId, uint8_t lobbyId, uint8_t currentPlayers, std::vector<PlayerInfo> players,
-                                       std::vector<MessageInfo> messages) :
-        Event(origin), _ownerNetworkId(ownerNetworkId), _lobbyId(lobbyId), _currentPlayers(currentPlayers), _players(std::move(players)), _messages(std::move(messages))
+    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint8_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers) :
+        Event(origin), _lobbyId(lobbyId), _lobbyName(std::move(lobbyName)), _isPrivate(isPrivate), _ownerNetworkId(ownerNetworkId), _currentPlayers(currentPlayers)
     {
-    }
-
-    auto LobbyStatusEvent::getOwnerNetworkId(void) const -> uint32_t
-    {
-        return this->_ownerNetworkId;
     }
 
     auto LobbyStatusEvent::getLobbyId(void) const -> uint8_t
@@ -31,18 +27,23 @@ namespace rtype::events
         return this->_lobbyId;
     }
 
+    auto LobbyStatusEvent::getLobbyName(void) const -> std::string
+    {
+        return this->_lobbyName;
+    }
+
+    auto LobbyStatusEvent::isPrivate(void) const -> bool
+    {
+        return this->_isPrivate;
+    }
+
+    auto LobbyStatusEvent::getOwnerNetworkId(void) const -> uint32_t
+    {
+        return this->_ownerNetworkId;
+    }
+
     auto LobbyStatusEvent::getCurrentPlayers(void) const -> uint8_t
     {
         return this->_currentPlayers;
-    }
-
-    auto LobbyStatusEvent::getPlayers(void) const -> const std::vector<PlayerInfo> &
-    {
-        return this->_players;
-    }
-
-    auto LobbyStatusEvent::getMessages(void) const -> const std::vector<MessageInfo> &
-    {
-        return this->_messages;
     }
 }

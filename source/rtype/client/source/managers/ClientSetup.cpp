@@ -44,12 +44,8 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::LobbyKickEvent>(rtype::network::unpackLobbyKickEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_PLAYER_JOINED, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(rtype::network::unpackLobbyPlayerJoinedEvent(data));
-        });
-
-        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_PLAYER_LEFT, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::LobbyPlayerJoinedEvent>(rtype::network::unpackLobbyPlayerJoinedEvent(data));
+        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_PLAYER, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::LobbyPlayerEvent>(rtype::network::unpackLobbyPlayerEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_READY, [engine](game::network::NetworkData &data) -> void {
@@ -143,12 +139,8 @@ namespace client::managers
             client::logic::onLobbyLeave(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyPlayerJoinedEvent>([engine, handler](const rtype::events::LobbyPlayerJoinedEvent &event) -> void {
-            client::logic::onLobbyPlayerJoined(handler, event);
-        });
-
-        engine->getEngine()->subscribe<rtype::events::LobbyPlayerLeftEvent>([engine, handler](const rtype::events::LobbyPlayerLeftEvent &event) -> void {
-            client::logic::onLobbyPlayerLeft(handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyPlayerEvent>([engine, handler](const rtype::events::LobbyPlayerEvent &event) -> void {
+            client::logic::onLobbyPlayer(handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyReadyEvent>([engine, handler](const rtype::events::LobbyReadyEvent &event) -> void {

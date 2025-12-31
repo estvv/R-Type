@@ -125,20 +125,12 @@ namespace client::logic
     auto onLobbyLeave(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void;
 
     /**
-     * @brief Handle a LOBBY_PLAYER_JOINED event
+     * @brief Handle a LOBBY_PLAYER event
      *
      * @param handler The client handler
-     * @param event The LobbyPlayerJoinedEvent
+     * @param event The LobbyPlayerEvent
      */
-    auto onLobbyPlayerJoined(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerJoinedEvent &event) -> void;
-
-    /**
-     * @brief Handle a LOBBY_PLAYER_LEFT event
-     *
-     * @param handler The client handler
-     * @param event The LobbyPlayerLeftEvent
-     */
-    auto onLobbyPlayerLeft(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerLeftEvent &event) -> void;
+    auto onLobbyPlayer(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_READY event

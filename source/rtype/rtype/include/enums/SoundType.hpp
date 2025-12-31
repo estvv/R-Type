@@ -12,10 +12,10 @@ namespace rtype::enums
 {
     enum class SoundType : std::uint8_t
     {
-        SHOOT,
-        EXPLOSION,
-        GAME_START,
-        BUTTON_CLICK,
-        NONE
+        SHOOT = 0,
+        EXPLOSION = 1,
+        GAME_START = 2,
+        BUTTON_CLICK = 3,
+        NONE = 4
     };
 }

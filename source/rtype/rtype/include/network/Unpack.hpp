@@ -8,6 +8,7 @@
 #pragma once
 
 #include "enums/GameAction.hpp"
+#include "enums/LobbyPlayerStatus.hpp"
 #include "events/Events.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packets.hpp"
@@ -127,20 +128,12 @@ namespace rtype::network
     auto unpackLobbyKickEvent(const game::network::NetworkData &data) -> events::LobbyKickEvent;
 
     /**
-     * @brief Unpack NetworkData into a LobbyPlayerJoinedEvent
+     * @brief Unpack NetworkData into a LobbyPlayerEvent
      *
      * @param data The network data to unpack
-     * @return The unpacked LobbyPlayerJoinedEvent
+     * @return The unpacked LobbyPlayerEvent
      */
-    auto unpackLobbyPlayerJoinedEvent(const game::network::NetworkData &data) -> events::LobbyPlayerJoinedEvent;
-
-    /**
-     * @brief Unpack NetworkData into a LobbyPlayerLeftEvent
-     *
-     * @param data The network data to unpack
-     * @return The unpacked LobbyPlayerLeftEvent
-     */
-    auto unpackLobbyPlayerLeftEvent(const game::network::NetworkData &data) -> events::LobbyPlayerLeftEvent;
+    auto unpackLobbyPlayerEvent(const game::network::NetworkData &data) -> events::LobbyPlayerEvent;
 
     /**
      * @brief Unpack NetworkData into a LobbyReadyEvent

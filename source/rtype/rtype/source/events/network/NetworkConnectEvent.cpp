@@ -11,21 +11,16 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const NetworkConnectEvent &event) -> std::ostream &
     {
-        return os << "NetworkConnectEvent { sender: " << event.getSender() << ", playerUsername: " << event.getPlayerUsername() << " }";
+        return os << "NetworkConnectEvent { username: " << event.getUsername() << " }";
     }
 
-    NetworkConnectEvent::NetworkConnectEvent(enums::EventOrigin origin, const game::network::Endpoint &sender, const std::string &playerUsername) :
-        Event(origin), _sender(sender), _playerUsername(playerUsername)
+    NetworkConnectEvent::NetworkConnectEvent(enums::EventOrigin origin, const std::string &username) :
+        Event(origin), _username(username)
     {
     }
 
-    auto NetworkConnectEvent::getSender(void) const -> game::network::Endpoint
+    auto NetworkConnectEvent::getUsername(void) const -> std::string
     {
-        return this->_sender;
-    }
-
-    auto NetworkConnectEvent::getPlayerUsername(void) const -> std::string
-    {
-        return this->_playerUsername;
+        return this->_username;
     }
 }

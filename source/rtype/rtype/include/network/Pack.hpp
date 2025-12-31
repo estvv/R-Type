@@ -127,20 +127,12 @@ namespace rtype::network
     auto packLobbyKickEvent(const events::LobbyKickEvent &event) -> game::network::NetworkData;
 
     /**
-     * @brief Pack a LobbyPlayerJoinedEvent into NetworkData
+     * @brief Pack a LobbyPlayerEvent into NetworkData
      *
-     * @param event The LobbyPlayerJoinedEvent to pack
+     * @param event The LobbyPlayerEvent to pack
      * @return The packed network data
      */
-    auto packLobbyPlayerJoinedEvent(const events::LobbyPlayerJoinedEvent &event) -> game::network::NetworkData;
-
-    /**
-     * @brief Pack a LobbyPlayerLeftEvent into NetworkData
-     *
-     * @param event The LobbyPlayerLeftEvent to pack
-     * @return The packed network data
-     */
-    auto packLobbyPlayerLeftEvent(const events::LobbyPlayerLeftEvent &event) -> game::network::NetworkData;
+    auto packLobbyPlayerEvent(const events::LobbyPlayerEvent &event) -> game::network::NetworkData;
 
     /**
      * @brief Pack a LobbyReadyEvent into NetworkData

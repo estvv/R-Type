@@ -13,10 +13,10 @@ namespace rtype::network
     {
         NetworkConnectPacket packet = empty<NetworkConnectPacket>();
 
-        std::strncpy(packet.username, event.getPlayerUsername().c_str(), sizeof(packet.username) - 1);
-        packet.username[sizeof(packet.username) - 1] = '\0';
+        std::memset(packet.username, 0, sizeof(packet.username));
+        std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
 
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT), packet}};
     }
 
     auto packNetworkConnectAckEvent(const events::NetworkConnectAckEvent &event) -> game::network::NetworkData
@@ -34,7 +34,7 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
     }
 
     auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData
@@ -70,19 +70,6 @@ namespace rtype::network
 
         packet.lobbyCount = event.getLobbyCounter();
 
-        for (const auto &lobby : event.getLobbies()) {
-            LobbyInfoPacket info = empty<LobbyInfoPacket>();
-
-            info.id = lobby.id;
-            info.currentPlayers = lobby.currentPlayers;
-            info.maxPlayers = lobby.maxPlayers;
-
-            std::strncpy(info.name, lobby.name.c_str(), sizeof(info.name) - 1);
-            info.name[sizeof(info.name) - 1] = '\0';
-
-            std::memcpy(&packet.lobbies[packet.lobbyCount - 1], &info, sizeof(LobbyInfoPacket)); // TODO malloc ?
-        }
-
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH_ACK), packet}};
     }
 
@@ -93,11 +80,11 @@ namespace rtype::network
         packet.networkId = event.getNetworkId();
         packet.maxPlayers = event.getMaxPlayers();
 
-        std::strncpy(packet.name, event.getLobbyName().c_str(), sizeof(packet.name) - 1);
-        packet.name[sizeof(packet.name) - 1] = '\0';
+        std::memset(packet.name, 0, sizeof(packet.name));
+        std::memcpy(packet.name, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.name) - 1));
 
-        std::strncpy(packet.password, event.getLobbyPassword().c_str(), sizeof(packet.password) - 1);
-        packet.password[sizeof(packet.password) - 1] = '\0';
+        std::memset(packet.password, 0, sizeof(packet.password));
+        std::memcpy(packet.password, event.getLobbyPassword().c_str(), std::min(event.getLobbyPassword().size(), sizeof(packet.password) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE), packet}};
     }
@@ -127,8 +114,8 @@ namespace rtype::network
         packet.networkId = event.getNetworkId();
         packet.lobbyId = event.getLobbyId();
 
-        std::strncpy(packet.password, event.getLobbyPassword().c_str(), sizeof(packet.password) - 1);
-        packet.password[sizeof(packet.password) - 1] = '\0';
+        std::memset(packet.password, 0, sizeof(packet.password));
+        std::memcpy(packet.password, event.getLobbyPassword().c_str(), std::min(event.getLobbyPassword().size(), sizeof(packet.password) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN), packet}};
     }
@@ -161,25 +148,17 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_KICK), packet}};
     }
 
-    auto packLobbyPlayerJoinedEvent(const events::LobbyPlayerJoinedEvent &event) -> game::network::NetworkData
+    auto packLobbyPlayerEvent(const events::LobbyPlayerEvent &event) -> game::network::NetworkData
     {
-        LobbyPlayerJoinedPacket packet = empty<LobbyPlayerJoinedPacket>();
+        LobbyPlayerPacket packet = empty<LobbyPlayerPacket>();
 
         packet.networkId = event.getNetworkId();
+        packet.state = static_cast<uint8_t>(event.getStatus());
 
-        std::strncpy(packet.username, event.getUsername().c_str(), sizeof(packet.username) - 1);
-        packet.username[sizeof(packet.username) - 1] = '\0';
+        std::memset(packet.username, 0, sizeof(packet.username));
+        std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_PLAYER_JOINED), packet}};
-    }
-
-    auto packLobbyPlayerLeftEvent(const events::LobbyPlayerLeftEvent &event) -> game::network::NetworkData
-    {
-        LobbyPlayerLeftPacket packet = empty<LobbyPlayerLeftPacket>();
-
-        packet.networkId = event.getNetworkId();
-
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_PLAYER_LEFT), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_PLAYER), packet}};
     }
 
     auto packLobbyReadyEvent(const events::LobbyReadyEvent &event) -> game::network::NetworkData
@@ -198,8 +177,8 @@ namespace rtype::network
 
         packet.playerNetworkId = event.getSenderNetworkId();
 
-        std::strncpy(packet.message, event.getMessage().c_str(), sizeof(packet.message) - 1);
-        packet.message[sizeof(packet.message) - 1] = '\0';
+        std::memset(packet.message, 0, sizeof(packet.message));
+        std::memcpy(packet.message, event.getMessage().c_str(), std::min(event.getMessage().size(), sizeof(packet.message) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_MESSAGE), packet}};
     }
@@ -208,32 +187,13 @@ namespace rtype::network
     {
         LobbyStatusPacket packet = empty<LobbyStatusPacket>();
 
-        packet.ownerNetworkId = event.getOwnerNetworkId();
         packet.lobbyId = event.getLobbyId();
-        packet.playerCount = event.getCurrentPlayers();
 
-        for (const auto &player : event.getPlayers()) {
-            PlayerInfo info = empty<PlayerInfo>();
+        std::memset(packet.lobbyName, 0, sizeof(packet.lobbyName));
+        std::memcpy(packet.lobbyName, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.lobbyName) - 1));
 
-            info.networkId = player.networkId;
-            info.isReady = player.isReady ? 1 : 0;
+        packet.ownerNetworkId = event.getOwnerNetworkId();
 
-            std::strncpy(info.username, player.name.c_str(), sizeof(info.username) - 1);
-            info.username[sizeof(info.username) - 1] = '\0';
-
-            std::memcpy(&packet.players[&player - &event.getPlayers().front()], &info, sizeof(PlayerInfo));
-        }
-
-        for (const auto &message : event.getMessages()) {
-            MessageInfo info = empty<MessageInfo>();
-
-            info.senderNetworkId = message.senderNetworkId;
-
-            std::strncpy(info.message, message.message.c_str(), sizeof(info.message) - 1);
-            info.message[sizeof(info.message) - 1] = '\0';
-
-            std::memcpy(&packet.messages[&message - &event.getMessages().front()], &info, sizeof(MessageInfo));
-        }
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_STATUS), packet}};
     }
 

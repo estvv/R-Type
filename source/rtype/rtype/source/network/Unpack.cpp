@@ -16,7 +16,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint(), {pkt.username}};
+        return {rtype::enums::EventOrigin::NETWORK, static_cast<std::string>(pkt.username)};
     }
 
     auto unpackNetworkConnectAckEvent(const game::network::NetworkData &data) -> events::NetworkConnectAckEvent
@@ -76,20 +76,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        std::vector<events::LobbyInfo> lobbies;
-
-        for (std::uint8_t i = 0; i < pkt.lobbyCount; i++) {
-            events::LobbyInfo info;
-
-            info.id = pkt.lobbies[i].id;
-            info.currentPlayers = pkt.lobbies[i].currentPlayers;
-            info.maxPlayers = pkt.lobbies[i].maxPlayers;
-            info.name = std::string(pkt.lobbies[i].name);
-
-            lobbies.push_back(info);
-        }
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyCount, lobbies};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyCount};
     }
 
     auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent
@@ -129,7 +116,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.lobbyId, std::string(pkt.password)};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.lobbyId, static_cast<std::string>(pkt.password)};
     }
 
     auto unpackLobbyJoinAckEvent(const game::network::NetworkData &data) -> events::LobbyJoinAckEvent
@@ -162,24 +149,14 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.ownerNetworkId, pkt.kickedNetworkId};
     }
 
-    auto unpackLobbyPlayerJoinedEvent(const game::network::NetworkData &data) -> events::LobbyPlayerJoinedEvent
+    auto unpackLobbyPlayerEvent(const game::network::NetworkData &data) -> events::LobbyPlayerEvent
     {
         game::network::Packet packet = data.getPacket();
-        LobbyPlayerJoinedPacket pkt = {};
+        LobbyPlayerPacket pkt = {};
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, std::string(pkt.username)};
-    }
-
-    auto unpackLobbyPlayerLeftEvent(const game::network::NetworkData &data) -> events::LobbyPlayerLeftEvent
-    {
-        game::network::Packet packet = data.getPacket();
-        LobbyPlayerLeftPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, static_cast<rtype::enums::LobbyPlayerStatus>(pkt.state), static_cast<std::string>(pkt.username)};
     }
 
     auto unpackLobbyReadyEvent(const game::network::NetworkData &data) -> events::LobbyReadyEvent
@@ -209,33 +186,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        std::vector<events::PlayerInfo> players;
-        std::vector<events::MessageInfo> messages;
-
-        for (std::uint8_t i = 0; i < pkt.playerCount; i++) {
-            events::PlayerInfo info;
-
-            info.networkId = pkt.players[i].networkId;
-            if (pkt.players[i].isReady) {
-                info.isReady = true;
-            } else {
-                info.isReady = false;
-            }
-            info.name = std::string(pkt.players[i].username);
-
-            players.push_back(info);
-        }
-
-        for (std::uint8_t i = 0; i < pkt.messageCount; i++) {
-            events::MessageInfo info;
-
-            info.senderNetworkId = pkt.messages[i].senderNetworkId;
-            info.message = std::string(pkt.messages[i].message);
-
-            messages.push_back(info);
-        }
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.ownerNetworkId, pkt.lobbyId, pkt.playerCount, players, messages};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.lobbyName), pkt.isPrivate != 0, pkt.ownerNetworkId, pkt.currentPlayers};
     }
 
     auto unpackGameStartEvent(const game::network::NetworkData &data) -> events::GameStartEvent
