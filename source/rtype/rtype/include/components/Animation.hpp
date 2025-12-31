@@ -79,63 +79,63 @@ namespace rtype::components
              *
              * @return The width of a frame
              */
-            auto getWidth() -> int;
+            auto getWidth() const -> int;
 
             /**
              * @brief Get the height of a frame
              *
              * @return The height of a frame
              */
-            auto getHeight() -> int;
+            auto getHeight() const -> int;
 
             /**
              * @brief Get the number of frames in the animation
              *
              * @return The number of frames in the animation
              */
-            auto getNbFrame() -> int;
+            auto getNbFrame() const -> int;
 
             /**
              * @brief Get the speed of the animation
              *
              * @return The speed of the animation
              */
-            auto getSpeed() -> float;
+            auto getSpeed() const -> float;
 
             /**
              * @brief Get the current frame of the animation
              *
              * @return The current frame of the animation
              */
-            auto getCurrentFrame() -> int;
+            auto getCurrentFrame() const -> int;
 
             /**
              * @brief Get the elapsed time of the animation
              *
              * @return The elapsed time of the animation
              */
-            auto getElapsedTime() -> float;
+            auto getElapsedTime() const -> float;
 
             /**
              * @brief Get the current X position of the animation
              *
              * @return The current X position of the animation
              */
-            auto getCurrentX() -> float;
+            auto getCurrentX() const -> float;
 
             /**
              * @brief Get the current Y position of the animation
              *
              * @return The current Y position of the animation
              */
-            auto getCurrentY() -> float;
+            auto getCurrentY() const -> float;
 
             /**
              * @brief Check if the animation is looping
              *
              * @return true if the animation is looping, false otherwise
              */
-            auto isLooping() -> bool;
+            auto isLooping() const -> bool;
 
             /**
              * @brief Set the width of a frame
@@ -239,11 +239,11 @@ namespace rtype::components
             /**
              * @brief The current X position of the animation
              */
-            float currentX;
+            float currentX = 0.0F;
 
             /**
              * @brief The current Y position of the animation
              */
-            float currentY;
+            float currentY = 0.0F;
     };
 }
