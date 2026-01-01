@@ -21,7 +21,7 @@ namespace rtype::components
              * @param speed The speed of the animation
              * @param loop Whether the animation should loop
              */
-            Animation(int width, int height, int nbFrame, float speed, bool loop = true);
+            Animation(int width, int height, int nbFrame, float speed, bool loop = true, int offsetX = 0, int offsetY = 0);
 
             /**
              * @brief Construct a new Animation object
@@ -131,6 +131,20 @@ namespace rtype::components
             auto getCurrentY() const -> float;
 
             /**
+             * @brief Get the X offset of the animation
+             *
+             * @return The X offset of the animation
+             */
+            auto getOffsetX() const -> int;
+
+            /**
+             * @brief Get the Y offset of the animation
+             *
+             * @return The Y offset of the animation
+             */
+            auto getOffsetY() const -> int;
+
+            /**
              * @brief Check if the animation is looping
              *
              * @return true if the animation is looping, false otherwise
@@ -199,6 +213,19 @@ namespace rtype::components
              * @param loop true to loop the animation, false to play once
              */
             auto setLooping(bool loop) -> void;
+            /**
+             * @brief Set the Y offset of the animation
+             *
+             * @param offsetY The Y offset of the animation
+             */
+            auto setOffsetX(int offsetX) -> void;
+
+            /**
+             * @brief Set the Y offset of the animation
+             *
+             * @param offsetY The Y offset of the animation
+             */
+            auto setOffsetY(int offsetY) -> void;
 
         private:
             /**
@@ -225,6 +252,16 @@ namespace rtype::components
              * @brief Whether the animation should loop
              */
             bool _loop;
+
+            /**
+             * @brief The X offset of the animation
+             */
+            int _offsetX;
+
+            /**
+             * @brief The Y offset of the animation
+             */
+            int _offsetY;
 
             /**
              * @brief The current frame of the animation

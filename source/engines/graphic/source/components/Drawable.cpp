@@ -89,4 +89,9 @@ namespace graphic::components
     {
         this->_position.setX(x);
     }
+
+    auto Drawable::setY(float y) -> void
+    {
+        this->_position.setY(y);
+    }
 }

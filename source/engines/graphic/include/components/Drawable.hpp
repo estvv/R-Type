@@ -141,6 +141,13 @@ namespace graphic::components
              */
             auto setX(float x) -> void;
 
+            /**
+             * @brief Set the Y object
+             *
+             * @param y The new y position of the drawable
+             */
+            auto setY(float y) -> void;
+
         private:
             /**
              * @brief The key to the texture of the drawable

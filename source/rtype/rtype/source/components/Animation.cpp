@@ -9,8 +9,8 @@
 
 namespace rtype::components
 {
-    Animation::Animation(int width, int height, int nbFrame, float speed, bool loop) :
-        _width(width), _height(height), _nbFrame(nbFrame), _speed(speed), _loop(loop)
+    Animation::Animation(int width, int height, int nbFrame, float speed, bool loop, int offsetX, int offsetY) :
+        _width(width), _height(height), _nbFrame(nbFrame), _speed(speed), _loop(loop), _offsetX(offsetX), _offsetY(offsetY)
     {
     }
 
@@ -26,6 +26,8 @@ namespace rtype::components
             this->elapsedTime = other.elapsedTime;
             this->currentX = other.currentX;
             this->currentY = other.currentY;
+            this->_offsetX = other._offsetX;
+            this->_offsetY = other._offsetY;
         }
         return *this;
     }
@@ -42,6 +44,8 @@ namespace rtype::components
             this->elapsedTime = other.elapsedTime;
             this->currentX = other.currentX;
             this->currentY = other.currentY;
+            this->_offsetX = other._offsetX;
+            this->_offsetY = other._offsetY;
         }
         return *this;
     }
@@ -49,7 +53,8 @@ namespace rtype::components
     auto Animation::operator==(const Animation &other) const noexcept -> bool
     {
         return this->_width == other._width && this->_height == other._height && this->_nbFrame == other._nbFrame && this->_speed == other._speed && this->_loop == other._loop &&
-               this->currentFrame == other.currentFrame && this->elapsedTime == other.elapsedTime && this->currentX == other.currentX && this->currentY == other.currentY;
+               this->currentFrame == other.currentFrame && this->elapsedTime == other.elapsedTime && this->currentX == other.currentX && this->currentY == other.currentY &&
+               this->_offsetX == other._offsetX && this->_offsetY == other._offsetY;
     }
 
     auto Animation::operator!=(const Animation &other) const noexcept -> bool
@@ -95,6 +100,16 @@ namespace rtype::components
     auto Animation::getCurrentY() const -> float
     {
         return this->currentY;
+    }
+
+    auto Animation::getOffsetX() const -> int
+    {
+        return this->_offsetX;
+    }
+
+    auto Animation::getOffsetY() const -> int
+    {
+        return this->_offsetY;
     }
 
     auto Animation::isLooping() const -> bool
@@ -145,5 +160,15 @@ namespace rtype::components
     auto Animation::setLooping(bool loop) -> void
     {
         this->_loop = loop;
+    }
+
+    auto Animation::setOffsetX(int offsetX) -> void
+    {
+        this->_offsetX = offsetX;
+    }
+
+    auto Animation::setOffsetY(int offsetY) -> void
+    {
+        this->_offsetY = offsetY;
     }
 }

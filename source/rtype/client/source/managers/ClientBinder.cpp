@@ -34,13 +34,15 @@ namespace client::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 int frameWidth = (int)config["frameWidth"];
                 int frameHeight = (int)config["frameHeight"];
+                int offsetX = (int)config["offsetX"];
+                int offsetY = (int)config["offsetY"];
                 const auto &animConfig = config["IDLE"]["animation"];
                 int nbFrame = (int)animConfig["frames"];
                 float duration = (float)animConfig["duration"];
                 float speed = (float)nbFrame / duration;
                 bool loop = (bool)config["IDLE"]["loop"];
 
-                builder.with<rtype::components::Animation>(frameWidth, frameHeight, nbFrame, speed, loop);
+                builder.with<rtype::components::Animation>(frameWidth, frameHeight, nbFrame, speed, loop, offsetX, offsetY);
             });
 
         factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r, const auto &) -> void {

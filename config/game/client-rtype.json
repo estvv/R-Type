@@ -42,9 +42,11 @@
             "animator": {
                 "frameWidth": 32,
                 "frameHeight": 32,
+                "offsetX": 0,
+                "offsetY": 64,
                 "IDLE": {
                     "loop": true,
-                    "animation": { "frames": 5, "duration": 0.5 }
+                    "animation": { "frames": 5, "duration": 1 }
                 }
             }
         },

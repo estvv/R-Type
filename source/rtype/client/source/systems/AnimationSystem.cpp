@@ -9,8 +9,8 @@
 
 namespace rtype::systems
 {
-    auto AnimationSystem::operator()([[maybe_unused]] engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Animation> &animations,
-                                     engine::ecs::SparseArray<graphic::components::Drawable> &drawables) -> void
+    auto AnimationSystem::operator()([[maybe_unused]] Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
+                                     SparseArray<rtype::components::Collider> &colliders) -> void
     {
         float dt = GetFrameTime();
 
@@ -26,12 +26,23 @@ namespace rtype::systems
                         animation.setCurrentFrame(animation.getNbFrame() - 1);
                     }
                 }
-                animation.setCurrentX((float)(animation.getCurrentFrame() * animation.getWidth()));
+                float newX = (float)(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
+                float newY = (float)animation.getOffsetY();
+
+                animation.setCurrentX(newX);
+                animation.setCurrentY(newY);
+
                 animation.setElapsedTime(0.0F);
             }
 
             if (i < drawables.size() && drawables[i]) {
                 drawables[i]->setX(animation.getCurrentX());
+                drawables[i]->setY(animation.getCurrentY());
+            }
+
+            if (i < colliders.size() && colliders[i]) {
+                colliders[i]->setWidth((float)animation.getWidth());
+                colliders[i]->setHeight((float)animation.getHeight());
             }
         }
     }
