@@ -153,24 +153,11 @@ jobs:
       - name: Bootstrap vcpkg
         run: ./vcpkg/bootstrap-vcpkg.sh
 
-      - name: Configure Linux Build
-        run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
-
       - name: Build Linux Project
-        run: cmake --build build --parallel
-
-      - name: Setup Windows Build
-        run: |
-          cmake -B build_windows -S . \
-           	-DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
-           	-DVCPKG_TARGET_TRIPLET=x64-mingw-static \
-           	-DCMAKE_SYSTEM_NAME=Windows \
-           	-DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
-           	-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
-           	-DVCPKG_APPLOCAL_DEPS=OFF
+        run: ./scripts/build_release.sh --linux
 
       - name: Build Windows Project
-        run: cmake --build build_windows --parallel
+        run: ./scripts/build_release.sh --windows
 
   docker-build-checks:
     name: "Docker Build Checks"
