@@ -113,14 +113,6 @@ namespace graphic::components
              */
             auto setY(float y) -> void;
 
-            /*
-             * @brief Get the Flipped object
-             *
-             * @return true if the drawable is flipped
-             * @return false otherwise
-             */
-            auto isFlipped() const -> bool;
-
             /**
              * @brief Set the Texture object
              *
@@ -157,11 +149,18 @@ namespace graphic::components
             auto setY(float y) -> void;
 
             /**
-             * @brief Set the Flipped object
+             * @brief Set the Looking Right object
              *
-             * @param flipped Whether the drawable is flipped or not
+             * @param flippedX Whether the drawable is looking right or not
              */
-            auto setFlipped(bool flipped) -> void;
+            auto setFlippedX(bool flippedX) -> void;
+
+            /**
+             * @brief Set the Looking Up object
+             *
+             * @param flippedY Whether the drawable is looking up or not
+             */
+            auto setFlippedY(bool flippedY) -> void;
 
         private:
             /**
@@ -185,8 +184,13 @@ namespace graphic::components
             float _height;
 
             /**
-             * @brief Whether the drawable is flipped or not
+             * @brief Whether the drawable is looking right or not
              */
-            bool _isFlipped = false;
+            bool _flippedX = false;
+
+            /**
+             * @brief Whether the drawable is looking up or not
+             */
+            bool _flippedY = false;
     };
 }

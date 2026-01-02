@@ -79,77 +79,77 @@ namespace rtype::components
              *
              * @return The width of a frame
              */
-            auto getWidth() const -> int;
+            auto getWidth(void) const -> int;
 
             /**
              * @brief Get the height of a frame
              *
              * @return The height of a frame
              */
-            auto getHeight() const -> int;
+            auto getHeight(void) const -> int;
 
             /**
              * @brief Get the number of frames in the animation
              *
              * @return The number of frames in the animation
              */
-            auto getNbFrame() const -> int;
+            auto getNbFrame(void) const -> int;
 
             /**
              * @brief Get the speed of the animation
              *
              * @return The speed of the animation
              */
-            auto getSpeed() const -> float;
+            auto getSpeed(void) const -> float;
 
             /**
              * @brief Get the current frame of the animation
              *
              * @return The current frame of the animation
              */
-            auto getCurrentFrame() const -> int;
+            auto getCurrentFrame(void) const -> int;
 
             /**
              * @brief Get the elapsed time of the animation
              *
              * @return The elapsed time of the animation
              */
-            auto getElapsedTime() const -> float;
+            auto getElapsedTime(void) const -> float;
 
             /**
              * @brief Get the current X position of the animation
              *
              * @return The current X position of the animation
              */
-            auto getCurrentX() const -> float;
+            auto getCurrentX(void) const -> float;
 
             /**
              * @brief Get the current Y position of the animation
              *
              * @return The current Y position of the animation
              */
-            auto getCurrentY() const -> float;
+            auto getCurrentY(void) const -> float;
 
             /**
              * @brief Get the X offset of the animation
              *
              * @return The X offset of the animation
              */
-            auto getOffsetX() const -> int;
+            auto getOffsetX(void) const -> int;
 
             /**
              * @brief Get the Y offset of the animation
              *
              * @return The Y offset of the animation
              */
-            auto getOffsetY() const -> int;
+            auto getOffsetY(void) const -> int;
 
             /**
              * @brief Check if the animation is looping
              *
              * @return true if the animation is looping, false otherwise
              */
-            auto isLooping() const -> bool;
+            auto isLooping(void) const -> bool;
 
             /**
              * @brief Set the width of a frame

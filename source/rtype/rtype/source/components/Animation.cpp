@@ -62,57 +62,57 @@ namespace rtype::components
         return !(*this == other);
     }
 
-    auto Animation::getWidth() const -> int
+    auto Animation::getWidth(void) const -> int
     {
         return this->_width;
     }
 
-    auto Animation::getHeight() const -> int
+    auto Animation::getHeight(void) const -> int
     {
         return this->_height;
     }
 
-    auto Animation::getNbFrame() const -> int
+    auto Animation::getNbFrame(void) const -> int
     {
         return this->_nbFrame;
     }
 
-    auto Animation::getSpeed() const -> float
+    auto Animation::getSpeed(void) const -> float
     {
         return this->_speed;
     }
 
-    auto Animation::getCurrentFrame() const -> int
+    auto Animation::getCurrentFrame(void) const -> int
     {
         return this->currentFrame;
     }
 
-    auto Animation::getElapsedTime() const -> float
+    auto Animation::getElapsedTime(void) const -> float
     {
         return this->elapsedTime;
     }
 
-    auto Animation::getCurrentX() const -> float
+    auto Animation::getCurrentX(void) const -> float
     {
         return this->currentX;
     }
 
-    auto Animation::getCurrentY() const -> float
+    auto Animation::getCurrentY(void) const -> float
     {
         return this->currentY;
     }
 
-    auto Animation::getOffsetX() const -> int
+    auto Animation::getOffsetX(void) const -> int
     {
         return this->_offsetX;
     }
 
-    auto Animation::getOffsetY() const -> int
+    auto Animation::getOffsetY(void) const -> int
     {
         return this->_offsetY;
     }
 
-    auto Animation::isLooping() const -> bool
+    auto Animation::isLooping(void) const -> bool
     {
         return this->_loop;
     }
