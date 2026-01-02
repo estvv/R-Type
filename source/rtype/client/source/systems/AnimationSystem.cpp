@@ -9,7 +9,7 @@
 
 namespace rtype::systems
 {
-    auto AnimationSystem::operator()([[maybe_unused]] Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
+    auto AnimationSystem::operator()(Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
                                      SparseArray<rtype::components::Collider> &colliders) -> void
     {
         float dt = GetFrameTime();
@@ -23,7 +23,8 @@ namespace rtype::systems
                     if (animation.isLooping()) {
                         animation.setCurrentFrame(0);
                     } else {
-                        animation.setCurrentFrame(animation.getNbFrame() - 1);
+                        r.killEntity(r.getEntity(i));
+                        continue;
                     }
                 }
                 float newX = (float)(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));

@@ -38,6 +38,11 @@ namespace engine::ecs
         this->_nextId = 1;
     }
 
+    auto Registry::getEntity(std::size_t index) const -> Entity
+    {
+        return Entity(index);
+    }
+
     auto Registry::isValidEntity(const Entity &e) const -> bool
     {
         std::size_t id = static_cast<std::size_t>(e);
