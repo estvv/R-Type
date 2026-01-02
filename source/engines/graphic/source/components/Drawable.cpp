@@ -85,6 +85,11 @@ namespace graphic::components
         return this->_height;
     }
 
+    auto Drawable::isFlipped(void) const -> bool
+    {
+        return this->_isFlipped;
+    }
+
     auto Drawable::setX(float x) -> void
     {
         this->_position.setX(x);
@@ -93,5 +98,10 @@ namespace graphic::components
     auto Drawable::setY(float y) -> void
     {
         this->_position.setY(y);
+    }
+
+    auto Drawable::setFlipped(bool flipped) -> void
+    {
+        this->_isFlipped = flipped;
     }
 }
