@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** RenderingSystem
+** TextRenderingSystem
 */
 
 #pragma once
@@ -22,20 +22,20 @@ namespace client::systems
     /**
      * @brief System to handle rendering of drawable entities
      */
-    class RenderingSystem
+    class TextRenderingSystem
     {
         public:
             /**
-             * @brief Construct a new Rendering System object
+             * @brief Construct a new Game Rendering System object
              *
              * @param graphics Shared pointer to the IRender interface
              */
-            RenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
+            TextRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Rendering System object
              */
-            ~RenderingSystem() = default;
+            ~TextRenderingSystem() = default;
 
             /**
              * @brief Render drawable entities based on their positions
@@ -45,9 +45,7 @@ namespace client::systems
              * @param sprites Sparse array of Drawable components
              * @param texts Sparse array of Text components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
-                            engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras,
-                            engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras);
 
         private:
             /**

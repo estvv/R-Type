@@ -29,7 +29,6 @@
 #include "logic/RTypeLogic.hpp"
 
 #include "systems/CollisionSystem.hpp"
-#include "systems/HitboxRenderingSystem.hpp"
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"

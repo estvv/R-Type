@@ -5,7 +5,7 @@
 ** MenuInteractionSystem
 */
 
-#include "systems/MenuInteractionSystem.hpp"
+#include "systems/menu/MenuInteractionSystem.hpp"
 
 namespace client::systems
 {

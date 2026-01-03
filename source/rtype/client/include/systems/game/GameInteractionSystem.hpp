@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** InputSystem
+** GameInteractionSystem
 */
 
 #pragma once
@@ -10,34 +10,34 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "components/Controllable.hpp"
-#include "components/NetworkID.hpp"
-
 #include "library/IInput.hpp"
 
+#include "events/Events.hpp"
 #include "managers/EventManager.hpp"
 
-#include "events/Events.hpp"
+#include "components/Controllable.hpp"
+#include "components/NetworkID.hpp"
 
 namespace client::systems
 {
     /**
      * @brief System to handle input and update entity velocities
      */
-    class InputSystem
+    class GameInteractionSystem
     {
         public:
             /**
-             * @brief Construct a new Input System object
+             * @brief Construct a new Game Interaction System object
              *
              * @param input Shared pointer to the IInput interface
+             * @param eventManager Shared pointer to the Event Manager manager
              */
-            InputSystem(std::shared_ptr<graphic::library::IInput> input, std::shared_ptr<engine::managers::EventManager> eventManager);
+            GameInteractionSystem(const std::shared_ptr<graphic::library::IInput> &input, const std::shared_ptr<engine::managers::EventManager> &eventManager);
 
             /**
-             * @brief Destroy the Input System object
+             * @brief Destroy the Game Interaction System object
              */
-            ~InputSystem() = default;
+            ~GameInteractionSystem() = default;
 
             /**
              * @brief Bind a key to an action name

@@ -2,19 +2,19 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** InputSystem
+** GameInteractionSystem
 */
 
-#include "systems/InputSystem.hpp"
+#include "systems/game/GameInteractionSystem.hpp"
 
 namespace client::systems
 {
-    InputSystem::InputSystem(std::shared_ptr<graphic::library::IInput> input, std::shared_ptr<engine::managers::EventManager> eventManager) :
-        _input(std::move(input)), _eventManager(std::move(eventManager))
+    GameInteractionSystem::GameInteractionSystem(const std::shared_ptr<graphic::library::IInput> &input, const std::shared_ptr<engine::managers::EventManager> &eventManager) :
+        _input(input), _eventManager(eventManager)
     {
     }
 
-    auto InputSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
+    auto GameInteractionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
     {
         for (auto &&[i, ctrl, netId] : engine::ecs::Zipper(ctrls, netIds)) {
             if (ctrl.isFrozen()) {
@@ -40,12 +40,12 @@ namespace client::systems
         }
     }
 
-    auto InputSystem::bindKey(engine::enums::Key key, uint8_t action, bool triggerOnPress) -> void
+    auto GameInteractionSystem::bindKey(engine::enums::Key key, uint8_t action, bool triggerOnPress) -> void
     {
         this->_keybinds[key] = {action, triggerOnPress};
     }
 
-    auto InputSystem::bindAction(unsigned int action, std::function<void()> callback) -> void
+    auto GameInteractionSystem::bindAction(unsigned int action, std::function<void()> callback) -> void
     {
         this->_callbacks[action] = std::move(callback);
     }
