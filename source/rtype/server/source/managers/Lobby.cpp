@@ -1,0 +1,40 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Lobby
+*/
+
+#include "managers/Lobby.hpp"
+
+namespace server::managers
+{
+    Lobby::Lobby(uint32_t id, const std::string &name) : _id(id), _name(name)
+    {
+    }
+
+    auto Lobby::addPlayer(const game::network::Endpoint &endpoint) -> void
+    {
+        this->_players.insert(endpoint);
+    }
+
+    auto Lobby::removePlayer(const game::network::Endpoint &endpoint) -> void
+    {
+        this->_players.erase(endpoint);
+    }
+
+    auto Lobby::hasPlayer(const game::network::Endpoint &endpoint) const -> bool
+    {
+        return this->_players.find(endpoint) != _players.end();
+    }
+
+    auto Lobby::getPlayers() const -> const std::set<game::network::Endpoint> &
+    {
+        return this->_players;
+    }
+
+    auto Lobby::getId() const -> uint32_t
+    {
+        return this->_id;
+    }
+}
