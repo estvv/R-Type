@@ -103,21 +103,6 @@ namespace client::core
             auto _initConfig(const engine::config::JsonObject &clientConfig) -> void override;
 
             /**
-             * @brief Register the systems of ECS
-             */
-            auto _setupSystems(void) -> void override;
-
-            /**
-             * @brief Setup the subscriber for network events
-             */
-            auto _setupSubscribers(void) -> void override;
-
-            /**
-             * @brief Setup the keybinds for inputs events
-             */
-            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &clientConfig) -> client::systems::InputSystem;
-
-            /**
              * @brief Load assets from configuration
              *
              * @param clientConfig Configuration JSON object

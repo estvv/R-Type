@@ -28,8 +28,7 @@ namespace client::core
         engine::config::JsonObject clientConfig(configPath);
 
         client::managers::setupSystems(this->_gameEngine, this->_client, this->_wrapper);
-        this->_gameEngine->addSystem<rtype::components::Controllable, game::components::NetworkID>(this->_setupKeybinds(this->_gameEngine->getEngine()->getEventManager()));
-
+        client::managers::setupKeybinds(this->_gameEngine, this->_wrapper, clientConfig);
         client::managers::setupSubscribers(this->_gameEngine, this->_client);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([this](const rtype::events::NetworkConnectAckEvent &event) -> void {
@@ -60,42 +59,6 @@ namespace client::core
         } else {
             manager.changeScene(10);
         }
-    }
-
-    auto ClientApplication::_setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem
-    {
-        client::systems::InputSystem inputSystem(this->_wrapper, eventManager);
-
-        for (const auto &keybind : clientConfig["keybinds"].getArray()) {
-            auto keys = keybind.getKeys();
-
-            if (keys.empty()) {
-                continue;
-            }
-
-            const std::string &actionStr = keys[0];
-            const std::string KEY_STR = static_cast<std::string>(keybind[actionStr]);
-
-            if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(KEY_STR) == STRING_TO_KEY.end()) {
-                engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + KEY_STR);
-
-                continue;
-            }
-
-            auto action = STRING_TO_ACTION.at(actionStr);
-            auto key = STRING_TO_KEY.at(KEY_STR);
-
-            inputSystem.bindKey(key, static_cast<unsigned int>(action), ACTION_TRIGGER_TYPE.find(action) != ACTION_TRIGGER_TYPE.end() && ACTION_TRIGGER_TYPE.at(action));
-            inputSystem.bindAction(static_cast<unsigned int>(action), [this, eventManager, action]() -> void {
-                if (this->_myNetworkID != -1) {
-                    eventManager->publish(rtype::events::InputEvent(rtype::events::EventOrigin::LOCAL, this->_myNetworkID, action));
-                }
-            });
-
-            engine::logger::Logger::debug("Keybind loaded: " + actionStr + " (" + KEY_STR + ")");
-        }
-
-        return inputSystem;
     }
 
     auto ClientApplication::_loadAssets(const engine::config::JsonObject &clientConfig) -> void
