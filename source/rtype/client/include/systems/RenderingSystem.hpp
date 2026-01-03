@@ -45,7 +45,9 @@ namespace client::systems
              * @param sprites Sparse array of Drawable components
              * @param texts Sparse array of Text components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+                            engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras,
+                            engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

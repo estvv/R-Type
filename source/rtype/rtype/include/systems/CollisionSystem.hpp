@@ -64,6 +64,7 @@ namespace rtype::systems
              * @return true
              * @return false
              */
-            auto _isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB, const rtype::components::Collider &colB, float scaleB) -> bool;
+            auto _isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB,
+                              const rtype::components::Collider &colB, float scaleB) -> bool;
     };
 }

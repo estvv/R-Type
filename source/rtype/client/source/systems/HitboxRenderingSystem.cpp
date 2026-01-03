@@ -14,7 +14,8 @@ namespace graphic::systems
     {
     }
 
-    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Collider> &colliders) -> void
+    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Collider> &colliders)
+        -> void
     {
         engine::math::ColorRGBA debugColor(1.0F, 0.0F, 0.0F, 0.4F);
 

@@ -29,7 +29,8 @@ namespace rtype::systems
         }
     }
 
-    auto CollisionSystem::_isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB, const rtype::components::Collider &colB, float scaleB) -> bool
+    auto CollisionSystem::_isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB,
+                                       const rtype::components::Collider &colB, float scaleB) -> bool
     {
         float leftA = static_cast<float>(posA.getX()) + (colA.getXOffset() * scaleA);
         float rightA = leftA + (colA.getWidth() * scaleA);
