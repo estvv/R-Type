@@ -2,57 +2,57 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** EntityAI.hpp
+** AIPattern
 */
 
 #pragma once
 
-namespace rtype::components
+namespace server::components
 {
-    class EntityAI
+    class AIPattern
     {
         public:
             /**
-             * @brief Construct a new EntityAI object with require values
+             * @brief Construct a new AIPattern object with require values
              *
              * @param minY min y
              * @param maxY max y
              * @param frequency frequency
              */
-            EntityAI(float minY, float maxY, float frequency);
+            AIPattern(float minY, float maxY, float frequency);
 
             /**
-             * @brief Destroy the EntityAI object
+             * @brief Destroy the AIPattern object
              */
-            ~EntityAI() = default;
+            ~AIPattern() = default;
 
             /**
              * @brief Get min y object
              *
              * @return minY
              */
-            auto getMinY() const -> float;
+            auto getMinY(void) const -> float;
 
             /**
              * @brief Get max y object
              *
              * @return maxY
              */
-            auto getMaxY() const -> float;
+            auto getMaxY(void) const -> float;
 
             /**
              * @brief Get frequency object
              *
              * @return frequency
              */
-            auto getFrequency() const -> float;
+            auto getFrequency(void) const -> float;
 
             /**
              * @brief Get timer object
              *
              * @return timer
              */
-            auto getTimer() const -> float;
+            auto getTimer(void) const -> float;
 
             /**
              * @brief Set timer value

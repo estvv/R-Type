@@ -40,36 +40,6 @@ namespace graphic::components
             ~Camera() = default;
 
             /**
-             * @brief Construct a new Camera object
-             *
-             * @param other The Camera to copy
-             */
-            Camera(const Camera &other) = default;
-
-            /**
-             * @brief Construct a new Camera object
-             *
-             * @param other The Camera to move
-             */
-            Camera(Camera &&other) noexcept = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to copy
-             * @return The updated Camera
-             */
-            auto operator=(const Camera &other) -> Camera & = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to move
-             * @return The updated Camera
-             */
-            auto operator=(Camera &&other) noexcept -> Camera & = default;
-
-            /**
              * @brief Get the Zoom object
              *
              * @return zoom level

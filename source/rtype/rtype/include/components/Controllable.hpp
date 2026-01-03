@@ -28,55 +28,9 @@ namespace rtype::components
             Controllable(float speed, bool isFrozen = false);
 
             /**
-             * @brief Construct a new Controllable object
-             *
-             * @param other The Controllable to copy
-             */
-            Controllable(const Controllable &other) = default;
-
-            /**
-             * @brief Construct a new Controllable object
-             *
-             * @param other The Controllable to move
-             */
-            Controllable(Controllable &&other) noexcept = default;
-
-            /**
              * @brief Destroy the Controllable object
              */
             ~Controllable() = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Controllable to copy
-             * @return The updated Controllable
-             */
-            auto operator=(const Controllable &other) -> Controllable &;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Controllable to move
-             * @return The updated Controllable
-             */
-            auto operator=(Controllable &&other) noexcept -> Controllable &;
-
-            /**
-             * @brief Equality operator
-             *
-             * @param other The Controllable to compare
-             * @return true if equal, false otherwise
-             */
-            auto operator==(const Controllable &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other The Controllable to compare
-             * @return true if not equal, false otherwise
-             */
-            auto operator!=(const Controllable &other) const noexcept -> bool;
 
             /**
              * @brief Get the Speed of the controllable
@@ -93,13 +47,6 @@ namespace rtype::components
             auto isFrozen(void) const noexcept -> bool;
 
             /**
-             * @brief Get the key map of the controllable
-             *
-             * @return The key map of the controllable
-             */
-            auto getKeyMap(void) const noexcept -> const std::unordered_map<engine::enums::Key, rtype::enums::GameAction> &;
-
-            /**
              * @brief Set the Speed of the controllable
              *
              * @param speed The new speed of the controllable
@@ -112,13 +59,6 @@ namespace rtype::components
              * @param isFrozen The new frozen state of the controllable
              */
             auto setFrozen(bool isFrozen) -> void;
-
-            /**
-             * @brief Set the key map of the controllable
-             *
-             * @param keyMap The new key map of the controllable
-             */
-            auto setKeyMap(const std::unordered_map<engine::enums::Key, rtype::enums::GameAction> &keyMap) -> void = delete;
 
         private:
             /**

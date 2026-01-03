@@ -7,8 +7,11 @@
 
 #pragma once
 
-namespace game::components
+namespace engine::components
 {
+    /**
+     * @brief Represents a scaling factor for game entities
+     */
     class Scale
     {
         public:
@@ -25,6 +28,15 @@ namespace game::components
             ~Scale() = default;
 
             /**
+             * @brief Overload the multiplication operator to scale a value
+             *
+             * @param value The value to be scaled
+             * @param scale The Scale component
+             * @return float The scaled value
+             */
+            auto operator*(float value) const -> float;
+
+            /**
              * @brief Get the scaling factor
              *
              * @return float The scaling factor
@@ -37,15 +49,6 @@ namespace game::components
              * @param factor The new scaling factor
              */
             auto setFactor(float factor) -> void = delete;
-
-            /**
-             * @brief Overload the multiplication operator to scale a value
-             *
-             * @param value The value to be scaled
-             * @param scale The Scale component
-             * @return float The scaled value
-             */
-            auto operator*(float value) const -> float;
 
         private:
             /**

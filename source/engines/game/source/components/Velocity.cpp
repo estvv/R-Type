@@ -1,0 +1,51 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** Velocity
+*/
+
+#include "components/Velocity.hpp"
+
+namespace game::components
+{
+    Velocity::Velocity(int8_t vx, int8_t vy) :
+        _v(vx, vy)
+    {
+    }
+
+    Velocity::Velocity(engine::math::Vector2D<int8_t> v) :
+        _v(v)
+    {
+    }
+
+    auto Velocity::getVx(void) const -> int8_t
+    {
+        return this->_v.getX();
+    }
+
+    auto Velocity::getVy(void) const -> int8_t
+    {
+        return this->_v.getY();
+    }
+
+    auto Velocity::getV(void) const -> engine::math::Vector2D<int8_t>
+    {
+        return this->_v;
+    }
+
+    auto Velocity::setVx(int8_t vx) -> void
+    {
+        this->_v.setX(vx);
+    }
+
+    auto Velocity::setVy(int8_t vy) -> void
+    {
+        this->_v.setY(vy);
+    }
+
+    auto Velocity::setV(const engine::math::Vector2D<int8_t> &v) -> void
+    {
+        this->_v = v;
+    }
+}

@@ -7,11 +7,16 @@
 
 #include "components/Scale.hpp"
 
-namespace game::components
+namespace engine::components
 {
     Scale::Scale(float factor) :
         _factor(factor)
     {
+    }
+
+    auto Scale::operator*(float value) const -> float
+    {
+        return this->_factor * value;
     }
 
     auto Scale::getFactor(void) const -> float
@@ -19,8 +24,8 @@ namespace game::components
         return this->_factor;
     }
 
-    auto Scale::operator*(float value) const -> float
+    auto Scale::setFactor(float factor) -> void
     {
-        return this->_factor * value;
+        this->_factor = factor;
     }
 }
