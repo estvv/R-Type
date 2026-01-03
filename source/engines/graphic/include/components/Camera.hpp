@@ -35,9 +35,39 @@ namespace graphic::components
             Camera(float zoom, float offsetX, float offsetY, float rotation = 0.0F);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other the Camera to copy
+             */
+            Camera(const Camera &camera);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other the Camera to move
+             */
+            Camera(Camera &&camera) noexcept;
+
+            /**
              * @brief Destroy the Camera object
              */
             ~Camera() = default;
+
+            /**
+             * @brief Copy assignment operator
+             *
+             * @param camera the Camera to copy
+             * @return Reference to the assigned Camera object
+             */
+            auto operator=(const Camera &camera) -> Camera &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param camera the Camera to move
+             * @return Reference to the assigned Camera object
+             */
+            auto operator=(Camera &&camera) noexcept -> Camera &;
 
             /**
              * @brief Get the Zoom object

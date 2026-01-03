@@ -14,6 +14,17 @@ namespace rtype::components
     {
     }
 
+    Drop::Drop(const Drop &other) :
+        _entity(other._entity)
+    {
+    }
+
+    Drop::Drop(Drop &&other) noexcept :
+        _entity(other._entity)
+    {
+        other._entity = engine::ecs::Entity(0);
+    }
+
     auto Drop::operator=(const Drop &other) -> Drop &
     {
         if (this != &other) {
@@ -27,22 +38,14 @@ namespace rtype::components
     {
         if (this != &other) {
             this->_entity = other._entity;
+
+            other._entity = engine::ecs::Entity(0);
         }
 
         return *this;
     }
 
-    auto Drop::operator==(const Drop &other) const noexcept -> bool
-    {
-        return this->_entity == other._entity;
-    }
-
-    auto Drop::operator!=(const Drop &other) const noexcept -> bool
-    {
-        return !(*this == other);
-    }
-
-    auto Drop::getEntity(void) const noexcept -> engine::ecs::Entity
+    auto Drop::getEntity(void) const -> engine::ecs::Entity
     {
         return this->_entity;
     }

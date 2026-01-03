@@ -33,7 +33,6 @@
 #include "systems/InputSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
-#include "systems/ParallaxSystem.hpp"
 #include "systems/RenderingSystem.hpp"
 
 #include "enums/GameAction.hpp"

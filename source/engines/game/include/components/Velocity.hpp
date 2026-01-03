@@ -34,9 +34,39 @@ namespace game::components
             Velocity(engine::math::Vector2D<int8_t> v);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other the Velocity to copy
+             */
+            Velocity(const Velocity &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other the Velocity to move
+             */
+            Velocity(Velocity &&other) noexcept;
+
+            /**
              * @brief Destroy the Velocity object
              */
             ~Velocity() = default;
+
+            /**
+             * @brief Assignment operator
+             *
+             * @param other the Velocity to copy
+             * @return The new Velocity object
+             */
+            auto operator=(const Velocity &other) -> Velocity &;
+
+            /**
+             * @brief Assignment operator
+             *
+             * @param other the Velocity to move
+             * @return The new Velocity object
+             */
+            auto operator=(Velocity &&other) noexcept -> Velocity &;
 
             /**
              * @brief Get the Vx object

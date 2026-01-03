@@ -99,7 +99,9 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        client::protocol::handleSendLobbyJoin(handler, event);
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendLobbyJoin(handler, event);
+        }
     }
 
     auto onLobbyJoinAck(const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinAckEvent &event) -> void
@@ -111,7 +113,9 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        client::protocol::handleSendLobbyLeave(handler, event);
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendLobbyLeave(handler, event);
+        }
     }
 
     auto onLobbyPlayer(const std::shared_ptr<Handler> &, const rtype::events::LobbyPlayerEvent &event) -> void
@@ -123,14 +127,19 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        client::protocol::handleSendLobbyReady(handler, event);
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendLobbyReady(handler, event);
+        }
     }
 
     auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        client::protocol::handleSendLobbyMessage(handler, event);
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendLobbyMessage(handler, event);
+        }
+        // update UI with the new message
     }
 
     auto onGameStart(const std::shared_ptr<Handler> &, const rtype::events::GameStartEvent &event) -> void

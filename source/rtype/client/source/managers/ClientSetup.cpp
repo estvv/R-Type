@@ -86,10 +86,10 @@ namespace client::managers
 
         engine->getEngine()->addSystem<ClientDriver>(receiveSystem);
 
-        engine->addSystem<rtype::components::Position, rtype::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
-        engine->addSystem<rtype::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, game::components::Scale>(
+        engine->addSystem<engine::components::Position, game::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
+        engine->addSystem<engine::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, engine::components::Scale>(
             client::systems::RenderingSystem(wrapper));
-        engine->addSystem<rtype::components::Position, rtype::components::Collider, game::components::NetworkID, game::components::Scale>(rtype::systems::CollisionSystem(*engine->getEngine()));
+        engine->addSystem<engine::components::Position, rtype::components::Collider, game::components::NetworkID, engine::components::Scale>(rtype::systems::CollisionSystem(engine->getEngine()));
         engine->addSystem<ClientDriver>(receiveSystem);
     }
 

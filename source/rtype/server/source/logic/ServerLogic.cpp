@@ -253,7 +253,7 @@ namespace server::logic
     // auto onShootInput(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityInputEvent &event) -> void
     // {
     //     auto &registry = engine->getEngine()->getRegistry();
-    //     auto &positions = registry.getComponents<rtype::components::Position>();
+    //     auto &positions = registry.getComponents<engine::components::Position>();
     //     auto &netIds = registry.getComponents<game::components::NetworkID>();
     //     auto &weapons = registry.getComponents<rtype::components::Weapon>();
 
@@ -298,7 +298,7 @@ namespace server::logic
     //     auto &registry = engine->getEngine()->getRegistry();
     //     auto shooterEntity = rtype::logic::findEntityByNetworkID(registry, event.getShooterNetworkId());
 
-    //     auto &positions = registry.getComponents<rtype::components::Position>();
+    //     auto &positions = registry.getComponents<engine::components::Position>();
     //     auto &weapons = registry.getComponents<rtype::components::Weapon>();
 
     //     if (shooterEntity < positions.size() && positions[shooterEntity] && shooterEntity < weapons.size() && weapons[shooterEntity]) {

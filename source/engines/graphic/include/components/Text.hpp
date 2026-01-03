@@ -26,23 +26,23 @@ namespace graphic::components
             Text(const std::string &text, int fontSize = 10, engine::math::ColorRGBA color = engine::math::DEFAULT_BLACK, engine::math::ColorRGBA bgColor = engine::math::DEFAULT_TRANSPARENT);
 
             /**
-             * @brief Destroy the Text object
-             */
-            ~Text() = default;
-
-            /**
              * @brief Copy constructor
              *
              * @param other other Text
              */
-            Text(const Text &other) = default;
+            Text(const Text &other);
 
             /**
              * @brief Move constructor
              *
              * @param other other Text
              */
-            Text(Text &&other) noexcept = default;
+            Text(Text &&other) noexcept;
+
+            /**
+             * @brief Destroy the Text object
+             */
+            ~Text() = default;
 
             /**
              * @brief Operator overloads
@@ -50,7 +50,7 @@ namespace graphic::components
              * @param other other Text
              * @return reference to this Text
              */
-            auto operator=(const Text &other) -> Text & = default;
+            auto operator=(const Text &other) -> Text &;
 
             /**
              * @brief Operator overloads
@@ -58,7 +58,7 @@ namespace graphic::components
              * @param other other Text
              * @return reference to this Text
              */
-            auto operator=(Text &&other) noexcept -> Text & = default;
+            auto operator=(Text &&other) noexcept -> Text &;
 
             /**
              * @brief Get the Text string

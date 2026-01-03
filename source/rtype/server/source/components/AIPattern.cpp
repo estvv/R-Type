@@ -14,6 +14,47 @@ namespace server::components
     {
     }
 
+    AIPattern::AIPattern(const AIPattern &other) :
+        _minY(other._minY), _maxY(other._maxY), _frequency(other._frequency), _timer(other._timer)
+    {
+    }
+
+    AIPattern::AIPattern(AIPattern &&other) noexcept :
+        _minY(other._minY), _maxY(other._maxY), _frequency(other._frequency), _timer(other._timer)
+    {
+        other._minY = 0.0F;
+        other._maxY = 0.0F;
+        other._frequency = 0.0F;
+        other._timer = 0.0F;
+    }
+
+    auto AIPattern::operator=(const AIPattern &other) -> AIPattern &
+    {
+        if (this != &other) {
+            this->_minY = other._minY;
+            this->_maxY = other._maxY;
+            this->_frequency = other._frequency;
+            this->_timer = other._timer;
+        }
+        return *this;
+    }
+
+    auto AIPattern::operator=(AIPattern &&other) noexcept -> AIPattern &
+    {
+        if (this != &other) {
+            this->_minY = other._minY;
+            this->_maxY = other._maxY;
+            this->_frequency = other._frequency;
+            this->_timer = other._timer;
+
+            other._minY = 0.0F;
+            other._maxY = 0.0F;
+            other._frequency = 0.0F;
+            other._timer = 0.0F;
+        }
+        return *this;
+    }
+
     auto AIPattern::getMinY(void) const -> float
     {
         return this->_minY;

@@ -19,6 +19,32 @@ namespace engine::components
     {
     }
 
+    Position::Position(const Position &other) :
+        _point(other._point)
+    {
+    }
+
+    Position::Position(Position &&other) noexcept :
+        _point(std::move(other._point))
+    {
+    }
+
+    auto Position::operator=(const Position &other) -> Position &
+    {
+        if (this != &other) {
+            this->_point = other._point;
+        }
+        return *this;
+    }
+
+    auto Position::operator=(Position &&other) noexcept -> Position &
+    {
+        if (this != &other) {
+            this->_point = std::move(other._point);
+        }
+        return *this;
+    }
+
     auto Position::getX(void) const noexcept -> uint16_t
     {
         return this->_point.getX();

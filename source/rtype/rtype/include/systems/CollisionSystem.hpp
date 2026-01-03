@@ -26,16 +26,10 @@ namespace rtype::systems
     class CollisionSystem
     {
         public:
-            using Registry = engine::ecs::Registry;
-            using Position = rtype::components::Position;
-            using Collider = rtype::components::Collider;
-            using NetworkID = game::components::NetworkID;
-            using Scale = game::components::Scale;
-
             /**
              * @brief Construct a new Collision System object
              */
-            CollisionSystem(engine::core::Engine &eng);
+            CollisionSystem(const std::shared_ptr<engine::core::Engine> &eng);
 
             /**
              * @brief Destroy the Collision System object
@@ -43,20 +37,22 @@ namespace rtype::systems
             ~CollisionSystem() = default;
 
             /**
-             * @brief Update the Collision System
+             * @brief The function call operator for the Collision System
              *
-             * @param r
-             * @param pos
-             * @param col
+             * @param r The ECS registry
+             * @param pos The sparse array of Position components
+             * @param col The sparse array of Collider components
+             * @param netIds The sparse array of NetworkID components
+             * @param scales The sparse array of Scale components
              */
-            auto operator()(Registry &, engine::ecs::SparseArray<rtype::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col,
-                            engine::ecs::SparseArray<NetworkID> &netIds, engine::ecs::SparseArray<Scale> &scales) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col,
+                            engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
 
         private:
             /**
              * @brief Reference to the engine
              */
-            engine::core::Engine *_eng;
+            std::shared_ptr<engine::core::Engine> _eng;
 
             /**
              * @brief
@@ -68,6 +64,6 @@ namespace rtype::systems
              * @return true
              * @return false
              */
-            auto _isColliding(const Position &posA, const Collider &colA, float scaleA, const Position &posB, const Collider &colB, float scaleB) -> bool;
+            auto _isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB, const rtype::components::Collider &colB, float scaleB) -> bool;
     };
 }

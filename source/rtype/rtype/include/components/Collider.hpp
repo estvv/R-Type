@@ -9,6 +9,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include "math/Vector2D.hpp"
 
 enum HITBOX_TYPE : std::uint8_t
 {
@@ -39,16 +40,25 @@ namespace rtype::components
             /**
              * @brief Construct a new Collider object
              *
-             * @param other The Collider to copy
+             * @param size The size of the collider
+             * @param offset The offset of the collider
+             * @param type The type of the collider
              */
-            Collider(const Collider &other) = default;
+            Collider(engine::math::Vector2D<float> size, engine::math::Vector2D<float> offset, HITBOX_TYPE type);
 
             /**
-             * @brief Construct a new Collider object
+             * @brief Copy constructor
+             *
+             * @param other The Collider to copy
+             */
+            Collider(const Collider &other);
+
+            /**
+             * @brief Move constructor
              *
              * @param other The Collider to move
              */
-            Collider(Collider &&other) noexcept = default;
+            Collider(Collider &&other) noexcept;
 
             /**
              * @brief Destroy the Collider object
@@ -72,69 +82,61 @@ namespace rtype::components
             auto operator=(Collider &&other) noexcept -> Collider &;
 
             /**
-             * @brief Equality operator
-             *
-             * @param other The Collider to compare
-             * @return true if equal, false otherwise
-             */
-            auto operator==(const Collider &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other The Collider to compare
-             * @return true if not equal, false otherwise
-             */
-            auto operator!=(const Collider &other) const noexcept -> bool;
-
-            /**
              * @brief Get the Width of the collider
              *
              * @return The width of the collider
              */
-            auto getWidth(void) const noexcept -> float;
+            auto getWidth(void) const -> float;
 
             /**
              * @brief Get the Height of the collider
              *
              * @return The height of the collider
              */
-            auto getHeight(void) const noexcept -> float;
+            auto getHeight(void) const -> float;
 
             /**
-             * @brief Get the Tag of the collider
+             * @brief Get the Size of the collider
              *
-             * @return The tag of the collider
+             * @return The size of the collider
              */
-            auto getTag(void) const noexcept -> int;
-
-            /**
-             * @brief Get the type object
-             *
-             * @return type
-             */
-            auto getType(void) const noexcept -> HITBOX_TYPE;
+            auto getSize(void) const -> engine::math::Vector2D<float>;
 
             /**
              * @brief Get the X Offset of the collider
              *
              * @return The x offset of the collider
              */
-            auto getXOffset(void) const noexcept -> float;
+            auto getXOffset(void) const -> float;
 
             /**
              * @brief Get the Y Offset of the collider
              *
              * @return The y offset of the collider
              */
-            auto getYOffset(void) const noexcept -> float;
+            auto getYOffset(void) const -> float;
+
+            /**
+             * @brief Get the Offset of the collider
+             *
+             * @return The offset of the collider
+             */
+            auto getOffset(void) const -> engine::math::Vector2D<float>;
+
+            /**
+             * @brief Get the type object
+             *
+             * @return type
+             */
+            auto getType(void) const -> HITBOX_TYPE;
 
             /**
              * @brief Check if the collider is active
              *
-             * @return true if active, false otherwise
+             * @return true if the collider is active
+             * @return false otherwise
              */
-            auto isActive(void) const noexcept -> bool;
+            auto isActive(void) const -> bool;
 
             /**
              * @brief Set the Width of the collider
@@ -151,25 +153,11 @@ namespace rtype::components
             auto setHeight(float height) -> void;
 
             /**
-             * @brief Set the Tag of the collider
+             * @brief Set the Size of the collider
              *
-             * @param tag The new tag of the collider
+             * @param size The new size of the collider
              */
-            auto setTag(int tag) -> void;
-
-            /**
-             * @brief Set the active state of the collider
-             *
-             * @param active The new active state of the collider
-             */
-            auto setActive(bool active) -> void;
-
-            /**
-             * @brief Set the type object
-             *
-             * @param type new type
-             */
-            auto setType(HITBOX_TYPE type) -> void;
+            auto setSize(const engine::math::Vector2D<float> &size) -> void;
 
             /**
              * @brief Set the X Offset of the collider
@@ -185,40 +173,46 @@ namespace rtype::components
              */
             auto setYOffset(float yOffset) -> void;
 
+            /**
+             * @brief Set the Offset of the collider
+             *
+             * @param offset The new offset of the collider
+             */
+            auto setOffset(const engine::math::Vector2D<float> &offset) -> void;
+
+            /**
+             * @brief Set the type object
+             *
+             * @param type new type
+             */
+            auto setType(HITBOX_TYPE type) -> void;
+
+            /**
+             * @brief Set the active state of the collider
+             *
+             * @param active The new active state of the collider
+             */
+            auto setActive(bool active) -> void;
+
         private:
             /**
-             * @brief The width of the collider
+             * @brief The size of the hitbox
              */
-            float _width;
+            engine::math::Vector2D<float> _size;
 
             /**
-             * @brief The height of the collider
+             * @brief The offset of the hitbox
              */
-            float _height;
-
-            /**
-             * @brief The tag of the collider
-             */
-            int _tag;
-
-            /**
-             * @brief The active state of the collider
-             */
-            bool _active;
-
-            /**
-             * @brief x offset for collider position
-             */
-            float _xOffset;
-
-            /**
-             * @brief y offset for collider position
-             */
-            float _yOffset;
+            engine::math::Vector2D<float> _offset;
 
             /**
              * @brief type element
              */
             HITBOX_TYPE _type;
+
+            /**
+             * @brief The active state of the collider
+             */
+            bool _active;
     };
 }

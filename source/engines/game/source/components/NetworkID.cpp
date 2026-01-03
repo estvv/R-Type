@@ -14,6 +14,34 @@ namespace game::components
     {
     }
 
+    NetworkID::NetworkID(const NetworkID &other) :
+        _id(other._id)
+    {
+    }
+
+    NetworkID::NetworkID(NetworkID &&other) noexcept :
+        _id(other._id)
+    {
+        other._id = 0;
+    }
+
+    auto NetworkID::operator=(const NetworkID &other) -> NetworkID &
+    {
+        if (this != &other) {
+            this->_id = other._id;
+        }
+        return *this;
+    }
+
+    auto NetworkID::operator=(NetworkID &&other) noexcept -> NetworkID &
+    {
+        if (this != &other) {
+            this->_id = other._id;
+            other._id = 0;
+        }
+        return *this;
+    }
+
     auto NetworkID::getID(void) const -> uint32_t
     {
         return this->_id;

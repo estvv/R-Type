@@ -9,12 +9,12 @@
 
 namespace client::systems
 {
-    RenderingSystem::RenderingSystem(std::shared_ptr<graphic::library::IRender> graphics) :
-        _graphics(std::move(graphics))
+    RenderingSystem::RenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
+        _graphics(graphics)
     {
     }
 
-    void RenderingSystem::operator()(Registry &, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras, SparseArray<Scale> &scales)
+    void RenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Scale> &scales)
     {
         this->_graphics->clearBackground(engine::math::DEFAULT_GRAY);
 

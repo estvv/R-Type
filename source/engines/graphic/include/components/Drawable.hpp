@@ -28,6 +28,20 @@ namespace graphic::components
             Drawable(const std::string &key, float x, float y, float w, float h);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other The other Drawable to copy from
+             */
+            Drawable(const Drawable &other);
+
+            /**
+             * @brief Construct a new Drawable object
+             *
+             * @param other The other Drawable to move from
+             */
+            Drawable(Drawable &&other) noexcept;
+
+            /**
              * @brief Construct a new Drawable object
              *
              * @param other The other Drawable to copy from
@@ -35,24 +49,10 @@ namespace graphic::components
             ~Drawable() = default;
 
             /**
-             * @brief Copy constructor
-             *
-             * @param other The other Drawable to copy from
-             */
-            Drawable(const Drawable &other) = default;
-
-            /**
-             * @brief Move constructor
-             *
-             * @param other The other Drawable to move from
-             */
-            Drawable(Drawable &&other) noexcept;
-
-            /**
              * @brief Copy assignment operator
              *
              * @param other The other Drawable to copy from
-             * @return Drawable& Reference to this Drawable
+             * @return Reference to this Drawable
              */
             auto operator=(const Drawable &other) -> Drawable &;
 
@@ -60,27 +60,9 @@ namespace graphic::components
              * @brief Move assignment operator
              *
              * @param other The other Drawable to move from
-             * @return Drawable& Reference to this Drawable
+             * @return Reference to this Drawable
              */
             auto operator=(Drawable &&other) noexcept -> Drawable &;
-
-            /**
-             * @brief Equality operator
-             *
-             * @param other The other Drawable to compare with
-             * @return true If the Drawables are equal
-             * @return false If the Drawables are not equal
-             */
-            auto operator==(const Drawable &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other The other Drawable to compare with
-             * @return true If the Drawables are not equal
-             * @return false If the Drawables are equal
-             */
-            auto operator!=(const Drawable &other) const noexcept -> bool;
 
             /**
              * @brief Get the Texture object

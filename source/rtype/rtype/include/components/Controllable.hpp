@@ -28,9 +28,39 @@ namespace rtype::components
             Controllable(float speed, bool isFrozen = false);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other The Controllable to copy
+             */
+            Controllable(const Controllable &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other The Controllable to move
+             */
+            Controllable(Controllable &&other) noexcept;
+
+            /**
              * @brief Destroy the Controllable object
              */
             ~Controllable() = default;
+
+            /**
+             * @brief Assignment operator
+             *
+             * @param other The Controllable to copy
+             * @return Reference to the updated Controllable
+             */
+            auto operator=(const Controllable &other) -> Controllable &;
+
+            /**
+             * @brief Assignment operator
+             *
+             * @param other The Controllable to move
+             * @return Reference to the updated Controllable
+             */
+            auto operator=(Controllable &&other) noexcept -> Controllable &;
 
             /**
              * @brief Get the Speed of the controllable

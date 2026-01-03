@@ -35,9 +35,39 @@ namespace engine::components
             Position(uint16_t x, uint16_t y);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other the Position to copy
+             */
+            Position(const Position &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other the Position to move
+             */
+            Position(Position &&other) noexcept;
+
+            /**
              * @brief Destroy the Position object
              */
             ~Position() = default;
+
+            /**
+             * @brief Copy assignment operator
+             *
+             * @param other the Position to copy
+             * @return Reference to the assigned Position object
+             */
+            auto operator=(const Position &other) -> Position &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other the Position to move
+             * @return Reference to the assigned Position object
+             */
+            auto operator=(Position &&other) noexcept -> Position &;
 
             /**
              * @brief Get the X object

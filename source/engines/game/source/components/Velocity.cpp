@@ -19,6 +19,34 @@ namespace game::components
     {
     }
 
+    Velocity::Velocity(const Velocity &other) :
+        _v(other._v)
+    {
+    }
+
+    Velocity::Velocity(Velocity &&other) noexcept :
+        _v(std::move(other._v))
+    {
+        other._v = engine::math::Vector2D<int8_t>();
+    }
+
+    auto Velocity::operator=(const Velocity &other) -> Velocity &
+    {
+        if (this != &other) {
+            this->_v = other._v;
+        }
+        return *this;
+    }
+
+    auto Velocity::operator=(Velocity &&other) noexcept -> Velocity &
+    {
+        if (this != &other) {
+            this->_v = std::move(other._v);
+            other._v = engine::math::Vector2D<int8_t>();
+        }
+        return *this;
+    }
+
     auto Velocity::getVx(void) const -> int8_t
     {
         return this->_v.getX();

@@ -19,18 +19,12 @@ namespace graphic::systems
     class HitboxRenderingSystem
     {
         public:
-            using Registry = engine::ecs::Registry;
-            using Position = rtype::components::Position;
-            using Collider = rtype::components::Collider;
-            template <typename T>
-            using SparseArray = engine::ecs::SparseArray<T>;
-
             /**
              * @brief Construct a new Hitbox Rendering System object
              *
              * @param graphics The graphics library wrapper
              */
-            HitboxRenderingSystem(std::shared_ptr<graphic::library::IRender> graphics);
+            HitboxRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Hitbox Rendering System object
@@ -44,7 +38,7 @@ namespace graphic::systems
              * @param positions SparseArray of Position components
              * @param colliders SparseArray of Collider components
              */
-            auto operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Collider> &colliders) -> void;
+            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Collider> &colliders) -> void;
 
         private:
             /**

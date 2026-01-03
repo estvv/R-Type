@@ -9,12 +9,12 @@
 
 namespace graphic::systems
 {
-    HitboxRenderingSystem::HitboxRenderingSystem(std::shared_ptr<graphic::library::IRender> graphics) :
-        _graphics(std::move(graphics))
+    HitboxRenderingSystem::HitboxRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
+        _graphics(graphics)
     {
     }
 
-    auto HitboxRenderingSystem::operator()([[maybe_unused]] Registry &r, SparseArray<Position> &positions, SparseArray<Collider> &colliders) -> void
+    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Collider> &colliders) -> void
     {
         engine::math::ColorRGBA debugColor(1.0F, 0.0F, 0.0F, 0.4F);
 

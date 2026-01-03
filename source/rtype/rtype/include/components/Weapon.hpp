@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include <string>
+#include <cstdint>
 
 namespace rtype::components
 {
@@ -19,7 +19,21 @@ namespace rtype::components
              *
              * @param projectileRef The template id of the projectile
              */
-            Weapon(int projectileRef);
+            Weapon(uint8_t projectileRef);
+
+            /**
+             * @brief Copy constructor
+             *
+             * @param other The Weapon to copy
+             */
+            Weapon(const Weapon &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other The Weapon to move
+             */
+            Weapon(Weapon &&other) noexcept;
 
             /**
              * @brief Destroy the Weapon component
@@ -27,23 +41,39 @@ namespace rtype::components
             ~Weapon() = default;
 
             /**
+             * @brief Copy assignment operator
+             *
+             * @param other The Weapon to copy
+             * @return Reference to the updated Weapon
+             */
+            auto operator=(const Weapon &other) -> Weapon &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other The Weapon to move
+             * @return Reference to the updated Weapon
+             */
+            auto operator=(Weapon &&other) noexcept -> Weapon &;
+
+            /**
              * @brief Get the Projectile Template id
              *
              * @return The template id of the projectile
              */
-            auto getProjectileRef(void) const -> int;
+            auto getProjectileRef(void) const -> uint8_t;
 
             /**
              * @brief Set the Projectile Template id
              *
              * @param projectile_ref The new template id of the projectile
              */
-            auto setProjectileRef(int projectile_ref) -> void = delete;
+            auto setProjectileRef(uint8_t projectile_ref) -> void;
 
         private:
             /**
              * @brief The template id of the projectile
              */
-            int _projectileRef;
+            uint8_t _projectileRef;
     };
 }

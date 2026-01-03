@@ -28,7 +28,7 @@ namespace engine::ecs
             /**
              * @brief Construct a new Registry object
              */
-            Registry(void) = default;
+            Registry() = default;
 
             /**
              * @brief Register a component type in the registry
@@ -127,14 +127,6 @@ namespace engine::ecs
              * @param e entity to kill
              */
             auto killEntity(const Entity &e) -> void;
-
-            /**
-             * @brief Get the Entity object
-             *
-             * @param index
-             * @return Entity
-             */
-            auto getEntity(std::size_t index) const -> Entity;
 
             /**
              * @brief Check if an entity is valid (exists and not killed)

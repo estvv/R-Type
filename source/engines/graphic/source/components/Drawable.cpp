@@ -14,9 +14,18 @@ namespace graphic::components
     {
     }
 
+    Drawable::Drawable(const Drawable &other) :
+        _key(other._key), _position(other._position), _width(other._width), _height(other._height)
+    {
+    }
+
     Drawable::Drawable(Drawable &&other) noexcept :
         _key(std::move(other._key)), _position(std::move(other._position)), _width(other._width), _height(other._height)
     {
+        other._key.clear();
+        other._position = engine::math::Point2D<float>(0.0f, 0.0f);
+        other._width = 0;
+        other._height = 0;
     }
 
     auto Drawable::operator=(const Drawable &other) -> Drawable &
@@ -37,18 +46,13 @@ namespace graphic::components
             this->_position = std::move(other._position);
             this->_width = other._width;
             this->_height = other._height;
+
+            other._key.clear();
+            other._position = engine::math::Point2D<float>(0.0f, 0.0f);
+            other._width = 0;
+            other._height = 0;
         }
         return *this;
-    }
-
-    auto Drawable::operator==(const Drawable &other) const noexcept -> bool
-    {
-        return this->_key == other._key && this->_position == other._position && this->_width == other._width && this->_height == other._height;
-    }
-
-    auto Drawable::operator!=(const Drawable &other) const noexcept -> bool
-    {
-        return !(*this == other);
     }
 
     auto Drawable::getKey(void) const -> std::string

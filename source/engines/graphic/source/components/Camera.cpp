@@ -19,6 +19,43 @@ namespace graphic::components
     {
     }
 
+    Camera::Camera(const Camera &camera) :
+        _zoom(camera._zoom), _offset(camera._offset), _rotation(camera._rotation)
+    {
+    }
+
+    Camera::Camera(Camera &&camera) noexcept :
+        _zoom(camera._zoom), _offset(std::move(camera._offset)), _rotation(camera._rotation)
+    {
+        camera._zoom = 0.0F;
+        camera._offset = engine::math::Vector2D<float>();
+        camera._rotation = 0.0F;
+    }
+
+    auto Camera::operator=(const Camera &camera) -> Camera &
+    {
+        if (this != &camera) {
+            this->_zoom = camera._zoom;
+            this->_offset = camera._offset;
+            this->_rotation = camera._rotation;
+        }
+        return *this;
+    }
+
+    auto Camera::operator=(Camera &&camera) noexcept -> Camera &
+    {
+        if (this != &camera) {
+            this->_zoom = camera._zoom;
+            this->_offset = std::move(camera._offset);
+            this->_rotation = camera._rotation;
+
+            camera._zoom = 0.0F;
+            camera._offset = engine::math::Vector2D<float>();
+            camera._rotation = 0.0F;
+        }
+        return *this;
+    }
+
     auto Camera::getZoom(void) const -> float
     {
         return this->_zoom;

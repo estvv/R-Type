@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "components/AIPattern.hpp"
 #include "managers/ComponentFactory.hpp"
 #include "managers/RTypeBinder.hpp"
 

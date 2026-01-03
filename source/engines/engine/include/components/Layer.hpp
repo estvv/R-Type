@@ -23,9 +23,39 @@ namespace engine::components
             Layer(float value);
 
             /**
+             * @brief Copy constructor for Layer component
+             *
+             * @param other The Layer component to copy from
+             */
+            Layer(const Layer &other);
+
+            /**
+             * @brief Move constructor for Layer component
+             *
+             * @param other The Layer component to move from
+             */
+            Layer(Layer &&other) noexcept;
+
+            /**
              * @brief Destroy the Layer component
              */
             ~Layer() = default;
+
+            /**
+             * @brief Copy assignment operator for Layer component
+             *
+             * @param other The Layer component to copy from
+             * @return Reference to the assigned Layer component
+             */
+            auto operator=(const Layer &other) -> Layer &;
+
+            /**
+             * @brief Move assignment operator for Layer component
+             *
+             * @param other The Layer component to move from
+             * @return Reference to the assigned Layer component
+             */
+            auto operator=(Layer &&other) noexcept -> Layer &;
 
             /**
              * @brief Get the scaling value

@@ -22,9 +22,39 @@ namespace server::components
             AIPattern(float minY, float maxY, float frequency);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other AIPattern to copy
+             */
+            AIPattern(const AIPattern &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other AIPattern to move
+             */
+            AIPattern(AIPattern &&other) noexcept;
+
+            /**
              * @brief Destroy the AIPattern object
              */
             ~AIPattern() = default;
+
+            /**
+             * @brief Copy assignment operator
+             *
+             * @param other AIPattern to copy
+             * @return The reference of the updated AIPattern object
+             */
+            auto operator=(const AIPattern &other) -> AIPattern &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other AIPattern to move
+             * @return The reference of the updated AIPattern object
+             */
+            auto operator=(AIPattern &&other) noexcept -> AIPattern &;
 
             /**
              * @brief Get min y object
