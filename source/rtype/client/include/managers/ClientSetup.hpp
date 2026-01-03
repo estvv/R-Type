@@ -63,4 +63,13 @@ namespace client::managers
      * @param handler The client network handler
      */
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void;
+
+    /**
+     * @brief Setup the keybinds for inputs events
+     *
+     * @param engine The game engine
+     * @param wrapper The graphic wrapper
+     * @param config Configuration JSON object
+     */
+    auto setupKeybinds(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper, const engine::config::JsonObject &config) -> void;
 }

@@ -17,6 +17,33 @@ namespace graphic::raylib
         this->_keyMap[engine::enums::Key::RIGHT] = KEY_RIGHT;
         this->_keyMap[engine::enums::Key::SPACE] = KEY_SPACE;
         this->_keyMap[engine::enums::Key::ESCAPE] = KEY_ESCAPE;
+        this->_keyMap[engine::enums::Key::A] = KEY_A;
+        this->_keyMap[engine::enums::Key::B] = KEY_B;
+        this->_keyMap[engine::enums::Key::C] = KEY_C;
+        this->_keyMap[engine::enums::Key::D] = KEY_D;
+        this->_keyMap[engine::enums::Key::E] = KEY_E;
+        this->_keyMap[engine::enums::Key::F] = KEY_F;
+        this->_keyMap[engine::enums::Key::G] = KEY_G;
+        this->_keyMap[engine::enums::Key::H] = KEY_H;
+        this->_keyMap[engine::enums::Key::I] = KEY_I;
+        this->_keyMap[engine::enums::Key::J] = KEY_J;
+        this->_keyMap[engine::enums::Key::K] = KEY_K;
+        this->_keyMap[engine::enums::Key::L] = KEY_L;
+        this->_keyMap[engine::enums::Key::M] = KEY_M;
+        this->_keyMap[engine::enums::Key::N] = KEY_N;
+        this->_keyMap[engine::enums::Key::O] = KEY_O;
+        this->_keyMap[engine::enums::Key::P] = KEY_P;
+        this->_keyMap[engine::enums::Key::Q] = KEY_Q;
+        this->_keyMap[engine::enums::Key::R] = KEY_R;
+        this->_keyMap[engine::enums::Key::S] = KEY_S;
+        this->_keyMap[engine::enums::Key::T] = KEY_T;
+        this->_keyMap[engine::enums::Key::U] = KEY_U;
+        this->_keyMap[engine::enums::Key::V] = KEY_V;
+        this->_keyMap[engine::enums::Key::W] = KEY_W;
+        this->_keyMap[engine::enums::Key::X] = KEY_X;
+        this->_keyMap[engine::enums::Key::Y] = KEY_Y;
+        this->_keyMap[engine::enums::Key::Z] = KEY_Z;
+        this->_keyMap[engine::enums::Key::SEMICOLON] = KEY_SEMICOLON;
     }
 
     auto RaylibInput::update(void) -> void

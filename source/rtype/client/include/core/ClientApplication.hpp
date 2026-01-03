@@ -55,6 +55,8 @@
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"
 
+#include "utils/Keybinds.hpp"
+
 #define W_WIDTH 768
 #define W_HEIGHT 512
 #define MAX_FPS 60
@@ -99,11 +101,6 @@ namespace client::core
              * @param clientConfig Configuration JSON object
              */
             auto _initConfig(const engine::config::JsonObject &clientConfig) -> void override;
-
-            /**
-             * @brief Setup the keybinds for inputs events
-             */
-            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem;
 
             /**
              * @brief Load assets from configuration
