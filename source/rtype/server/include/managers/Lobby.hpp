@@ -21,7 +21,7 @@ namespace server::managers
              * @param id Unique identifier for the lobby
              * @param name Name of the lobby
              */
-            Lobby(uint32_t id, const std::string &name);
+            Lobby(uint32_t id, const std::string &name, const std::string &password = "");
 
             /**
              * @brief Get the name of the lobby
@@ -59,6 +59,33 @@ namespace server::managers
              */
             auto getId() const -> uint32_t;
 
+            /**
+             * @brief Get the name of the lobby
+             *
+             * @return The name of the lobby
+             */
+            auto getName() const -> const std::string &;
+
+            /**
+             * @brief Set the password of the lobby
+             *
+             */
+             auto setPassword(const std::string &password) -> void;
+
+            /**
+             * @brief Get the password of the lobby
+             *
+             * @return The password of the lobby
+             */
+            auto getPassword() const -> const std::string &;
+
+            /**
+             * @brief Check if the lobby is public (no password)
+             *
+             * @return true if the lobby is public, false otherwise
+             */
+            auto isPublic() const -> bool;
+
         private:
             /**
              * @brief Unique identifier for the lobby
@@ -69,6 +96,11 @@ namespace server::managers
              * @brief Name of the lobby
              */
             std::string _name;
+
+            /**
+             * @brief Password for the lobby (if any)
+             */
+            std::string _password;
 
             /**
              * @brief Set of players in the lobby

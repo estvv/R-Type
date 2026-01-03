@@ -9,7 +9,7 @@
 
 namespace server::managers
 {
-    Lobby::Lobby(uint32_t id, const std::string &name) : _id(id), _name(name)
+    Lobby::Lobby(uint32_t id, const std::string &name, const std::string &password) : _id(id), _name(name), _password(password)
     {
     }
 
@@ -36,5 +36,25 @@ namespace server::managers
     auto Lobby::getId() const -> uint32_t
     {
         return this->_id;
+    }
+
+    auto Lobby::getName() const -> const std::string &
+    {
+        return this->_name;
+    }
+
+    auto Lobby::setPassword(const std::string &password) -> void
+    {
+        this->_password = password;
+    }
+
+    auto Lobby::getPassword() const -> const std::string &
+    {
+        return this->_password;
+    }
+
+    auto Lobby::isPublic() const -> bool
+    {
+        return this->_password.empty();
     }
 }
