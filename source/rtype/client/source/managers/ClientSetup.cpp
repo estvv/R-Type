@@ -183,4 +183,30 @@ namespace client::managers
             client::logic::onDevDirectConnect(handler, event);
         });
     }
+
+    auto setupKeybinds(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper, const engine::config::JsonObject &config) -> void
+    {
+        auto eventManager = engine->getEngine()->getEventManager();
+
+        client::systems::InputSystem inputSystem(wrapper, eventManager);
+
+        for (const auto &actionStr : config["keybinds"].getKeys()) {
+            std::string keyStr = static_cast<std::string>(config["keybinds"][actionStr]);
+
+            if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(keyStr) == STRING_TO_KEY.end()) {
+                engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + keyStr);
+
+                continue;
+            }
+
+            auto action = STRING_TO_ACTION.at(actionStr);
+            auto key = STRING_TO_KEY.at(keyStr);
+
+            inputSystem.bindKey(key, static_cast<uint8_t>(action), ACTION_TRIGGER_TYPE.contains(action) && ACTION_TRIGGER_TYPE.at(action));
+
+            engine::logger::Logger::debug("Keybind loaded: " + actionStr + " (" + keyStr + ")");
+        }
+
+        engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(inputSystem);
+    }
 }
