@@ -4,9 +4,7 @@
     },
     "systems": [
         "MovementSystem",
-        "CollisionSystem",
-        "AISystem",
-        "WaveSystem"
+        "CollisionSystem"
     ],
     "entities": {
         "PLAYER": {

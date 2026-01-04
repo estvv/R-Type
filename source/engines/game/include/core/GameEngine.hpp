@@ -72,9 +72,21 @@ namespace game::core
              * @tparam Comps Component types
              * @tparam Func Function type
              * @param system The system function
+             * @param isGlobal Whether the system is global
              */
             template <typename... Comps, typename Func>
-            auto addSystem(Func &&system) -> void;
+            auto addSystem(Func &&system, bool isGlobal) -> void;
+
+            /**
+             * @brief Add a system to the engine
+             *
+             * @tparam Comps Component types
+             * @tparam Func Function type
+             * @param system The system function
+             * @param isGlobal Whether the system is global
+             */
+            template <typename... Comps, typename Func>
+            auto addSystem(const Func &system, bool isGlobal) -> void;
 
             /**
              * @brief Fetch and register components from configuration

@@ -27,6 +27,8 @@
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"
 
+#include "utils/Keybinds.hpp"
+
 namespace client::managers
 {
     /**

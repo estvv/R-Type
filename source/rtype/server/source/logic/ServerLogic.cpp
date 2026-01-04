@@ -344,6 +344,7 @@ namespace server::logic
             }
 
             sceneManager->init(serverConfig);
+            sceneManager->changeScene(event.getMapId());
 
             networkId = getNextNetworkId();
 

@@ -71,17 +71,23 @@ namespace engine::ecs
     }
 
     template <class... Components, typename Function>
-    auto Registry::addSystem(const Function &f) -> void
+    auto Registry::addSystem(const Function &f, bool isGlobal) -> void
     {
-        //! ici on utilise une lambda car f est elle même une fonction
-        //! donc on crée une fonction lambda qui appelle f avec les bons arguments
-        this->_systems.push_back([this, f]() {
-            f(*this, this->getComponents<Components>()...);
-        });
+        if (isGlobal) {
+            this->_globalSystems.push_back([this, f]() {
+                f(*this, this->getComponents<Components>()...);
+            });
+        } else {
+            //! ici on utilise une lambda car f est elle même une fonction
+            //! donc on crée une fonction lambda qui appelle f avec les bons arguments
+            this->_systems.push_back([this, f]() {
+                f(*this, this->getComponents<Components>()...);
+            });
+        }
     }
 
     template <class... Components, typename Function>
-    auto Registry::addSystem(Function &&f) -> void
+    auto Registry::addSystem(Function &&f, bool isGlobal) -> void
     {
         //! de même manière qu'avant mais on utilise le std::forward pour le principe
         //! de copy / move je l'ai mis dans un commentaire autre part jsplus où on a
@@ -89,8 +95,14 @@ namespace engine::ecs
         //! par défaut dans une lambda jvous invite à regarder ça :
         //! https://stackoverflow.com/questions/5501959/why-does-c11s-lambda-require-mutable-keyword-for-capture-by-value-by-defau
 
-        this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable {
-            newF(*this, this->getComponents<Components>()...);
-        });
+        if (isGlobal) {
+            this->_globalSystems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+                newF(*this, this->getComponents<Components>()...);
+            });
+        } else {
+            this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+                newF(*this, this->getComponents<Components>()...);
+            });
+        }
     }
 }

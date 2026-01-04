@@ -86,7 +86,7 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityCollisionEvent>(rtype::network::unpackEntityCollisionEvent(data));
         });
 
-        engine->addSystem<ClientDriver>(receiveSystem);
+        engine->addSystem<ClientDriver>(receiveSystem, true);
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void

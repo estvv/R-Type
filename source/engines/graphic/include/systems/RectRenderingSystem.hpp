@@ -42,8 +42,7 @@ namespace graphic::systems
              * @param positions Sparse array of Position components
              * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions,
-                            engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

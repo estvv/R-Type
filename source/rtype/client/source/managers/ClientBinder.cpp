@@ -11,6 +11,7 @@ namespace client::managers
 {
     auto bindClientComponents(engine::managers::ComponentFactory &factory) -> void
     {
+        engine::managers::bindEngineComponents(factory);
         graphic::managers::bindGraphicComponents(factory);
         rtype::managers::bindRTypeComponents(factory);
 
@@ -20,6 +21,7 @@ namespace client::managers
     auto bindClientSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input,
                            const engine::config::JsonObject &clientConfig) -> void
     {
+        engine::managers::bindEngineSystems(factory);
         graphic::managers::bindGraphicSystems(factory, graphics);
         rtype::managers::bindRTypeSystems(factory);
 
@@ -39,7 +41,7 @@ namespace client::managers
                 auto action = STRING_TO_ACTION.at(actionStr);
                 auto key = STRING_TO_KEY.at(keyStr);
 
-                inputSystem.bindKey(key, static_cast<uint8_t>(action), ACTION_TRIGGER_TYPE.contains(action) && ACTION_TRIGGER_TYPE.at(action));
+                gameInteractionSystem.bindKey(key, static_cast<uint8_t>(action), ACTION_TRIGGER_TYPE.contains(action) && ACTION_TRIGGER_TYPE.at(action));
 
                 engine::logger::Logger::debug("Keybind loaded: " + actionStr + " (" + keyStr + ")");
             }

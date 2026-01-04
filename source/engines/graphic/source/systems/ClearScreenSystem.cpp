@@ -16,8 +16,6 @@ namespace graphic::systems
 
     auto ClearScreenSystem::operator()(engine::ecs::Registry &) -> void
     {
-        this->_graphics->beginDrawing();
         this->_graphics->clearBackground(engine::math::DEFAULT_GRAY);
-        this->_graphics->endDrawing();
     }
 }

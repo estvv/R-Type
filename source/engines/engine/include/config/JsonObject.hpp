@@ -158,11 +158,32 @@ namespace engine::config
              */
             explicit operator bool(void) const;
 
+            /**
+             * @brief Get iterator to the beginning
+             *
+             * @return The first iterator
+             */
             auto begin(void) const -> JsonObjectIterator;
+
+            /**
+             * @brief Get iterator to the end
+             *
+             * @return The end iterator
+             */
             auto end(void) const -> JsonObjectIterator;
 
+            /**
+             * @brief Get all keys in the JSON object
+             *
+             * @return Vector of keys
+             */
             auto getKeys(void) const -> std::vector<std::string>;
 
+            /**
+             * @brief Get the array of JsonObjects
+             *
+             * @return Vector of JsonObjects
+             */
             auto getArray(void) const -> std::vector<JsonObject>;
 
         private:
@@ -171,6 +192,9 @@ namespace engine::config
              */
             nlohmann::json _json;
 
+            /**
+             * @brief Context string for error reporting
+             */
             std::string _context;
     };
 }

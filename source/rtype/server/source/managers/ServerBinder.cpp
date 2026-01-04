@@ -11,6 +11,7 @@ namespace server::managers
 {
     auto bindServerComponents(engine::managers::ComponentFactory &factory) -> void
     {
+        engine::managers::bindEngineComponents(factory);
         rtype::managers::bindRTypeComponents(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Components");
@@ -31,6 +32,7 @@ namespace server::managers
 
     auto bindServerSystems(engine::managers::SystemFactory &factory) -> void
     {
+        engine::managers::bindEngineSystems(factory);
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Systems");

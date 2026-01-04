@@ -11,8 +11,6 @@ namespace game::managers
 {
     auto bindGameComponents(engine::managers::ComponentFactory &factory) -> void
     {
-        engine::managers::bindEngineComponents(factory);
-
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Game", MY_YELLOW) + " Components");
 
         factory.bindComponent(
@@ -39,10 +37,8 @@ namespace game::managers
             });
     }
 
-    auto bindGameSystems(engine::managers::SystemFactory &factory) -> void
+    auto bindGameSystems(engine::managers::SystemFactory &) -> void
     {
-        engine::managers::bindEngineSystems(factory);
-
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Game", MY_YELLOW) + " Systems");
     }
 }

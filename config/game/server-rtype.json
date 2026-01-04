@@ -1,6 +1,8 @@
 {
    "game": "./config/game/rtype.json",
     "systems": [
+        "AISystem",
+        "WaveSystem"
     ],
    "entities": {
         "SUOTRON": {

@@ -14,10 +14,14 @@
 #include "components/Drawable.hpp"
 #include "components/Text.hpp"
 
+#include "systems/DrawingStartSystem.hpp"
+#include "systems/CameraStartSystem.hpp"
 #include "systems/ClearScreenSystem.hpp"
 #include "systems/RectRenderingSystem.hpp"
 #include "systems/SpriteRenderingSystem.hpp"
 #include "systems/TextRenderingSystem.hpp"
+#include "systems/CameraEndSystem.hpp"
+#include "systems/DrawingEndSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"

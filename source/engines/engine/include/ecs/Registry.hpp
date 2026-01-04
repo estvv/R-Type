@@ -97,7 +97,7 @@ namespace engine::ecs
              * @param f function to add as a system
              */
             template <class... Components, typename Function>
-            auto addSystem(const Function &f) -> void;
+            auto addSystem(const Function &f, bool isGlobal = false) -> void;
 
             /**
              * @brief Get the components of a system
@@ -107,7 +107,7 @@ namespace engine::ecs
              * @param f function to add as a system
              */
             template <class... Components, typename Function>
-            auto addSystem(Function &&f) -> void;
+            auto addSystem(Function &&f, bool isGlobal = false) -> void;
 
             /**
              * @brief Spawn a new entity if there is no free id, reuse a free id otherwise
@@ -161,6 +161,11 @@ namespace engine::ecs
              * @brief Systems to run each frame
              */
             std::vector<std::function<void(void)>> _systems;
+
+            /**
+             * @brief Global systems to run each frame
+             */
+            std::vector<std::function<void(void)>> _globalSystems;
 
             /**
              * @brief Next available entity ID

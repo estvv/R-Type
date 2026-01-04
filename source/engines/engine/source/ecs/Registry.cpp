@@ -56,6 +56,10 @@ namespace engine::ecs
 
     auto Registry::runSystems(void) -> void
     {
+        for (auto &s : this->_globalSystems) {
+            s();
+        }
+
         for (auto &s : this->_systems) {
             s();
         }

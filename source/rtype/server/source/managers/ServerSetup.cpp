@@ -81,7 +81,7 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::DevDirectConnectEvent>(rtype::network::unpackDevDirectConnectEvent(data));
         });
 
-        engine->getEngine()->addSystem<ServerDriver>(receiveSystem);
+        engine->getEngine()->addSystem<ServerDriver>(receiveSystem, true);
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,

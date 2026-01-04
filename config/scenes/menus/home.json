@@ -1,9 +1,11 @@
 {
     "systems": [
+        "StartDrawingSystem",
         "ClearScreenSystem",
         "RectRenderingSystem",
         "TextRenderingSystem",
-        "MenuInteractionSystem"
+        "MenuInteractionSystem",
+        "EndDrawingSystem"
     ],
     "sprites": {
     },
