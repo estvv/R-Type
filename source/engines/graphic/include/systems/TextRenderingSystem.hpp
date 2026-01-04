@@ -41,7 +41,6 @@ namespace graphic::systems
              * @brief Process renderable entities
              *
              * @param r The ECS registry
-             * @param cameras Sparse array of Camera components
              * @param positions Sparse array of Position components
              * @param texts Sparse array of Text components
              */
