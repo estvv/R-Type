@@ -1,4 +1,10 @@
 {
+    "game": "config/game/rtype.json",
+    "systems": [
+        "ClearScreenSystem",
+        "SpriteRenderingSystem",
+        "GameInteractionSystem"
+    ],
     "sprites": {
     },
     "spawns": [

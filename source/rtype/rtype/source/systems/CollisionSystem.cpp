@@ -9,8 +9,8 @@
 
 namespace rtype::systems
 {
-    CollisionSystem::CollisionSystem(const std::shared_ptr<engine::core::Engine> &eng) :
-        _eng(eng)
+    CollisionSystem::CollisionSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager) :
+        _eventManager(eventManager)
     {
     }
 
@@ -23,7 +23,7 @@ namespace rtype::systems
                     continue;
 
                 if (this->_isColliding(posA.getPosition(), colA, scaleA.getFactor(), posB.getPosition(), colB, scaleB.getFactor())) {
-                    this->_eng->getEventManager()->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
+                    this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
                 }
             }
         }

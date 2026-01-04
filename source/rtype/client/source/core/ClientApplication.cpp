@@ -10,25 +10,21 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
-        _myNetworkID(static_cast<uint32_t>(-1)),
-        _isRunning(true),
-        _isDisconnecting(false),
-        _wrapper(std::make_shared<graphic::raylib::RaylibWrapper>()),
-        _client(std::make_shared<::game::network::handlers::ClientHandler>(host, port)),
-        _isDevMode(isDevMode)
+        _myNetworkID(0), _isRunning(true), _isDisconnecting(false), _client(nullptr), _wrapper(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _isDevMode(isDevMode)
     {
+        this->_client = std::make_shared<game::network::handlers::ClientHandler>(host, port);
+        this->_wrapper = std::make_shared<graphic::raylib::RaylibWrapper>();
         this->_wrapper->init(W_WIDTH, W_HEIGHT, "R-Type - Client", MAX_FPS);
         this->_gameEngine = std::make_unique<game::core::GameEngine>();
+        this->_sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
     }
 
     auto ClientApplication::init(const std::string &configPath) -> void
     {
-        client::managers::setupComponents(this->_gameEngine);
-
         engine::config::JsonObject clientConfig(configPath);
 
-        client::managers::setupSystems(this->_gameEngine, this->_client, this->_wrapper);
-        client::managers::setupKeybinds(this->_gameEngine, this->_wrapper, clientConfig);
+        client::managers::setup(this->_gameEngine, this->_wrapper, this->_wrapper, clientConfig);
+        client::managers::setupNetworkSystems(this->_gameEngine, this->_client);
         client::managers::setupSubscribers(this->_gameEngine, this->_client);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([this](const rtype::events::NetworkConnectAckEvent &event) -> void {

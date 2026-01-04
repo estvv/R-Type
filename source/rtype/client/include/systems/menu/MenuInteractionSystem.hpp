@@ -9,11 +9,11 @@
 
 #include <memory>
 
+#include "components/Clickable.hpp"
+#include "components/Position.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
-#include "components/Position.hpp"
-#include "components/Clickable.hpp"
 #include "enums/Key.hpp"
 #include "library/IInput.hpp"
 #include "math/Vector2D.hpp"

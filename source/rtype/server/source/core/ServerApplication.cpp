@@ -10,7 +10,7 @@
 namespace server::core
 {
     ServerApplication::ServerApplication(const std::string &port) :
-        _isRunning(true), _tickRate(64), _sceneManager(nullptr), _gameEngine(nullptr), _server(nullptr)
+        _isRunning(true), _tickRate(64), _server(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _database(nullptr)
     {
         this->_server = std::make_shared<game::network::handlers::ServerHandler>(std::stoi(port));
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
@@ -20,13 +20,12 @@ namespace server::core
 
     auto ServerApplication::init(const std::string &configPath) -> void
     {
-        server::managers::setupComponents(this->_gameEngine);
-
         engine::config::JsonObject serverConfig(configPath);
 
         this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
 
-        server::managers::setupSystems(this->_gameEngine, this->_server);
+        server::managers::setup(this->_gameEngine);
+        server::managers::setupNetworkSystems(this->_gameEngine, this->_server);
         server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager);
 
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();

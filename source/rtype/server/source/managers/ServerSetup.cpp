@@ -9,13 +9,15 @@
 
 namespace server::managers
 {
-    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void
     {
-        server::managers::bindServerComponents(engine->getFactory());
+        server::managers::bindServerComponents(engine->getComponentFactory());
+        server::managers::bindServerSystems(engine->getSystemFactory());
+
         engine->getEngine()->registerComponent<ServerDriver>();
     }
 
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         auto receiveSystem = ServerReceiveSystem(handler);
 
@@ -80,11 +82,6 @@ namespace server::managers
         });
 
         engine->getEngine()->addSystem<ServerDriver>(receiveSystem);
-        engine->getEngine()->addSystem<engine::components::Position, game::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
-        engine->getEngine()->addSystem<engine::components::Position, rtype::components::Collider, game::components::NetworkID, engine::components::Scale>(
-            rtype::systems::CollisionSystem(engine->getEngine()));
-        // engine->getEngine()->addSystem<engine::components::Position, game::components::Velocity, rtype::components::EntityAI, rtype::components::Weapon>(
-        //     rtype::systems::AISystem(*engine->getEngine()));
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,

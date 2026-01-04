@@ -110,11 +110,6 @@ namespace engine::ecs
             auto addSystem(Function &&f) -> void;
 
             /**
-             * @brief Run all the systems
-             */
-            auto runSystems(void) -> void;
-
-            /**
              * @brief Spawn a new entity if there is no free id, reuse a free id otherwise
              *
              * @return the spawned entity
@@ -129,12 +124,27 @@ namespace engine::ecs
             auto killEntity(const Entity &e) -> void;
 
             /**
+             * @brief Kill all entities that are marked for deletion
+             */
+            auto killEntities(void) -> void;
+
+            /**
              * @brief Check if an entity is valid (exists and not killed)
              *
              * @param e entity to check
              * @return true if the entity is valid, false otherwise
              */
             auto isValidEntity(const Entity &e) const -> bool;
+
+            /**
+             * @brief Remove all systems
+             */
+            auto removeSystems(void) -> void;
+
+            /**
+             * @brief Run all the systems
+             */
+            auto runSystems(void) -> void;
 
         private:
             /**

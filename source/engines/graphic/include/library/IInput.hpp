@@ -90,6 +90,5 @@ namespace graphic::library
              * @return The current mouse position
              */
             virtual auto getMousePosition(void) const -> engine::math::Vector2D<float> = 0;
-
     };
 }

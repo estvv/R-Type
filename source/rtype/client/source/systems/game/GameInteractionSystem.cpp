@@ -14,7 +14,8 @@ namespace client::systems
     {
     }
 
-    auto GameInteractionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void
+    auto GameInteractionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds)
+        -> void
     {
         for (auto &&[i, ctrl, netId] : engine::ecs::Zipper(ctrls, netIds)) {
             if (ctrl.isFrozen()) {

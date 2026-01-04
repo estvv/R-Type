@@ -7,14 +7,15 @@
 
 #include "systems/TextRenderingSystem.hpp"
 
-namespace client::systems
+namespace graphic::systems
 {
     TextRenderingSystem::TextRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
         _graphics(graphics)
     {
     }
 
-    auto TextRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras) -> void
+    auto TextRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                         engine::ecs::SparseArray<graphic::components::Text> &texts) -> void
     {
         bool cameraActive = false;
         auto cameraZipper = engine::ecs::Zipper(positions, cameras);

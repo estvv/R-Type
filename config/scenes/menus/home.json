@@ -1,9 +1,11 @@
 {
+    "systems": [
+        "ClearScreenSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "MenuInteractionSystem"
+    ],
     "sprites": {
-        "TITLE": "assets/sprites/menu/title.png",
-        "BTN_PLAY": "assets/sprites/menu/btn_play.png",
-        "BTN_SETTINGS": "assets/sprites/menu/btn_settings.png",
-        "BTN_EXIT": "assets/sprites/menu/btn_exit.png"
     },
     "entities": {
         "TITLE": {
@@ -26,45 +28,39 @@
         {
             "ref": 5,
             "text": { "value": "R-TYPE" },
-            "render": {
-                "key": "TITLE",
-                "rect": { "x": 0, "y": 0, "w": 64, "h": 64 }
-            },
             "position": { "x": 600, "y": 100 }
         },
         {
             "type": { "ref": 6 },
             "text": { "value": "PLAY" },
-            "render": {
-                "key": "BTN_PLAY",
-                "rect": { "x": 0, "y": 0, "w": 64, "h": 64 }
-            },
+            "position": { "x": 800, "y": 400 },
             "collider": {
                 "type": "button",
-                "size": { "w": 64, "h": 64 },
+                "size": { "w": 200, "h": 100 },
                 "offset": { "x": 0, "y": 0 }
             },
-            "position": { "x": 800, "y": 400 },
             "callback": { "action": "GOTO_LOBBY_BROWSER" }
         },
         {
             "type": { "ref": 6 },
             "text": { "value": "SETTINGS" },
-            "render": {
-                "key": "BTN_SETTINGS",
-                "rect": { "x": 0, "y": 0, "w": 64, "h": 64 }
-            },
             "position": { "x": 800, "y": 550 },
+            "collider": {
+                "type": "button",
+                "size": { "w": 200, "h": 100 },
+                "offset": { "x": 0, "y": 0 }
+            },
             "callback": { "action": "GOTO_SETTINGS" }
         },
         {
             "type": { "ref": 6 },
             "text": { "value": "EXIT" },
-            "render": {
-                "key": "BTN_EXIT",
-                "rect": { "x": 0, "y": 0, "w": 64, "h": 64 }
-            },
             "position": { "x": 800, "y": 700 },
+            "collider": {
+                "type": "button",
+                "size": { "w": 200, "h": 100 },
+                "offset": { "x": 0, "y": 0 }
+            },
             "callback": { "action": "EXIT_GAME" }
         }
     ]

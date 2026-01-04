@@ -29,7 +29,7 @@ namespace rtype::systems
             /**
              * @brief Construct a new Collision System object
              */
-            CollisionSystem(const std::shared_ptr<engine::core::Engine> &eng);
+            CollisionSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager);
 
             /**
              * @brief Destroy the Collision System object
@@ -50,9 +50,9 @@ namespace rtype::systems
 
         private:
             /**
-             * @brief Reference to the engine
+             * @brief The event manager instance
              */
-            std::shared_ptr<engine::core::Engine> _eng;
+            std::shared_ptr<engine::managers::EventManager> _eventManager;
 
             /**
              * @brief

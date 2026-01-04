@@ -7,9 +7,17 @@
 
 #pragma once
 
-#include "components/AIPattern.hpp"
-#include "managers/ComponentFactory.hpp"
+#include "logger/Logger.hpp"
+
 #include "managers/RTypeBinder.hpp"
+
+#include "components/AIPattern.hpp"
+
+// #include "systems/WaveSystem.hpp"
+// #include "systems/AISystem.hpp"
+
+#include "managers/ComponentFactory.hpp"
+#include "managers/SystemFactory.hpp"
 
 namespace server::managers
 {
@@ -19,4 +27,11 @@ namespace server::managers
      * @param factory The component factory
      */
     auto bindServerComponents(engine::managers::ComponentFactory &factory) -> void;
+
+    /**
+     * @brief Bind server systems
+     *
+     * @param factory The system factory
+     */
+    auto bindServerSystems(engine::managers::SystemFactory &factory) -> void;
 }

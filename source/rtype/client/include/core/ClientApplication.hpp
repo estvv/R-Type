@@ -28,12 +28,6 @@
 
 #include "logic/RTypeLogic.hpp"
 
-#include "systems/CollisionSystem.hpp"
-#include "systems/InputSystem.hpp"
-#include "systems/MovementSystem.hpp"
-#include "systems/NetworkReceiveSystem.hpp"
-#include "systems/RenderingSystem.hpp"
-
 #include "enums/GameAction.hpp"
 
 #include "components/NetworkDriver.hpp"
@@ -49,6 +43,8 @@
 #include "managers/AssetLoader.hpp"
 #include "managers/ClientBinder.hpp"
 #include "managers/SceneManager.hpp"
+
+#include "systems/NetworkReceiveSystem.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"
@@ -77,8 +73,9 @@ namespace client::core
             /**
              * @brief Construct a new ClientApplication object
              *
-             * @param ac Argument count
-             * @param av Argument vector
+             * @param host Host address
+             * @param port Port number
+             * @param isDevMode Flag to indicate if developer mode is enabled
              */
             ClientApplication(const std::string &host, const std::string &port, bool isDevMode = false);
 
@@ -89,6 +86,8 @@ namespace client::core
 
             /**
              * @brief Initialize the ClientApplication
+             *
+             * @param configPath Path to the configuration file
              */
             auto init(const std::string &configPath) -> void override;
 
@@ -123,9 +122,9 @@ namespace client::core
             bool _isDisconnecting;
 
             /**
-             * @brief Game engine instance
+             * @brief Shared pointer to the network client
              */
-            std::shared_ptr<game::core::GameEngine> _gameEngine;
+            std::shared_ptr<::game::network::handlers::ClientHandler> _client;
 
             /**
              * @brief Shared pointer to the graphic wrapper
@@ -133,9 +132,14 @@ namespace client::core
             std::shared_ptr<graphic::raylib::RaylibWrapper> _wrapper;
 
             /**
-             * @brief Shared pointer to the network client
+             * @brief Game engine instance
              */
-            std::shared_ptr<::game::network::handlers::ClientHandler> _client;
+            std::shared_ptr<game::core::GameEngine> _gameEngine;
+
+            /**
+             * @brief The scene manager
+             */
+            std::shared_ptr<rtype::managers::SceneManager> _sceneManager;
 
             /**
              * @brief Developer mode flag

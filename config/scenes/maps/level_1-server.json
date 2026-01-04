@@ -1,5 +1,9 @@
 {
-    "game": "./assets/configs/rtype.json",
+    "game": "config/game/rtype.json",
+    "systems": [
+        "AISystem",
+        "WaveSystem"
+    ],
     "map": {
         "id": 1,
         "scrollSpeed": 2.0,

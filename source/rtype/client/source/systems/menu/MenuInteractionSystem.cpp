@@ -20,11 +20,11 @@ namespace client::systems
         // bool isClicked = _input->isMouseButtonPressed(0);
 
         // for (auto &&[i, p, click] : engine::ecs::Zipper(pos, clickables)) {
-            // if (this->_checkCollision(mousePos, p, )) {
-            //     if (isClicked) {
-            //         _eventManager->publish<LobbyJoinEvent>({LOCAL, click.getCallback()});
-            //     }
-            // }
+        // if (this->_checkCollision(mousePos, p, )) {
+        //     if (isClicked) {
+        //         _eventManager->publish<LobbyJoinEvent>({LOCAL, click.getCallback()});
+        //     }
+        // }
         // }
     }
 }

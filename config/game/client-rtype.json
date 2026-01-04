@@ -1,5 +1,8 @@
 {
     "game": "config/game/rtype.json",
+    "systems": [
+        "AudioSystem"
+    ],
     "sprites": {
         "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",

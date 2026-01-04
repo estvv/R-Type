@@ -10,14 +10,14 @@
 namespace game::core
 {
     GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> engine) :
-        _engine(std::move(engine)), _factory(std::make_unique<engine::managers::ComponentFactory>())
+        _engine(std::move(engine)), _componentFactory(std::make_unique<engine::managers::ComponentFactory>()), _systemFactory(std::make_unique<engine::managers::SystemFactory>())
     {
-        this->_factory->bindComponent(
+        this->_componentFactory->bindComponent(
             "ref",
             [](engine::ecs::Registry &) -> void {
             },
             [this](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                this->applyTemplate(builder, this->getTemplateName(static_cast<int>(config)));
+                this->_applyTemplate(builder, this->getTemplateName(static_cast<int>(config)));
             });
     }
 
@@ -26,9 +26,14 @@ namespace game::core
         return this->_engine;
     }
 
-    auto GameEngine::getFactory(void) -> engine::managers::ComponentFactory &
+    auto GameEngine::getComponentFactory(void) -> engine::managers::ComponentFactory &
     {
-        return *(this->_factory);
+        return *(this->_componentFactory);
+    }
+
+    auto GameEngine::getSystemFactory(void) -> engine::managers::SystemFactory &
+    {
+        return *(this->_systemFactory);
     }
 
     auto GameEngine::getTemplateName(int id) const -> std::string
@@ -77,9 +82,9 @@ namespace game::core
     auto GameEngine::fetchComponents(const engine::config::JsonObject &config) -> void
     {
         try {
-            auto requirements = engine::config::Parser::fetchRequirements(config);
+            auto requirements = engine::config::Parser::fetchComponents(config);
 
-            this->_factory->registerFromConfig(this->_engine->getRegistry(), requirements);
+            this->_componentFactory->registerFromConfig(this->_engine->getRegistry(), requirements);
 
         } catch (const std::exception &e) {
             engine::logger::Logger::error("GameEngine Config Error: " + std::string(e.what()));
@@ -117,7 +122,7 @@ namespace game::core
         const auto &tpl = this->_templates.at(templateName);
 
         for (const auto &[compName, compData] : tpl.getComponentsData()) {
-            this->_factory->attachComponent(builder, compName, compData);
+            this->_componentFactory->attachComponent(builder, compName, compData);
         }
 
         return entity;
@@ -137,12 +142,19 @@ namespace game::core
             engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
             for (const auto &key : spawnData.getKeys()) {
-                this->_factory->attachComponent(builder, key, spawnData[key]);
+                this->_componentFactory->attachComponent(builder, key, spawnData[key]);
             }
         }
     }
 
-    auto GameEngine::applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void
+    auto GameEngine::registerSystemsFromConfig(const engine::config::JsonObject &config) -> void
+    {
+        auto systems = engine::config::Parser::fetchSystems(config);
+
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), systems);
+    }
+
+    auto GameEngine::_applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void
     {
         if (this->_templates.find(templateName) == this->_templates.end()) {
             engine::logger::Logger::warn("Unknown template: " + templateName);
@@ -152,7 +164,7 @@ namespace game::core
         const auto &tpl = this->_templates.at(templateName);
 
         for (const auto &[compName, compConfig] : tpl.getComponentsData()) {
-            this->_factory->attachComponent(builder, compName, compConfig);
+            this->_componentFactory->attachComponent(builder, compName, compConfig);
         }
     }
 }

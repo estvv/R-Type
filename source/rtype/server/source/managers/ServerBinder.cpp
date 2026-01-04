@@ -13,6 +13,8 @@ namespace server::managers
     {
         rtype::managers::bindRTypeComponents(factory);
 
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Components");
+
         factory.bindComponent(
             "behavior",
             [](engine::ecs::Registry &r) -> void {
@@ -25,5 +27,12 @@ namespace server::managers
 
                 // builder.with<rtype::components::EntityAI>(minY, maxY, freq);
             });
+    }
+
+    auto bindServerSystems(engine::managers::SystemFactory &factory) -> void
+    {
+        rtype::managers::bindRTypeSystems(factory);
+
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Systems");
     }
 }

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** Binder
+** RTypeBinder
 */
 
 #include "managers/RTypeBinder.hpp"
@@ -11,6 +11,10 @@ namespace rtype::managers
 {
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void
     {
+        game::managers::bindGameComponents(factory);
+
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Components");
+
         factory.bindComponent(
             "type",
             [](engine::ecs::Registry &r) -> void {
@@ -20,30 +24,6 @@ namespace rtype::managers
                 int id = static_cast<int>(config["ref"]);
 
                 builder.with<rtype::components::Type>(id);
-            });
-
-        factory.bindComponent(
-            "position",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<engine::components::Position>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                auto x = static_cast<uint16_t>(config["x"]);
-                auto y = static_cast<uint16_t>(config["y"]);
-
-                builder.with<engine::components::Position>(x, y);
-            });
-
-        factory.bindComponent(
-            "velocity",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<game::components::Velocity>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = static_cast<int8_t>(config["x"]);
-                float y = static_cast<int8_t>(config["y"]);
-
-                builder.with<game::components::Velocity>(x, y);
             });
 
         factory.bindComponent(
@@ -110,17 +90,6 @@ namespace rtype::managers
             });
 
         factory.bindComponent(
-            "network",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<game::components::NetworkID>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int id = static_cast<int>(config["id"]);
-
-                builder.with<game::components::NetworkID>(id);
-            });
-
-        factory.bindComponent(
             "weapon",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<rtype::components::Weapon>();
@@ -130,16 +99,20 @@ namespace rtype::managers
 
                 builder.with<rtype::components::Weapon>(projectile_ref);
             });
+    }
 
-        factory.bindComponent(
-            "scale",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<engine::components::Scale>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float factor = static_cast<float>(config["factor"]);
+    auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void
+    {
+        game::managers::bindGameSystems(factory);
 
-                builder.with<engine::components::Scale>(factor);
-            });
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
+
+        factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, game::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
+        });
+
+        factory.bindSystem("CollisionSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, rtype::components::Collider, game::components::NetworkID, engine::components::Scale>(rtype::systems::CollisionSystem(e));
+        });
     }
 }

@@ -9,7 +9,7 @@
 
 namespace engine::config
 {
-    auto Parser::fetchRequirements(const JsonObject &config) -> std::vector<std::string>
+    auto Parser::fetchComponents(const JsonObject &config) -> std::vector<std::string>
     {
         std::set<std::string> requirements;
 
@@ -27,6 +27,25 @@ namespace engine::config
             }
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Could not fetch components: " + std::string(e.what()));
+        }
+
+        return {requirements.begin(), requirements.end()};
+    }
+
+    auto Parser::fetchSystems(const JsonObject &config) -> std::vector<std::string>
+    {
+        std::set<std::string> requirements;
+
+        try {
+            auto systems = config["systems"];
+            auto systemNames = systems.getKeys();
+
+            for (const auto &name : systemNames) {
+                engine::logger::Logger::debug("Required system: " + name);
+                requirements.insert(name);
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Could not fetch systems: " + std::string(e.what()));
         }
 
         return {requirements.begin(), requirements.end()};

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** SpriteRenderingSystem
+** TextRenderingSystem
 */
 
 #pragma once
@@ -11,17 +11,18 @@
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
+#include "components/Text.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IRender.hpp"
 
-namespace client::systems
+namespace graphic::systems
 {
     /**
      * @brief System to handle rendering of drawable entities
      */
-    class SpriteRenderingSystem
+    class TextRenderingSystem
     {
         public:
             /**
@@ -29,21 +30,23 @@ namespace client::systems
              *
              * @param graphics Shared pointer to the IRender interface
              */
-            SpriteRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
+            TextRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Rendering System object
              */
-            ~SpriteRenderingSystem() = default;
+            ~TextRenderingSystem() = default;
 
             /**
-             * @brief Render drawable entities based on their positions
+             * @brief Process renderable entities
              *
              * @param r The ECS registry
+             * @param cameras Sparse array of Camera components
              * @param positions Sparse array of Position components
-             * @param sprites Sparse array of Drawable components
+             * @param texts Sparse array of Text components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<graphic::components::Text> &texts);
 
         private:
             /**

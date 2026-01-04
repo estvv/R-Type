@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** TextRenderingSystem
+** SpriteRenderingSystem
 */
 
 #pragma once
@@ -11,18 +11,17 @@
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
-#include "components/Text.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IRender.hpp"
 
-namespace client::systems
+namespace graphic::systems
 {
     /**
      * @brief System to handle rendering of drawable entities
      */
-    class TextRenderingSystem
+    class SpriteRenderingSystem
     {
         public:
             /**
@@ -30,12 +29,12 @@ namespace client::systems
              *
              * @param graphics Shared pointer to the IRender interface
              */
-            TextRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
+            SpriteRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Rendering System object
              */
-            ~TextRenderingSystem() = default;
+            ~SpriteRenderingSystem() = default;
 
             /**
              * @brief Render drawable entities based on their positions
@@ -43,9 +42,10 @@ namespace client::systems
              * @param r The ECS registry
              * @param positions Sparse array of Position components
              * @param sprites Sparse array of Drawable components
-             * @param texts Sparse array of Text components
+             * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**
