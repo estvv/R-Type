@@ -25,7 +25,7 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
+        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
     }
 
     auto packNetworkDisconnectEvent(const events::NetworkDisconnectEvent &event) -> game::network::NetworkData
@@ -34,7 +34,7 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
     }
 
     auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData

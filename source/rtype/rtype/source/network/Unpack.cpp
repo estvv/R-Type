@@ -16,7 +16,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, static_cast<std::string>(pkt.username)};
+        return {rtype::enums::EventOrigin::NETWORK, static_cast<std::string>(pkt.username), data.getEndpoint()};
     }
 
     auto unpackNetworkConnectAckEvent(const game::network::NetworkData &data) -> events::NetworkConnectAckEvent
@@ -26,7 +26,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, data.getEndpoint()};
     }
 
     auto unpackNetworkDisconnectEvent(const game::network::NetworkData &data) -> events::NetworkDisconnectEvent
@@ -276,6 +276,6 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId, data.getEndpoint()};
     }
 }

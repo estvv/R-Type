@@ -20,10 +20,10 @@ namespace rtype::events
              * @brief Construct a new Network Connect Ack Event object
              *
              * @param origin The origin of the event
-             * @param sender The endpoint of the sender
-             * @param ms The int object
+             * @param networkId The network ID
+             * @param endpoint The endpoint of the client (optional, default empty)
              */
-            NetworkConnectAckEvent(enums::EventOrigin origin, uint32_t networkId);
+            NetworkConnectAckEvent(enums::EventOrigin origin, uint32_t networkId, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Network Connect Ack Event object
@@ -38,6 +38,13 @@ namespace rtype::events
             auto getNetworkId(void) const -> uint32_t;
 
             /**
+             * @brief Get the Endpoint object
+             *
+             * @return The endpoint object
+             */
+            auto getEndpoint(void) const -> game::network::Endpoint;
+
+            /**
              * @brief Set the Network Id object
              *
              * @param networkId The network ID
@@ -49,6 +56,11 @@ namespace rtype::events
              * @brief The network ID
              */
             uint32_t _networkId;
+
+            /**
+             * @brief The endpoint object
+             */
+            game::network::Endpoint _endpoint;
     };
 
     /**

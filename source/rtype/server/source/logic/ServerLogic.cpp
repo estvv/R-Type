@@ -22,12 +22,14 @@ namespace server::logic
 
         uint32_t networkId = getNextNetworkId();
 
-        engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
+        engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
     }
 
     auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
+        handler->addClient(event.getNetworkId(), event.getEndpoint());
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkConnectAck(handler, event);
@@ -86,7 +88,7 @@ namespace server::logic
                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
-        
+
         const uint32_t lobbyId = lobbyManager->createLobby(event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
         engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, lobbyId}); //! TODO FAIRE GESTION ERREUR CREATION DE LOBBY
@@ -316,7 +318,9 @@ namespace server::logic
 
             uint32_t networkId = getNextNetworkId();
 
-            server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId});
+            handler->addClient(networkId, event.getEndpoint());
+
+            server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
 
             std::string mapPath;
 

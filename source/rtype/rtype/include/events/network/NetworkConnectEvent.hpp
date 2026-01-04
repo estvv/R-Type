@@ -21,8 +21,9 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              * @param username The username of the player
+             * @param endpoint The endpoint of the player (optional)
              */
-            NetworkConnectEvent(enums::EventOrigin origin, const std::string &username);
+            NetworkConnectEvent(enums::EventOrigin origin, const std::string &username, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Network Connect Event object
@@ -37,6 +38,13 @@ namespace rtype::events
             auto getUsername(void) const -> std::string;
 
             /**
+             * @brief Get the Endpoint object
+             *
+             * @return The endpoint object
+             */
+            auto getEndpoint(void) const -> game::network::Endpoint;
+
+            /**
              * @brief Set the Data object
              *
              * @param data The string object
@@ -48,6 +56,11 @@ namespace rtype::events
              * @brief The string object
              */
             std::string _username;
+
+            /**
+             * @brief The endpoint object
+             */
+            game::network::Endpoint _endpoint;
     };
 
     /**

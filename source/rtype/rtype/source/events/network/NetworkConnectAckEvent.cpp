@@ -14,13 +14,18 @@ namespace rtype::events
         return os << "NetworkConnectAckEvent { networkId: " << event.getNetworkId() << " }";
     }
 
-    NetworkConnectAckEvent::NetworkConnectAckEvent(enums::EventOrigin origin, uint32_t networkId) :
-        Event(origin), _networkId(networkId)
+    NetworkConnectAckEvent::NetworkConnectAckEvent(enums::EventOrigin origin, uint32_t networkId, const game::network::Endpoint &endpoint) :
+        Event(origin), _networkId(networkId), _endpoint(endpoint)
     {
     }
 
     auto NetworkConnectAckEvent::getNetworkId(void) const -> uint32_t
     {
         return this->_networkId;
+    }
+
+    auto NetworkConnectAckEvent::getEndpoint(void) const -> game::network::Endpoint
+    {
+        return this->_endpoint;
     }
 }
