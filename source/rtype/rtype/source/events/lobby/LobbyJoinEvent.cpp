@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "LobbyJoinEvent { networkId: " << event.getNetworkId() << ", lobbyId: " << static_cast<int>(event.getLobbyId()) << ", lobbyPassword: " << event.getLobbyPassword() << " }";
     }
 
-    LobbyJoinEvent::LobbyJoinEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t lobbyId, const std::string &lobbyPassword) :
+    LobbyJoinEvent::LobbyJoinEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t lobbyId, const std::string &lobbyPassword) :
         Event(origin), _networkId(networkId), _lobbyId(lobbyId), _lobbyPassword(lobbyPassword)
     {
     }

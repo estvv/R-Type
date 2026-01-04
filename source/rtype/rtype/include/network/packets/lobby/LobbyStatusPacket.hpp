@@ -17,7 +17,7 @@ namespace rtype::network
     struct LobbyStatusPacket
     {
         public:
-            uint8_t lobbyId;
+            uint32_t lobbyId;
             char lobbyName[32];
             uint8_t isPrivate;
             uint32_t ownerNetworkId;

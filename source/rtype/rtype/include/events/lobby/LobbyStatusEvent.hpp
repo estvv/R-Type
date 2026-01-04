@@ -27,7 +27,7 @@ namespace rtype::events
              * @param ownerNetworkId The network ID of the lobby owner
              * @param currentPlayers The current number of players in the lobby
              */
-            LobbyStatusEvent(enums::EventOrigin origin, uint8_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
+            LobbyStatusEvent(enums::EventOrigin origin, uint32_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
 
             /**
              * @brief Destroy the Lobby Join Ack Event object
@@ -75,7 +75,7 @@ namespace rtype::events
              *
              * @param lobbyId The ID of the lobby
              */
-            auto setLobbyId(uint8_t lobbyId) -> void = delete;
+            auto setLobbyId(uint32_t lobbyId) -> void = delete;
 
             /**
              * @brief Set the Name object

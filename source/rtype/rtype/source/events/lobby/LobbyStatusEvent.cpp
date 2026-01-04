@@ -17,7 +17,7 @@ namespace rtype::events
         ;
     }
 
-    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint8_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers) :
+    LobbyStatusEvent::LobbyStatusEvent(enums::EventOrigin origin, uint32_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers) :
         Event(origin), _lobbyId(lobbyId), _lobbyName(std::move(lobbyName)), _isPrivate(isPrivate), _ownerNetworkId(ownerNetworkId), _currentPlayers(currentPlayers)
     {
     }
