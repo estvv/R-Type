@@ -51,7 +51,7 @@ namespace rtype::components
              *
              * @param other The Collider to copy
              */
-            Collider(const Collider &other);
+            Collider(const Collider &other) = default;
 
             /**
              * @brief Move constructor

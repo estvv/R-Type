@@ -13,13 +13,9 @@ namespace rtype::components
         _size(width, height), _offset(xOffset, yOffset), _type(type), _active(true)
     {
     }
+
     Collider::Collider(engine::math::Vector2D<float> size, engine::math::Vector2D<float> offset, HITBOX_TYPE type) :
         _size(size), _offset(offset), _type(type), _active(true)
-    {
-    }
-
-    Collider::Collider(const Collider &other) :
-        _size(other._size), _offset(other._offset), _type(other._type), _active(other._active)
     {
     }
 

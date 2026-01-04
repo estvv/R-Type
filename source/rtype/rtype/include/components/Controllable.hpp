@@ -32,7 +32,7 @@ namespace rtype::components
              *
              * @param other The Controllable to copy
              */
-            Controllable(const Controllable &other);
+            Controllable(const Controllable &other) = default;
 
             /**
              * @brief Move constructor

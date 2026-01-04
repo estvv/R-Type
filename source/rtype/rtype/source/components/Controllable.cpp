@@ -14,11 +14,6 @@ namespace rtype::components
     {
     }
 
-    Controllable::Controllable(const Controllable &other) :
-        _speed(other._speed), _isFrozen(other._isFrozen)
-    {
-    }
-
     Controllable::Controllable(Controllable &&other) noexcept :
         _speed(other._speed), _isFrozen(other._isFrozen)
     {
