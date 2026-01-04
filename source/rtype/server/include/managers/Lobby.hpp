@@ -8,12 +8,23 @@
 #pragma once
 
 #include <cstdint>
-#include <set>
+#include <map>
 #include <string>
+
 #include "network/Endpoint.hpp"
 
 namespace server::managers
 {
+    /**
+     * @brief Structure holding player information within a lobby
+     */
+    struct PlayerInfo
+    {
+            game::network::Endpoint endpoint;
+            std::string username;
+            bool isReady;
+    };
+
     class Lobby
     {
         public:
@@ -26,36 +37,73 @@ namespace server::managers
              * @param name Name of the lobby
              * @param password Password for the lobby (optional)
              */
-            Lobby(uint32_t id, uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password = "");
+            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::string &password = "");
+
+            /**
+             * @brief Destroy the Lobby object
+             */
+            ~Lobby() = default;
 
             /**
              * @brief Add a player to the lobby
              *
-             * @param endpoint The endpoint of the player to add
+             * @param networkId The network ID of the player
+             * @param endpoint The endpoint of the player
+             * @param username The username of the player
              */
-            auto addPlayer(const game::network::Endpoint &endpoint) -> void;
+            auto addPlayer(uint32_t networkId, const game::network::Endpoint &endpoint, const std::string &username) -> void;
 
             /**
              * @brief Remove a player from the lobby
              *
-             * @param endpoint The endpoint of the player to remove
+             * @param networkId The network ID of the player to remove
              */
-            auto removePlayer(const game::network::Endpoint &endpoint) -> void;
+            auto removePlayer(uint32_t networkId) -> void;
 
             /**
              * @brief Check if a player is in the lobby
              *
-             * @param endpoint The endpoint of the player to check
-             * @return true if the player is in the lobby, false otherwise
+             * @param networkId The network ID of the player
+             * @return true if found, false otherwise
              */
-            auto hasPlayer(const game::network::Endpoint &endpoint) const -> bool;
+            auto hasPlayer(uint32_t networkId) const -> bool;
 
             /**
-             * @brief Get the set of players in the lobby
+             * @brief Get a specific player's info
              *
-             * @return The set of players in the lobby
+             * @param networkId The network ID
+             * @return The PlayerInfo structure
              */
-            auto getPlayers() const -> const std::set<game::network::Endpoint> &;
+            auto getPlayer(uint32_t networkId) const -> PlayerInfo;
+
+            /**
+             * @brief Get all players in the lobby
+             *
+             * @return Map of NetworkID -> PlayerInfo
+             */
+            auto getPlayers() const -> const std::map<uint32_t, PlayerInfo> &;
+
+            /**
+             * @brief Set a player's ready state
+             *
+             * @param networkId The network ID
+             * @param isReady The new ready state
+             */
+            auto setPlayerReady(uint32_t networkId, bool isReady) -> void;
+
+            /**
+             * @brief Check if all players in the lobby are ready
+             *
+             * @return true if all players are ready, false otherwise
+             */
+            auto areAllPlayersReady() const -> bool;
+
+            /**
+             * @brief Get current number of players
+             *
+             * @return The current number of players
+             */
+            auto getPlayerCount() const -> uint8_t;
 
             /**
              * @brief Get the unique identifier of the lobby
@@ -102,6 +150,7 @@ namespace server::managers
             /**
              * @brief Set the password of the lobby
              *
+             * @param password The new password
              */
             auto setPassword(const std::string &password) -> void;
 
@@ -118,6 +167,13 @@ namespace server::managers
              * @return true if the lobby is public, false otherwise
              */
             auto isPublic() const -> bool;
+
+            /**
+             * @brief Check if the lobby is full
+             *
+             * @return true if the lobby is full, false otherwise
+             */
+            auto isFull() const -> bool;
 
         private:
             /**
@@ -146,8 +202,8 @@ namespace server::managers
             std::string _password;
 
             /**
-             * @brief Set of players in the lobby
+             * @brief Map of NetworkID -> PlayerInfo
              */
-            std::set<game::network::Endpoint> _players;
+            std::map<uint32_t, PlayerInfo> _players;
     };
 }
