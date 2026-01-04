@@ -14,11 +14,6 @@ namespace rtype::components
     {
     }
 
-    Weapon::Weapon(const Weapon &other) :
-        _projectileRef(other._projectileRef)
-    {
-    }
-
     Weapon::Weapon(Weapon &&other) noexcept :
         _projectileRef(other._projectileRef)
     {

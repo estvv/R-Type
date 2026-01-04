@@ -39,7 +39,7 @@ namespace engine::components
              *
              * @param other the Position to copy
              */
-            Position(const Position &other);
+            Position(const Position &other) = default;
 
             /**
              * @brief Move constructor

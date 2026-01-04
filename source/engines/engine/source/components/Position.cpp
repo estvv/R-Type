@@ -19,11 +19,6 @@ namespace engine::components
     {
     }
 
-    Position::Position(const Position &other) :
-        _point(other._point)
-    {
-    }
-
     Position::Position(Position &&other) noexcept :
         _point(std::move(other._point))
     {

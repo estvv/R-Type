@@ -14,11 +14,6 @@ namespace rtype::components
     {
     }
 
-    Type::Type(const Type &other) :
-        _id(other._id)
-    {
-    }
-
     Type::Type(Type &&other) noexcept :
         _id(other._id)
     {

@@ -26,7 +26,7 @@ namespace rtype::components
              *
              * @param other The Damage to copy
              */
-            Damage(const Damage &other);
+            Damage(const Damage &other) = default;
 
             /**
              * @brief Move constructor

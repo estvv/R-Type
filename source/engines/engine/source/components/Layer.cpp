@@ -14,11 +14,6 @@ namespace engine::components
     {
     }
 
-    Layer::Layer(const Layer &other) :
-        _value(other._value)
-    {
-    }
-
     Layer::Layer(Layer &&other) noexcept :
         _value(other._value)
     {

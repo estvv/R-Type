@@ -26,7 +26,7 @@ namespace rtype::components
              *
              * @param other The Weapon to copy
              */
-            Weapon(const Weapon &other);
+            Weapon(const Weapon &other) = default;
 
             /**
              * @brief Move constructor

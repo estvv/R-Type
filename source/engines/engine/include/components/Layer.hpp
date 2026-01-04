@@ -27,7 +27,7 @@ namespace engine::components
              *
              * @param other The Layer component to copy from
              */
-            Layer(const Layer &other);
+            Layer(const Layer &other) = default;
 
             /**
              * @brief Move constructor for Layer component

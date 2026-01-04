@@ -26,7 +26,7 @@ namespace rtype::components
              *
              * @param other the drop to copy
              */
-            Drop(const Drop &other);
+            Drop(const Drop &other) = default;
 
             /**
              * @brief Construct a new Drop object

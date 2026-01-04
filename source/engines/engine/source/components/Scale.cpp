@@ -14,11 +14,6 @@ namespace engine::components
     {
     }
 
-    Scale::Scale(const Scale &other) :
-        _factor(other._factor)
-    {
-    }
-
     Scale::Scale(Scale &&other) noexcept :
         _factor(other._factor)
     {

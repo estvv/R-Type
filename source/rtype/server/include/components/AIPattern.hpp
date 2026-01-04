@@ -26,7 +26,7 @@ namespace server::components
              *
              * @param other AIPattern to copy
              */
-            AIPattern(const AIPattern &other);
+            AIPattern(const AIPattern &other) = default;
 
             /**
              * @brief Move constructor

@@ -38,7 +38,7 @@ namespace game::components
              *
              * @param other the Velocity to copy
              */
-            Velocity(const Velocity &other);
+            Velocity(const Velocity &other) = default;
 
             /**
              * @brief Move constructor

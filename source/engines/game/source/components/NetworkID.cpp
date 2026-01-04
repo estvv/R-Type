@@ -14,11 +14,6 @@ namespace game::components
     {
     }
 
-    NetworkID::NetworkID(const NetworkID &other) :
-        _id(other._id)
-    {
-    }
-
     NetworkID::NetworkID(NetworkID &&other) noexcept :
         _id(other._id)
     {

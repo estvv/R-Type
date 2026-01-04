@@ -26,7 +26,7 @@ namespace rtype::components
              *
              * @param other The other Type component to copy
              */
-            Type(const Type &other);
+            Type(const Type &other) = default;
 
             /**
              * @brief Move constructor

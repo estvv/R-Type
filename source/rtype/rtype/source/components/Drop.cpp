@@ -14,11 +14,6 @@ namespace rtype::components
     {
     }
 
-    Drop::Drop(const Drop &other) :
-        _entity(other._entity)
-    {
-    }
-
     Drop::Drop(Drop &&other) noexcept :
         _entity(other._entity)
     {

@@ -14,11 +14,6 @@ namespace server::components
     {
     }
 
-    AIPattern::AIPattern(const AIPattern &other) :
-        _minY(other._minY), _maxY(other._maxY), _frequency(other._frequency), _timer(other._timer)
-    {
-    }
-
     AIPattern::AIPattern(AIPattern &&other) noexcept :
         _minY(other._minY), _maxY(other._maxY), _frequency(other._frequency), _timer(other._timer)
     {

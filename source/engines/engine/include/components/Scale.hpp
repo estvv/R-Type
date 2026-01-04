@@ -27,7 +27,7 @@ namespace engine::components
              *
              * @param other The Scale component to copy from
              */
-            Scale(const Scale &other);
+            Scale(const Scale &other) = default;
 
             /**
              * @brief Move constructor

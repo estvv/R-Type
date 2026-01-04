@@ -26,7 +26,7 @@ namespace game::components
              *
              * @param other The other NetworkID to copy from
              */
-            NetworkID(const NetworkID &other);
+            NetworkID(const NetworkID &other) = default;
 
             /**
              * @brief Move constructor

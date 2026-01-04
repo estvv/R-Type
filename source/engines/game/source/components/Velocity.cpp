@@ -19,11 +19,6 @@ namespace game::components
     {
     }
 
-    Velocity::Velocity(const Velocity &other) :
-        _v(other._v)
-    {
-    }
-
     Velocity::Velocity(Velocity &&other) noexcept :
         _v(std::move(other._v))
     {

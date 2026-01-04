@@ -14,11 +14,6 @@ namespace rtype::components
     {
     }
 
-    Damage::Damage(const Damage &other) :
-        _damageAmount(other._damageAmount)
-    {
-    }
-
     Damage::Damage(Damage &&other) noexcept :
         _damageAmount(other._damageAmount)
     {
