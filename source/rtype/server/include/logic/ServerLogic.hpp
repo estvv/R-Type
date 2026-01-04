@@ -115,7 +115,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyDeleteEvent
      */
-    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event) -> void;
+    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_JOIN event

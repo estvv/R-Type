@@ -106,9 +106,43 @@ namespace server::logic
         }
     }
 
-    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyDeleteEvent &event) -> void
+    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            return;
+        }
+
+        game::network::Endpoint ownerEndpoint;
+        try {
+            ownerEndpoint = handler->getClientEndpoint(event.getNetworkId());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("LobbyDelete: Could not find endpoint for client " + std::to_string(event.getNetworkId()));
+            return;
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(ownerEndpoint);
+
+        if (!lobby) {
+            engine::logger::Logger::warn("LobbyDelete: Client " + std::to_string(event.getNetworkId()) + " is not in a lobby.");
+            return;
+        }
+
+        if (lobby->getOwnerId() != event.getNetworkId()) {
+            engine::logger::Logger::warn("LobbyDelete: Client " + std::to_string(event.getNetworkId()) + " attempted to delete lobby " + std::to_string(lobby->getId()) + " but is not the owner.");
+            return;
+        }
+
+        engine::logger::Logger::info("Deleting Lobby " + std::to_string(lobby->getId()) + " (Requested by Owner " + std::to_string(event.getNetworkId()) + ")");
+
+        auto players = lobby->getPlayers();
+        for (const auto &[netId, info] : players) {
+            server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, netId});
+        }
+
+        lobbyManager->deleteLobby(lobby->getId());
     }
 
     auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void

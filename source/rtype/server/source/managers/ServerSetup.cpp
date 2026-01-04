@@ -123,8 +123,8 @@ namespace server::managers
             server::logic::onLobbyCreateAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyDeleteEvent>([engine, handler](const rtype::events::LobbyDeleteEvent &event) -> void {
-            server::logic::onLobbyDelete(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyDeleteEvent>([engine, handler, lobbyManager](const rtype::events::LobbyDeleteEvent &event) -> void {
+            server::logic::onLobbyDelete(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyJoinEvent>([engine, handler](const rtype::events::LobbyJoinEvent &event) -> void {
