@@ -203,8 +203,9 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            rtype::logic::onGameClientAction(engine, event);
-            // if (event.getAction() == rtype::enums::GameAction::SHOOT) {
+            if (event.getAction() != rtype::enums::GameAction::SHOOT) {
+                rtype::logic::onGameClientAction(engine, event);
+            }
             //     server::logic::onShootInput(engine, event);
             // } else {
             // }

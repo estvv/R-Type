@@ -108,7 +108,7 @@ namespace rtype::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
 
         factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<engine::components::Position, game::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
+            r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
         });
 
         factory.bindSystem("CollisionSystem", [](const auto &e, engine::ecs::Registry &r) -> void {

@@ -10,10 +10,9 @@
 
 namespace rtype::systems
 {
-    auto MovementSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
-                                    engine::ecs::SparseArray<rtype::components::Type> &types) -> void
+    auto MovementSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void
     {
-        for (auto &&[i, pos, vel] : engine::ecs::Zipper(positions, velocities)) {
+        for (auto &&[i, pos, vel] : engine::ecs::Zipper(pos, vel)) {
             int16_t vx = vel.getVx();
             int16_t vy = vel.getVy();
 
@@ -26,13 +25,6 @@ namespace rtype::systems
 
             pos.setX(static_cast<uint16_t>(nextX));
             pos.setY(static_cast<uint16_t>(nextY));
-        }
-
-        for (auto &&[_, vel, type] : engine::ecs::Zipper(velocities, types)) {
-            if (type.getType() == static_cast<uint8_t>(rtype::enums::EntityType::PLAYER)) {
-                vel.setVx(0);
-                vel.setVy(0);
-            }
         }
     }
 }
