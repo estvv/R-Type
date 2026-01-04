@@ -78,7 +78,7 @@ namespace game::network::handlers
 
     auto ServerHandler::addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void
     {
-        this->_clients[id] = {endpoint, username};
+        this->_clients[id] = {.endpoint = endpoint, .username = username};
         engine::logger::Logger::info("Client added: " + username + " (" + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()) + ") with ID: " + std::to_string(id));
     }
 
