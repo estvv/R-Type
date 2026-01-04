@@ -21,7 +21,6 @@ namespace client::systems
             if (ctrl.isFrozen()) {
                 continue;
             }
-
             for (const auto &[key, bindData] : this->_keybinds) {
                 uint8_t action = bindData.first;
                 bool triggerOnPress = bindData.second;
@@ -32,6 +31,11 @@ namespace client::systems
                     triggered = this->_input->isKeyPressed(key);
                 } else {
                     triggered = this->_input->isKeyDown(key);
+                }
+
+                if (this->_input->isKeyReleased(key)) {
+                    triggered = false;
+                    this->_eventManager->publish(rtype::events::GameClientActionEvent(rtype::enums::EventOrigin::LOCAL, netId.getID(), rtype::enums::GameAction::IDLE));
                 }
 
                 if (triggered) {

@@ -15,6 +15,7 @@
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IRender.hpp"
+#include "logger/Logger.hpp"
 
 namespace graphic::systems
 {
@@ -44,8 +45,8 @@ namespace graphic::systems
              * @param sprites Sparse array of Drawable components
              * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions,
-                            engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+                            engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

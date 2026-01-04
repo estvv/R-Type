@@ -30,34 +30,31 @@ namespace rtype::logic
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
-            for (auto &&[i, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
+            for (auto &&[_, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
                 if (netId.getID() == event.getNetworkId()) {
-                    if (ctrl.isFrozen()) {
-                        continue;
-                    }
 
-                    int8_t newX = vel.getVx();
-                    int8_t newY = vel.getVy();
                     float speed = ctrl.getSpeed();
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            newY = static_cast<int8_t>(-speed);
+                            vel.setVy(static_cast<int8_t>(-speed));
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            newY = static_cast<int8_t>(speed);
+                            vel.setVy(static_cast<int8_t>(speed));
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            newX = static_cast<int8_t>(-speed);
+                            vel.setVx(static_cast<int8_t>(-speed));
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            newX = static_cast<int8_t>(speed);
+                            vel.setVx(static_cast<int8_t>(speed));
+                            break;
+                        case rtype::enums::GameAction::IDLE:
+                            vel.setVx(0);
+                            vel.setVy(0);
                             break;
                         default:
                             break;
                     }
-
-                    engine->getEngine()->publish<rtype::events::EntityMoveEvent>({rtype::enums::EventOrigin::LOCAL, netId.getID(), pos.getX(), pos.getY(), newX, newY});
                     break;
                 }
             }

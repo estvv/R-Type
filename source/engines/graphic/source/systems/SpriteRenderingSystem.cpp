@@ -14,7 +14,8 @@ namespace graphic::systems
     {
     }
 
-    auto SpriteRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
+    auto SpriteRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+                                           engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         for (auto &&[i, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
             float scaleFactor = 1.0F;

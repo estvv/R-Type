@@ -2,9 +2,10 @@
     "game": "config/game/rtype.json",
     "systems": [
         "GameInteractionSystem",
-        "DrawingStartSystem",
         "ClearScreenSystem",
+        "DrawingStartSystem",
         "SpriteRenderingSystem",
+        "TextRenderingSystem",
         "DrawingEndSystem"
     ],
     "sprites": {

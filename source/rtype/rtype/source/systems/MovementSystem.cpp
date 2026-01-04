@@ -6,6 +6,7 @@
 */
 
 #include "systems/MovementSystem.hpp"
+#include <iostream>
 
 namespace rtype::systems
 {
@@ -13,11 +14,18 @@ namespace rtype::systems
                                     engine::ecs::SparseArray<rtype::components::Type> &types) -> void
     {
         for (auto &&[i, pos, vel] : engine::ecs::Zipper(positions, velocities)) {
-            int8_t vx = vel.getVx();
-            int8_t vy = vel.getVy();
+            int16_t vx = vel.getVx();
+            int16_t vy = vel.getVy();
 
-            pos.setX(pos.getX() + static_cast<uint16_t>(vx));
-            pos.setY(pos.getY() + static_cast<uint16_t>(vy));
+            if (vx == 0 && vy == 0) {
+                continue;
+            }
+
+            int32_t nextX = static_cast<int32_t>(pos.getX()) + vx;
+            int32_t nextY = static_cast<int32_t>(pos.getY()) + vy;
+
+            pos.setX(static_cast<uint16_t>(nextX));
+            pos.setY(static_cast<uint16_t>(nextY));
         }
 
         for (auto &&[_, vel, type] : engine::ecs::Zipper(velocities, types)) {
