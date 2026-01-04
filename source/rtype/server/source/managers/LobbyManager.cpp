@@ -32,8 +32,11 @@ namespace server::managers
     auto LobbyManager::getLobbyByPlayer(const game::network::Endpoint &endpoint) -> std::shared_ptr<Lobby>
     {
         for (auto &[id, lobby] : this->_lobbies) {
-            if (lobby->hasPlayer(endpoint)) {
-                return lobby;
+            const auto &players = lobby->getPlayers();
+            for (const auto &[playerId, playerInfo] : players) {
+                if (playerInfo.endpoint == endpoint) {
+                    return lobby;
+                }
             }
         }
         return nullptr;
