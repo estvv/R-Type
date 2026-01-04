@@ -30,11 +30,8 @@ namespace client::managers
         factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r) -> void {
             client::systems::GameInteractionSystem gameInteractionSystem(input, e);
 
-            std::cout << clientConfig["keybinds"] << std::endl;
             for (const auto &actionStr : clientConfig["keybinds"].getKeys()) {
                 std::string keyStr = static_cast<std::string>(clientConfig["keybinds"][actionStr]);
-                std::cout << actionStr << std::endl;
-                std::cout << keyStr << std::endl;
 
                 if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(keyStr) == STRING_TO_KEY.end()) {
                     engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + keyStr);

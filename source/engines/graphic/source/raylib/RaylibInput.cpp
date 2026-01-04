@@ -103,6 +103,6 @@ namespace graphic::raylib
     auto RaylibInput::getMousePosition(void) const -> engine::math::Vector2D<float>
     {
         Vector2 pos = GetMousePosition();
-        return engine::math::Vector2D<float>(pos.x, pos.y);
+        return {pos.x, pos.y};
     }
 }

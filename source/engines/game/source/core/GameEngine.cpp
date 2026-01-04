@@ -149,13 +149,10 @@ namespace game::core
 
     auto GameEngine::registerSystemsFromConfig(const engine::config::JsonObject &config) -> void
     {
-        try {
-            auto gameConfigPath = (std::string)(config["game"]);
-            auto gameSystems = engine::config::Parser::fetchSystems(gameConfigPath);
+        auto gameConfigPath = (std::string)(config["game"]);
+        auto gameSystems = engine::config::Parser::fetchSystems(gameConfigPath);
 
-            this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), gameSystems);
-        } catch (const std::exception &) {
-        }
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), gameSystems);
 
         auto systems = engine::config::Parser::fetchSystems(config);
 
