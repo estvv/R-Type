@@ -57,10 +57,9 @@ namespace server::protocol
     auto handleSendLobbyCreateAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyCreateAckEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_CREATE_ACK");
+        auto data = rtype::network::packLobbyCreateAckEvent(event);
 
-        game::network::NetworkData data = rtype::network::packLobbyCreateAckEvent(event);
-
-        server->sendTo(data);
+        server->sendTo(data.getPacket(), event.getNetworkId());
     }
 
     auto handleSendLobbyJoinAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyJoinAckEvent &event) -> void

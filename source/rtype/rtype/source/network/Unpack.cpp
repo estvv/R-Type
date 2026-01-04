@@ -96,7 +96,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.status, pkt.lobbyId};
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.status, pkt.lobbyId};
     }
 
     auto unpackLobbyDeleteEvent(const game::network::NetworkData &data) -> events::LobbyDeleteEvent

@@ -91,8 +91,10 @@ namespace server::logic
 
         const uint32_t lobbyId = lobbyManager->createLobby(event.getNetworkId(), event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
-        // TODO: Gérer le cas d'erreur si la création échoue (limite atteinte, nom déjà pris, etc.)
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, lobbyId});
+        // TODO: Ajouter une vérification d'erreur ici si createLobby échoue (ex: max lobbies atteint)
+        uint8_t status = 0; // Success
+
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), status, lobbyId});
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void
@@ -100,7 +102,6 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            // TODO: send ack to client
             server::protocol::handleSendLobbyCreateAck(handler, event);
         }
     }
