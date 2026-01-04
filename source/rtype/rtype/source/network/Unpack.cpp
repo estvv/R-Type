@@ -176,7 +176,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, std::string(pkt.message)};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, std::string(pkt.message)};
     }
 
     auto unpackLobbyStatusEvent(const game::network::NetworkData &data) -> events::LobbyStatusEvent

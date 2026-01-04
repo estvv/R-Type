@@ -11,12 +11,10 @@
 
 namespace rtype::network
 {
-    constexpr int MAX_MESSAGE_LENGTH = 256;
-
     struct LobbyMessagePacket
     {
         public:
-            uint32_t playerNetworkId;
-            char message[MAX_MESSAGE_LENGTH];
+            uint32_t networkId;
+            char message[256];
     };
 }

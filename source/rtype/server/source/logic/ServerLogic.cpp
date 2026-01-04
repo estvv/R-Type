@@ -205,10 +205,30 @@ namespace server::logic
         }
     }
 
-    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyMessageEvent &event) -> void
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event,
+                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        game::network::Endpoint senderEndpoint;
+        try {
+            senderEndpoint = handler->getClientEndpoint(event.getSenderNetworkId());
+        } catch (...) {
+            return;
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(senderEndpoint);
+        if (lobby) {
+            auto packet = rtype::network::packLobbyMessageEvent(event).getPacket();
+
+            for (const auto &[id, info] : lobby->getPlayers()) {
+                handler->sendTo(packet, id);
+            }
+        }
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
     }
 

@@ -175,7 +175,7 @@ namespace rtype::network
     {
         LobbyMessagePacket packet = empty<LobbyMessagePacket>();
 
-        packet.playerNetworkId = event.getSenderNetworkId();
+        packet.networkId = event.getSenderNetworkId();
 
         std::memset(packet.message, 0, sizeof(packet.message));
         std::memcpy(packet.message, event.getMessage().c_str(), std::min(event.getMessage().size(), sizeof(packet.message) - 1));
