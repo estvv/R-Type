@@ -82,11 +82,14 @@ namespace server::logic
         }
     }
 
-    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event) -> void
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
+        
+        const uint32_t lobbyId = lobbyManager->createLobby(event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 1}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, lobbyId}); //! TODO FAIRE GESTION ERREUR CREATION DE LOBBY
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void

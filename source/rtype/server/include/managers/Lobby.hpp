@@ -21,7 +21,7 @@ namespace server::managers
              * @param id Unique identifier for the lobby
              * @param name Name of the lobby
              */
-            Lobby(uint32_t id, const std::string &name, const std::string &password = "");
+            Lobby(uint32_t id, const uint8_t &maxPlayers, const std::string &name, const std::string &password = "");
 
             /**
              * @brief Get the name of the lobby
@@ -58,6 +58,20 @@ namespace server::managers
              * @return The unique identifier of the lobby
              */
             auto getId() const -> uint32_t;
+            
+            /**
+             * @brief Set the maximum number of players in the lobby
+             *
+             * @param maxPlayers The maximum number of players
+             */
+            auto setMaxPlayers(uint8_t maxPlayers) -> void;
+            
+            /**
+             * @brief Get the maximum number of players in the lobby
+             *
+             * @return The maximum number of players
+             */
+            auto getMaxPlayers() const -> uint8_t;
 
             /**
              * @brief Get the name of the lobby
@@ -91,6 +105,8 @@ namespace server::managers
              * @brief Unique identifier for the lobby
              */
             uint32_t _id;
+            
+            uint8_t _maxPlayers;
 
             /**
              * @brief Name of the lobby

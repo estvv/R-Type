@@ -11,6 +11,7 @@
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
+#include "managers/LobbyManager.hpp"
 #include "managers/ServerBinder.hpp"
 
 #include "events/Events.hpp"
@@ -61,5 +62,5 @@ namespace server::managers
      * @param handler The server network handler
      */
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 }

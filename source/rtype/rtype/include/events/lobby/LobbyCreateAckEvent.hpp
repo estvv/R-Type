@@ -22,7 +22,7 @@ namespace rtype::events
              * @param status The status of the lobby creation
              * @param lobbyId The ID of the created lobby
              */
-            LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint8_t lobbyId);
+            LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint32_t lobbyId);
 
             /**
              * @brief Destroy the Lobby Create Event object
@@ -66,7 +66,7 @@ namespace rtype::events
             /**
              * @brief The ID of the created lobby
              */
-            uint8_t _lobbyId;
+            uint32_t _lobbyId;
     };
 
     /**

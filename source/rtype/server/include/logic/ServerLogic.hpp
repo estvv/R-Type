@@ -19,6 +19,7 @@
 
 #include "events/Events.hpp"
 
+#include "managers/LobbyManager.hpp"
 #include "managers/SceneManager.hpp"
 
 namespace server::logic
@@ -96,7 +97,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyCreateEvent
      */
-    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event) -> void;
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE_ACK event

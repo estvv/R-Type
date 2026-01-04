@@ -9,10 +9,10 @@
 
 namespace server::managers
 {
-    auto LobbyManager::createLobby(const std::string &name) -> uint32_t
+    auto LobbyManager::createLobby(const uint8_t &maxPlayers, const std::string &name, const std::string &password) -> uint32_t
     {
         uint32_t id = (this->_nextLobbyId)++;
-        this->_lobbies.emplace(id, std::make_shared<Lobby>(id, name));
+        this->_lobbies.emplace(id, std::make_shared<Lobby>(id, maxPlayers, name, password));
         return id;
     }
 

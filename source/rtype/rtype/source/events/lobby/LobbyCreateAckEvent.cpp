@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "LobbyCreateAckEvent { status: " << static_cast<int>(event.getStatus()) << ", lobbyId: " << static_cast<int>(event.getLobbyId()) << " }";
     }
 
-    LobbyCreateAckEvent::LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint8_t lobbyId) :
+    LobbyCreateAckEvent::LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint32_t lobbyId) :
         Event(origin), _status(status), _lobbyId(lobbyId)
     {
     }

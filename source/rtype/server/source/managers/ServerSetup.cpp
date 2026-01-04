@@ -85,7 +85,7 @@ namespace server::managers
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine](const rtype::events::NetworkConnectEvent &event) -> void {
             server::logic::onNetworkConnect(engine, event);
@@ -115,8 +115,8 @@ namespace server::managers
             server::logic::onLobbyFetchAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler](const rtype::events::LobbyCreateEvent &event) -> void {
-            server::logic::onLobbyCreate(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler, lobbyManager](const rtype::events::LobbyCreateEvent &event) -> void {
+            server::logic::onLobbyCreate(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateAckEvent>([handler](const rtype::events::LobbyCreateAckEvent &event) -> void {
