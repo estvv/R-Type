@@ -14,11 +14,6 @@ namespace graphic::components
     {
     }
 
-    Clickable::Clickable(const Clickable &clickable) :
-        _callback(clickable._callback)
-    {
-    }
-
     Clickable::Clickable(Clickable &&clickable) noexcept :
         _callback(std::move(clickable._callback))
     {

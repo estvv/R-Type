@@ -32,7 +32,7 @@ namespace graphic::components
              *
              * @param other The other Drawable to copy from
              */
-            Drawable(const Drawable &other);
+            Drawable(const Drawable &other) = default;
 
             /**
              * @brief Construct a new Drawable object

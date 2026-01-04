@@ -14,16 +14,11 @@ namespace graphic::components
     {
     }
 
-    Drawable::Drawable(const Drawable &other) :
-        _key(other._key), _position(other._position), _width(other._width), _height(other._height)
-    {
-    }
-
     Drawable::Drawable(Drawable &&other) noexcept :
         _key(std::move(other._key)), _position(std::move(other._position)), _width(other._width), _height(other._height)
     {
         other._key.clear();
-        other._position = engine::math::Point2D<float>(0.0f, 0.0f);
+        other._position = engine::math::Point2D<float>(0.0F, 0.0F);
         other._width = 0;
         other._height = 0;
     }
@@ -48,7 +43,7 @@ namespace graphic::components
             this->_height = other._height;
 
             other._key.clear();
-            other._position = engine::math::Point2D<float>(0.0f, 0.0f);
+            other._position = engine::math::Point2D<float>(0.0F, 0.0F);
             other._width = 0;
             other._height = 0;
         }

@@ -29,7 +29,7 @@ namespace graphic::components
              *
              * @param other the clickable to copy
              */
-            Clickable(const Clickable &clickable);
+            Clickable(const Clickable &clickable) = default;
 
             /**
              * @brief Move constructor

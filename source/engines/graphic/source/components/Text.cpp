@@ -14,11 +14,6 @@ namespace graphic::components
     {
     }
 
-    Text::Text(const Text &other) :
-        _text(other._text), _fontSize(other._fontSize), _color(other._color), _bgColor(other._bgColor)
-    {
-    }
-
     Text::Text(Text &&other) noexcept :
         _text(std::move(other._text)), _fontSize(other._fontSize), _color(std::move(other._color)), _bgColor(std::move(other._bgColor))
     {

@@ -19,11 +19,6 @@ namespace graphic::components
     {
     }
 
-    Camera::Camera(const Camera &camera) :
-        _zoom(camera._zoom), _offset(camera._offset), _rotation(camera._rotation)
-    {
-    }
-
     Camera::Camera(Camera &&camera) noexcept :
         _zoom(camera._zoom), _offset(std::move(camera._offset)), _rotation(camera._rotation)
     {

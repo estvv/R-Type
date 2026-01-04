@@ -39,7 +39,7 @@ namespace graphic::components
              *
              * @param other the Camera to copy
              */
-            Camera(const Camera &camera);
+            Camera(const Camera &camera) = default;
 
             /**
              * @brief Move constructor

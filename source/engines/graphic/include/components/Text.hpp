@@ -30,7 +30,7 @@ namespace graphic::components
              *
              * @param other other Text
              */
-            Text(const Text &other);
+            Text(const Text &other) = default;
 
             /**
              * @brief Move constructor
