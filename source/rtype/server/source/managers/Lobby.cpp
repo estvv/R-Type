@@ -9,8 +9,8 @@
 
 namespace server::managers
 {
-    Lobby::Lobby(uint32_t id, const uint8_t &maxPlayers, const std::string &name, const std::string &password) :
-        _id(id), _maxPlayers(maxPlayers), _name(name), _password(password)
+    Lobby::Lobby(uint32_t id, uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password) :
+        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _password(password)
     {
     }
 
@@ -37,6 +37,16 @@ namespace server::managers
     auto Lobby::getId() const -> uint32_t
     {
         return this->_id;
+    }
+
+    auto Lobby::getOwnerId() const -> uint32_t
+    {
+        return this->_ownerId;
+    }
+
+    auto Lobby::setOwnerId(uint32_t ownerId) -> void
+    {
+        this->_ownerId = ownerId;
     }
 
     auto Lobby::setMaxPlayers(uint8_t maxPlayers) -> void

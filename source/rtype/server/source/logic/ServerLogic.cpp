@@ -89,9 +89,10 @@ namespace server::logic
     {
         rtype::logic::displayEvent(event);
 
-        const uint32_t lobbyId = lobbyManager->createLobby(event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
+        const uint32_t lobbyId = lobbyManager->createLobby(event.getNetworkId(), event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, lobbyId}); //! TODO FAIRE GESTION ERREUR CREATION DE LOBBY
+        // TODO: Gérer le cas d'erreur si la création échoue (limite atteinte, nom déjà pris, etc.)
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, lobbyId});
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void

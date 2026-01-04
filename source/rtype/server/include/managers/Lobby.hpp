@@ -7,7 +7,9 @@
 
 #pragma once
 
+#include <cstdint>
 #include <set>
+#include <string>
 #include "network/Endpoint.hpp"
 
 namespace server::managers
@@ -19,14 +21,17 @@ namespace server::managers
              * @brief Construct a new Lobby object
              *
              * @param id Unique identifier for the lobby
+             * @param ownerId Network ID of the lobby owner
+             * @param maxPlayers Maximum number of players
              * @param name Name of the lobby
+             * @param password Password for the lobby (optional)
              */
-            Lobby(uint32_t id, const uint8_t &maxPlayers, const std::string &name, const std::string &password = "");
+            Lobby(uint32_t id, uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password = "");
 
             /**
-             * @brief Get the name of the lobby
+             * @brief Add a player to the lobby
              *
-             * @return The name of the lobby
+             * @param endpoint The endpoint of the player to add
              */
             auto addPlayer(const game::network::Endpoint &endpoint) -> void;
 
@@ -58,14 +63,28 @@ namespace server::managers
              * @return The unique identifier of the lobby
              */
             auto getId() const -> uint32_t;
-            
+
+            /**
+             * @brief Get the Network ID of the lobby owner
+             *
+             * @return The owner's network ID
+             */
+            auto getOwnerId() const -> uint32_t;
+
+            /**
+             * @brief Set the Network ID of the lobby owner
+             *
+             * @param ownerId The new owner's network ID
+             */
+            auto setOwnerId(uint32_t ownerId) -> void;
+
             /**
              * @brief Set the maximum number of players in the lobby
              *
              * @param maxPlayers The maximum number of players
              */
             auto setMaxPlayers(uint8_t maxPlayers) -> void;
-            
+
             /**
              * @brief Get the maximum number of players in the lobby
              *
@@ -84,7 +103,7 @@ namespace server::managers
              * @brief Set the password of the lobby
              *
              */
-             auto setPassword(const std::string &password) -> void;
+            auto setPassword(const std::string &password) -> void;
 
             /**
              * @brief Get the password of the lobby
@@ -105,7 +124,15 @@ namespace server::managers
              * @brief Unique identifier for the lobby
              */
             uint32_t _id;
-            
+
+            /**
+             * @brief Network ID of the lobby owner
+             */
+            uint32_t _ownerId;
+
+            /**
+             * @brief Maximum number of players
+             */
             uint8_t _maxPlayers;
 
             /**
