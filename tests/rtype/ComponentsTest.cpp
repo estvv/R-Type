@@ -9,12 +9,10 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 
-using namespace rtype::components;
-
 // Test: Position creation
 TEST(PositionTest, Creation)
 {
-    Position pos(10, 20);
+    engine::components::Position pos(10, 20);
 
     EXPECT_EQ(pos.getX(), 10);
     EXPECT_EQ(pos.getY(), 20);
@@ -23,7 +21,7 @@ TEST(PositionTest, Creation)
 // Test: Position setters
 TEST(PositionTest, Setters)
 {
-    Position pos(0, 0);
+    engine::components::Position pos(0, 0);
 
     pos.setX(15);
     pos.setY(25);
@@ -35,7 +33,7 @@ TEST(PositionTest, Setters)
 // Test: Velocity creation
 TEST(VelocityTest, Creation)
 {
-    Velocity vel(5.0F, 10.0F);
+    game::components::Velocity vel(5.0F, 10.0F);
 
     EXPECT_FLOAT_EQ(vel.getVx(), 5.0F);
     EXPECT_FLOAT_EQ(vel.getVy(), 10.0F);
@@ -44,7 +42,7 @@ TEST(VelocityTest, Creation)
 // Test: Velocity setters
 TEST(VelocityTest, Setters)
 {
-    Velocity vel(0.0F, 0.0F);
+    game::components::Velocity vel(0.0F, 0.0F);
 
     vel.setVx(3.0F);
     vel.setVy(7.0F);
@@ -56,7 +54,7 @@ TEST(VelocityTest, Setters)
 // Test: Velocity with zero values
 TEST(VelocityTest, ZeroVelocity)
 {
-    Velocity vel(0.0F, 0.0F);
+    game::components::Velocity vel(0.0F, 0.0F);
 
     EXPECT_FLOAT_EQ(vel.getVx(), 0.0F);
     EXPECT_FLOAT_EQ(vel.getVy(), 0.0F);
@@ -65,8 +63,8 @@ TEST(VelocityTest, ZeroVelocity)
 // Test: Position copy constructor
 TEST(PositionTest, CopyConstructor)
 {
-    Position pos1(100, 200);
-    Position pos2(pos1);
+    engine::components::Position pos1(100, 200);
+    engine::components::Position pos2(pos1);
 
     EXPECT_EQ(pos2.getX(), 100);
     EXPECT_EQ(pos2.getY(), 200);
