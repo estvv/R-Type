@@ -7,6 +7,15 @@
 
 #include "logic/ServerLogic.hpp"
 
+namespace
+{
+    auto getPendingUsernames() -> std::unordered_map<uint32_t, std::string> &
+    {
+        static std::unordered_map<uint32_t, std::string> pendingUsernames;
+        return pendingUsernames;
+    }
+}
+
 namespace server::logic
 {
     auto getNextNetworkId(void) -> uint32_t
@@ -22,6 +31,8 @@ namespace server::logic
 
         uint32_t networkId = getNextNetworkId();
 
+        getPendingUsernames()[networkId] = event.getUsername();
+
         engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
     }
 
@@ -29,7 +40,15 @@ namespace server::logic
     {
         rtype::logic::displayEvent(event);
 
-        handler->addClient(event.getNetworkId(), event.getEndpoint());
+        std::string username = "Player";
+        auto &pending = getPendingUsernames();
+
+        if (pending.find(event.getNetworkId()) != pending.end()) {
+            username = pending[event.getNetworkId()];
+            pending.erase(event.getNetworkId());
+        }
+
+        handler->addClient(event.getNetworkId(), event.getEndpoint(), username);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkConnectAck(handler, event);
@@ -43,7 +62,13 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkDisconnect(handler, event);
         }
-        handler->removeClient(event.getEndpoint());
+
+        auto &pending = getPendingUsernames();
+        if (pending.find(event.getNetworkId()) != pending.end()) {
+            pending.erase(event.getNetworkId());
+        }
+
+        handler->removeClient(event.getNetworkId());
     }
 
     auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
@@ -374,7 +399,7 @@ namespace server::logic
 
             uint32_t networkId = getNextNetworkId();
 
-            handler->addClient(networkId, event.getEndpoint());
+            handler->addClient(networkId, event.getEndpoint(), "Developer");
 
             server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
 

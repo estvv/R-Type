@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <deque>
 #include <iostream>
+#include <string>
 #include <unordered_map>
 
 #include "logger/Logger.hpp"
@@ -30,6 +31,15 @@ namespace game::network::handlers
      * @brief Size of the server recv buffer
      */
     constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
+
+    /**
+     * @brief Structure representing a connected client
+     */
+    struct Client
+    {
+            Endpoint endpoint;
+            std::string username;
+    };
 
     /**
      * @brief UDP Server for R-Type
@@ -90,11 +100,12 @@ namespace game::network::handlers
             auto removeClient(uint32_t id) -> void;
 
             /**
-             * @brief Add a client to the registry with an ID
+             * @brief Add a client to the registry with an ID and username
              * @param id The client's Network ID
              * @param endpoint The client's endpoint
+             * @param username The client's username
              */
-            auto addClient(uint32_t id, const Endpoint &endpoint) -> void;
+            auto addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void;
 
             /**
              * @brief Get the client endpoint from its ID
@@ -102,6 +113,13 @@ namespace game::network::handlers
              * @return The client's endpoint
              */
             auto getClientEndpoint(uint32_t id) -> Endpoint;
+
+            /**
+             * @brief Get the client username from its ID
+             * @param id The client's Network ID
+             * @return The client's username
+             */
+            auto getClientUsername(uint32_t id) -> std::string;
 
         private:
             /**
@@ -115,8 +133,8 @@ namespace game::network::handlers
             Endpoint _remoteEndpoint;
 
             /**
-             * @brief Map of known clients (ID -> Endpoint)
+             * @brief Map of known clients (ID -> Client Info)
              */
-            std::unordered_map<uint32_t, Endpoint> _clients;
+            std::unordered_map<uint32_t, Client> _clients;
     };
 }
