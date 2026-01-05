@@ -21,7 +21,7 @@ namespace rtype::logic
         throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
     }
 
-    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
+    auto onMoveClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();

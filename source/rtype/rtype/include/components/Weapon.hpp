@@ -18,8 +18,9 @@ namespace rtype::components
              * @brief Construct a new Weapon component
              *
              * @param projectileRef The template id of the projectile
+             * @param fireRate The fire rate of the weapon
              */
-            Weapon(uint8_t projectileRef);
+            Weapon(uint8_t projectileRef, float fireRate);
 
             /**
              * @brief Copy constructor
@@ -64,16 +65,80 @@ namespace rtype::components
             auto getProjectileRef(void) const -> uint8_t;
 
             /**
+             * @brief Check if there is an active shooting request
+             *
+             * @return true if there is an active shooting request, false otherwise
+             */
+            auto getFireRate(void) const -> float;
+
+            /**
+             * @brief Check if there is an active shooting request
+             *
+             * @return true if there is an active shooting request, false otherwise
+             */
+            auto getCooldown(void) const -> float;
+
+            /**
+             * @brief Set the Cooldown time
+             *
+             * @param cooldown The new cooldown time
+             */
+            auto isShootingRequest(void) const -> bool;
+
+            /**
              * @brief Set the Projectile Template id
              *
              * @param projectile_ref The new template id of the projectile
              */
             auto setProjectileRef(uint8_t projectile_ref) -> void;
 
+            /**
+             * @brief Set the Fire Rate
+             *
+             * @param fire_rate The new fire rate
+             */
+            auto setFireRate(float fire_rate) -> void;
+
+            /**
+             * @brief Set the Cooldown time
+             *
+             * @param cooldown The new cooldown time
+             */
+            auto setCooldown(float cooldown) -> void;
+
+            /**
+             * @brief Set the Shooting Request flag
+             *
+             * @param isShootingRequest The new shooting request flag
+             */
+            auto setShootingRequest(bool isShootingRequest) -> void;
+
+            /**
+             * @brief Decrease the cooldown timer by a given delta time
+             *
+             * @param dt The delta time to decrease the cooldown by
+             */
+            auto decreaseCooldown(float dt) -> void;
+
         private:
             /**
              * @brief The template id of the projectile
              */
             uint8_t _projectileRef;
+
+            /**
+             * @brief The fire rate of the weapon (shots per second)
+             */
+            float _fireRate;
+
+            /**
+             * @brief The time since the last shot was fired
+             */
+            float _cooldown;
+
+            /**
+             * @brief Flag indicating if a shooting request is active
+             */
+            bool _isShootingRequest;
     };
 }

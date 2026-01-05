@@ -23,7 +23,7 @@ namespace rtype::systems
                     continue;
 
                 if (this->_isColliding(posA.getPosition(), colA, scaleA.getFactor(), posB.getPosition(), colB, scaleB.getFactor())) {
-                    this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
+                    // this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIdA.getID(), netIdB.getID()});
                 }
             }
         }

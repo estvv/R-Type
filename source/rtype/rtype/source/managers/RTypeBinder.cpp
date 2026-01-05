@@ -95,9 +95,10 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Weapon>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int projectile_ref = static_cast<int>(config["projectile_ref"]);
+                uint8_t projectile_ref = static_cast<uint8_t>(config["projectile_ref"]);
+                uint8_t fire_rate = static_cast<uint8_t>(config["fire_rate"]);
 
-                builder.with<rtype::components::Weapon>(projectile_ref);
+                builder.with<rtype::components::Weapon>(projectile_ref, fire_rate);
             });
     }
 
