@@ -11,7 +11,7 @@
 #include "components/Drawable.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "raylib/RaylibRender.hpp"
+#include "library/IRender.hpp"
 
 namespace rtype::systems
 {
@@ -41,5 +41,11 @@ namespace rtype::systems
              */
             auto operator()(Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
                             SparseArray<rtype::components::Collider> &colliders) -> void;
+
+        private:
+            /**
+             * @brief Pointer to the graphics rendering interface
+             */
+            std::shared_ptr<graphic::library::IRender> _graphics;
     };
 }

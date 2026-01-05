@@ -12,7 +12,7 @@ namespace rtype::systems
     auto AnimationSystem::operator()(Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
                                      SparseArray<rtype::components::Collider> &colliders) -> void
     {
-        float dt = GetFrameTime();
+        float dt = this->_graphics->getFrameTime();
 
         for (auto &&[i, animation] : engine::ecs::Zipper(animations)) {
             animation.setElapsedTime(animation.getElapsedTime() + dt);
