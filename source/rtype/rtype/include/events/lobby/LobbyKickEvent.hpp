@@ -23,7 +23,7 @@ namespace rtype::events
              * @param ownerNetworkId The owner network ID
              * @param kickedNetworkId The kicked network ID
              */
-            LobbyKickEvent(enums::EventOrigin origin, uint32_t kickedNetworkId);
+            LobbyKickEvent(enums::EventOrigin origin, uint32_t kickedNetworkId, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Fetch Event object
