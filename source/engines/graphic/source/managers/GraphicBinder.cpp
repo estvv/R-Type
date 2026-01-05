@@ -30,9 +30,21 @@ namespace graphic::managers
 
         factory.bindComponent(
             "animator",
-            [](engine::ecs::Registry &) -> void {
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Animation>();
             },
-            [](engine::managers::EntityBuilder &, const engine::config::JsonObject &) -> void {
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int frameWidth = (int)config["frameWidth"];
+                int frameHeight = (int)config["frameHeight"];
+                int offsetX = (int)config["offsetX"];
+                int offsetY = (int)config["offsetY"];
+                const auto &animConfig = config["IDLE"]["animation"];
+                int nbFrame = (int)animConfig["frames"];
+                float duration = (float)animConfig["duration"];
+                float speed = (float)nbFrame / duration;
+                bool loop = (bool)config["IDLE"]["loop"];
+
+                builder.with<graphic::components::Animation>(frameWidth, frameHeight, nbFrame, speed, loop, offsetX, offsetY);
             });
 
         factory.bindComponent(
@@ -141,9 +153,13 @@ namespace graphic::managers
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
+        factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+            r.addSystem<graphic::components::Animation, graphic::components::Drawable, engine::components::Hitbox>(graphic::systems::AnimationSystem(graphics));
         });
+
+    factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+        r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
+    });
 
         factory.bindSystem("BackgroundRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(

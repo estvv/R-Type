@@ -21,7 +21,7 @@
 
 #include "systems/AISystem.hpp"
 #include "systems/AnimationSystem.hpp"
-#include "systems/CollisionSystem.hpp"
+#include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/game/ClientPredictionSystem.hpp"

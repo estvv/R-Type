@@ -7,26 +7,30 @@
 
 #pragma once
 #include "components/Animation.hpp"
-#include "components/Collider.hpp"
 #include "components/Drawable.hpp"
+#include "components/Hitbox.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 #include "library/IRender.hpp"
 
-namespace rtype::systems
+namespace graphic::systems
 {
     class AnimationSystem
     {
         public:
             using Registry = engine::ecs::Registry;
-            using Collider = rtype::components::Collider;
+            using Animation = graphic::components::Animation;
+            using Hitbox = engine::components::Hitbox;
+            using Drawable = graphic::components::Drawable;
             template <typename T>
             using SparseArray = engine::ecs::SparseArray<T>;
 
             /**
              * @brief Construct a new Animation System object
+             *
+             * @param graphics Pointer to the graphics rendering interface
              */
-            AnimationSystem() = default;
+            AnimationSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Animation System object
@@ -39,8 +43,7 @@ namespace rtype::systems
              * @param r The ECS registry
              * @param animation Sparse array of Animation components
              */
-            auto operator()(Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
-                            SparseArray<rtype::components::Collider> &colliders) -> void;
+            auto operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Hitbox> &hitbox) -> void;
 
         private:
             /**

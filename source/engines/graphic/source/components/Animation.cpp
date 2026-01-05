@@ -7,7 +7,7 @@
 
 #include "components/Animation.hpp"
 
-namespace rtype::components
+namespace graphic::components
 {
     Animation::Animation(int width, int height, int nbFrame, float speed, bool loop, int offsetX, int offsetY) :
         _width(width), _height(height), _nbFrame(nbFrame), _speed(speed), _loop(loop), _offsetX(offsetX), _offsetY(offsetY)

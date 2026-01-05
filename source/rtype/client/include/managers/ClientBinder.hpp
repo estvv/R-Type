@@ -7,7 +7,6 @@
 
 #pragma once
 
-#include "components/Animation.hpp"
 #include "logger/Logger.hpp"
 
 #include "library/IInput.hpp"

@@ -7,7 +7,7 @@
 
 #pragma once
 
-namespace rtype::components
+namespace graphic::components
 {
     class Animation
     {

@@ -1,6 +1,7 @@
 {
     "game": "config/game/client-rtype.json",
     "systems": [
+        "AnimationSystem",
         "GameInteractionSystem",
         "ScrollSystem",
         "MovementSystem",

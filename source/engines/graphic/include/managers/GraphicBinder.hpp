@@ -13,14 +13,17 @@
 
 #include "library/IInput.hpp"
 
+#include "components/Animation.hpp"
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
 #include "components/Drawable.hpp"
 #include "components/MenuID.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 
 #include "systems/BackgroundRenderingSystem.hpp"
+#include "systems/AnimationSystem.hpp"
 #include "systems/CameraEndSystem.hpp"
 #include "systems/CameraStartSystem.hpp"
 #include "systems/ClearScreenSystem.hpp"

@@ -7,10 +7,14 @@
 
 #include "systems/AnimationSystem.hpp"
 
-namespace rtype::systems
+namespace graphic::systems
 {
-    auto AnimationSystem::operator()(Registry &r, SparseArray<rtype::components::Animation> &animations, SparseArray<graphic::components::Drawable> &drawables,
-                                     SparseArray<rtype::components::Collider> &colliders) -> void
+    AnimationSystem::AnimationSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
+        _graphics(graphics)
+    {
+    }
+
+    auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Hitbox> &hitbox) -> void
     {
         float dt = this->_graphics->getFrameTime();
 
@@ -41,9 +45,9 @@ namespace rtype::systems
                 drawables[i]->setY(animation.getCurrentY());
             }
 
-            if (i < colliders.size() && colliders[i]) {
-                colliders[i]->setWidth((float)animation.getWidth());
-                colliders[i]->setHeight((float)animation.getHeight());
+            if (i < hitbox.size() && hitbox[i]) {
+                hitbox[i]->setWidth((float)animation.getWidth());
+                hitbox[i]->setHeight((float)animation.getHeight());
             }
         }
     }
