@@ -211,14 +211,58 @@ namespace server::logic
         }
     }
 
-    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        // TODO implémenter la logique de faire sortir un joueur d'un lobby
-        //! On a son networkId
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendLobbyLeave(handler, event);
+            return;
+        }
+
+        const auto &endpoint = event.getIssuer();
+        auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+
+        if (!lobby) {
+            return;
+        }
+
+        uint32_t networkId = 0;
+        std::string username;
+
+        for (const auto &[id, info] : lobby->getPlayers()) {
+            if (info.endpoint == endpoint) {
+                networkId = id;
+                username = info.username;
+                break;
+            }
+        }
+
+        if (networkId == 0)
+            return;
+
+        lobby->removePlayer(networkId);
+        engine::logger::Logger::info("LobbyLeave: " + username + " (" + std::to_string(networkId) + ") left lobby " + std::to_string(lobby->getId()));
+
+        server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, endpoint});
+
+        if (lobby->getPlayerCount() > 0) {
+            // TODO: notify the lobby that the player has left
+
+            if (lobby->getOwnerId() == networkId) {
+                uint32_t newOwnerId = lobby->getPlayers().begin()->first;
+                lobby->setOwnerId(newOwnerId);
+
+                engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + ": New owner is " + std::to_string(newOwnerId));
+            }
+        }
+
+        // TODO: broadcast updated lobby status to all players in the lobby
+
+        if (lobby->getPlayerCount() == 0) {
+            engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is empty. Deleting.");
+            lobbyManager->deleteLobby(lobby->getId());
         }
     }
 
