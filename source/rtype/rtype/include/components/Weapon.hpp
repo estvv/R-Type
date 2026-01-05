@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cstdint>
+
 #include "math/Vector2D.hpp"
 
 namespace rtype::components
