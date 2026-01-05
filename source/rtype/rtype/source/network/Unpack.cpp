@@ -106,7 +106,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackLobbyJoinEvent(const game::network::NetworkData &data) -> events::LobbyJoinEvent

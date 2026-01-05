@@ -103,11 +103,10 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE_ACK), packet}};
     }
 
-    auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &event) -> game::network::NetworkData
+    auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &) -> game::network::NetworkData
     {
         LobbyDeletePacket packet = empty<LobbyDeletePacket>();
 
-        packet.networkId = event.getNetworkId();
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DELETE), packet}};
     }
 

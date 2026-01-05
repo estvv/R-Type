@@ -6,6 +6,8 @@
 */
 
 #include "logic/ServerLogic.hpp"
+#include <cstdint>
+#include <string>
 
 namespace
 {
@@ -142,27 +144,22 @@ namespace server::logic
             return;
         }
 
-        game::network::Endpoint ownerEndpoint;
-        try {
-            ownerEndpoint = handler->getClientEndpoint(event.getNetworkId());
-        } catch (const std::exception &e) {
-            engine::logger::Logger::warn("LobbyDelete: Could not find endpoint for client " + std::to_string(event.getNetworkId()));
-            return;
-        }
-
+        const game::network::Endpoint &ownerEndpoint = event.getIssuer();
+        const uint32_t ownerNetworkId = handler->getClientNetworkID(ownerEndpoint);
         auto lobby = lobbyManager->getLobbyByPlayer(ownerEndpoint);
+        const std::string ownerEndpointString(ownerEndpoint.getAddress() + ":" + std::to_string(ownerEndpoint.getPort()));
 
         if (!lobby) {
-            engine::logger::Logger::warn("LobbyDelete: Client " + std::to_string(event.getNetworkId()) + " is not in a lobby.");
+            engine::logger::Logger::warn("LobbyDelete: Client " + ownerEndpointString + " is not in a lobby.");
             return;
         }
 
-        if (lobby->getOwnerId() != event.getNetworkId()) {
-            engine::logger::Logger::warn("LobbyDelete: Client " + std::to_string(event.getNetworkId()) + " attempted to delete lobby " + std::to_string(lobby->getId()) + " but is not the owner.");
+        if (lobby->getOwnerId() != ownerNetworkId) {
+            engine::logger::Logger::warn("LobbyDelete: Client " + ownerEndpointString + " attempted to delete lobby " + std::to_string(lobby->getId()) + " but is not the owner.");
             return;
         }
 
-        engine::logger::Logger::info("Deleting Lobby " + std::to_string(lobby->getId()) + " (Requested by Owner " + std::to_string(event.getNetworkId()) + ")");
+        engine::logger::Logger::info("Deleting Lobby " + std::to_string(lobby->getId()) + " (Requested by Owner " + ownerEndpointString + ")");
 
         auto players = lobby->getPlayers();
         for (const auto &[netId, info] : players) {

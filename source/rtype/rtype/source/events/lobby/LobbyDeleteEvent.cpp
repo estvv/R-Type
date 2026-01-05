@@ -11,16 +11,11 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyDeleteEvent &event) -> std::ostream &
     {
-        return os << "LobbyDeleteEvent { networkId: " << static_cast<int>(event.getNetworkId()) << " }";
+        return os << "LobbyDeleteEvent { networkId: " << event.getIssuer() << " }";
     }
 
-    LobbyDeleteEvent::LobbyDeleteEvent(enums::EventOrigin origin, uint32_t networkId) :
-        Event(origin), _networkId(networkId)
+    LobbyDeleteEvent::LobbyDeleteEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint)
     {
-    }
-
-    auto LobbyDeleteEvent::getNetworkId(void) const -> uint32_t
-    {
-        return this->_networkId;
     }
 }
