@@ -15,6 +15,16 @@ namespace server::managers
     {
     }
 
+    auto Lobby::broadcast(const std::shared_ptr<game::network::handlers::ServerHandler> &handler, const game::network::Packet &packet, uint32_t excludeId) -> void
+    {
+        for (const auto &[id, info] : this->_players) {
+            if (id == excludeId) {
+                continue;
+            }
+            handler->sendTo(packet, id);
+        }
+    }
+
     auto Lobby::addPlayer(uint32_t networkId, const game::network::Endpoint &endpoint, const std::string &username) -> void
     {
         this->_players[networkId] = {.endpoint = endpoint, .username = username, .isReady = false};

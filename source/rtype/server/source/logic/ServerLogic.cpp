@@ -272,8 +272,15 @@ namespace server::logic
             auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
             if (lobby) {
                 lobby->setPlayerReady(event.getNetworkId(), event.getIsReady());
-                
-                // TODO: Broadcast all players in the lobby
+
+                auto packet = rtype::network::packLobbyReadyEvent(event).getPacket();
+
+                lobby->broadcast(handler, packet, 0);
+
+                if (lobby->isFull() && lobby->areAllPlayersReady()) {
+                    engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
+                    // TODO: Trigger GameStart logic
+                }
             }
         }
     }
@@ -297,10 +304,7 @@ namespace server::logic
         auto lobby = lobbyManager->getLobbyByPlayer(senderEndpoint);
         if (lobby) {
             auto packet = rtype::network::packLobbyMessageEvent(event).getPacket();
-
-            for (const auto &[id, info] : lobby->getPlayers()) {
-                handler->sendTo(packet, id);
-            }
+            lobby->broadcast(handler, packet, 0);
         }
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
     }

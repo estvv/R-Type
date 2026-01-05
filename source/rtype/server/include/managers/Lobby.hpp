@@ -13,6 +13,8 @@
 
 #include "network/Endpoint.hpp"
 
+#include "network/handlers/ServerHandler.hpp"
+
 namespace server::managers
 {
     /**
@@ -43,6 +45,15 @@ namespace server::managers
              * @brief Destroy the Lobby object
              */
             ~Lobby() = default;
+
+            /**
+             * @brief Broadcast a packet to all players in the lobby
+             *
+             * @param handler The server handler to send packets
+             * @param packet The packet to send
+             * @param excludeId Network ID to exclude from broadcast (0 to send to everyone)
+             */
+            auto broadcast(const std::shared_ptr<game::network::handlers::ServerHandler> &handler, const game::network::Packet &packet, uint32_t excludeId = 0) -> void;
 
             /**
              * @brief Add a player to the lobby
