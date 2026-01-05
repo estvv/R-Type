@@ -11,7 +11,7 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyLeaveEvent &event) -> std::ostream &
     {
-        return os << "LobbyLeaveEvent { networkId: " << event.getIssuer() << " }";
+        return os << "LobbyLeaveEvent { endpoint: " << event.getIssuer() << " }";
     }
 
     LobbyLeaveEvent::LobbyLeaveEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint) :
