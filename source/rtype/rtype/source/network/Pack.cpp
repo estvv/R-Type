@@ -240,8 +240,10 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
         packet.ref = event.getRef();
-        packet.x = static_cast<int16_t>(event.getPosition().getX());
-        packet.y = static_cast<int16_t>(event.getPosition().getY());
+        packet.x = event.getPosition().getX();
+        packet.y = event.getPosition().getY();
+        packet.vx = event.getVelocity().getX();
+        packet.vy = event.getVelocity().getY();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_SPAWN), packet}};
     }

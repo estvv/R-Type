@@ -24,8 +24,10 @@ namespace rtype::events
              * @param id The ID of the entity to spawn
              * @param x The x position to spawn the entity
              * @param y The y position to spawn the entity
+             * @param vx The x velocity of the entity
+             * @param vy The y velocity of the entity
              */
-            EntitySpawnEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t ref, uint16_t x, uint16_t y);
+            EntitySpawnEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t ref, uint16_t x, uint16_t y, int8_t vx, int8_t vy);
 
             /**
              * @brief Destroy the Spawn Event object
@@ -54,6 +56,13 @@ namespace rtype::events
             auto getPosition(void) const -> engine::math::Point2D<uint16_t>;
 
             /**
+             * @brief Get the Velocity object
+             *
+             * @return The velocity of the entity
+             */
+            auto getVelocity(void) const -> engine::math::Point2D<int8_t>;
+
+            /**
              * @brief Set the Position object
              *
              * @param position The new position
@@ -74,6 +83,13 @@ namespace rtype::events
              */
             auto setNetworkId(uint32_t networkId) -> void = delete;
 
+            /**
+             * @brief Set the Velocity object
+             *
+             * @param velocity The new velocity
+             */
+            auto setVelocity(const engine::math::Point2D<int8_t> &velocity) -> void = delete;
+
         private:
             /**
              * @brief The network ID of the entity to spawn
@@ -89,6 +105,11 @@ namespace rtype::events
              * @brief The position where to spawn the entity
              */
             engine::math::Point2D<uint16_t> _position;
+
+            /**
+             * @brief The velocity of the entity
+             */
+            engine::math::Point2D<int8_t> _velocity;
     };
 
     /**

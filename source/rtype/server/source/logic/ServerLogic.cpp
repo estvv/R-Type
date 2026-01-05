@@ -339,7 +339,7 @@ namespace server::logic
 
             networkId = getNextNetworkId();
 
-            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100}); // bon ici c guez mais jfais spawn en hard pr et donc moche
+            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100, 0, 0}); // bon ici c guez mais jfais spawn en hard pr et donc moche
 
             server::protocol::handleSendGameStart(handler, {rtype::enums::EventOrigin::LOCAL, 1});
         }

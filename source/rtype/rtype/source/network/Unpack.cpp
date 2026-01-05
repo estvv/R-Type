@@ -236,7 +236,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.ref, pkt.x, pkt.y};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.ref, pkt.x, pkt.y, pkt.vx, pkt.vy};
     }
 
     auto unpackEntityCollisionEvent(const game::network::NetworkData &data) -> events::EntityCollisionEvent

@@ -7,7 +7,9 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
+#include "math/Vector2D.hpp"
 
 namespace rtype::components
 {
@@ -19,8 +21,10 @@ namespace rtype::components
              *
              * @param projectileRef The template id of the projectile
              * @param fireRate The fire rate of the weapon
+             * @param vx The x velocity of the projectile
+             * @param vy The y velocity of the projectile
              */
-            Weapon(uint8_t projectileRef, float fireRate);
+            Weapon(uint8_t projectileRef, float fireRate, int8_t vx, int8_t vy);
 
             /**
              * @brief Copy constructor
@@ -72,6 +76,13 @@ namespace rtype::components
             auto getFireRate(void) const -> float;
 
             /**
+             * @brief Get the Velocity object
+             *
+             * @return The velocity of the projectile
+             */
+            auto getVelocity(void) const -> engine::math::Vector2D<int8_t>;
+
+            /**
              * @brief Check if there is an active shooting request
              *
              * @return true if there is an active shooting request, false otherwise
@@ -98,6 +109,13 @@ namespace rtype::components
              * @param fire_rate The new fire rate
              */
             auto setFireRate(float fire_rate) -> void;
+
+            /**
+             * @brief Set the Velocity object
+             *
+             * @param velocity The new velocity of the projectile
+             */
+            auto setVelocity(engine::math::Vector2D<int8_t> velocity) -> void;
 
             /**
              * @brief Set the Cooldown time
@@ -130,6 +148,11 @@ namespace rtype::components
              * @brief The fire rate of the weapon (shots per second)
              */
             float _fireRate;
+
+            /**
+             * @brief The velocity of the projectile
+             */
+            engine::math::Vector2D<int8_t> _velocity;
 
             /**
              * @brief The time since the last shot was fired

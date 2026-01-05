@@ -33,13 +33,14 @@ namespace server::systems
                 if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
                     float scale = scales[i]->getFactor();
 
-                    uint16_t spawnX = static_cast<uint16_t>(pos.getX() + (colliders[i]->getXOffset() + colliders[i]->getWidth()) * scale);
-                    uint16_t spawnY = static_cast<uint16_t>(pos.getY() + (colliders[i]->getYOffset() + (colliders[i]->getHeight() / 2)) * scale);
+                    uint16_t spawnX = pos.getX() + static_cast<uint16_t>((colliders[i]->getXOffset() + colliders[i]->getWidth()) * scale);
+                    uint16_t spawnY = pos.getY() + static_cast<uint16_t>((colliders[i]->getYOffset() + (colliders[i]->getHeight() / 2)) * scale);
 
-                    this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(), spawnX, spawnY});
-                } else {
                     this->_eventManager->publish<rtype::events::EntitySpawnEvent>(
-                        {rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(), static_cast<uint16_t>(pos.getX() + 30), pos.getY()});
+                        {rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(), spawnX, spawnY, weapon.getVelocity().getX(), weapon.getVelocity().getY()});
+                } else {
+                    this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(),
+                                                                                   static_cast<uint16_t>(pos.getX() + 30), pos.getY(), weapon.getVelocity().getX(), weapon.getVelocity().getY()});
                 }
             }
         }

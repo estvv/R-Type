@@ -88,6 +88,13 @@ namespace rtype::logic
                 posArray[entity]->setY(event.getPosition().getY());
             }
 
+            auto &velArray = registry.getComponents<game::components::Velocity>();
+
+            if (velArray.size() > static_cast<std::size_t>(entity) && velArray[entity]) {
+                velArray[entity]->setVx(event.getVelocity().getX());
+                velArray[entity]->setVy(event.getVelocity().getY());
+            }
+
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getRef()) + ")");
 
         } catch (const std::exception &e) {
