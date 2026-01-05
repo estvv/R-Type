@@ -204,11 +204,25 @@ namespace server::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             if (event.getAction() != rtype::enums::GameAction::SHOOT) {
-                rtype::logic::onGameClientAction(engine, event);
+                rtype::logic::onMoveClientAction(engine, event);
+            } else {
+                server::logic::onShootClientAction(engine, event);
             }
-            //     server::logic::onShootInput(engine, event);
-            // } else {
-            // }
+        }
+    }
+
+    auto onShootClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
+    {
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+            auto &weapons = registry.getComponents<rtype::components::Weapon>();
+
+            if (entity < weapons.size() && weapons[entity]) {
+                weapons[entity]->setShootingRequest(true);
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::error("Weapon Logic Error: " + std::string(e.what()));
         }
     }
 
@@ -250,30 +264,6 @@ namespace server::logic
             rtype::logic::onEntityMove(engine, event);
         }
     }
-
-    // auto onShootInput(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityInputEvent &event) -> void
-    // {
-    //     auto &registry = engine->getEngine()->getRegistry();
-    //     auto &positions = registry.getComponents<engine::components::Position>();
-    //     auto &netIds = registry.getComponents<game::components::NetworkID>();
-    //     auto &weapons = registry.getComponents<rtype::components::Weapon>();
-
-    //     for (auto &&[i, pos, netId, weapon] : engine::ecs::Zipper(positions, netIds, weapons)) {
-    //         if (netId.getID() == event.getNetworkId()) {
-    //             float playerX = pos.getX();
-    //             float playerY = pos.getY();
-    //             std::string projectileName = weapon.getProjectileRef();
-
-    //             float spawnX = playerX + 10.0F;
-    //             float spawnY = playerY;
-
-    //             engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine->getTemplateId(projectileName), spawnX, spawnY});
-
-    //             engine::logger::Logger::info("Player " + std::to_string(netId.getID()) + " fired " + projectileName);
-    //             break;
-    //         }
-    //     }
-    // }
 
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
     {
@@ -349,7 +339,7 @@ namespace server::logic
 
             networkId = getNextNetworkId();
 
-            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100}); // bon ici c guez mais jfais spawn en hard pr et donc moche
+            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100, 0, 0}); // bon ici c guez mais jfais spawn en hard pr et donc moche
 
             server::protocol::handleSendGameStart(handler, {rtype::enums::EventOrigin::LOCAL, 1});
         }

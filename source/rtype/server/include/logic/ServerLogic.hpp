@@ -203,6 +203,14 @@ namespace server::logic
     auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
 
     /**
+     * @brief Handle a CLIENT_ACTION event for Shooting
+     *
+     * @param engine The game engine
+     * @param event The GameClientActionEvent
+     */
+    auto onShootClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
+
+    /**
      * @brief Handle a GAME_FINISHED event
      *
      * @param engine The game engine
@@ -239,14 +247,6 @@ namespace server::logic
     auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void;
 
     /**
-     * @brief Handle a INPUT event for shooting
-     *
-     * @param engine The game engine
-     * @param event The InputEvent
-     */
-    // auto onShootInput(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::InputEvent &event) -> void;
-
-    /**
      * @brief Handle a ENTITY_COLLISION event
      *
      * @param engine The game engine
@@ -262,14 +262,6 @@ namespace server::logic
      * @param event The CollisionEvent
      */
     // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
-
-    /**
-     * @brief Handle enemy shoot on ENEMY_SHOOT event
-     *
-     * @param engine The game engine
-     * @param event The EnemyShootEvent
-     */
-    // auto onEnemyShoot(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EnemyShootEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

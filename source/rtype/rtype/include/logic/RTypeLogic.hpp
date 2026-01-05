@@ -48,7 +48,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The GameClientAction event
      */
-    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
+    auto onMoveClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
 
     /**
      * @brief Spawn an entity based on a SpawnEvent

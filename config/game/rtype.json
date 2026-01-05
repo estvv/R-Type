@@ -19,13 +19,17 @@
             },
             "controllable": { "speed": 10 },
             "life": { "health": 50, "maxHealth": 50 },
-            "weapon": { "projectile_ref": 2 }
+            "weapon": {
+                "projectile_ref": 2,
+                "fire_rate": 0.5,
+                "velocity": { "x": 10, "y": 0 }
+            }
         },
         "PLAYER_MISSILE": {
             "type": { "ref": 2 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": -10, "y": 0 },
+            "velocity": { "x": 10, "y": 0 },
             "collider": {
                 "type": "enemy",
                 "size": { "w": 8, "h": 4 },
@@ -45,7 +49,11 @@
                 "offset": { "x": 0, "y": 0 }
             },
             "life": { "health": 25, "maxHealth": 25 },
-            "weapon": { "projectile_ref": 4 },
+            "weapon": {
+                "projectile_ref": 4,
+                "fire_rate": 0.5,
+                "velocity": { "x": -10, "y": 0 }
+            },
             "scale": { "factor": 2.5 }
         },
         "SUOTRON_MISSILE": {

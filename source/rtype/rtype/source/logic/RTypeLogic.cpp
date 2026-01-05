@@ -21,7 +21,7 @@ namespace rtype::logic
         throw std::runtime_error("Entity not found for NetworkID: " + std::to_string(targetNetID));
     }
 
-    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
+    auto onMoveClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
@@ -86,6 +86,13 @@ namespace rtype::logic
             if (posArray.size() > static_cast<std::size_t>(entity) && posArray[entity]) {
                 posArray[entity]->setX(event.getPosition().getX());
                 posArray[entity]->setY(event.getPosition().getY());
+            }
+
+            auto &velArray = registry.getComponents<game::components::Velocity>();
+
+            if (velArray.size() > static_cast<std::size_t>(entity) && velArray[entity]) {
+                velArray[entity]->setVx(event.getVelocity().getX());
+                velArray[entity]->setVy(event.getVelocity().getY());
             }
 
             engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getRef()) + ")");

@@ -159,7 +159,12 @@ namespace client::logic
         client::protocol::handleSendGameClientAction(handler, event);
 
         if (event.getAction() != rtype::enums::GameAction::SHOOT) {
-            rtype::logic::onGameClientAction(engine, event);
+            rtype::logic::onMoveClientAction(engine, event);
+        } else {
+            //! là il faut juste play le son du shoot
+            //! pr le son faudrait avoir 1 état = 1 son
+            //! faudrait vrm le gérer de façon modulaire pour pouvoir
+            //! play des sons dans les menus ou autre facilement
         }
     }
 

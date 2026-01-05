@@ -1,8 +1,7 @@
 {
     "game": "config/game/rtype.json",
     "systems": [
-        "AISystem",
-        "WaveSystem"
+        "WeaponSystem"
     ],
     "map": {
         "id": 1,

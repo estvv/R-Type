@@ -36,5 +36,9 @@ namespace server::managers
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Systems");
+
+        factory.bindSystem("WeaponSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, rtype::components::Weapon>(server::systems::WeaponSystem(e));
+        });
     }
 }
