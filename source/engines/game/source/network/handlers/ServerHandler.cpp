@@ -102,7 +102,7 @@ namespace game::network::handlers
         if (this->_clients.find(id) != this->_clients.end()) {
             return this->_clients.at(id).username;
         }
-        return "Unknown";
+        return "Anonymous";
     }
 
     auto ServerHandler::_startReceive(void) -> void

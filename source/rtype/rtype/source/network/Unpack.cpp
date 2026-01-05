@@ -116,7 +116,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.lobbyId, static_cast<std::string>(pkt.password)};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.password), data.getEndpoint()};
     }
 
     auto unpackLobbyJoinAckEvent(const game::network::NetworkData &data) -> events::LobbyJoinAckEvent

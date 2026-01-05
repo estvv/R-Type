@@ -178,7 +178,8 @@ namespace server::logic
             return;
         }
 
-        uint32_t networkId = event.getNetworkId();
+        const game::network::Endpoint &endpoint = event.getIssuer();
+        uint32_t networkId = handler->getClientNetworkID(endpoint);
         auto lobby = lobbyManager->getLobby(event.getLobbyId());
 
         if (!lobby) {
@@ -196,20 +197,7 @@ namespace server::logic
             return;
         }
 
-        game::network::Endpoint endpoint;
-        try {
-            endpoint = handler->getClientEndpoint(networkId);
-        } catch (...) {
-            engine::logger::Logger::error("LobbyJoin: Client endpoint not found for ID " + std::to_string(networkId));
-            return;
-        }
-
-        std::string username = "Player";
-        if (getPendingUsernames().find(networkId) != getPendingUsernames().end()) {
-            username = getPendingUsernames()[networkId];
-        }
-
-        lobby->addPlayer(networkId, endpoint, username);
+        lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
 
         engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
     }

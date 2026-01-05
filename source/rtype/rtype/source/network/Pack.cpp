@@ -114,7 +114,6 @@ namespace rtype::network
     {
         LobbyJoinPacket packet = empty<LobbyJoinPacket>();
 
-        packet.networkId = event.getNetworkId();
         packet.lobbyId = event.getLobbyId();
 
         std::memset(packet.password, 0, sizeof(packet.password));

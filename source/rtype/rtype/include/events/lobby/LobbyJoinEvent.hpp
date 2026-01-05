@@ -20,23 +20,15 @@ namespace rtype::events
              * @brief Construct a new Lobby Join Event object
              *
              * @param origin The origin of the event
-             * @param networkId The network ID
              * @param lobbyId The lobby ID
              * @param lobbyPassword The lobby password
              */
-            LobbyJoinEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t lobbyId, const std::string &lobbyPassword);
+            LobbyJoinEvent(enums::EventOrigin origin, uint32_t lobbyId, const std::string &lobbyPassword, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Join Event object
              */
             ~LobbyJoinEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID
-             */
-            auto getNetworkId(void) const -> uint32_t;
 
             /**
              * @brief Get the Lobby ID object
@@ -53,13 +45,6 @@ namespace rtype::events
             auto getLobbyPassword(void) const -> const std::string &;
 
             /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId The network ID
-             */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
-
-            /**
              * @brief Set the Lobby ID object
              *
              * @param lobbyId The lobby ID
@@ -74,11 +59,6 @@ namespace rtype::events
             auto setLobbyPassword(const std::string &lobbyPassword) -> void = delete;
 
         private:
-            /**
-             * @brief The network ID
-             */
-            uint32_t _networkId;
-
             /**
              * @brief The lobby ID
              */
