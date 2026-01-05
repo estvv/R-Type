@@ -7,13 +7,11 @@
 
 #pragma once
 
-#include "components/Controllable.hpp"
-#include "components/Position.hpp"
-#include "components/Type.hpp"
-#include "components/Velocity.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "enums/EntityType.hpp"
+
+#include "components/Position.hpp"
+#include "components/Velocity.hpp"
 
 namespace rtype::systems
 {
@@ -37,7 +35,6 @@ namespace rtype::systems
              * @param pos SparseArray of Position components
              * @param vel SparseArray of Velocity components
              */
-            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel,
-                            engine::ecs::SparseArray<rtype::components::Type> &types) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void;
     };
 }

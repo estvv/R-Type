@@ -44,7 +44,7 @@ namespace server::managers
      *
      * @param engine The game engine
      */
-    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
 
     /**
      * @brief Setup all server-related systems
@@ -52,7 +52,7 @@ namespace server::managers
      * @param engine The game engine
      * @param handler The server network handler
      */
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void;
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void;
 
     /**
      * @brief Subscribe to all server-related events

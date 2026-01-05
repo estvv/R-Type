@@ -9,7 +9,7 @@
 
 namespace engine::config
 {
-    auto Parser::fetchRequirements(const JsonObject &config) -> std::vector<std::string>
+    auto Parser::fetchComponents(const JsonObject &config) -> std::vector<std::string>
     {
         std::set<std::string> requirements;
 
@@ -30,6 +30,22 @@ namespace engine::config
         }
 
         return {requirements.begin(), requirements.end()};
+    }
+
+    auto Parser::fetchSystems(const JsonObject &config) -> std::vector<std::string>
+    {
+        std::vector<std::string> requirements;
+
+        try {
+            auto systemsArray = config["systems"].getArray();
+
+            for (const auto &sys : systemsArray) {
+                requirements.push_back(static_cast<std::string>(sys));
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Could not fetch systems: " + std::string(e.what()));
+        }
+        return requirements;
     }
 
     auto Parser::loadTemplates(const JsonObject &config) -> std::unordered_map<std::string, EntityTemplate>

@@ -10,6 +10,7 @@
 #include "config/Parser.hpp"
 #include "core/Engine.hpp"
 #include "managers/ComponentFactory.hpp"
+#include "managers/SystemFactory.hpp"
 
 namespace game::core
 {
@@ -36,11 +37,18 @@ namespace game::core
             auto getEngine(void) -> std::shared_ptr<engine::core::Engine>;
 
             /**
-             * @brief Get the Factory object
+             * @brief Get the Component Factory object
              *
              * @return Reference to the component factory
              */
-            auto getFactory(void) -> engine::managers::ComponentFactory &;
+            auto getComponentFactory(void) -> engine::managers::ComponentFactory &;
+
+            /**
+             * @brief Get the System Factory object
+             *
+             * @return Reference to the system factory
+             */
+            auto getSystemFactory(void) -> engine::managers::SystemFactory &;
 
             /**
              * @brief Get the template name by its ID
@@ -64,9 +72,21 @@ namespace game::core
              * @tparam Comps Component types
              * @tparam Func Function type
              * @param system The system function
+             * @param isGlobal Whether the system is global
              */
             template <typename... Comps, typename Func>
-            auto addSystem(Func &&system) -> void;
+            auto addSystem(Func &&system, bool isGlobal) -> void;
+
+            /**
+             * @brief Add a system to the engine
+             *
+             * @tparam Comps Component types
+             * @tparam Func Function type
+             * @param system The system function
+             * @param isGlobal Whether the system is global
+             */
+            template <typename... Comps, typename Func>
+            auto addSystem(const Func &system, bool isGlobal) -> void;
 
             /**
              * @brief Fetch and register components from configuration
@@ -105,6 +125,13 @@ namespace game::core
             auto spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void;
 
             /**
+             * @brief Register systems from configuration
+             *
+             * @param config Configuration JSON object
+             */
+            auto registerSystemsFromConfig(const engine::config::JsonObject &config) -> void;
+
+            /**
              * @brief Update the game engine
              */
             auto update(void) -> void;
@@ -116,7 +143,7 @@ namespace game::core
              * @param builder The entity builder
              * @param templateName Name of the template
              */
-            auto applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void;
+            auto _applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void;
 
             /**
              * @brief Shared pointer to the underlying engine
@@ -126,7 +153,12 @@ namespace game::core
             /**
              * @brief Unique pointer to the component factory
              */
-            std::unique_ptr<engine::managers::ComponentFactory> _factory;
+            std::unique_ptr<engine::managers::ComponentFactory> _componentFactory;
+
+            /**
+             * @brief Unique pointer to the system factory
+             */
+            std::unique_ptr<engine::managers::SystemFactory> _systemFactory;
 
             /**
              * @brief Map of entity templates

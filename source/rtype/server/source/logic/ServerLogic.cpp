@@ -203,8 +203,9 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            rtype::logic::onGameClientAction(engine, event);
-            // if (event.getAction() == rtype::enums::GameAction::SHOOT) {
+            if (event.getAction() != rtype::enums::GameAction::SHOOT) {
+                rtype::logic::onGameClientAction(engine, event);
+            }
             //     server::logic::onShootInput(engine, event);
             // } else {
             // }
@@ -344,10 +345,11 @@ namespace server::logic
             }
 
             sceneManager->init(serverConfig);
+            sceneManager->changeScene(event.getMapId());
 
             networkId = getNextNetworkId();
 
-            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 500});
+            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100}); // bon ici c guez mais jfais spawn en hard pr et donc moche
 
             server::protocol::handleSendGameStart(handler, {rtype::enums::EventOrigin::LOCAL, 1});
         }

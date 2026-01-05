@@ -28,11 +28,10 @@ namespace engine::ecs
         this->_freeIds.push_back(static_cast<std::size_t>(e));
     }
 
-    auto Registry::runSystems(void) -> void
+    auto Registry::killEntities(void) -> void
     {
-        for (auto &s : this->_systems) {
-            s();
-        }
+        this->_freeIds.clear();
+        this->_nextId = 0;
     }
 
     auto Registry::isValidEntity(const Entity &e) const -> bool
@@ -48,5 +47,21 @@ namespace engine::ecs
             }
         }
         return true;
+    }
+
+    auto Registry::removeSystems(void) -> void
+    {
+        this->_systems.clear();
+    }
+
+    auto Registry::runSystems(void) -> void
+    {
+        for (auto &s : this->_globalSystems) {
+            s();
+        }
+
+        for (auto &s : this->_systems) {
+            s();
+        }
     }
 }

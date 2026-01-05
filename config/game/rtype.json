@@ -2,6 +2,10 @@
     "rules": {
         "scroll_speed": 50
     },
+    "systems": [
+        "MovementSystem",
+        "CollisionSystem"
+    ],
     "entities": {
         "PLAYER": {
             "type": { "ref": 1 },

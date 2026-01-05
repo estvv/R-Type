@@ -19,11 +19,7 @@
 
 #include "components/NetworkDriver.hpp"
 
-#include "systems/AISystem.hpp"
-#include "systems/CollisionSystem.hpp"
-#include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
-#include "systems/RenderingSystem.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"
@@ -41,11 +37,14 @@ namespace client::managers
     using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
 
     /**
-     * @brief Setup all client-related components
+     * @brief Setup all client-related components and systems
      *
      * @param engine The game engine
+     * @param graphics The graphics interface
+     * @param input The input interface
      */
-    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input,
+               const engine::config::JsonObject &clientConfig) -> void;
 
     /**
      * @brief Setup all client-related systems
@@ -53,8 +52,7 @@ namespace client::managers
      * @param engine The game engine
      * @param handler The client network handler
      */
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
-                      const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void;
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void;
 
     /**
      * @brief Subscribe to all client-related events

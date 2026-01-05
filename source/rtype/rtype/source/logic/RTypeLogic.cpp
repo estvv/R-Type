@@ -30,34 +30,37 @@ namespace rtype::logic
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
-            for (auto &&[i, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
+            for (auto &&[_, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
                 if (netId.getID() == event.getNetworkId()) {
-                    if (ctrl.isFrozen()) {
-                        continue;
-                    }
 
-                    int8_t newX = vel.getVx();
-                    int8_t newY = vel.getVy();
                     float speed = ctrl.getSpeed();
+                    int8_t targetVx = vel.getVx();
+                    int8_t targetVy = vel.getVy();
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            newY = static_cast<int8_t>(-speed);
+                            targetVy = static_cast<int8_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            newY = static_cast<int8_t>(speed);
+                            targetVy = static_cast<int8_t>(speed);
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            newX = static_cast<int8_t>(-speed);
+                            targetVx = static_cast<int8_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            newX = static_cast<int8_t>(speed);
+                            targetVx = static_cast<int8_t>(speed);
+                            break;
+                        case rtype::enums::GameAction::IDLE:
+                            targetVx = 0;
+                            targetVy = 0;
                             break;
                         default:
                             break;
                     }
 
-                    engine->getEngine()->publish<rtype::events::EntityMoveEvent>({rtype::enums::EventOrigin::LOCAL, netId.getID(), pos.getX(), pos.getY(), newX, newY});
+                    if (targetVx != vel.getVx() || targetVy != vel.getVy()) {
+                        engine->getEngine()->publish(rtype::events::EntityMoveEvent(rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), pos.getX(), pos.getY(), targetVx, targetVy));
+                    }
                     break;
                 }
             }
@@ -112,12 +115,19 @@ namespace rtype::logic
             auto &registry = engine->getEngine()->getRegistry();
 
             auto &velocities = registry.getComponents<game::components::Velocity>();
+            auto &positions = registry.getComponents<engine::components::Position>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
 
-            for (auto &&[_, vel, netId] : engine::ecs::Zipper(velocities, netIds)) {
+            for (auto &&[_, vel, pos, netId] : engine::ecs::Zipper(velocities, positions, netIds)) {
                 if (netId.getID() == event.getNetworkId()) {
                     vel.setVx(event.getVelocity().getX());
                     vel.setVy(event.getVelocity().getY());
+
+                    // server envoie à client et donc il doit mettre à jour pos direct
+                    if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+                        pos.setPosition(event.getPosition());
+                    }
+                    break;
                 }
             }
         } catch (const std::exception &e) {

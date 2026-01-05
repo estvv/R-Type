@@ -33,7 +33,15 @@ namespace engine::config
              * @param config Configuration JSON object
              * @return List of required component names
              */
-            static auto fetchRequirements(const JsonObject &config) -> std::vector<std::string>;
+            static auto fetchComponents(const JsonObject &config) -> std::vector<std::string>;
+
+            /**
+             * @brief Fetch the list of required systems from the configuration
+             *
+             * @param config Configuration JSON object
+             * @return List of required system names
+             */
+            static auto fetchSystems(const JsonObject &config) -> std::vector<std::string>;
 
             /**
              * @brief Load entity templates from the configuration

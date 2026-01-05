@@ -91,9 +91,9 @@ namespace server::core
             uint8_t _tickRate;
 
             /**
-             * @brief The scene manager
+             * @brief The server handler
              */
-            std::shared_ptr<rtype::managers::SceneManager> _sceneManager;
+            std::shared_ptr<game::network::handlers::ServerHandler> _server;
 
             /**
              * @brief The ECS registry
@@ -101,9 +101,9 @@ namespace server::core
             std::shared_ptr<game::core::GameEngine> _gameEngine;
 
             /**
-             * @brief The server handler
+             * @brief The scene manager
              */
-            std::shared_ptr<game::network::handlers::ServerHandler> _server;
+            std::shared_ptr<rtype::managers::SceneManager> _sceneManager;
 
             /**
              * @brief The server database manager

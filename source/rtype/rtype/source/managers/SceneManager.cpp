@@ -32,12 +32,16 @@ namespace rtype::managers
 
     auto SceneManager::changeScene(int sceneId) -> void
     {
+        this->_engine->getEngine()->getRegistry().killEntities();
+        this->_engine->getEngine()->getRegistry().removeSystems();
+
         std::string path = std::get<1>(this->_scenePaths[sceneId]);
         engine::config::JsonObject sceneConfig(path);
 
         engine::logger::Logger::info("Changing to scene: " + std::to_string(sceneId));
         engine::logger::Logger::info("Loading scene from: " + path);
 
+        this->_engine->registerSystemsFromConfig(sceneConfig);
         this->_engine->spawnEntitiesFromConfig(sceneConfig);
     }
 }

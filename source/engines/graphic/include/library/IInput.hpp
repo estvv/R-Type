@@ -8,6 +8,7 @@
 #pragma once
 
 #include "enums/Key.hpp"
+#include "math/Vector2D.hpp"
 
 namespace graphic::library
 {
@@ -82,5 +83,12 @@ namespace graphic::library
              * @return The current mouse Y position
              */
             virtual auto getMouseY(void) const -> int = 0;
+
+            /**
+             * @brief Get the current mouse position as a Vector2D
+             *
+             * @return The current mouse position
+             */
+            virtual auto getMousePosition(void) const -> engine::math::Vector2D<float> = 0;
     };
 }

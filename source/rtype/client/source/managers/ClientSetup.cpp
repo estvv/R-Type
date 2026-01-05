@@ -9,14 +9,16 @@
 
 namespace client::managers
 {
-    auto setupComponents(const std::shared_ptr<game::core::GameEngine> &engine) -> void
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input,
+               const engine::config::JsonObject &clientConfig) -> void
     {
-        client::managers::bindClientComponents(engine->getFactory());
+        client::managers::bindClientComponents(engine->getComponentFactory());
+        client::managers::bindClientSystems(engine->getSystemFactory(), graphics, input, clientConfig);
+
         engine->getEngine()->registerComponent<ClientDriver>();
     }
 
-    auto setupSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
-                      const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper) -> void
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void
     {
         auto receiveSystem = ClientReceiveSystem(handler);
 
@@ -84,13 +86,7 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityCollisionEvent>(rtype::network::unpackEntityCollisionEvent(data));
         });
 
-        engine->getEngine()->addSystem<ClientDriver>(receiveSystem);
-
-        engine->addSystem<engine::components::Position, game::components::Velocity, rtype::components::Type>(rtype::systems::MovementSystem());
-        engine->addSystem<engine::components::Position, graphic::components::Drawable, graphic::components::Text, graphic::components::Camera, engine::components::Scale>(
-            client::systems::RenderingSystem(wrapper));
-        engine->addSystem<engine::components::Position, rtype::components::Collider, game::components::NetworkID, engine::components::Scale>(rtype::systems::CollisionSystem(engine->getEngine()));
-        engine->addSystem<ClientDriver>(receiveSystem);
+        engine->addSystem<ClientDriver>(receiveSystem, true);
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void
@@ -182,31 +178,5 @@ namespace client::managers
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {
             client::logic::onDevDirectConnect(handler, event);
         });
-    }
-
-    auto setupKeybinds(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::raylib::RaylibWrapper> &wrapper, const engine::config::JsonObject &config) -> void
-    {
-        auto eventManager = engine->getEngine()->getEventManager();
-
-        client::systems::InputSystem inputSystem(wrapper, eventManager);
-
-        for (const auto &actionStr : config["keybinds"].getKeys()) {
-            std::string keyStr = static_cast<std::string>(config["keybinds"][actionStr]);
-
-            if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(keyStr) == STRING_TO_KEY.end()) {
-                engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + keyStr);
-
-                continue;
-            }
-
-            auto action = STRING_TO_ACTION.at(actionStr);
-            auto key = STRING_TO_KEY.at(keyStr);
-
-            inputSystem.bindKey(key, static_cast<uint8_t>(action), ACTION_TRIGGER_TYPE.contains(action) && ACTION_TRIGGER_TYPE.at(action));
-
-            engine::logger::Logger::debug("Keybind loaded: " + actionStr + " (" + keyStr + ")");
-        }
-
-        engine->addSystem<rtype::components::Controllable, game::components::NetworkID>(inputSystem);
     }
 }
