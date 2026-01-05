@@ -127,8 +127,8 @@ namespace server::managers
             server::logic::onLobbyDelete(engine, handler, event, lobbyManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyJoinEvent>([engine, handler](const rtype::events::LobbyJoinEvent &event) -> void {
-            server::logic::onLobbyJoin(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyJoinEvent>([engine, handler, lobbyManager](const rtype::events::LobbyJoinEvent &event) -> void {
+            server::logic::onLobbyJoin(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyJoinAckEvent>([handler](const rtype::events::LobbyJoinAckEvent &event) -> void {

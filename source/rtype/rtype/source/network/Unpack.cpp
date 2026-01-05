@@ -126,7 +126,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.status};
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.status};
     }
 
     auto unpackLobbyLeaveEvent(const game::network::NetworkData &data) -> events::LobbyLeaveEvent

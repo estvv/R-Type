@@ -170,15 +170,49 @@ namespace server::logic
         lobbyManager->deleteLobby(lobby->getId());
     }
 
-    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
+    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinEvent &event,
+                     const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            // TODO implémenter la logique de mettre un joueur dans un lobby
-            //! On a son networkId, le lobbyId et le password
-            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
         }
+
+        uint32_t networkId = event.getNetworkId();
+        auto lobby = lobbyManager->getLobby(event.getLobbyId());
+
+        if (!lobby) {
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // 1 = ERROR
+            return;
+        }
+
+        if (!lobby->isPublic() && lobby->getPassword() != event.getLobbyPassword()) {
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 3}); // 3 = WRONG PASSWORD
+            return;
+        }
+
+        if (lobby->isFull()) {
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 2}); // 2 = FULL
+            return;
+        }
+
+        game::network::Endpoint endpoint;
+        try {
+            endpoint = handler->getClientEndpoint(networkId);
+        } catch (...) {
+            engine::logger::Logger::error("LobbyJoin: Client endpoint not found for ID " + std::to_string(networkId));
+            return;
+        }
+
+        std::string username = "Player";
+        if (getPendingUsernames().find(networkId) != getPendingUsernames().end()) {
+            username = getPendingUsernames()[networkId];
+        }
+
+        lobby->addPlayer(networkId, endpoint, username);
+
+        engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
     }
 
     auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void

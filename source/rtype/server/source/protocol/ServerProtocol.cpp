@@ -66,9 +66,9 @@ namespace server::protocol
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_JOIN_ACK");
 
-        game::network::NetworkData data = rtype::network::packLobbyJoinAckEvent(event);
+        auto data = rtype::network::packLobbyJoinAckEvent(event);
 
-        server->sendTo(data);
+        server->sendTo(data.getPacket(), event.getNetworkId());
     }
 
     auto handleSendLobbyLeave(const std::shared_ptr<Handler> &server, const rtype::events::LobbyLeaveEvent &event) -> void
