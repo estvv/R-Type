@@ -55,13 +55,6 @@ namespace rtype::events
             auto getLobbyPassword(void) const -> const std::string &;
 
             /**
-             * @brief Get the Endpoint object
-             *
-             * @return The network endpoint of the issuer
-             */
-            auto getEndpoint(void) const -> const game::network::Endpoint &;
-
-            /**
              * @brief Set the Max Players object
              *
              * @param maxPlayers The maximum number of players
@@ -104,11 +97,6 @@ namespace rtype::events
              * @brief The password of the lobby
              */
             std::string _lobbyPassword;
-
-            /**
-             * @brief The network endpoint of the issuer
-             */
-            game::network::Endpoint _endpoint;
     };
 
     /**

@@ -109,17 +109,18 @@ namespace server::logic
         }
     }
 
-    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event,
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event,
                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        const uint32_t lobbyId = lobbyManager->createLobby(event.getNetworkId(), event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
+        uint32_t networkId = handler->getClientNetworkID(event.getIssuer());
+        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
         // TODO: Ajouter une vérification d'erreur ici si createLobby échoue (ex: max lobbies atteint)
         uint8_t status = 0; // Success
 
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), status, lobbyId});
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, status, lobbyId});
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void
