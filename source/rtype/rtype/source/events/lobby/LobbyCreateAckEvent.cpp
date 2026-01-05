@@ -11,17 +11,12 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyCreateAckEvent &event) -> std::ostream &
     {
-        return os << "LobbyCreateAckEvent { networkId: " << event.getNetworkId() << ", status: " << static_cast<int>(event.getStatus()) << ", lobbyId: " << event.getLobbyId() << " }";
+        return os << "LobbyCreateAckEvent { endpoint: " << event.getIssuer() << ", status: " << static_cast<int>(event.getStatus()) << ", lobbyId: " << event.getLobbyId() << " }";
     }
 
-    LobbyCreateAckEvent::LobbyCreateAckEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t status, uint32_t lobbyId) :
-        Event(origin), _networkId(networkId), _status(status), _lobbyId(lobbyId)
+    LobbyCreateAckEvent::LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint32_t lobbyId, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint), _status(status), _lobbyId(lobbyId)
     {
-    }
-
-    auto LobbyCreateAckEvent::getNetworkId(void) const -> uint32_t
-    {
-        return this->_networkId;
     }
 
     auto LobbyCreateAckEvent::getStatus(void) const -> uint8_t

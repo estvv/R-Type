@@ -21,23 +21,16 @@ namespace rtype::events
              * @brief Construct a new Lobby Create Ack Event object
              *
              * @param origin The origin of the event
-             * @param networkId The network ID of the player who created the lobby
              * @param status The status of the lobby creation (0 = Success)
              * @param lobbyId The ID of the created lobby
+             * @param endpoint The endpoint of the requester
              */
-            LobbyCreateAckEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t status, uint32_t lobbyId);
+            LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint32_t lobbyId, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Create Ack Event object
              */
             ~LobbyCreateAckEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID of the requester
-             */
-            auto getNetworkId(void) const -> uint32_t;
 
             /**
              * @brief Get the Status object
@@ -54,11 +47,6 @@ namespace rtype::events
             auto getLobbyId(void) const -> uint32_t;
 
         private:
-            /**
-             * @brief The network ID of the player who created the lobby
-             */
-            uint32_t _networkId;
-
             /**
              * @brief The status of the lobby creation (0 = Success)
              */

@@ -114,13 +114,14 @@ namespace server::logic
     {
         rtype::logic::displayEvent(event);
 
-        uint32_t networkId = handler->getClientNetworkID(event.getIssuer());
+        const game::network::Endpoint &endpoint = event.getIssuer();
+        uint32_t networkId = handler->getClientNetworkID(endpoint);
         const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
-        // TODO: Ajouter une vérification d'erreur ici si createLobby échoue (ex: max lobbies atteint)
+        // TODO: Ajouter une vérification d'erreur ici si createLobby échoue (ex: max lobbies atteint, utilisateur déjà owner d'un lobby)
         uint8_t status = 0; // Success
 
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, status, lobbyId});
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, status, lobbyId, endpoint});
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void

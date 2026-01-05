@@ -59,7 +59,7 @@ namespace server::protocol
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_CREATE_ACK");
         auto data = rtype::network::packLobbyCreateAckEvent(event);
 
-        server->sendTo(data.getPacket(), event.getNetworkId());
+        server->sendTo(data.getPacket(), event.getIssuer());
     }
 
     auto handleSendLobbyJoinAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyJoinAckEvent &event) -> void
