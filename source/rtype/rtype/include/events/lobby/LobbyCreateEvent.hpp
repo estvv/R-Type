@@ -25,19 +25,13 @@ namespace rtype::events
              * @param lobbyName The name of the lobby
              * @param lobbyPassword The password of the lobby
              */
-            LobbyCreateEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword);
+            LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword,
+                             const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Lobby Create Event object
              */
             ~LobbyCreateEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID
-             */
-            auto getNetworkId(void) const -> uint32_t;
 
             /**
              * @brief Get the Max Players object
@@ -61,11 +55,11 @@ namespace rtype::events
             auto getLobbyPassword(void) const -> const std::string &;
 
             /**
-             * @brief Set the Network ID object
+             * @brief Get the Endpoint object
              *
-             * @param networkId The network ID
+             * @return The network endpoint of the issuer
              */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
+            auto getEndpoint(void) const -> const game::network::Endpoint &;
 
             /**
              * @brief Set the Max Players object
@@ -88,12 +82,14 @@ namespace rtype::events
              */
             auto setLobbyPassword(const std::string &lobbyPassword) -> void = delete;
 
-        private:
             /**
-             * @brief The network ID of the creator
+             * @brief Set the Endpoint object
+             *
+             * @param endpoint The network endpoint of the issuer
              */
-            uint32_t _networkId;
+            auto setEndpoint(const game::network::Endpoint &endpoint) -> void = delete;
 
+        private:
             /**
              * @brief The maximum number of players
              */
@@ -108,6 +104,11 @@ namespace rtype::events
              * @brief The password of the lobby
              */
             std::string _lobbyPassword;
+
+            /**
+             * @brief The network endpoint of the issuer
+             */
+            game::network::Endpoint _endpoint;
     };
 
     /**

@@ -15,14 +15,9 @@ namespace rtype::events
                   << ", lobbyPassword: " << event.getLobbyPassword() << " }";
     }
 
-    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword) :
-        Event(origin), _networkId(networkId), _maxPlayers(maxPlayers), _lobbyName(lobbyName), _lobbyPassword(lobbyPassword)
+    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword, const game::network::Endpoint &endpoint) :
+        Event(origin), _maxPlayers(maxPlayers), _lobbyName(lobbyName), _lobbyPassword(lobbyPassword), _endpoint(endpoint)
     {
-    }
-
-    auto LobbyCreateEvent::getNetworkId(void) const -> uint32_t
-    {
-        return this->_networkId;
     }
 
     auto LobbyCreateEvent::getMaxPlayers(void) const -> uint8_t
@@ -38,5 +33,10 @@ namespace rtype::events
     auto LobbyCreateEvent::getLobbyPassword(void) const -> const std::string &
     {
         return this->_lobbyPassword;
+    }
+
+    auto LobbyCreateEvent::getEndpoint(void) const -> const game::network::Endpoint &
+    {
+        return this->_endpoint;
     }
 }

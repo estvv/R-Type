@@ -82,7 +82,6 @@ namespace rtype::network
     {
         LobbyCreatePacket packet = empty<LobbyCreatePacket>();
 
-        packet.networkId = event.getNetworkId();
         packet.maxPlayers = event.getMaxPlayers();
 
         std::memset(packet.name, 0, sizeof(packet.name));
