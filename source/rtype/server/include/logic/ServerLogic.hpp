@@ -145,7 +145,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyLeaveEvent
      */
-    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void;
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_PLAYER event

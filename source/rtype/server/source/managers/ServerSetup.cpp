@@ -135,8 +135,8 @@ namespace server::managers
             server::logic::onLobbyJoinAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyLeaveEvent>([engine, handler](const rtype::events::LobbyLeaveEvent &event) -> void {
-            server::logic::onLobbyLeave(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyLeaveEvent>([engine, handler, lobbyManager](const rtype::events::LobbyLeaveEvent &event) -> void {
+            server::logic::onLobbyLeave(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyPlayerEvent>([engine, handler](const rtype::events::LobbyPlayerEvent &event) -> void {
