@@ -22,11 +22,6 @@ namespace rtype::components
             Drop(engine::ecs::Entity entity);
 
             /**
-             * @brief Destroy the Drop object
-             */
-            ~Drop() = default;
-
-            /**
              * @brief Construct a new Drop object
              *
              * @param other the drop to copy
@@ -38,7 +33,12 @@ namespace rtype::components
              *
              * @param other the drop to move
              */
-            Drop(Drop &&other) noexcept = default;
+            Drop(Drop &&other) noexcept;
+
+            /**
+             * @brief Destroy the Drop object
+             */
+            ~Drop() = default;
 
             /**
              * @brief Assignment operator
@@ -57,29 +57,11 @@ namespace rtype::components
             auto operator=(Drop &&other) noexcept -> Drop &;
 
             /**
-             * @brief Equality operator
-             *
-             * @param other the Drop to compare
-             * @return true if the drop are equal
-             * @return false if the drop are not equal
-             */
-            auto operator==(const Drop &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other the Drop to compare
-             * @return true if the drop are not equal
-             * @return false if the drop are equal
-             */
-            auto operator!=(const Drop &other) const noexcept -> bool;
-
-            /**
              * @brief Get the entity object
              *
              * @return entity
              */
-            auto getEntity(void) const noexcept -> engine::ecs::Entity;
+            auto getEntity(void) const -> engine::ecs::Entity;
 
             /**
              * @brief Set the entity object

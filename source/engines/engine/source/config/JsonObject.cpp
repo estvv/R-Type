@@ -117,6 +117,15 @@ namespace engine::config
         }
     }
 
+    JsonObject::operator int8_t(void) const
+    {
+        try {
+            return this->_json.get<int8_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "int8_t");
+        }
+    }
+
     JsonObject::operator uint16_t(void) const
     {
         try {

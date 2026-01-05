@@ -25,21 +25,12 @@ namespace client::systems
     class RenderingSystem
     {
         public:
-            using Registry = engine::ecs::Registry;
-            template <typename T>
-            using SparseArray = engine::ecs::SparseArray<T>;
-            using Position = rtype::components::Position;
-            using Drawable = graphic::components::Drawable;
-            using Camera = graphic::components::Camera;
-            using Text = graphic::components::Text;
-            using Scale = game::components::Scale;
-
             /**
              * @brief Construct a new Rendering System object
              *
              * @param graphics Shared pointer to the IRender interface
              */
-            RenderingSystem(std::shared_ptr<graphic::library::IRender> graphics);
+            RenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Rendering System object
@@ -54,7 +45,9 @@ namespace client::systems
              * @param sprites Sparse array of Drawable components
              * @param texts Sparse array of Text components
              */
-            void operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Drawable> &sprites, SparseArray<Text> &texts, SparseArray<Camera> &cameras, SparseArray<Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+                            engine::ecs::SparseArray<graphic::components::Text> &texts, engine::ecs::SparseArray<graphic::components::Camera> &cameras,
+                            engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

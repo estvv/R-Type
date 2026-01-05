@@ -25,8 +25,8 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
-            auto &positions = registry.getComponents<rtype::components::Position>();
-            auto &velocities = registry.getComponents<rtype::components::Velocity>();
+            auto &positions = registry.getComponents<engine::components::Position>();
+            auto &velocities = registry.getComponents<game::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
@@ -78,9 +78,9 @@ namespace rtype::logic
             registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
             registry.addComponent(entity, rtype::components::Type(event.getRef()));
 
-            auto &posArray = registry.getComponents<rtype::components::Position>();
+            auto &posArray = registry.getComponents<engine::components::Position>();
 
-            if (posArray.size() > (size_t)entity && posArray[entity]) {
+            if (posArray.size() > static_cast<std::size_t>(entity) && posArray[entity]) {
                 posArray[entity]->setX(event.getPosition().getX());
                 posArray[entity]->setY(event.getPosition().getY());
             }
@@ -111,7 +111,7 @@ namespace rtype::logic
         try {
             auto &registry = engine->getEngine()->getRegistry();
 
-            auto &velocities = registry.getComponents<rtype::components::Velocity>();
+            auto &velocities = registry.getComponents<game::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
 
             for (auto &&[_, vel, netId] : engine::ecs::Zipper(velocities, netIds)) {
@@ -272,8 +272,8 @@ namespace rtype::logic
                 }
             }
 
-            auto &velocities = registry.getComponents<rtype::components::Velocity>();
-            auto &positions = registry.getComponents<rtype::components::Position>();
+            auto &velocities = registry.getComponents<game::components::Velocity>();
+            auto &positions = registry.getComponents<engine::components::Position>();
 
             auto applyPhysics = [&](engine::ecs::Entity e) -> void {
                 if (!registry.isValidEntity(e)) {

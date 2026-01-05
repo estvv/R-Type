@@ -13,7 +13,6 @@
 #include "network/Endpoint.hpp"
 
 using namespace rtype::events;
-using namespace rtype::components;
 using namespace game::network;
 
 // Test: PingEvent creation

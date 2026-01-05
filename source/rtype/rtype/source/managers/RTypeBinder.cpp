@@ -17,7 +17,7 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Type>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int id = (int)config["ref"];
+                int id = static_cast<int>(config["ref"]);
 
                 builder.with<rtype::components::Type>(id);
             });
@@ -25,34 +25,34 @@ namespace rtype::managers
         factory.bindComponent(
             "position",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Position>();
+                r.registerComponent<engine::components::Position>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                auto x = (uint16_t)config["x"];
-                auto y = (uint16_t)config["y"];
+                auto x = static_cast<uint16_t>(config["x"]);
+                auto y = static_cast<uint16_t>(config["y"]);
 
-                builder.with<components::Position>(x, y);
+                builder.with<engine::components::Position>(x, y);
             });
 
         factory.bindComponent(
             "velocity",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Velocity>();
+                r.registerComponent<game::components::Velocity>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = (float)(config["x"]);
-                float y = (float)(config["y"]);
+                float x = static_cast<int8_t>(config["x"]);
+                float y = static_cast<int8_t>(config["y"]);
 
-                builder.with<components::Velocity>(x, y);
+                builder.with<game::components::Velocity>(x, y);
             });
 
         factory.bindComponent(
             "collider",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Collider>();
+                r.registerComponent<rtype::components::Collider>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string typeStr = (std::string)(config["type"]);
+                std::string typeStr = static_cast<std::string>(config["type"]);
                 HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
 
                 if (typeStr == "enemy" || typeStr == "ENEMY") {
@@ -67,49 +67,46 @@ namespace rtype::managers
                     hitboxType = HITBOX_TYPE::WALL;
                 }
 
-                float width = (float)(config["size"]["w"]);
-                float height = (float)(config["size"]["h"]);
-                float xOffset = 0.0F;
-                float yOffset = 0.0F;
+                float width = static_cast<float>(config["size"]["w"]);
+                float height = static_cast<float>(config["size"]["h"]);
+                float xOffset = static_cast<float>(config["offset"]["x"]);
+                float yOffset = static_cast<float>(config["offset"]["y"]);
 
-                xOffset = (float)(config["offset"]["x"]);
-                yOffset = (float)(config["offset"]["y"]);
-
-                builder.with<components::Collider>(width, height, xOffset, yOffset, hitboxType);
+                builder.with<rtype::components::Collider>(width, height, xOffset, yOffset, hitboxType);
             });
 
         factory.bindComponent(
             "damage",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Damage>();
+                r.registerComponent<rtype::components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = (int)(config["factor"]);
+                int damage = static_cast<int>(config["factor"]);
 
-                builder.with<components::Damage>(damage);
+                builder.with<rtype::components::Damage>(damage);
             });
 
         factory.bindComponent(
             "life",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Life>();
+                r.registerComponent<rtype::components::Life>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float health = (float)(config["health"]);
-                float maxHealth = (float)(config["maxHealth"]);
+                int8_t health = static_cast<int8_t>(config["health"]);
+                int8_t maxHealth = static_cast<int8_t>(config["maxHealth"]);
 
-                builder.with<components::Life>(health, maxHealth);
+                builder.with<rtype::components::Life>(health, maxHealth, 0.0F);
             });
 
         factory.bindComponent(
             "controllable",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Controllable>();
+                r.registerComponent<rtype::components::Controllable>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float speed = (float)(config["speed"]);
+                float speed = static_cast<float>(config["speed"]);
 
-                builder.with<components::Controllable>(speed);
+                builder.with<rtype::components::Controllable>(speed);
             });
 
         factory.bindComponent(
@@ -118,7 +115,7 @@ namespace rtype::managers
                 r.registerComponent<game::components::NetworkID>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int id = (int)(config["id"]);
+                int id = static_cast<int>(config["id"]);
 
                 builder.with<game::components::NetworkID>(id);
             });
@@ -126,23 +123,23 @@ namespace rtype::managers
         factory.bindComponent(
             "weapon",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Weapon>();
+                r.registerComponent<rtype::components::Weapon>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int projectile_ref = (int)config["projectile_ref"];
+                int projectile_ref = static_cast<int>(config["projectile_ref"]);
 
-                builder.with<components::Weapon>(projectile_ref);
+                builder.with<rtype::components::Weapon>(projectile_ref);
             });
 
         factory.bindComponent(
             "scale",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<game::components::Scale>();
+                r.registerComponent<engine::components::Scale>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float factor = (float)config["factor"];
+                float factor = static_cast<float>(config["factor"]);
 
-                builder.with<game::components::Scale>(factor);
+                builder.with<engine::components::Scale>(factor);
             });
     }
 }

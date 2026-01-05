@@ -20,9 +20,6 @@ namespace rtype::systems
     class MovementSystem
     {
         public:
-            using Position = rtype::components::Position;
-            using Velocity = rtype::components::Velocity;
-
             /**
              * @brief Construct a new Movement System object
              */
@@ -40,6 +37,7 @@ namespace rtype::systems
              * @param pos SparseArray of Position components
              * @param vel SparseArray of Velocity components
              */
-            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Velocity> &vel, engine::ecs::SparseArray<components::Type> &types) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel,
+                            engine::ecs::SparseArray<rtype::components::Type> &types) -> void;
     };
 }

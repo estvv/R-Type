@@ -20,10 +20,10 @@ namespace client::managers
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string key = (std::string)(config["key"]);
-                float x = (float)(config["rect"]["x"]);
-                float y = (float)(config["rect"]["y"]);
-                float width = (float)(config["rect"]["w"]);
-                float height = (float)(config["rect"]["h"]);
+                float x = static_cast<float>(config["rect"]["x"]);
+                float y = static_cast<float>(config["rect"]["y"]);
+                float width = static_cast<float>(config["rect"]["w"]);
+                float height = static_cast<float>(config["rect"]["h"]);
 
                 builder.with<graphic::components::Drawable>(key, x, y, width, height);
             });
@@ -36,25 +36,14 @@ namespace client::managers
             });
 
         factory.bindComponent(
-            "parallax",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<rtype::components::ParallaxLayer>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float speed = (float)(config["speed"]);
-
-                builder.with<rtype::components::ParallaxLayer>(speed);
-            });
-
-        factory.bindComponent(
             "camera",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Camera>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float zoom = (float)config["zoom"];
-                float offsetX = (float)config["offset"]["x"];
-                float offsetY = (float)config["offset"]["y"];
+                float zoom = static_cast<float>(config["zoom"]);
+                float offsetX = static_cast<float>(config["offset"]["x"]);
+                float offsetY = static_cast<float>(config["offset"]["y"]);
 
                 builder.with<graphic::components::Camera>(zoom, offsetX, offsetY);
             });
@@ -65,7 +54,7 @@ namespace client::managers
                 r.registerComponent<graphic::components::Text>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string text = (std::string)(config["value"]);
+                std::string text = static_cast<std::string>(config["value"]);
 
                 builder.with<graphic::components::Text>(text, 10, engine::math::DEFAULT_BLACK, engine::math::ColorRGBA(255, 255, 255, 200));
             });
@@ -73,12 +62,12 @@ namespace client::managers
         factory.bindComponent(
             "callback",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<client::components::Clickable>();
+                r.registerComponent<graphic::components::Clickable>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string action = (std::string)(config["action"]);
+                std::string action = static_cast<std::string>(config["action"]);
 
-                builder.with<client::components::Clickable>(action);
+                builder.with<graphic::components::Clickable>(action);
             });
     }
 }

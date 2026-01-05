@@ -14,6 +14,13 @@ namespace rtype::components
     {
     }
 
+    Controllable::Controllable(Controllable &&other) noexcept :
+        _speed(other._speed), _isFrozen(other._isFrozen)
+    {
+        other._speed = 0.0F;
+        other._isFrozen = false;
+    }
+
     auto Controllable::operator=(const Controllable &other) -> Controllable &
     {
         if (this != &other) {
@@ -28,18 +35,11 @@ namespace rtype::components
         if (this != &other) {
             this->_speed = other._speed;
             this->_isFrozen = other._isFrozen;
+
+            other._speed = 0.0F;
+            other._isFrozen = false;
         }
         return *this;
-    }
-
-    auto Controllable::operator==(const Controllable &other) const noexcept -> bool
-    {
-        return this->_speed == other._speed && this->_isFrozen == other._isFrozen;
-    }
-
-    auto Controllable::operator!=(const Controllable &other) const noexcept -> bool
-    {
-        return !(*this == other);
     }
 
     auto Controllable::getSpeed(void) const noexcept -> float

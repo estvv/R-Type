@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Timer.hpp"
-#include "components/EntityAI.hpp"
+// #include "components/AIPattern.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Type.hpp"
@@ -18,13 +18,13 @@ namespace rtype::systems
     class AISystem
     {
         public:
-            AISystem(engine::core::Engine &engine);
+            // AISystem(const std::shared_ptr<engine::core::Engine> &engine);
 
-            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Velocity> &velocities,
-                            engine::ecs::SparseArray<rtype::components::EntityAI> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons) -> void;
+            // auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
+            //                 engine::ecs::SparseArray<rtype::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons) -> void;
 
         private:
-            engine::core::Engine *_engine;
-            engine::Timer _timer;
+            // std::shared_ptr<engine::core::Engine> _engine;
+            // engine::Timer _timer;
     };
 }

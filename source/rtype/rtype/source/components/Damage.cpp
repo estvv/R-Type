@@ -9,9 +9,15 @@
 
 namespace rtype::components
 {
-    Damage::Damage(int damageAmount) :
+    Damage::Damage(uint8_t damageAmount) :
         _damageAmount(damageAmount)
     {
+    }
+
+    Damage::Damage(Damage &&other) noexcept :
+        _damageAmount(other._damageAmount)
+    {
+        other._damageAmount = 0;
     }
 
     auto Damage::operator=(const Damage &other) -> Damage &
@@ -26,26 +32,18 @@ namespace rtype::components
     {
         if (this != &other) {
             this->_damageAmount = other._damageAmount;
+
+            other._damageAmount = 0;
         }
         return *this;
     }
 
-    auto Damage::operator==(const Damage &other) const noexcept -> bool
-    {
-        return this->_damageAmount == other._damageAmount;
-    }
-
-    auto Damage::operator!=(const Damage &other) const noexcept -> bool
-    {
-        return !(*this == other);
-    }
-
-    auto Damage::getDamageAmount() const -> int
+    auto Damage::getDamageAmount(void) const -> uint8_t
     {
         return this->_damageAmount;
     }
 
-    auto Damage::setDamageAmount(int damageAmount) -> void
+    auto Damage::setDamageAmount(uint8_t damageAmount) -> void
     {
         this->_damageAmount = damageAmount;
     }

@@ -10,20 +10,31 @@
 namespace rtype::components
 {
     Collider::Collider(float width, float height, float xOffset, float yOffset, HITBOX_TYPE type) :
-        _width(width), _height(height), _tag(0), _active(true), _xOffset(xOffset), _yOffset(yOffset), _type(type)
+        _size(width, height), _offset(xOffset, yOffset), _type(type), _active(true)
     {
+    }
+
+    Collider::Collider(engine::math::Vector2D<float> size, engine::math::Vector2D<float> offset, HITBOX_TYPE type) :
+        _size(size), _offset(offset), _type(type), _active(true)
+    {
+    }
+
+    Collider::Collider(Collider &&other) noexcept :
+        _size(std::move(other._size)), _offset(std::move(other._offset)), _type(other._type), _active(other._active)
+    {
+        other._size = engine::math::Vector2D<float>(0.0F, 0.0F);
+        other._offset = engine::math::Vector2D<float>(0.0F, 0.0F);
+        other._type = HITBOX_TYPE::NONE;
+        other._active = false;
     }
 
     auto Collider::operator=(const Collider &other) -> Collider &
     {
         if (this != &other) {
-            this->_width = other._width;
-            this->_height = other._height;
-            this->_tag = other._tag;
-            this->_active = other._active;
-            this->_xOffset = other._xOffset;
-            this->_yOffset = other._yOffset;
+            this->_size = other._size;
+            this->_offset = other._offset;
             this->_type = other._type;
+            this->_active = other._active;
         }
         return *this;
     }
@@ -31,78 +42,88 @@ namespace rtype::components
     auto Collider::operator=(Collider &&other) noexcept -> Collider &
     {
         if (this != &other) {
-            this->_width = other._width;
-            this->_height = other._height;
-            this->_tag = other._tag;
-            this->_active = other._active;
-            this->_xOffset = other._xOffset;
-            this->_yOffset = other._yOffset;
+            this->_size = std::move(other._size);
+            this->_offset = std::move(other._offset);
             this->_type = other._type;
+            this->_active = other._active;
+
+            other._size = engine::math::Vector2D<float>(0.0F, 0.0F);
+            other._offset = engine::math::Vector2D<float>(0.0F, 0.0F);
+            other._type = HITBOX_TYPE::NONE;
+            other._active = false;
         }
         return *this;
     }
 
-    auto Collider::operator==(const Collider &other) const noexcept -> bool
+    auto Collider::getWidth(void) const -> float
     {
-        return this->_width == other._width && this->_height == other._height && this->_tag == other._tag && this->_active == other._active && this->_xOffset == other._xOffset &&
-               this->_yOffset == other._yOffset && this->_type == other._type;
+        return this->_size.getX();
     }
 
-    auto Collider::operator!=(const Collider &other) const noexcept -> bool
+    auto Collider::getHeight(void) const -> float
     {
-        return !(*this == other);
+        return this->_size.getY();
     }
 
-    // Getters
-    auto Collider::getWidth(void) const noexcept -> float
+    auto Collider::getSize(void) const -> engine::math::Vector2D<float>
     {
-        return this->_width;
+        return this->_size;
     }
 
-    auto Collider::getHeight(void) const noexcept -> float
-    {
-        return this->_height;
-    }
-
-    auto Collider::getTag(void) const noexcept -> int
-    {
-        return this->_tag;
-    }
-
-    auto Collider::getType(void) const noexcept -> HITBOX_TYPE
+    auto Collider::getType(void) const -> HITBOX_TYPE
     {
         return this->_type;
     }
 
-    auto Collider::getXOffset(void) const noexcept -> float
+    auto Collider::getXOffset(void) const -> float
     {
-        return this->_xOffset;
+        return this->getOffset().getX();
     }
 
-    auto Collider::getYOffset(void) const noexcept -> float
+    auto Collider::getYOffset(void) const -> float
     {
-        return this->_yOffset;
+        return this->getOffset().getY();
+    }
+
+    auto Collider::getOffset(void) const -> engine::math::Vector2D<float>
+    {
+        return this->_offset;
+    }
+
+    auto Collider::isActive(void) const -> bool
+    {
+        return this->_active;
     }
 
     // Setters
     auto Collider::setWidth(float width) -> void
     {
-        this->_width = width;
+        this->_size.setX(width);
     }
 
     auto Collider::setHeight(float height) -> void
     {
-        this->_height = height;
+        this->_size.setY(height);
     }
 
-    auto Collider::setTag(int tag) -> void
+    auto Collider::setSize(const engine::math::Vector2D<float> &size) -> void
     {
-        this->_tag = tag;
+        this->_size = size;
     }
 
-    auto Collider::setActive(bool active) -> void
+    auto Collider::setXOffset(float xOffset) -> void
     {
-        this->_active = active;
+        this->_offset.setX(xOffset);
+    }
+
+    auto Collider::setYOffset(float yOffset) -> void
+    {
+        this->_offset.setY(yOffset);
+    }
+
+    auto Collider::setOffset(const engine::math::Vector2D<float> &offset) -> void
+    {
+        this->_offset = offset;
     }
 
     auto Collider::setType(HITBOX_TYPE type) -> void
@@ -110,18 +131,8 @@ namespace rtype::components
         this->_type = type;
     }
 
-    auto Collider::setXOffset(float xOffset) -> void
+    auto Collider::setActive(bool active) -> void
     {
-        this->_xOffset = xOffset;
-    }
-
-    auto Collider::setYOffset(float yOffset) -> void
-    {
-        this->_yOffset = yOffset;
-    }
-
-    auto Collider::isActive(void) const noexcept -> bool
-    {
-        return this->_active;
+        this->_active = active;
     }
 }

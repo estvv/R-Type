@@ -9,9 +9,15 @@
 
 namespace rtype::components
 {
-    Type::Type(int id) :
+    Type::Type(uint8_t id) :
         _id(id)
     {
+    }
+
+    Type::Type(Type &&other) noexcept :
+        _id(other._id)
+    {
+        other._id = 0;
     }
 
     auto Type::operator=(const Type &other) -> Type &
@@ -26,16 +32,18 @@ namespace rtype::components
     {
         if (this != &other) {
             this->_id = other._id;
+
+            other._id = 0;
         }
         return *this;
     }
 
-    auto Type::getType(void) const -> int
+    auto Type::getType(void) const -> uint8_t
     {
         return this->_id;
     }
 
-    auto Type::setType(int id) -> void
+    auto Type::setType(uint8_t id) -> void
     {
         this->_id = id;
     }

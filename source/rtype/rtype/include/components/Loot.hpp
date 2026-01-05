@@ -51,23 +51,5 @@ namespace rtype::components
              * @return Loot&
              */
             auto operator=(Loot &&other) noexcept -> Loot & = default;
-
-            /**
-             * @brief Equality operator
-             *
-             * @param other the Loot to compare
-             * @return true if the loot are equal
-             * @return false if the loot are not equal
-             */
-            // auto operator==(const Loot &other) const noexcept -> bool = default;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other the Loot to compare
-             * @return true if the loot are not equal
-             * @return false if the loot are equal
-             */
-            // auto operator!=(const Loot &other) const noexcept -> bool = default;
     };
 }

@@ -7,7 +7,7 @@
 
 #include "components/Position.hpp"
 
-namespace rtype::components
+namespace engine::components
 {
     Position::Position(const engine::math::Point2D<uint16_t> &point) :
         _point(point)
@@ -16,6 +16,11 @@ namespace rtype::components
 
     Position::Position(uint16_t x, uint16_t y) :
         _point(x, y)
+    {
+    }
+
+    Position::Position(Position &&other) noexcept :
+        _point(std::move(other._point))
     {
     }
 
@@ -30,19 +35,9 @@ namespace rtype::components
     auto Position::operator=(Position &&other) noexcept -> Position &
     {
         if (this != &other) {
-            this->_point = other._point;
+            this->_point = std::move(other._point);
         }
         return *this;
-    }
-
-    auto Position::operator==(const Position &other) const noexcept -> bool
-    {
-        return this->_point == other._point;
-    }
-
-    auto Position::operator!=(const Position &other) const noexcept -> bool
-    {
-        return !(*this == other);
     }
 
     auto Position::getX(void) const noexcept -> uint16_t

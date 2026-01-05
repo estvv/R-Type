@@ -10,7 +10,7 @@
 #include <cstdint>
 #include "math/Point2D.hpp"
 
-namespace rtype::components
+namespace engine::components
 {
     /**
      * @brief Represents the position of a game entity
@@ -35,57 +35,39 @@ namespace rtype::components
             Position(uint16_t x, uint16_t y);
 
             /**
-             * @brief Destroy the Position object
-             */
-            ~Position() = default;
-
-            /**
-             * @brief Construct a new Position object
+             * @brief Copy constructor
              *
              * @param other the Position to copy
              */
             Position(const Position &other) = default;
 
             /**
-             * @brief Construct a new Position object
+             * @brief Move constructor
              *
              * @param other the Position to move
              */
-            Position(Position &&other) noexcept = default;
+            Position(Position &&other) noexcept;
 
             /**
-             * @brief Assignment operator
+             * @brief Destroy the Position object
+             */
+            ~Position() = default;
+
+            /**
+             * @brief Copy assignment operator
              *
              * @param other the Position to copy
-             * @return Position&
+             * @return Reference to the assigned Position object
              */
             auto operator=(const Position &other) -> Position &;
 
             /**
-             * @brief Assignment operator
+             * @brief Move assignment operator
              *
              * @param other the Position to move
-             * @return Position&
+             * @return Reference to the assigned Position object
              */
             auto operator=(Position &&other) noexcept -> Position &;
-
-            /**
-             * @brief Equality operator
-             *
-             * @param other the Position to compare
-             * @return true if the positions are equal
-             * @return false if the positions are not equal
-             */
-            auto operator==(const Position &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other the Position to compare
-             * @return true if the positions are not equal
-             * @return false if the positions are equal
-             */
-            auto operator!=(const Position &other) const noexcept -> bool;
 
             /**
              * @brief Get the X object

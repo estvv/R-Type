@@ -35,39 +35,39 @@ namespace graphic::components
             Camera(float zoom, float offsetX, float offsetY, float rotation = 0.0F);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other the Camera to copy
+             */
+            Camera(const Camera &camera) = default;
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other the Camera to move
+             */
+            Camera(Camera &&camera) noexcept;
+
+            /**
              * @brief Destroy the Camera object
              */
             ~Camera() = default;
 
             /**
-             * @brief Construct a new Camera object
+             * @brief Copy assignment operator
              *
-             * @param other The Camera to copy
+             * @param camera the Camera to copy
+             * @return Reference to the assigned Camera object
              */
-            Camera(const Camera &other) = default;
+            auto operator=(const Camera &camera) -> Camera &;
 
             /**
-             * @brief Construct a new Camera object
+             * @brief Move assignment operator
              *
-             * @param other The Camera to move
+             * @param camera the Camera to move
+             * @return Reference to the assigned Camera object
              */
-            Camera(Camera &&other) noexcept = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to copy
-             * @return The updated Camera
-             */
-            auto operator=(const Camera &other) -> Camera & = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to move
-             * @return The updated Camera
-             */
-            auto operator=(Camera &&other) noexcept -> Camera & = default;
+            auto operator=(Camera &&camera) noexcept -> Camera &;
 
             /**
              * @brief Get the Zoom object

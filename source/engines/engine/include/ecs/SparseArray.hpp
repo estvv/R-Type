@@ -31,12 +31,12 @@ namespace engine::ecs
             /**
              * @brief Construct a new Sparse Array object
              */
-            SparseArray(void) = default;
+            SparseArray() = default;
 
             /**
              * @brief Destroy the Sparse Array object
              */
-            ~SparseArray(void) = default;
+            ~SparseArray() = default;
 
             /**
              * @brief Construct a new Sparse Array object

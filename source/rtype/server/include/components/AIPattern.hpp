@@ -2,57 +2,87 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** EntityAI.hpp
+** AIPattern
 */
 
 #pragma once
 
-namespace rtype::components
+namespace server::components
 {
-    class EntityAI
+    class AIPattern
     {
         public:
             /**
-             * @brief Construct a new EntityAI object with require values
+             * @brief Construct a new AIPattern object with require values
              *
              * @param minY min y
              * @param maxY max y
              * @param frequency frequency
              */
-            EntityAI(float minY, float maxY, float frequency);
+            AIPattern(float minY, float maxY, float frequency);
 
             /**
-             * @brief Destroy the EntityAI object
+             * @brief Copy constructor
+             *
+             * @param other AIPattern to copy
              */
-            ~EntityAI() = default;
+            AIPattern(const AIPattern &other) = default;
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other AIPattern to move
+             */
+            AIPattern(AIPattern &&other) noexcept;
+
+            /**
+             * @brief Destroy the AIPattern object
+             */
+            ~AIPattern() = default;
+
+            /**
+             * @brief Copy assignment operator
+             *
+             * @param other AIPattern to copy
+             * @return The reference of the updated AIPattern object
+             */
+            auto operator=(const AIPattern &other) -> AIPattern &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other AIPattern to move
+             * @return The reference of the updated AIPattern object
+             */
+            auto operator=(AIPattern &&other) noexcept -> AIPattern &;
 
             /**
              * @brief Get min y object
              *
              * @return minY
              */
-            auto getMinY() const -> float;
+            auto getMinY(void) const -> float;
 
             /**
              * @brief Get max y object
              *
              * @return maxY
              */
-            auto getMaxY() const -> float;
+            auto getMaxY(void) const -> float;
 
             /**
              * @brief Get frequency object
              *
              * @return frequency
              */
-            auto getFrequency() const -> float;
+            auto getFrequency(void) const -> float;
 
             /**
              * @brief Get timer object
              *
              * @return timer
              */
-            auto getTimer() const -> float;
+            auto getTimer(void) const -> float;
 
             /**
              * @brief Set timer value

@@ -9,13 +9,13 @@
 
 namespace rtype::systems
 {
-    CollisionSystem::CollisionSystem(engine::core::Engine &eng) :
-        _eng(&eng)
+    CollisionSystem::CollisionSystem(const std::shared_ptr<engine::core::Engine> &eng) :
+        _eng(eng)
     {
     }
 
-    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<Position> &pos, engine::ecs::SparseArray<Collider> &col,
-                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<Scale> &scales) -> void
+    auto CollisionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<rtype::components::Collider> &col,
+                                     engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         for (auto &&[i, posA, colA, netIdA, scaleA] : engine::ecs::Zipper(pos, col, netIds, scales)) {
             for (auto &&[j, posB, colB, netIdB, scaleB] : engine::ecs::Zipper(pos, col, netIds, scales)) {
@@ -29,7 +29,8 @@ namespace rtype::systems
         }
     }
 
-    auto CollisionSystem::_isColliding(const Position &posA, const Collider &colA, float scaleA, const Position &posB, const Collider &colB, float scaleB) -> bool
+    auto CollisionSystem::_isColliding(const engine::components::Position &posA, const rtype::components::Collider &colA, float scaleA, const engine::components::Position &posB,
+                                       const rtype::components::Collider &colB, float scaleB) -> bool
     {
         float leftA = static_cast<float>(posA.getX()) + (colA.getXOffset() * scaleA);
         float rightA = leftA + (colA.getWidth() * scaleA);

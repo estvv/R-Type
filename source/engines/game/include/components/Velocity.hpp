@@ -8,8 +8,9 @@
 #pragma once
 
 #include <cstdint>
+#include "math/Vector2D.hpp"
 
-namespace rtype::components
+namespace game::components
 {
     /**
      * @brief Represents the velocity of a game entity
@@ -26,29 +27,36 @@ namespace rtype::components
             Velocity(int8_t vx, int8_t vy);
 
             /**
-             * @brief Destroy the Velocity object
+             * @brief Construct a new Velocity object
+             *
+             * @param v new velocity vector
              */
-            ~Velocity() = default;
+            Velocity(engine::math::Vector2D<int8_t> v);
 
             /**
-             * @brief Construct a new Velocity object
+             * @brief Copy constructor
              *
              * @param other the Velocity to copy
              */
             Velocity(const Velocity &other) = default;
 
             /**
-             * @brief Construct a new Velocity object
+             * @brief Move constructor
              *
              * @param other the Velocity to move
              */
-            Velocity(Velocity &&other) noexcept = default;
+            Velocity(Velocity &&other) noexcept;
+
+            /**
+             * @brief Destroy the Velocity object
+             */
+            ~Velocity() = default;
 
             /**
              * @brief Assignment operator
              *
              * @param other the Velocity to copy
-             * @return Velocity&
+             * @return The new Velocity object
              */
             auto operator=(const Velocity &other) -> Velocity &;
 
@@ -56,27 +64,9 @@ namespace rtype::components
              * @brief Assignment operator
              *
              * @param other the Velocity to move
-             * @return Velocity&
+             * @return The new Velocity object
              */
             auto operator=(Velocity &&other) noexcept -> Velocity &;
-
-            /**
-             * @brief Equality operator
-             *
-             * @param other the Velocity to compare
-             * @return true if the velocities are equal
-             * @return false otherwise
-             */
-            auto operator==(const Velocity &other) const -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other the Velocity to compare
-             * @return true if the velocities are not equal
-             * @return false if the velocities are equal
-             */
-            auto operator!=(const Velocity &other) const -> bool;
 
             /**
              * @brief Get the Vx object
@@ -91,20 +81,12 @@ namespace rtype::components
              * @return velocity y
              */
             auto getVy(void) const -> int8_t;
-
             /**
-             * @brief Get the Dx object
+             * @brief Get the V object
              *
-             * @return int8_t
+             * @return velocity vector
              */
-            auto getDx(void) const -> int8_t;
-
-            /**
-             * @brief Get the Dy object
-             *
-             * @return int8_t
-             */
-            auto getDy(void) const -> int8_t;
+            auto getV(void) const -> engine::math::Vector2D<int8_t>;
 
             /**
              * @brief Set the Vx object
@@ -121,38 +103,16 @@ namespace rtype::components
             auto setVy(int8_t vy) -> void;
 
             /**
-             * @brief Set the Dx object
+             * @brief Set the V object
              *
-             * @param dx new delta x
+             * @param v new velocity vector
              */
-            auto setDx(int8_t dx) -> void;
-
-            /**
-             * @brief Set the Dy object
-             *
-             * @param dy new delta y
-             */
-            auto setDy(int8_t dy) -> void;
+            auto setV(const engine::math::Vector2D<int8_t> &v) -> void;
 
         private:
             /**
-             * @brief x velocity
+             * @brief velocity vector
              */
-            int8_t _vx;
-
-            /**
-             * @brief y velocity
-             */
-            int8_t _vy;
-
-            /**
-             * @brief delta x
-             */
-            int8_t _dx;
-
-            /**
-             * @brief delta y
-             */
-            int8_t _dy;
+            engine::math::Vector2D<int8_t> _v;
     };
 }
