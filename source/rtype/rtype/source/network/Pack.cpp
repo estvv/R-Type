@@ -55,11 +55,9 @@ namespace rtype::network
         return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_PONG), packet}};
     }
 
-    auto packLobbyFetchEvent(const events::LobbyFetchEvent &event) -> game::network::NetworkData
+    auto packLobbyFetchEvent(const events::LobbyFetchEvent &) -> game::network::NetworkData
     {
         LobbyFetchPacket packet = empty<LobbyFetchPacket>();
-
-        packet.networkId = event.getNetworkId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH), packet}};
     }
@@ -69,11 +67,12 @@ namespace rtype::network
         LobbyDataPacket packet = empty<LobbyDataPacket>();
 
         packet.lobbyId = event.getLobbyId();
+        packet.ownerId = event.getOwnerId();
+        packet.isPrivate = event.isPrivate() ? 1 : 0;
+        packet.currentPlayers = event.getCurrentPlayers();
 
-        std::memset(packet.lobbyName, 0, sizeof(packet.lobbyName));
-        std::memcpy(packet.lobbyName, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.lobbyName) - 1));
-
-        packet.ownerNetworkId = event.getOwnerNetworkId();
+        std::memset(packet.name, 0, sizeof(packet.name));
+        std::memcpy(packet.name, event.getName().c_str(), std::min(event.getName().size(), sizeof(packet.name) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DATA), packet}};
     }

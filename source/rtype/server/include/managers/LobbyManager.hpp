@@ -45,6 +45,13 @@ namespace server::managers
              * @return A shared pointer to the lobby, or nullptr if it does not exist
              */
             auto getLobby(uint32_t id) -> std::shared_ptr<Lobby>;
+            
+            /**
+             * @brief Get all lobbies
+             *
+             * @return A constant reference to the map of lobbies
+             */
+            auto getLobbies(void) -> const std::map<uint32_t, std::shared_ptr<Lobby>> &;
 
             /**
              * @brief Get a lobby by a player's endpoint

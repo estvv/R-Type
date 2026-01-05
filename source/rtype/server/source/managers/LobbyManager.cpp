@@ -29,6 +29,11 @@ namespace server::managers
         return nullptr;
     }
 
+    auto LobbyManager::getLobbies(void) -> const std::map<uint32_t, std::shared_ptr<Lobby>> &
+    {
+        return this->_lobbies;
+    }
+
     auto LobbyManager::getLobbyByPlayer(const game::network::Endpoint &endpoint) -> std::shared_ptr<Lobby>
     {
         for (auto &[id, lobby] : this->_lobbies) {

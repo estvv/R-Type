@@ -9,7 +9,6 @@
 
 #include <ostream>
 #include <string>
-#include <vector>
 #include "events/Event.hpp"
 
 namespace rtype::events
@@ -18,116 +17,90 @@ namespace rtype::events
     {
         public:
             /**
-             * @brief Construct a new Lobby Data Event object
+             * @brief Construct a new Lobby Data Event
              *
-             * @param origin The origin of the event
+             * @param origin Origin of the event
+             * @param targetNetworkId The client who requested the data
              * @param lobbyId The ID of the lobby
-             * @param lobbyName The name of the lobby
-             * @param isPrivate Whether the lobby is private or not
-             * @param ownerNetworkId The network ID of the lobby owner
-             * @param currentPlayers The current number of players in the lobby
+             * @param ownerId The owner network ID
+             * @param name The lobby name
+             * @param isPrivate Is the lobby password protected
+             * @param currentPlayers Number of players in lobby
              */
-            LobbyDataEvent(enums::EventOrigin origin, uint32_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
+            LobbyDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, uint32_t lobbyId, uint32_t ownerId, const std::string &name, bool isPrivate, uint8_t currentPlayers);
 
-            /**
-             * @brief Destroy the Lobby Data Event object
-             */
             ~LobbyDataEvent() = default;
 
             /**
-             * @brief Get the Lobby ID object
+             * @brief Get the Target Network Id object
              *
-             * @return The ID of the lobby
+             * @return uint32_t The target network ID
              */
-            auto getLobbyId(void) const -> uint8_t;
+            auto getTargetNetworkId(void) const -> uint32_t;
 
             /**
-             * @brief Get the Lobby Name object
+             * @brief Get the Lobby Id object
              *
-             * @return The Name of the lobby
+             * @return uint32_t The lobby ID
              */
-            auto getLobbyName(void) const -> std::string;
+            auto getLobbyId(void) const -> uint32_t;
 
             /**
-             * @brief Tell if the lobby is private
+             * @brief Get the Owner Id object
              *
-             * @return true If the lobby is private
-             * @return false If the lobby is public
+             * @return uint32_t The owner network ID
+             */
+            auto getOwnerId(void) const -> uint32_t;
+
+            /**
+             * @brief Get the Name object
+             *
+             * @return const std::string& The lobby name
+             */
+            auto getName(void) const -> const std::string &;
+
+            /**
+             * @brief Get the Is Private object
+             *
+             * @return true if the lobby is password protected, false otherwise
              */
             auto isPrivate(void) const -> bool;
 
             /**
-             * @brief Get the Owner Network ID object
-             *
-             * @return The network ID of the lobby owner
-             */
-            auto getOwnerNetworkId(void) const -> uint32_t;
-
-            /**
              * @brief Get the Current Players object
              *
-             * @return The current number of players in the lobby
+             * @return uint8_t The number of players currently in the lobby
              */
             auto getCurrentPlayers(void) const -> uint8_t;
 
-            /**
-             * @brief Set the Lobby ID object
-             *
-             * @param lobbyId The ID of the lobby
-             */
-            auto setLobbyId(uint32_t lobbyId) -> void = delete;
-
-            /**
-             * @brief Set the Name object
-             *
-             * @param name The name of the lobby
-             */
-            auto setLobbyName(const std::string &name) -> void = delete;
-
-            /**
-             * @brief Set the Is Private object
-             *
-             * @param isPrivate Whether the lobby is private or not
-             */
-            auto setIsPrivate(bool isPrivate) -> void = delete;
-
-            /**
-             * @brief Set the Owner Network ID object
-             *
-             * @param ownerNetworkId The network ID of the lobby owner
-             */
-            auto setOwnerNetworkId(uint32_t ownerNetworkId) -> void = delete;
-
-            /**
-             * @brief Set the Current Players object
-             *
-             * @param currentPlayers The current number of players in the lobby
-             */
-            auto setCurrentPlayers(uint8_t currentPlayers) -> void = delete;
-
         private:
             /**
-             * @brief The ID of the lobby
+             * @brief The target network ID
              */
-            uint8_t _lobbyId;
+            uint32_t _targetNetworkId;
 
             /**
-             * @brief The name of the lobby
+             * @brief The lobby ID
              */
-            std::string _lobbyName;
+            uint32_t _lobbyId;
 
             /**
-             * @brief Whether the lobby is private or not
+             * @brief The owner network ID
+             */
+            uint32_t _ownerId;
+
+            /**
+             * @brief The lobby name
+             */
+            std::string _name;
+
+            /**
+             * @brief Is the lobby password protected
              */
             bool _isPrivate;
 
             /**
-             * @brief The network ID of the lobby owner
-             */
-            uint32_t _ownerNetworkId;
-
-            /**
-             * @brief The current number of players in the lobby
+             * @brief The number of players currently in the lobby
              */
             uint8_t _currentPlayers;
     };

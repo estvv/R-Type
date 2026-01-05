@@ -61,12 +61,7 @@ namespace rtype::network
 
     auto unpackLobbyFetchEvent(const game::network::NetworkData &data) -> events::LobbyFetchEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyFetchPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent
@@ -76,7 +71,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.lobbyName), pkt.isPrivate != 0, pkt.ownerNetworkId, pkt.currentPlayers};
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.isPrivate != 0, pkt.currentPlayers};
     }
 
     auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent

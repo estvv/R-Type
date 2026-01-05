@@ -15,9 +15,9 @@ namespace rtype::network
     {
         public:
             uint32_t lobbyId;
-            char lobbyName[32];
+            uint32_t ownerId;
+            char name[32];
             uint8_t isPrivate;
-            uint32_t ownerNetworkId;
             uint8_t currentPlayers;
     };
 }

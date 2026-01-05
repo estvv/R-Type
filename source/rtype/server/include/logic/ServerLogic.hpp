@@ -79,7 +79,8 @@ namespace server::logic
      * @param engine The game engine
      * @param event The LobbyFetchEvent
      */
-    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyFetchEvent &event) -> void;
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_DATA event
@@ -88,7 +89,7 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyDataEvent
      */
-    auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
+    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event

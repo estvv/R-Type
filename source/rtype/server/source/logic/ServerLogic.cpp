@@ -93,16 +93,27 @@ namespace server::logic
         }
     }
 
-    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &, const rtype::events::LobbyFetchEvent &event) -> void
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            //! envoyer les LOBBY_DATA
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        const auto &endpoint = event.getIssuer();
+        uint32_t requesterId = handler->getClientNetworkID(endpoint);
+
+        auto lobbies = lobbyManager->getLobbies();
+
+        for (const auto &[id, lobby] : lobbies) {
+            engine->getEngine()->publish<rtype::events::LobbyDataEvent>(
+                {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), !lobby->isPublic(), lobby->getPlayerCount()});
         }
     }
 
-    auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void
+    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 

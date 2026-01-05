@@ -107,12 +107,12 @@ namespace server::managers
             server::logic::onNetworkPong(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyFetchEvent>([engine](const rtype::events::LobbyFetchEvent &event) -> void {
-            server::logic::onLobbyFetch(engine, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyFetchEvent>([engine, handler, lobbyManager](const rtype::events::LobbyFetchEvent &event) -> void {
+            server::logic::onLobbyFetch(engine, handler, event, lobbyManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyDataEvent>([engine, handler](const rtype::events::LobbyDataEvent &event) -> void {
-            server::logic::onLobbyData(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyDataEvent>([handler](const rtype::events::LobbyDataEvent &event) -> void {
+            server::logic::onLobbyData(handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler, lobbyManager](const rtype::events::LobbyCreateEvent &event) -> void {
