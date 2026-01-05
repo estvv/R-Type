@@ -32,9 +32,7 @@ namespace rtype::network
     {
         NetworkDisconnectPacket packet = empty<NetworkDisconnectPacket>();
 
-        packet.networkId = event.getNetworkId();
-
-        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+        return {event.getIssuer(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
     }
 
     auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData

@@ -66,11 +66,13 @@ namespace server::logic
         }
 
         auto &pending = getPendingUsernames();
-        if (pending.find(event.getNetworkId()) != pending.end()) {
-            pending.erase(event.getNetworkId());
+        const game::network::Endpoint &endpoint = event.getIssuer();
+        const uint32_t networkId = handler->getClientNetworkID(endpoint);
+        if (pending.find(networkId) != pending.end()) {
+            pending.erase(networkId);
         }
 
-        handler->removeClient(event.getNetworkId());
+        handler->removeClient(endpoint);
     }
 
     auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
@@ -247,7 +249,7 @@ namespace server::logic
         lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
 
         engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
-        
+
         // TODO: notify the lobby that a new player has joined
     }
 

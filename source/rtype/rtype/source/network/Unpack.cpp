@@ -31,12 +31,7 @@ namespace rtype::network
 
     auto unpackNetworkDisconnectEvent(const game::network::NetworkData &data) -> events::NetworkDisconnectEvent
     {
-        game::network::Packet packet = data.getPacket();
-        NetworkDisconnectPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint(), pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackNetworkPingEvent(const game::network::NetworkData &data) -> events::NetworkPingEvent
