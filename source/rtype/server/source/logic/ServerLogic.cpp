@@ -163,7 +163,7 @@ namespace server::logic
 
         auto players = lobby->getPlayers();
         for (const auto &[netId, info] : players) {
-            server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, netId});
+            server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, info.endpoint});
         }
 
         lobbyManager->deleteLobby(lobby->getId());
@@ -222,15 +222,41 @@ namespace server::logic
         }
     }
 
-    auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
+    auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyKickEvent &event,
+                     const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        // TODO implémenter la logique de kicker un joueur d'un lobby
-        //! On a son networkId
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, event.getKickedNetworkId()});
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
         }
+
+        const game::network::Endpoint &ownerEndpoint = event.getIssuer();
+        uint32_t ownerNetworkId = handler->getClientNetworkID(ownerEndpoint);
+
+        auto lobby = lobbyManager->getLobbyByPlayer(ownerEndpoint);
+        if (!lobby) {
+            return;
+        }
+
+        if (lobby->getOwnerId() != ownerNetworkId) {
+            engine::logger::Logger::warn("LobbyKick: Player " + std::to_string(ownerNetworkId) + " tried to kick but is not owner.");
+            return;
+        }
+
+        uint32_t targetId = event.getKickedNetworkId();
+        if (!lobby->hasPlayer(targetId)) {
+            return;
+        }
+
+        lobby->removePlayer(targetId);
+
+        const game::network::Endpoint &targetEndpoint = handler->getClientEndpoint(targetId);
+        server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, targetEndpoint});
+
+        // TODO: broadcast the lobby that the player has been kicked
+
+        engine::logger::Logger::info("LobbyKick: Player " + std::to_string(targetId) + " kicked from Lobby " + std::to_string(lobby->getId()));
     }
 
     auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void

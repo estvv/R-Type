@@ -131,12 +131,7 @@ namespace rtype::network
 
     auto unpackLobbyLeaveEvent(const game::network::NetworkData &data) -> events::LobbyLeaveEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyLeavePacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackLobbyKickEvent(const game::network::NetworkData &data) -> events::LobbyKickEvent

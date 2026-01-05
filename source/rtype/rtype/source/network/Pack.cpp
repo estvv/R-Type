@@ -131,11 +131,9 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN_ACK), packet}};
     }
 
-    auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &event) -> game::network::NetworkData
+    auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &) -> game::network::NetworkData
     {
         LobbyLeavePacket packet = empty<LobbyLeavePacket>();
-
-        packet.networkId = event.getNetworkId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_LEAVE), packet}};
     }
