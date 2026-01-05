@@ -87,6 +87,16 @@ namespace game::network::handlers
         return this->_clients.at(id).endpoint;
     }
 
+    auto ServerHandler::getClientNetworkID(const Endpoint &endpoint) -> uint32_t
+    {
+        for (const auto &client : this->_clients) {
+            if (client.second.endpoint == endpoint) {
+                return client.first;
+            }
+        }
+        throw std::runtime_error("Client not found for the given endpoint.");
+    }
+
     auto ServerHandler::getClientUsername(uint32_t id) -> std::string
     {
         if (this->_clients.find(id) != this->_clients.end()) {

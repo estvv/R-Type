@@ -115,6 +115,13 @@ namespace game::network::handlers
             auto getClientEndpoint(uint32_t id) -> Endpoint;
 
             /**
+             * @brief Get the client ID from its endpoint
+             * @param endpoint The client's endpoint
+             * @return The client's Network ID
+             */
+            auto getClientNetworkID(const Endpoint &endpoint) -> uint32_t;
+
+            /**
              * @brief Get the client username from its ID
              * @param id The client's Network ID
              * @return The client's username
