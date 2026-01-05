@@ -139,7 +139,6 @@ namespace rtype::network
     {
         LobbyKickPacket packet = empty<LobbyKickPacket>();
 
-        packet.ownerNetworkId = event.getOwnerNetworkId();
         packet.kickedNetworkId = event.getKickedNetworkId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_KICK), packet}};

@@ -91,11 +91,6 @@ namespace rtype::network
 
     auto unpackLobbyDeleteEvent(const game::network::NetworkData &data) -> events::LobbyDeleteEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyDeletePacket pkt = {};
-
-        packet >> pkt;
-
         return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
@@ -131,7 +126,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.ownerNetworkId, pkt.kickedNetworkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.kickedNetworkId};
     }
 
     auto unpackLobbyPlayerEvent(const game::network::NetworkData &data) -> events::LobbyPlayerEvent

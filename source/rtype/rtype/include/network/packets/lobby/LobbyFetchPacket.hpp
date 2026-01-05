@@ -13,7 +13,5 @@ namespace rtype::network
 {
     struct LobbyFetchPacket
     {
-        public:
-            uint32_t networkId;
     };
 }

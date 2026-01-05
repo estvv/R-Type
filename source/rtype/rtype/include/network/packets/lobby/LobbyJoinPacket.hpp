@@ -14,7 +14,6 @@ namespace rtype::network
     struct LobbyJoinPacket
     {
         public:
-            uint32_t networkId;
             uint32_t lobbyId;
             char password[32];
     };
