@@ -103,7 +103,14 @@ namespace server::logic
         }
 
         const auto &endpoint = event.getIssuer();
-        uint32_t requesterId = handler->getClientNetworkID(endpoint);
+
+        uint32_t requesterId = 0;
+        try {
+            requesterId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyFetch: Unknown client attempted to fetch lobbies.");
+            return;
+        }
 
         auto lobbies = lobbyManager->getLobbies();
 
@@ -129,9 +136,27 @@ namespace server::logic
 
         const game::network::Endpoint &endpoint = event.getIssuer();
         uint32_t networkId = handler->getClientNetworkID(endpoint);
-        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
 
-        // TODO: Ajouter une vérification d'erreur ici si createLobby échoue (ex: max lobbies atteint, utilisateur déjà owner d'un lobby)
+        try {
+            networkId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyCreate: Unknown client attempted to create lobby.");
+            return;
+        }
+
+        if (lobbyManager->getLobbyByPlayer(endpoint)) {
+            engine::logger::Logger::warn("LobbyCreate: Client " + std::to_string(networkId) + " is already in a lobby.");
+            engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 1, 0, endpoint});
+            return;
+        }
+
+        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
+        auto lobby = lobbyManager->getLobby(lobbyId);
+
+        if (lobby) {
+            lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
+        }
+
         uint8_t status = 0; // Success
 
         engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, status, lobbyId, endpoint});
@@ -190,11 +215,22 @@ namespace server::logic
         }
 
         const game::network::Endpoint &endpoint = event.getIssuer();
-        uint32_t networkId = handler->getClientNetworkID(endpoint);
+        uint32_t networkId = 0;
+        try {
+            networkId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            return;
+        }
+
+        if (lobbyManager->getLobbyByPlayer(endpoint)) {
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // Error
+            return;
+        }
+
         auto lobby = lobbyManager->getLobby(event.getLobbyId());
 
         if (!lobby) {
-            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // 1 = ERROR
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // 1 = ERROR (Not found)
             return;
         }
 
@@ -211,6 +247,8 @@ namespace server::logic
         lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
 
         engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
+        
+        // TODO: notify the lobby that a new player has joined
     }
 
     auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void
@@ -345,7 +383,7 @@ namespace server::logic
 
                 lobby->broadcast(handler, packet, 0);
 
-                if (lobby->isFull() && lobby->areAllPlayersReady()) {
+                if (lobby->getPlayerCount() > 0 && lobby->areAllPlayersReady()) {
                     engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
                     // TODO: Trigger GameStart logic
                 }
