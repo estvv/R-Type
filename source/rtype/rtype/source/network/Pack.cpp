@@ -64,13 +64,18 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH), packet}};
     }
 
-    auto packLobbyFetchAckEvent(const events::LobbyFetchAckEvent &event) -> game::network::NetworkData
+    auto packLobbyDataEvent(const events::LobbyDataEvent &event) -> game::network::NetworkData
     {
-        LobbyFetchAckPacket packet = empty<LobbyFetchAckPacket>();
+        LobbyDataPacket packet = empty<LobbyDataPacket>();
 
-        packet.lobbyCount = event.getLobbyCounter();
+        packet.lobbyId = event.getLobbyId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH_ACK), packet}};
+        std::memset(packet.lobbyName, 0, sizeof(packet.lobbyName));
+        std::memcpy(packet.lobbyName, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.lobbyName) - 1));
+
+        packet.ownerNetworkId = event.getOwnerNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DATA), packet}};
     }
 
     auto packLobbyCreateEvent(const events::LobbyCreateEvent &event) -> game::network::NetworkData
@@ -181,20 +186,6 @@ namespace rtype::network
         std::memcpy(packet.message, event.getMessage().c_str(), std::min(event.getMessage().size(), sizeof(packet.message) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_MESSAGE), packet}};
-    }
-
-    auto packLobbyStatusEvent(const events::LobbyStatusEvent &event) -> game::network::NetworkData
-    {
-        LobbyStatusPacket packet = empty<LobbyStatusPacket>();
-
-        packet.lobbyId = event.getLobbyId();
-
-        std::memset(packet.lobbyName, 0, sizeof(packet.lobbyName));
-        std::memcpy(packet.lobbyName, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.lobbyName) - 1));
-
-        packet.ownerNetworkId = event.getOwnerNetworkId();
-
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_STATUS), packet}};
     }
 
     auto packGameStartEvent(const events::GameStartEvent &event) -> game::network::NetworkData

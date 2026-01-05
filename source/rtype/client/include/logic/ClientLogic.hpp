@@ -70,11 +70,12 @@ namespace client::logic
     auto onLobbyFetch(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event) -> void;
 
     /**
-     * @brief Handle a LOBBY_FETCH_ACK event
+     * @brief Handle a LOBBY_DATA event
      *
-     * @param event The LobbyFetchAckEvent
+     * @param handler The client handler
+     * @param event The LobbyDataEvent
      */
-    auto onLobbyFetchAck(const rtype::events::LobbyFetchAckEvent &event) -> void;
+    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event

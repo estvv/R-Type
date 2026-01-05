@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** LobbyStatusEvent
+** LobbyDataEvent
 */
 
 #pragma once
@@ -14,11 +14,11 @@
 
 namespace rtype::events
 {
-    class LobbyStatusEvent : public Event
+    class LobbyDataEvent : public Event
     {
         public:
             /**
-             * @brief Construct a new Lobby Status Event object
+             * @brief Construct a new Lobby Data Event object
              *
              * @param origin The origin of the event
              * @param lobbyId The ID of the lobby
@@ -27,12 +27,12 @@ namespace rtype::events
              * @param ownerNetworkId The network ID of the lobby owner
              * @param currentPlayers The current number of players in the lobby
              */
-            LobbyStatusEvent(enums::EventOrigin origin, uint32_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
+            LobbyDataEvent(enums::EventOrigin origin, uint32_t lobbyId, std::string lobbyName, bool isPrivate, uint32_t ownerNetworkId, uint8_t currentPlayers);
 
             /**
-             * @brief Destroy the Lobby Join Ack Event object
+             * @brief Destroy the Lobby Data Event object
              */
-            ~LobbyStatusEvent() = default;
+            ~LobbyDataEvent() = default;
 
             /**
              * @brief Get the Lobby ID object
@@ -133,11 +133,11 @@ namespace rtype::events
     };
 
     /**
-     * @brief Overload the << operator for LobbyStatusEvent
+     * @brief Overload the << operator for LobbyDataEvent
      *
      * @param os The output stream
-     * @param event The LobbyStatusEvent to output
+     * @param event The LobbyDataEvent to output
      * @return The output stream
      */
-    auto operator<<(std::ostream &os, const LobbyStatusEvent &event) -> std::ostream &;
+    auto operator<<(std::ostream &os, const LobbyDataEvent &event) -> std::ostream &;
 }

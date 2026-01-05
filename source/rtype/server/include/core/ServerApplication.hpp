@@ -110,7 +110,7 @@ namespace server::core
              * @brief The server database manager
              */
             std::shared_ptr<server::managers::ServerDatabase> _database;
-            
+
             /**
              * @brief The lobby manager
              */

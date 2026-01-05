@@ -56,12 +56,12 @@ namespace server::protocol
     auto handleSendNetworkPong(const std::shared_ptr<Handler> &server, const rtype::events::NetworkPongEvent &event) -> void;
 
     /**
-     * @brief Send a LOBBY_FETCH_ACK command
+     * @brief Send a LOBBY_DATA command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendLobbyFetchAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyFetchAckEvent &event) -> void;
+    auto handleSendLobbyData(const std::shared_ptr<Handler> &server, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
      * @brief Send a LOBBY_CREATE_ACK command
@@ -110,14 +110,6 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendLobbyMessage(const std::shared_ptr<Handler> &server, const rtype::events::LobbyMessageEvent &event) -> void;
-
-    /**
-     * @brief Send a LOBBY_STATUS command
-     *
-     * @param server The server network handler
-     * @param data The network data
-     */
-    auto handleSendLobbyStatus(const std::shared_ptr<Handler> &server, const rtype::events::LobbyStatusEvent &event) -> void;
 
     /**
      * @brief Send a GAME_START command

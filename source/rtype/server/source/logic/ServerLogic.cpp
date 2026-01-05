@@ -91,21 +91,21 @@ namespace server::logic
         }
     }
 
-    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyFetchEvent &event) -> void
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &, const rtype::events::LobbyFetchEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+            //! envoyer les LOBBY_DATA
         }
     }
 
-    auto onLobbyFetchAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchAckEvent &event) -> void
+    auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyFetchAck(handler, event);
+            server::protocol::handleSendLobbyData(handler, event);
         }
     }
 
@@ -255,15 +255,6 @@ namespace server::logic
             }
         }
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
-    }
-
-    auto onLobbyStatus(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-
-        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyStatus(handler, event);
-        }
     }
 
     auto onGameStart(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void

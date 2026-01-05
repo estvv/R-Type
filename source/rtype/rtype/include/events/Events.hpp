@@ -17,8 +17,8 @@
 // Lobby Events
 #include "events/lobby/LobbyCreateAckEvent.hpp"
 #include "events/lobby/LobbyCreateEvent.hpp"
+#include "events/lobby/LobbyDataEvent.hpp"
 #include "events/lobby/LobbyDeleteEvent.hpp"
-#include "events/lobby/LobbyFetchAckEvent.hpp"
 #include "events/lobby/LobbyFetchEvent.hpp"
 #include "events/lobby/LobbyJoinAckEvent.hpp"
 #include "events/lobby/LobbyJoinEvent.hpp"
@@ -27,7 +27,6 @@
 #include "events/lobby/LobbyMessageEvent.hpp"
 #include "events/lobby/LobbyPlayerEvent.hpp"
 #include "events/lobby/LobbyReadyEvent.hpp"
-#include "events/lobby/LobbyStatusEvent.hpp"
 
 // Game Events
 #include "events/game/GameClientActionEvent.hpp"

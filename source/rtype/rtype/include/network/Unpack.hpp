@@ -64,12 +64,12 @@ namespace rtype::network
     auto unpackLobbyFetchEvent(const game::network::NetworkData &data) -> events::LobbyFetchEvent;
 
     /**
-     * @brief Unpack NetworkData into a LobbyFetchAckEvent
+     * @brief Unpack NetworkData into a LobbyDataEvent
      *
      * @param data The network data to unpack
-     * @return The unpacked LobbyFetchAckEvent
+     * @return The unpacked LobbyDataEvent
      */
-    auto unpackLobbyFetchAckEvent(const game::network::NetworkData &data) -> events::LobbyFetchAckEvent;
+    auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent;
 
     /**
      * @brief Unpack NetworkData into a LobbyCreateEvent
@@ -150,14 +150,6 @@ namespace rtype::network
      * @return The unpacked LobbyMessageEvent
      */
     auto unpackLobbyMessageEvent(const game::network::NetworkData &data) -> events::LobbyMessageEvent;
-
-    /**
-     * @brief Unpack NetworkData into a LobbyStatusEvent
-     *
-     * @param data The network data to unpack
-     * @return The unpacked LobbyStatusEvent
-     */
-    auto unpackLobbyStatusEvent(const game::network::NetworkData &data) -> events::LobbyStatusEvent;
 
     /**
      * @brief Unpack NetworkData into a GameStartEvent
