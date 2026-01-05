@@ -162,7 +162,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyReadyEvent
      */
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_MESSAGE event

@@ -255,12 +255,26 @@ namespace server::logic
         }
     }
 
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            server::protocol::handleSendLobbyReady(handler, event);
+            game::network::Endpoint endpoint;
+            try {
+                endpoint = handler->getClientEndpoint(event.getNetworkId());
+            } catch (...) {
+                engine::logger::Logger::warn("LobbyReady: Unknown client " + std::to_string(event.getNetworkId()));
+                return;
+            }
+
+            auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+            if (lobby) {
+                lobby->setPlayerReady(event.getNetworkId(), event.getIsReady());
+                
+                // TODO: Broadcast all players in the lobby
+            }
         }
     }
 

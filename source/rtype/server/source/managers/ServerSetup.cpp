@@ -143,8 +143,8 @@ namespace server::managers
             server::logic::onLobbyPlayer(engine, handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyReadyEvent>([engine, handler](const rtype::events::LobbyReadyEvent &event) -> void {
-            server::logic::onLobbyReady(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyReadyEvent>([engine, handler, lobbyManager](const rtype::events::LobbyReadyEvent &event) -> void {
+            server::logic::onLobbyReady(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyMessageEvent>([engine, handler, lobbyManager](const rtype::events::LobbyMessageEvent &event) -> void {
