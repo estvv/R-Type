@@ -9,17 +9,14 @@
 #include <cstdint>
 #include <string>
 
-namespace
+namespace server::logic
 {
     auto getPendingUsernames() -> std::unordered_map<uint32_t, std::string> &
     {
         static std::unordered_map<uint32_t, std::string> pendingUsernames;
         return pendingUsernames;
     }
-}
 
-namespace server::logic
-{
     auto getNextNetworkId(void) -> uint32_t
     {
         static std::atomic<uint32_t> nextNetworkId{1};
