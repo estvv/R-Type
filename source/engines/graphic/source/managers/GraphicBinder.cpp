@@ -80,7 +80,7 @@ namespace graphic::managers
         });
 
         factory.bindSystem("CameraStartSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<graphic::components::Camera, engine::components::Position>(graphic::systems::CameraStartSystem(graphics));
+            r.addSystem<graphic::components::Camera, engine::components::Position, engine::components::Scroll>(graphic::systems::CameraStartSystem(graphics));
         });
 
         factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {

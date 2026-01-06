@@ -240,13 +240,22 @@ namespace server::logic
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Handle a ENTITY_MOVE event
+     * @brief Handle a ENTITY_UPDATE_POSITION event
      *
      * @param engine The game engine
      * @param handler The server handler
-     * @param event The EntityMoveEvent
+     * @param event The EntityUpdatePositionEvent
      */
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void;
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdatePositionEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_VELOCITY event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The EntityUpdateVelocityEvent
+     */
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_COLLISION event

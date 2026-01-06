@@ -9,6 +9,14 @@
 
 namespace engine::ecs
 {
+    // auto Registry::getEntityFromIndex(std::size_t index) const -> Entity
+    // {
+    //     if (index >= this->_nextId) {
+    //         throw std::exception();
+    //     }
+    //     return this->_freeIds;
+    // }
+
     auto Registry::spawnEntity(void) -> Entity
     {
         if (!this->_freeIds.empty()) {

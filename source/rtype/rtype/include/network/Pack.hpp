@@ -207,12 +207,20 @@ namespace rtype::network
     auto packEntityKillEvent(const events::EntityKillEvent &event) -> game::network::NetworkData;
 
     /**
-     * @brief Pack a EntityMoveEvent into NetworkData
+     * @brief Pack a EntityUpdatePositionEvent into NetworkData
      *
-     * @param event The EntityMoveEvent to pack
+     * @param event The EntityUpdatePositionEvent to pack
      * @return The packed network data
      */
-    auto packEntityMoveEvent(const events::EntityMoveEvent &event) -> game::network::NetworkData;
+    auto packEntityUpdatePositionEvent(const events::EntityUpdatePositionEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a EntityUpdateVelocityEvent into NetworkData
+     *
+     * @param event The EntityUpdateVelocityEvent to pack
+     * @return The packed network data
+     */
+    auto packEntityUpdateVelocityEvent(const events::EntityUpdateVelocityEvent &event) -> game::network::NetworkData;
 
     /**
      * @brief Pack a DevDirectConnectEvent into NetworkData

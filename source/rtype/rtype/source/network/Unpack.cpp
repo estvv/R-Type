@@ -166,7 +166,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId, pkt.playerControllableNetworkId};
     }
 
     auto unpackGameUpdateMetadataEvent(const game::network::NetworkData &data) -> events::GameUpdateMetadataEvent
@@ -206,7 +206,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.ref, pkt.x, pkt.y, pkt.vx, pkt.vy};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.ref};
     }
 
     auto unpackEntityCollisionEvent(const game::network::NetworkData &data) -> events::EntityCollisionEvent
@@ -229,14 +229,24 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
     }
 
-    auto unpackEntityMoveEvent(const game::network::NetworkData &data) -> events::EntityMoveEvent
+    auto unpackEntityUpdatePositionEvent(const game::network::NetworkData &data) -> events::EntityUpdatePositionEvent
     {
         game::network::Packet packet = data.getPacket();
-        EntityMovePacket pkt = {};
+        EntityUpdatePositionPacket pkt = {};
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.x, pkt.y, pkt.vx, pkt.vy};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.x, pkt.y};
+    }
+
+    auto unpackEntityUpdateVelocityEvent(const game::network::NetworkData &data) -> events::EntityUpdateVelocityEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        EntityUpdateVelocityPacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.vx, pkt.vy};
     }
 
     auto unpackDevDirectConnectEvent(const game::network::NetworkData &data) -> events::DevDirectConnectEvent

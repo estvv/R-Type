@@ -14,6 +14,12 @@
         "explosion": "assets/sounds/explosion.mp3"
     },
     "entities": {
+        "WORLD": {
+            "camera": {
+                "zoom": 1.0,
+                "offset": { "x": 0, "y": 0 }
+            }
+        },
         "PLAYER": {
             "text": { "value": "Player1" },
             "render": {
@@ -49,15 +55,6 @@
             "render": {
                 "key": "MISSILE",
                 "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
-            }
-        },
-        "CAMERA": {
-            "type": { "ref": 5 },
-            "position": { "x": 400, "y": 300 },
-            "velocity": { "x": 1, "y": 0 },
-            "camera": {
-                "zoom": 1.0,
-                "offset": { "x": 400, "y": 300 }
             }
         }
     }

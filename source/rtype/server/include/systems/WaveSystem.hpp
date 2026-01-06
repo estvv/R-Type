@@ -1,30 +1,61 @@
-// /*
-// ** EPITECH PROJECT, 2025
-// ** R-Type
-// ** File description:
-// ** WaveSystem
-// */
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** WaveSystem
+*/
 
-// #pragma once
+#pragma once
 
-// #include <deque>
-// #include <fstream>
-// #include <string>
-// #include "config/Parser.hpp"
-// #include "core/GameEngine.hpp"
-// #include "events/Events.hpp"
-// #include "logic/ServerLogic.hpp"
+#include "ecs/Registry.hpp"
+#include "ecs/Zipper.hpp"
+#include "config/JsonObject.hpp"
 
-// namespace server::systems
-// {
-//     class WaveSystem
-//     {
-//         public:
-//             WaveSystem(game::core::GameEngine &engine);
+#include "managers/EventManager.hpp"
+#include "logic/ServerLogic.hpp"
 
-//             void operator()(engine::ecs::Registry &registry);
+#include "events/entity/EntitySpawnEvent.hpp"
 
-//         private:
-//             game::core::GameEngine &_engine;
-//     };
-// }
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
+
+namespace server::systems
+{
+    /**
+     * @brief System to handle wave spawning logic
+     */
+    class WaveSystem
+    {
+        public:
+            /**
+             * @brief Construct a new Wave System object
+             *
+             * @param eventManager Shared pointer to the Event Manager
+             * @param spawnsConfig Configuration for entity spawns
+             */
+            WaveSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnsConfig);
+
+            /**
+             * @brief Process the wave system
+             *
+             * @param registry The ECS registry
+             */
+            void operator()(engine::ecs::Registry &registry);
+
+        private:
+            /**
+             * @brief Shared pointer to the Event Manager
+             */
+            std::shared_ptr<engine::managers::EventManager> _eventManager;
+
+            /**
+             * @brief Configuration for entity spawns
+             */
+            engine::config::JsonObject _spawnsConfig;
+
+            /**
+             * @brief Track spawned entities to prevent duplicate spawns
+             */
+            std::vector<bool> _spawned;
+    };
+}

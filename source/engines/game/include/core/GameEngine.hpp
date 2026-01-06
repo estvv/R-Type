@@ -122,7 +122,14 @@ namespace game::core
              *
              * @param config Configuration JSON object
              */
-            auto spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void;
+            auto spawnStartupEntitiesFromConfig(const engine::config::JsonObject &config) -> void;
+
+            /**
+             * @brief Spawn a single entity from configuration
+             *
+             * @param config Configuration JSON object for the entity
+             */
+            auto spawnEntityFromConfig(const engine::config::JsonObject &config) -> void;
 
             /**
              * @brief Register systems from configuration

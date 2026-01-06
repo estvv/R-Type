@@ -4,12 +4,14 @@
         "GameInteractionSystem",
         "ClearScreenSystem",
         "DrawingStartSystem",
+        "CameraStartSystem",
         "SpriteRenderingSystem",
         "TextRenderingSystem",
+        "CameraEndSystem",
         "DrawingEndSystem"
     ],
     "sprites": {
     },
-    "spawns": [
+    "startup": [
     ]
 }

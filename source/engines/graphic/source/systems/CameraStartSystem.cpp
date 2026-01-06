@@ -14,10 +14,11 @@ namespace graphic::systems
     {
     }
 
-    auto CameraStartSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions)
+    auto CameraStartSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Scroll> &scrolls)
         -> void
     {
-        for (auto &&[_, pos, cam] : engine::ecs::Zipper(positions, cameras)) {
+        for (auto &&[_, pos, cam, scroll] : engine::ecs::Zipper(positions, cameras, scrolls)) {
+            pos.setX(scroll.getOffset());
             this->_graphics->beginMode2D(engine::math::Point2D<float>(pos.getX(), pos.getY()), cam.getOffset(), cam.getRotation(), cam.getZoom());
             break;
         }

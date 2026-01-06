@@ -1,12 +1,15 @@
 {
-    "rules": {
-        "scroll_speed": 50
-    },
     "systems": [
+        "ScrollSystem",
         "MovementSystem",
         "CollisionSystem"
     ],
     "entities": {
+        "WORLD": {
+            "type": { "ref": 0 },
+            "viewport": { "w": 0, "h": 0 },
+            "scroll": { "speed": 1.0, "offset": 10.0 }
+        },
         "PLAYER": {
             "type": { "ref": 1 },
             "network": { "id": -1 },

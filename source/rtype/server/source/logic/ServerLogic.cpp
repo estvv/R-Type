@@ -24,6 +24,44 @@ namespace server::logic
         return nextNetworkId++;
     }
 
+    auto spawnNetworkEntity(const std::shared_ptr<game::core::GameEngine> &engine, const engine::config::JsonObject &spawnEntry) -> void
+    {
+        uint32_t networkId = server::logic::getNextNetworkId();
+
+        engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
+
+        if (spawnEntry.hasKey("position")) {
+            uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
+            uint16_t spawnY = static_cast<uint16_t>(spawnEntry["position"]["y"]);
+
+            engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, spawnX, spawnY});
+        }
+
+        if (spawnEntry.hasKey("velocity")) {
+            int8_t velX = static_cast<int8_t>(spawnEntry["velocity"]["x"]);
+            int8_t velY = static_cast<int8_t>(spawnEntry["velocity"]["y"]);
+
+            engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, velX, velY});
+        }
+    }
+
+    static void spawnSceneStartupEntities(const std::shared_ptr<game::core::GameEngine> &engine, int mapId, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager)
+    {
+        auto [mapName, mapPath] = sceneManager->getScenePath(mapId);
+
+        if (mapPath.empty()) {
+            return;
+        }
+
+        engine::config::JsonObject mapConfig(mapPath);
+
+        if (mapConfig.hasKey("startup")) {
+            for (const auto &spawnEntry : mapConfig["startup"].getArray()) {
+                server::logic::spawnNetworkEntity(engine, spawnEntry);
+            }
+        }
+    }
+
     auto onNetworkConnect(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::NetworkConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -486,6 +524,16 @@ namespace server::logic
         }
     }
 
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendEntityCollision(handler, event);
+            rtype::logic::onEntityCollision(engine, event);
+        }
+    }
+
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -496,23 +544,23 @@ namespace server::logic
         }
     }
 
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdatePositionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendEntityMove(handler, event);
-            rtype::logic::onEntityMove(engine, event);
+            rtype::logic::onEntityUpdatePosition(engine, event);
+            server::protocol::handleSendEntityUpdatePosition(handler, event);
         }
     }
 
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateVelocityEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendEntityCollision(handler, event);
-            rtype::logic::onEntityCollision(engine, event);
+            rtype::logic::onEntityUpdateVelocity(engine, event);
+            server::protocol::handleSendEntityUpdateVelocity(handler, event);
         }
     }
 
@@ -558,33 +606,20 @@ namespace server::logic
 
             server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
 
-            std::string mapPath;
-
-            engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
-
-            engine::config::JsonObject scenesConfig = serverConfig["scenes"];
-
-            for (auto &key : scenesConfig.getKeys()) {
-                auto sceneData = scenesConfig[key];
-                if (static_cast<int>(sceneData["id"]) == event.getMapId()) {
-                    mapPath = static_cast<std::string>(sceneData["path"]);
-                    break;
-                }
-            }
+            auto [mapName, mapPath] = sceneManager->getScenePath(event.getMapId());
 
             if (mapPath.empty()) {
                 engine::logger::Logger::error("Map ID " + std::to_string(event.getMapId()) + " not found in config.");
                 return;
             }
 
-            sceneManager->init(serverConfig);
+            spawnSceneStartupEntities(engine, event.getMapId(), sceneManager);
+
             sceneManager->changeScene(event.getMapId());
 
-            networkId = getNextNetworkId();
+            engine::config::JsonObject mapConfig(mapPath);
 
-            engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1, 100, 100, 0, 0}); // bon ici c guez mais jfais spawn en hard pr et donc moche
-
-            server::protocol::handleSendGameStart(handler, {rtype::enums::EventOrigin::LOCAL, 1});
+            spawnNetworkEntity(engine, mapConfig["spawn_points"].getArray()[0]);
         }
     }
 }

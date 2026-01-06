@@ -12,6 +12,11 @@
 #include "components/Layer.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
+#include "components/Viewport.hpp"
+#include "components/Scroll.hpp"
+
+#include "systems/ScrollSystem.hpp"
+
 
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"

@@ -11,14 +11,24 @@
 #include <cstdint>
 #include "math/Vector2D.hpp"
 
-enum HITBOX_TYPE : std::uint8_t
+enum HITBOX_TYPE : uint8_t
 {
     NONE,
-    ENEMY,
+    WALL,
     ALLY,
-    PLAYER,
-    BULLET,
-    WALL
+    ALLY_BULLET,
+    ALLY_POWERUP,
+    ENEMY,
+    ENEMY_BULLET
+};
+
+
+enum CollisionSide : uint8_t
+{
+    NORTH,
+    SOUTH,
+    EAST,
+    WEST
 };
 
 namespace rtype::components

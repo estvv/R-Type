@@ -186,6 +186,15 @@ namespace engine::config
              */
             auto getArray(void) const -> std::vector<JsonObject>;
 
+            /**
+             * @brief Check if the JSON object has a specific key
+             *
+             * @param key Key to check
+             * @return true if key exists
+             * @return false otherwise
+             */
+            auto hasKey(const std::string &key) const -> bool;
+
         private:
             /**
              * @brief Instance of nlohmann::json that holds the JSON data

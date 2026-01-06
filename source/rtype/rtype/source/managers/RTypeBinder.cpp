@@ -39,10 +39,10 @@ namespace rtype::managers
                     hitboxType = HITBOX_TYPE::ENEMY;
                 } else if (typeStr == "ally" || typeStr == "ALLY") {
                     hitboxType = HITBOX_TYPE::ALLY;
-                } else if (typeStr == "player" || typeStr == "PLAYER") {
-                    hitboxType = HITBOX_TYPE::PLAYER;
-                } else if (typeStr == "bullet" || typeStr == "BULLET") {
-                    hitboxType = HITBOX_TYPE::BULLET;
+                } else if (typeStr == "enemy_bullet" || typeStr == "ENEMY_BULLET") {
+                    hitboxType = HITBOX_TYPE::ENEMY_BULLET;
+                } else if (typeStr == "ally_bullet" || typeStr == "ALLY_BULLET") {
+                    hitboxType = HITBOX_TYPE::ALLY_BULLET;
                 } else if (typeStr == "wall" || typeStr == "WALL") {
                     hitboxType = HITBOX_TYPE::WALL;
                 }

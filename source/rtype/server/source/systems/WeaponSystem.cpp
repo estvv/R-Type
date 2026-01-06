@@ -14,9 +14,11 @@ namespace server::systems
     {
     }
 
-    void WeaponSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
+    void WeaponSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
     {
         float dt = static_cast<float>(this->_timer.getSeconds());
+        // auto &colliders = registry.getComponents<rtype::components::Collider>();
+        // auto &scales = registry.getComponents<engine::components::Scale>();
 
         this->_timer.restart();
 
@@ -27,21 +29,21 @@ namespace server::systems
                 weapon.setShootingRequest(false);
                 weapon.setCooldown(weapon.getFireRate());
 
-                auto &colliders = registry.getComponents<rtype::components::Collider>();
-                auto &scales = registry.getComponents<engine::components::Scale>();
+                uint32_t networkId = server::logic::getNextNetworkId();
 
-                if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
-                    float scale = scales[i]->getFactor();
+                float spawnX = pos.getX();
+                float spawnY = pos.getY();
 
-                    uint16_t spawnX = pos.getX() + static_cast<uint16_t>((colliders[i]->getXOffset() + colliders[i]->getWidth()) * scale);
-                    uint16_t spawnY = pos.getY() + static_cast<uint16_t>((colliders[i]->getYOffset() + (colliders[i]->getHeight() / 2)) * scale);
+                // if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
+                //     float scale = scales[i]->getFactor();
 
-                    this->_eventManager->publish<rtype::events::EntitySpawnEvent>(
-                        {rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(), spawnX, spawnY, weapon.getVelocity().getX(), weapon.getVelocity().getY()});
-                } else {
-                    this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, server::logic::getNextNetworkId(), weapon.getProjectileRef(),
-                                                                                   static_cast<uint16_t>(pos.getX() + 30), pos.getY(), weapon.getVelocity().getX(), weapon.getVelocity().getY()});
-                }
+                //     spawnX = pos.getX() + (colliders[i]->getWidth() * scale);
+                //     spawnY = pos.getY() + ((colliders[i]->getHeight() / 2.0F) * scale);
+                // }
+
+                this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getProjectileRef()});
+                this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint16_t>(spawnX), static_cast<uint16_t>(spawnY)});
+                this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getVelocity().getX(), weapon.getVelocity().getY()});
             }
         }
     }

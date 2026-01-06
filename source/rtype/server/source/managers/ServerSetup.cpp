@@ -175,8 +175,12 @@ namespace server::managers
             server::logic::onEntityKill(engine, handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntityMoveEvent>([engine, handler](const rtype::events::EntityMoveEvent &event) -> void {
-            server::logic::onEntityMove(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdatePositionEvent>([engine, handler](const rtype::events::EntityUpdatePositionEvent &event) -> void {
+            server::logic::onEntityUpdatePosition(engine, handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateVelocityEvent>([engine, handler](const rtype::events::EntityUpdateVelocityEvent &event) -> void {
+            server::logic::onEntityUpdateVelocity(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {

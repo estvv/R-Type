@@ -3,19 +3,21 @@
     "systems": [
         "WeaponSystem"
     ],
-    "map": {
-        "id": 1,
-        "scrollSpeed": 2.0,
-        "width": 1000,
-        "height": 400
-    },
-    "spawns": [
+    "spawn_points": [
+        {
+            "ref": 1,
+            "position": { "x": 300, "y": 100 }
+        }
+    ],
+    "startup": [
+        {
+            "ref": 0
+        }
+    ],
+    "level_data": [
         {
             "ref": 3,
-            "position": {
-                "x": 300,
-                "y": 100
-            }
+            "position": { "x": 500, "y": 200 }
         }
     ]
 }

@@ -187,6 +187,7 @@ namespace rtype::network
         GameStartPacket packet = empty<GameStartPacket>();
 
         packet.mapId = event.getMapId();
+        packet.playerControllableNetworkId = event.getControllablePlayerNetworkId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_START), packet, true}};
     }
@@ -225,21 +226,8 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
         packet.ref = event.getRef();
-        packet.x = event.getPosition().getX();
-        packet.y = event.getPosition().getY();
-        packet.vx = event.getVelocity().getX();
-        packet.vy = event.getVelocity().getY();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_SPAWN), packet}};
-    }
-
-    auto packEntityKillEvent(const events::EntityKillEvent &event) -> game::network::NetworkData
-    {
-        EntityKillPacket packet = empty<EntityKillPacket>();
-
-        packet.networkId = event.getNetworkId();
-
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_KILL), packet}};
     }
 
     auto packEntityCollisionEvent(const events::EntityCollisionEvent &event) -> game::network::NetworkData
@@ -252,15 +240,35 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_COLLISION), packet}};
     }
 
-    auto packEntityMoveEvent(const events::EntityMoveEvent &event) -> game::network::NetworkData
+    auto packEntityKillEvent(const events::EntityKillEvent &event) -> game::network::NetworkData
     {
-        EntityMovePacket packet = empty<EntityMovePacket>();
+        EntityKillPacket packet = empty<EntityKillPacket>();
+
+        packet.networkId = event.getNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_KILL), packet}};
+    }
+
+    auto packEntityUpdatePositionEvent(const events::EntityUpdatePositionEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdatePositionPacket packet = empty<EntityUpdatePositionPacket>();
 
         packet.networkId = event.getNetworkId();
         packet.x = static_cast<int16_t>(event.getPosition().getX());
         packet.y = static_cast<int16_t>(event.getPosition().getY());
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_MOVE), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_POSITION), packet}};
+    }
+
+    auto packEntityUpdateVelocityEvent(const events::EntityUpdateVelocityEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateVelocityPacket packet = empty<EntityUpdateVelocityPacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.vx = event.getVelocity().getX();
+        packet.vy = event.getVelocity().getY();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY), packet}};
     }
 
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData

@@ -209,4 +209,9 @@ namespace engine::config
         }
         return result;
     }
+
+    auto JsonObject::hasKey(const std::string &key) const -> bool
+    {
+        return this->_json.contains(key);
+    }
 }

@@ -12,6 +12,7 @@
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
 #include "components/Weapon.hpp"
+
 #include "logic/ServerLogic.hpp"
 #include "managers/EventManager.hpp"
 

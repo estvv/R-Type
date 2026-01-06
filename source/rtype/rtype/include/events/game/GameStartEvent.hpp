@@ -20,8 +20,9 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              * @param mapId The ID of the map to start
+             * @param controllablePlayerNetworkId The network ID of the controllable player
              */
-            GameStartEvent(enums::EventOrigin origin, uint8_t mapId);
+            GameStartEvent(enums::EventOrigin origin, uint8_t mapId, uint32_t controllablePlayerNetworkId);
 
             /**
              * @brief Destroy the Game Start Event object
@@ -36,17 +37,36 @@ namespace rtype::events
             auto getMapId(void) const -> uint8_t;
 
             /**
+             * @brief Get the Controllable Player Network Id object
+             *
+             * @return The controllable player network ID
+             */
+            auto getControllablePlayerNetworkId(void) const -> uint32_t;
+
+            /**
              * @brief Set the Map ID object
              *
              * @param mapId The map ID to set
              */
             auto setMapId(uint8_t mapId) -> void = delete;
 
+            /**
+             * @brief Set the Controllable Player Network Id object
+             *
+             * @param controllablePlayerNetworkId The controllable player network ID to set
+             */
+            auto setControllablePlayerNetworkId(uint32_t controllablePlayerNetworkId) -> void = delete;
+
         private:
             /**
              * @brief The ID of the map to start
              */
             uint8_t _mapId;
+
+            /**
+             * @brief The network ID of the controllable player
+             */
+            uint32_t _controllablePlayerNetworkId;
     };
 
     /**

@@ -13,6 +13,7 @@
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
+#include <exception>
 
 #include "Entity.hpp"
 #include "SparseArray.hpp"
@@ -56,6 +57,14 @@ namespace engine::ecs
              */
             template <class Component>
             auto getComponents(void) const -> const SparseArray<Component> &;
+
+            /**
+             * @brief Get the Entity From Index object
+             *
+             * @param index index of the entity
+             * @return Type of the entity
+             */
+            // auto getEntityFromIndex(std::size_t index) const -> Entity;
 
             /**
              * @brief Add a component to an entity

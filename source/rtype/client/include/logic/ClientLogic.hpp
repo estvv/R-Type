@@ -10,6 +10,7 @@
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
+#include "managers/SceneManager.hpp"
 #include "network/handlers/ClientHandler.hpp"
 
 #include "logic/RTypeLogic.hpp"
@@ -154,8 +155,9 @@ namespace client::logic
      *
      * @param handler The client handler
      * @param event The GameStartEvent
+     * @param sceneManager The scene manager
      */
-    auto onGameStart(const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void;
+    auto onGameStart(const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_METADATA event
@@ -187,9 +189,16 @@ namespace client::logic
      * @param engine The game engine
      * @param handler The client handler
      * @param event The EntitySpawnEvent
-     * @param myNetworkID The client's network ID
      */
-    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void;
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_COLLISION event
+     *
+     * @param engine The game engine
+     * @param event The EntityCollisionEvent
+     */
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_KILL event
@@ -200,20 +209,20 @@ namespace client::logic
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Handle a ENTITY_MOVE event
+     * @brief Handle a ENTITY_UPDATE_POSITION event
      *
      * @param engine The game engine
-     * @param event The EntityMoveEvent
+     * @param event The EntityUpdatePositionEvent
      */
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityMoveEvent &event) -> void;
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void;
 
     /**
-     * @brief Handle a ENTITY_COLLISION event
+     * @brief Handle a ENTITY_UPDATE_VELOCITY event
      *
      * @param engine The game engine
-     * @param event The EntityCollisionEvent
+     * @param event The EntityUpdateVelocityEvent
      */
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

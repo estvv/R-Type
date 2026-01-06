@@ -37,8 +37,9 @@
 // Entity Packets
 #include "network/packets/entity/EntityCollisionPacket.hpp"
 #include "network/packets/entity/EntityKillPacket.hpp"
-#include "network/packets/entity/EntityMovePacket.hpp"
 #include "network/packets/entity/EntitySpawnPacket.hpp"
+#include "network/packets/entity/EntityUpdatePositionPacket.hpp"
+#include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
 
 // Dev Packets
 #include "network/packets/dev/DevDirectConnectPacket.hpp"

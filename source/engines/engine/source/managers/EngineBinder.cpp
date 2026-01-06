@@ -46,10 +46,38 @@ namespace engine::managers
 
                 // builder.with<engine::components::Layer>(id);
             });
+
+        factory.bindComponent(
+            "viewport",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<engine::components::Viewport>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float w = static_cast<float>(config["w"]);
+                float h = static_cast<float>(config["h"]);
+
+                builder.with<engine::components::Viewport>(w, h);
+            });
+
+        factory.bindComponent(
+            "scroll",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<engine::components::Scroll>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float speed = static_cast<float>(config["speed"]);
+                float offset = static_cast<float>(config["offset"]);
+
+                builder.with<engine::components::Scroll>(speed, offset);
+            });
     }
 
-    auto bindEngineSystems(engine::managers::SystemFactory &) -> void
+    auto bindEngineSystems(engine::managers::SystemFactory &factory) -> void
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Engine", MY_YELLOW) + " Systems");
+
+        factory.bindSystem("ScrollSystem", [](const auto &, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Scroll>(engine::systems::ScrollSystem());
+        });
     }
 }
