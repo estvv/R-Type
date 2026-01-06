@@ -55,7 +55,8 @@ namespace rtype::network
 
     auto packLobbyFetchEvent(const events::LobbyFetchEvent &) -> game::network::NetworkData
     {
-        LobbyFetchPacket packet = empty<LobbyFetchPacket>();
+        LobbyFetchPacket packet;
+        std::memset(&packet, 0, sizeof(LobbyFetchPacket));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH), packet}};
     }
@@ -102,7 +103,8 @@ namespace rtype::network
 
     auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &) -> game::network::NetworkData
     {
-        LobbyDeletePacket packet = empty<LobbyDeletePacket>();
+        LobbyDeletePacket packet;
+        std::memset(&packet, 0, sizeof(LobbyDeletePacket));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DELETE), packet}};
     }
@@ -130,7 +132,8 @@ namespace rtype::network
 
     auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &) -> game::network::NetworkData
     {
-        LobbyLeavePacket packet = empty<LobbyLeavePacket>();
+        LobbyLeavePacket packet;
+        std::memset(&packet, 0, sizeof(LobbyLeavePacket));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_LEAVE), packet}};
     }
