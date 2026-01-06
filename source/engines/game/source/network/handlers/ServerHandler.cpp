@@ -62,7 +62,7 @@ namespace game::network::handlers
                 engine::logger::Logger::info("Client removed from registry: " + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()));
                 it = this->_clients.erase(it);
             } else {
-                ++it;
+                it++;
             }
         }
     }

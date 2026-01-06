@@ -48,7 +48,7 @@ namespace server::managers
         return {};
     }
 
-    auto Lobby::getPlayers() const -> const std::map<uint32_t, PlayerInfo> &
+    auto Lobby::getPlayers(void) const -> const std::map<uint32_t, PlayerInfo> &
     {
         return this->_players;
     }
@@ -60,7 +60,7 @@ namespace server::managers
         }
     }
 
-    auto Lobby::areAllPlayersReady() const -> bool
+    auto Lobby::areAllPlayersReady(void) const -> bool
     {
         if (this->_players.empty()) {
             return false;
@@ -71,17 +71,17 @@ namespace server::managers
         });
     }
 
-    auto Lobby::getPlayerCount() const -> uint8_t
+    auto Lobby::getPlayerCount(void) const -> uint8_t
     {
         return static_cast<uint8_t>(this->_players.size());
     }
 
-    auto Lobby::getId() const -> uint32_t
+    auto Lobby::getId(void) const -> uint32_t
     {
         return this->_id;
     }
 
-    auto Lobby::getOwnerId() const -> uint32_t
+    auto Lobby::getOwnerId(void) const -> uint32_t
     {
         return this->_ownerId;
     }
@@ -96,12 +96,12 @@ namespace server::managers
         this->_maxPlayers = maxPlayers;
     }
 
-    auto Lobby::getMaxPlayers() const -> uint8_t
+    auto Lobby::getMaxPlayers(void) const -> uint8_t
     {
         return this->_maxPlayers;
     }
 
-    auto Lobby::getName() const -> const std::string &
+    auto Lobby::getName(void) const -> const std::string &
     {
         return this->_name;
     }
@@ -111,17 +111,17 @@ namespace server::managers
         this->_password = password;
     }
 
-    auto Lobby::getPassword() const -> const std::string &
+    auto Lobby::getPassword(void) const -> const std::string &
     {
         return this->_password;
     }
 
-    auto Lobby::isPublic() const -> bool
+    auto Lobby::isPublic(void) const -> bool
     {
         return this->_password.empty();
     }
 
-    auto Lobby::isFull() const -> bool
+    auto Lobby::isFull(void) const -> bool
     {
         return getPlayerCount() >= _maxPlayers;
     }

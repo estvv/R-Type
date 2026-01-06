@@ -37,6 +37,7 @@ namespace game::network::handlers
      */
     struct Client
     {
+        public:
             Endpoint endpoint;
             std::string username;
     };

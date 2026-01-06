@@ -22,6 +22,7 @@ namespace server::managers
      */
     struct PlayerInfo
     {
+        public:
             game::network::Endpoint endpoint;
             std::string username;
             bool isReady;
@@ -92,7 +93,7 @@ namespace server::managers
              *
              * @return Map of NetworkID -> PlayerInfo
              */
-            auto getPlayers() const -> const std::map<uint32_t, PlayerInfo> &;
+            auto getPlayers(void) const -> const std::map<uint32_t, PlayerInfo> &;
 
             /**
              * @brief Set a player's ready state
@@ -107,28 +108,28 @@ namespace server::managers
              *
              * @return true if all players are ready, false otherwise
              */
-            auto areAllPlayersReady() const -> bool;
+            auto areAllPlayersReady(void) const -> bool;
 
             /**
              * @brief Get current number of players
              *
              * @return The current number of players
              */
-            auto getPlayerCount() const -> uint8_t;
+            auto getPlayerCount(void) const -> uint8_t;
 
             /**
              * @brief Get the unique identifier of the lobby
              *
              * @return The unique identifier of the lobby
              */
-            auto getId() const -> uint32_t;
+            auto getId(void) const -> uint32_t;
 
             /**
              * @brief Get the Network ID of the lobby owner
              *
              * @return The owner's network ID
              */
-            auto getOwnerId() const -> uint32_t;
+            auto getOwnerId(void) const -> uint32_t;
 
             /**
              * @brief Set the Network ID of the lobby owner
@@ -149,14 +150,14 @@ namespace server::managers
              *
              * @return The maximum number of players
              */
-            auto getMaxPlayers() const -> uint8_t;
+            auto getMaxPlayers(void) const -> uint8_t;
 
             /**
              * @brief Get the name of the lobby
              *
              * @return The name of the lobby
              */
-            auto getName() const -> const std::string &;
+            auto getName(void) const -> const std::string &;
 
             /**
              * @brief Set the password of the lobby
@@ -170,21 +171,21 @@ namespace server::managers
              *
              * @return The password of the lobby
              */
-            auto getPassword() const -> const std::string &;
+            auto getPassword(void) const -> const std::string &;
 
             /**
              * @brief Check if the lobby is public (no password)
              *
              * @return true if the lobby is public, false otherwise
              */
-            auto isPublic() const -> bool;
+            auto isPublic(void) const -> bool;
 
             /**
              * @brief Check if the lobby is full
              *
              * @return true if the lobby is full, false otherwise
              */
-            auto isFull() const -> bool;
+            auto isFull(void) const -> bool;
 
         private:
             /**
