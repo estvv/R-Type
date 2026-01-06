@@ -1,4 +1,5 @@
 find_package(asio CONFIG REQUIRED)
+find_package(lz4 CONFIG REQUIRED)
 
 file(GLOB_RECURSE GAME_SRC "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
 
@@ -21,6 +22,7 @@ target_include_directories(game PUBLIC
 target_link_libraries(game PUBLIC
     engine
     asio::asio
+    lz4::lz4
 )
 
 if(WIN32)
