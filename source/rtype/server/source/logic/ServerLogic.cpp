@@ -301,7 +301,7 @@ namespace server::logic
         server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, endpoint});
 
         if (lobby->getPlayerCount() > 0) {
-            // TODO: notify the lobby that the player has left            
+            // TODO: notify the lobby that the player has left
 
             if (lobby->getOwnerId() == networkId) {
                 uint32_t newOwnerId = lobby->getPlayers().begin()->first;
