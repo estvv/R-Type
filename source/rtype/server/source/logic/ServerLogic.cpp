@@ -137,7 +137,7 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         const game::network::Endpoint &endpoint = event.getIssuer();
-        uint32_t networkId = handler->getClientNetworkID(endpoint);
+        uint32_t networkId = 0;
 
         try {
             networkId = handler->getClientNetworkID(endpoint);
