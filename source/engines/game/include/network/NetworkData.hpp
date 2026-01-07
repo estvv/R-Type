@@ -52,6 +52,13 @@ namespace game::network
             auto getPacket(void) const -> const Packet &;
 
             /**
+             * @brief Get the Packet object
+             *
+             * @return The Packet object
+             */
+            auto getPacket(void) -> Packet &;
+
+            /**
              * @brief Get the Endpoint object
              *
              * @return The Endpoint object
