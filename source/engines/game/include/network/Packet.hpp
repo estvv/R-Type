@@ -9,8 +9,10 @@
 
 #include <cstdint>
 #include <cstring>
+#include <lz4.h>
 #include <string>
 #include <vector>
+
 #include "errors/Errors.hpp"
 
 namespace game::network
@@ -138,6 +140,11 @@ namespace game::network
              * @brief Size of the payload
              */
             uint16_t _payloadSize;
+
+            /**
+             * @brief Original size of the payload
+             */
+            uint16_t _originalPayloadSize;
 
             /**
              * @brief Payload data
