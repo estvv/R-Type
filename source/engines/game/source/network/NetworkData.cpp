@@ -24,6 +24,11 @@ namespace game::network
         return this->_packet;
     }
 
+    auto NetworkData::getPacket(void) -> Packet &
+    {
+        return this->_packet;
+    }
+
     auto NetworkData::getEndpoint(void) const -> const Endpoint &
     {
         return this->_endpoint;

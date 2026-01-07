@@ -16,7 +16,9 @@ namespace rtype::network
         std::memset(packet.username, 0, sizeof(packet.username));
         std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT), packet}};
+        game::network::NetworkData data = {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT), packet}};
+        data.getPacket().setReliable(true);
+        return data;
     }
 
     auto packNetworkConnectAckEvent(const events::NetworkConnectAckEvent &event) -> game::network::NetworkData
@@ -25,7 +27,9 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
+        game::network::NetworkData data = {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
+        data.getPacket().setReliable(true);
+        return data;
     }
 
     auto packNetworkDisconnectEvent(const events::NetworkDisconnectEvent &event) -> game::network::NetworkData
@@ -269,6 +273,9 @@ namespace rtype::network
 
         packet.mapId = event.getMapId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::DEV_DIRECT_CONNECT), packet}};
+        // Exemple of a reliable packet
+        game::network::NetworkData data = {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::DEV_DIRECT_CONNECT), packet}};
+        data.getPacket().setReliable(true);
+        return data;
     }
 }

@@ -21,6 +21,20 @@
 namespace game::network::handlers
 {
     /**
+     * @brief Timeout for packet retransmission in milliseconds
+     */
+    constexpr uint64_t PACKET_RETRY_TIMEOUT_MS = 200;
+
+    /**
+     * @brief Structure representing a pending reliable packet
+     */
+    struct PendingPacket
+    {
+        Packet packet;
+        std::chrono::steady_clock::time_point lastSentTime;
+    };
+
+    /**
      * @brief Abstract Network Handler class
      *
      * @tparam BufferSize Size of the receive buffer
