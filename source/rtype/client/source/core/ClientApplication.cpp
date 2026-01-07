@@ -50,7 +50,7 @@ namespace client::core
 
         manager.init(clientConfig);
         if (this->_isDevMode) {
-            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, 1});
+            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, 1, game::network::Endpoint{}});
             manager.changeScene(1);
         } else {
             manager.changeScene(10);
@@ -74,7 +74,7 @@ namespace client::core
 
             if (!this->_wrapper->windowIsOpen()) {
                 this->_isDisconnecting = true;
-                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint(), this->_myNetworkID});
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
                 this->_isRunning = false;
                 continue;
             }

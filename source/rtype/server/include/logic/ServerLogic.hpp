@@ -19,6 +19,7 @@
 
 #include "events/Events.hpp"
 
+#include "managers/LobbyManager.hpp"
 #include "managers/SceneManager.hpp"
 
 namespace server::logic
@@ -78,16 +79,17 @@ namespace server::logic
      * @param engine The game engine
      * @param event The LobbyFetchEvent
      */
-    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyFetchEvent &event) -> void;
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
-     * @brief Handle a LOBBY_FETCH_ACK event
+     * @brief Handle a LOBBY_DATA event
      *
      * @param engine The game engine
      * @param handler The server handler
-     * @param event The LobbyFetchAckEvent
+     * @param event The LobbyDataEvent
      */
-    auto onLobbyFetchAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchAckEvent &event) -> void;
+    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event
@@ -95,8 +97,10 @@ namespace server::logic
      * @param engine The game engine
      * @param handler The server handler
      * @param event The LobbyCreateEvent
+     * @param lobbyManager The lobby manager
      */
-    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event) -> void;
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE_ACK event
@@ -112,8 +116,10 @@ namespace server::logic
      * @param engine The game engine
      * @param handler The server handler
      * @param event The LobbyDeleteEvent
+     * @param lobbyManager The lobby manager
      */
-    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event) -> void;
+    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_JOIN event
@@ -122,7 +128,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyJoinEvent
      */
-    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinEvent &event) -> void;
+    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinEvent &event,
+                     const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_JOIN_ACK event
@@ -139,7 +146,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyLeaveEvent
      */
-    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void;
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_PLAYER event
@@ -156,7 +164,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The LobbyReadyEvent
      */
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a LOBBY_MESSAGE event
@@ -164,17 +173,10 @@ namespace server::logic
      * @param engine The game engine
      * @param handler The server handler
      * @param event The LobbyMessageEvent
+     * @param lobbyManager The lobby manager
      */
-    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
-
-    /**
-     * @brief Handle a LOBBY_STATUS event
-     *
-     * @param engine The game engine
-     * @param handler The server handler
-     * @param event The LobbyStatusEvent
-     */
-    auto onLobbyStatus(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void;
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event,
+                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a GAME_START event

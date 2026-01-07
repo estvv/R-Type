@@ -41,8 +41,8 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>(rtype::network::unpackLobbyFetchEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_FETCH_ACK, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>(rtype::network::unpackLobbyFetchAckEvent(data));
+        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_DATA, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::LobbyDataEvent>(rtype::network::unpackLobbyDataEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_CREATE, [engine](game::network::NetworkData &data) -> void {
@@ -85,7 +85,7 @@ namespace server::managers
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine](const rtype::events::NetworkConnectEvent &event) -> void {
             server::logic::onNetworkConnect(engine, event);
@@ -107,52 +107,48 @@ namespace server::managers
             server::logic::onNetworkPong(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyFetchEvent>([engine](const rtype::events::LobbyFetchEvent &event) -> void {
-            server::logic::onLobbyFetch(engine, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyFetchEvent>([engine, handler, lobbyManager](const rtype::events::LobbyFetchEvent &event) -> void {
+            server::logic::onLobbyFetch(engine, handler, event, lobbyManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyFetchAckEvent>([handler](const rtype::events::LobbyFetchAckEvent &event) -> void {
-            server::logic::onLobbyFetchAck(handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyDataEvent>([handler](const rtype::events::LobbyDataEvent &event) -> void {
+            server::logic::onLobbyData(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler](const rtype::events::LobbyCreateEvent &event) -> void {
-            server::logic::onLobbyCreate(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler, lobbyManager](const rtype::events::LobbyCreateEvent &event) -> void {
+            server::logic::onLobbyCreate(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateAckEvent>([handler](const rtype::events::LobbyCreateAckEvent &event) -> void {
             server::logic::onLobbyCreateAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyDeleteEvent>([engine, handler](const rtype::events::LobbyDeleteEvent &event) -> void {
-            server::logic::onLobbyDelete(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyDeleteEvent>([engine, handler, lobbyManager](const rtype::events::LobbyDeleteEvent &event) -> void {
+            server::logic::onLobbyDelete(engine, handler, event, lobbyManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyJoinEvent>([engine, handler](const rtype::events::LobbyJoinEvent &event) -> void {
-            server::logic::onLobbyJoin(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyJoinEvent>([engine, handler, lobbyManager](const rtype::events::LobbyJoinEvent &event) -> void {
+            server::logic::onLobbyJoin(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyJoinAckEvent>([handler](const rtype::events::LobbyJoinAckEvent &event) -> void {
             server::logic::onLobbyJoinAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyLeaveEvent>([engine, handler](const rtype::events::LobbyLeaveEvent &event) -> void {
-            server::logic::onLobbyLeave(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyLeaveEvent>([engine, handler, lobbyManager](const rtype::events::LobbyLeaveEvent &event) -> void {
+            server::logic::onLobbyLeave(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyPlayerEvent>([engine, handler](const rtype::events::LobbyPlayerEvent &event) -> void {
             server::logic::onLobbyPlayer(engine, handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyReadyEvent>([engine, handler](const rtype::events::LobbyReadyEvent &event) -> void {
-            server::logic::onLobbyReady(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyReadyEvent>([engine, handler, lobbyManager](const rtype::events::LobbyReadyEvent &event) -> void {
+            server::logic::onLobbyReady(engine, handler, event, lobbyManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyMessageEvent>([engine, handler](const rtype::events::LobbyMessageEvent &event) -> void {
-            server::logic::onLobbyMessage(engine, handler, event);
-        });
-
-        engine->getEngine()->subscribe<rtype::events::LobbyStatusEvent>([engine, handler](const rtype::events::LobbyStatusEvent &event) -> void {
-            server::logic::onLobbyStatus(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyMessageEvent>([engine, handler, lobbyManager](const rtype::events::LobbyMessageEvent &event) -> void {
+            server::logic::onLobbyMessage(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler](const rtype::events::GameStartEvent &event) -> void {

@@ -13,7 +13,5 @@ namespace rtype::network
 {
     struct LobbyDeletePacket
     {
-        public:
-            uint32_t networkId;
     };
 }

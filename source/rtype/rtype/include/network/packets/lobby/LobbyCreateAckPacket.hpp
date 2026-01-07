@@ -15,6 +15,6 @@ namespace rtype::network
     {
         public:
             uint8_t status;
-            uint8_t lobbyId;
+            uint32_t lobbyId;
     };
 }

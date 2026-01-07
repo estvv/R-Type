@@ -6,9 +6,17 @@
 */
 
 #include "logic/ServerLogic.hpp"
+#include <cstdint>
+#include <string>
 
 namespace server::logic
 {
+    auto getPendingUsernames() -> std::unordered_map<uint32_t, std::string> &
+    {
+        static std::unordered_map<uint32_t, std::string> pendingUsernames;
+        return pendingUsernames;
+    }
+
     auto getNextNetworkId(void) -> uint32_t
     {
         static std::atomic<uint32_t> nextNetworkId{1};
@@ -22,12 +30,24 @@ namespace server::logic
 
         uint32_t networkId = getNextNetworkId();
 
-        engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId});
+        getPendingUsernames()[networkId] = event.getUsername();
+
+        engine->getEngine()->publish<rtype::events::NetworkConnectAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
     }
 
     auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
+        std::string username = "Player";
+        auto &pending = getPendingUsernames();
+
+        if (pending.find(event.getNetworkId()) != pending.end()) {
+            username = pending[event.getNetworkId()];
+            pending.erase(event.getNetworkId());
+        }
+
+        handler->addClient(event.getNetworkId(), event.getEndpoint(), username);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkConnectAck(handler, event);
@@ -41,7 +61,15 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendNetworkDisconnect(handler, event);
         }
-        handler->removeClient(event.getEndpoint());
+
+        auto &pending = getPendingUsernames();
+        const game::network::Endpoint &endpoint = event.getIssuer();
+        const uint32_t networkId = handler->getClientNetworkID(endpoint);
+        if (pending.find(networkId) != pending.end()) {
+            pending.erase(networkId);
+        }
+
+        handler->removeClient(endpoint);
     }
 
     auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void
@@ -64,29 +92,73 @@ namespace server::logic
         }
     }
 
-    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyFetchEvent &event) -> void
+    auto onLobbyFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>({rtype::enums::EventOrigin::LOCAL, 0}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        const auto &endpoint = event.getIssuer();
+
+        uint32_t requesterId = 0;
+        try {
+            requesterId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyFetch: Unknown client attempted to fetch lobbies.");
+            return;
+        }
+
+        auto lobbies = lobbyManager->getLobbies();
+
+        for (const auto &[id, lobby] : lobbies) {
+            engine->getEngine()->publish<rtype::events::LobbyDataEvent>(
+                {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), !lobby->isPublic(), lobby->getPlayerCount()});
         }
     }
 
-    auto onLobbyFetchAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchAckEvent &event) -> void
+    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyFetchAck(handler, event);
+            server::protocol::handleSendLobbyData(handler, event);
         }
     }
 
-    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyCreateEvent &event) -> void
+    auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 0, 1}); //! TODO METTRE DES VRAIES VALEURS POUR LES PARAMETRES
+        const game::network::Endpoint &endpoint = event.getIssuer();
+
+        uint32_t networkId = 0;
+        try {
+            networkId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyCreate: Unknown client attempted to create lobby.");
+            return;
+        }
+
+        if (lobbyManager->getLobbyByPlayer(endpoint)) {
+            engine::logger::Logger::warn("LobbyCreate: Client " + std::to_string(networkId) + " is already in a lobby.");
+            engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, 1, 0, endpoint});
+            return;
+        }
+
+        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
+        auto lobby = lobbyManager->getLobby(lobbyId);
+
+        if (lobby) {
+            lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
+        }
+
+        uint8_t status = 0; // Success
+
+        engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>({rtype::enums::EventOrigin::LOCAL, status, lobbyId, endpoint});
     }
 
     auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void
@@ -94,25 +166,93 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            // TODO: send ack to client
             server::protocol::handleSendLobbyCreateAck(handler, event);
         }
     }
 
-    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyDeleteEvent &event) -> void
+    auto onLobbyDelete(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event,
+                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            return;
+        }
+
+        const game::network::Endpoint &issuerEndpoint = event.getIssuer();
+        const uint32_t ownerNetworkId = handler->getClientNetworkID(issuerEndpoint);
+        auto lobby = lobbyManager->getLobbyByPlayer(issuerEndpoint);
+        const std::string issuerEndpointString(issuerEndpoint.getAddress() + ":" + std::to_string(issuerEndpoint.getPort()));
+
+        if (!lobby) {
+            engine::logger::Logger::warn("LobbyDelete: Client " + issuerEndpointString + " is not in a lobby.");
+            return;
+        }
+
+        if (lobby->getOwnerId() != ownerNetworkId) {
+            engine::logger::Logger::warn("LobbyDelete: Client " + issuerEndpointString + " attempted to delete lobby " + std::to_string(lobby->getId()) + " but is not the owner.");
+            return;
+        }
+
+        engine::logger::Logger::info("Deleting Lobby " + std::to_string(lobby->getId()) + " (Requested by Owner " + issuerEndpointString + ")");
+
+        auto players = lobby->getPlayers();
+        for (const auto &[netId, info] : players) {
+            server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, info.endpoint});
+        }
+
+        lobbyManager->deleteLobby(lobby->getId());
     }
 
-    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinEvent &event) -> void
+    auto onLobbyJoin(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinEvent &event,
+                     const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            // TODO implémenter la logique de mettre un joueur dans un lobby
-            //! On a son networkId, le lobbyId et le password
-            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, 0});
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
         }
+
+        const game::network::Endpoint &endpoint = event.getIssuer();
+
+        uint32_t networkId = 0;
+        try {
+            networkId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            return;
+        }
+
+        if (lobbyManager->getLobbyByPlayer(endpoint)) {
+            engine::logger::Logger::warn("LobbyJoin: Client " + std::to_string(networkId) + " is already in a lobby.");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // Error
+            return;
+        }
+
+        auto lobby = lobbyManager->getLobby(event.getLobbyId());
+
+        if (!lobby) {
+            engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(event.getLobbyId()) + " not found for Client " + std::to_string(networkId) + ".");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 1}); // 1 = ERROR (Not found)
+            return;
+        }
+
+        if (!lobby->isPublic() && lobby->getPassword() != event.getLobbyPassword()) {
+            engine::logger::Logger::warn("LobbyJoin: Client " + std::to_string(networkId) + " provided wrong password for Lobby " + std::to_string(lobby->getId()) + ".");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 3}); // 3 = WRONG PASSWORD
+            return;
+        }
+
+        if (lobby->isFull()) {
+            engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(lobby->getId()) + " is full. Client " + std::to_string(networkId) + " cannot join.");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 2}); // 2 = FULL
+            return;
+        }
+
+        lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
+
+        engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
+
+        // TODO: notify the lobby that a new player has joined
     }
 
     auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void
@@ -124,26 +264,96 @@ namespace server::logic
         }
     }
 
-    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
+    auto onLobbyLeave(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        // TODO implémenter la logique de faire sortir un joueur d'un lobby
-        //! On a son networkId
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendLobbyLeave(handler, event);
+            return;
+        }
+
+        const auto &endpoint = event.getIssuer();
+
+        auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+        if (!lobby) {
+            return;
+        }
+
+        uint32_t networkId = 0;
+        std::string username;
+
+        for (const auto &[id, info] : lobby->getPlayers()) {
+            if (info.endpoint == endpoint) {
+                networkId = id;
+                username = info.username;
+                break;
+            }
+        }
+
+        if (networkId == 0)
+            return;
+
+        lobby->removePlayer(networkId);
+        engine::logger::Logger::info("LobbyLeave: " + username + " (" + std::to_string(networkId) + ") left lobby " + std::to_string(lobby->getId()));
+
+        server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, endpoint});
+
+        if (lobby->getPlayerCount() > 0) {
+            // TODO: notify the lobby that the player has left
+
+            if (lobby->getOwnerId() == networkId) {
+                uint32_t newOwnerId = lobby->getPlayers().begin()->first;
+                lobby->setOwnerId(newOwnerId);
+
+                engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + ": New owner is " + std::to_string(newOwnerId));
+                // TODO: notify the lobby about the new owner
+            }
+        }
+
+        // TODO: broadcast updated lobby status to all players in the lobby
+
+        if (lobby->getPlayerCount() == 0) {
+            engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is empty. Deleting.");
+            lobbyManager->deleteLobby(lobby->getId());
         }
     }
 
-    auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyKickEvent &event) -> void
+    auto onLobbyKick(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyKickEvent &event,
+                     const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        // TODO implémenter la logique de kicker un joueur d'un lobby
-        //! On a son networkId
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, event.getKickedNetworkId()});
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
         }
+
+        const game::network::Endpoint &ownerEndpoint = event.getIssuer();
+        uint32_t ownerNetworkId = handler->getClientNetworkID(ownerEndpoint);
+
+        auto lobby = lobbyManager->getLobbyByPlayer(ownerEndpoint);
+        if (!lobby) {
+            return;
+        }
+
+        if (lobby->getOwnerId() != ownerNetworkId) {
+            engine::logger::Logger::warn("LobbyKick: Player " + std::to_string(ownerNetworkId) + " tried to kick but is not owner.");
+            return;
+        }
+
+        uint32_t targetId = event.getKickedNetworkId();
+        if (!lobby->hasPlayer(targetId)) {
+            return;
+        }
+
+        lobby->removePlayer(targetId);
+
+        const game::network::Endpoint &targetEndpoint = handler->getClientEndpoint(targetId);
+        server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, targetEndpoint});
+
+        engine::logger::Logger::info("LobbyKick: Player " + std::to_string(targetId) + " kicked from Lobby " + std::to_string(lobby->getId()));
+        // TODO: broadcast the lobby that the player has been kicked
     }
 
     auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void
@@ -155,29 +365,60 @@ namespace server::logic
         }
     }
 
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+                      const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            server::protocol::handleSendLobbyReady(handler, event);
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        game::network::Endpoint endpoint;
+        try {
+            endpoint = handler->getClientEndpoint(event.getNetworkId());
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyReady: Unknown client " + std::to_string(event.getNetworkId()));
+            return;
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+        if (lobby) {
+            lobby->setPlayerReady(event.getNetworkId(), event.getIsReady());
+
+            auto packet = rtype::network::packLobbyReadyEvent(event).getPacket();
+
+            lobby->broadcast(handler, packet, 0);
+
+            if (lobby->getPlayerCount() > 0 && lobby->areAllPlayersReady()) {
+                engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
+                // TODO: Trigger GameStart logic
+            }
         }
     }
 
-    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &, const rtype::events::LobbyMessageEvent &event) -> void
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event,
+                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        game::network::Endpoint senderEndpoint;
+        try {
+            senderEndpoint = handler->getClientEndpoint(event.getSenderNetworkId());
+        } catch (...) {
+            return;
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(senderEndpoint);
+        if (lobby) {
+            auto packet = rtype::network::packLobbyMessageEvent(event).getPacket();
+            lobby->broadcast(handler, packet, 0);
+        }
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
-    }
-
-    auto onLobbyStatus(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyStatusEvent &event) -> void
-    {
-        rtype::logic::displayEvent(event);
-
-        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            server::protocol::handleSendLobbyStatus(handler, event);
-        }
     }
 
     auto onGameStart(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void
@@ -313,7 +554,9 @@ namespace server::logic
 
             uint32_t networkId = getNextNetworkId();
 
-            server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId});
+            handler->addClient(networkId, event.getEndpoint(), "Developer");
+
+            server::protocol::handleSendNetworkConnectAck(handler, {rtype::enums::EventOrigin::LOCAL, networkId, event.getEndpoint()});
 
             std::string mapPath;
 

@@ -7,7 +7,9 @@
 
 #pragma once
 
+#include <cstdint>
 #include <ostream>
+
 #include "events/Event.hpp"
 
 namespace rtype::events
@@ -16,16 +18,17 @@ namespace rtype::events
     {
         public:
             /**
-             * @brief Construct a new Lobby Create Event object
+             * @brief Construct a new Lobby Create Ack Event object
              *
              * @param origin The origin of the event
-             * @param status The status of the lobby creation
+             * @param status The status of the lobby creation (0 = Success)
              * @param lobbyId The ID of the created lobby
+             * @param endpoint The endpoint of the requester
              */
-            LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint8_t lobbyId);
+            LobbyCreateAckEvent(enums::EventOrigin origin, uint8_t status, uint32_t lobbyId, const game::network::Endpoint &endpoint);
 
             /**
-             * @brief Destroy the Lobby Create Event object
+             * @brief Destroy the Lobby Create Ack Event object
              */
             ~LobbyCreateAckEvent() = default;
 
@@ -41,32 +44,18 @@ namespace rtype::events
              *
              * @return The ID of the created lobby
              */
-            auto getLobbyId(void) const -> uint8_t;
-
-            /**
-             * @brief Set the Status object
-             *
-             * @param status The status of the lobby creation
-             */
-            auto setStatus(uint8_t status) -> void = delete;
-
-            /**
-             * @brief Set the Lobby ID object
-             *
-             * @param lobbyId The ID of the created lobby
-             */
-            auto setLobbyId(uint8_t lobbyId) -> void = delete;
+            auto getLobbyId(void) const -> uint32_t;
 
         private:
             /**
-             * @brief The status of the lobby creation
+             * @brief The status of the lobby creation (0 = Success)
              */
             uint8_t _status;
 
             /**
              * @brief The ID of the created lobby
              */
-            uint8_t _lobbyId;
+            uint32_t _lobbyId;
     };
 
     /**

@@ -23,6 +23,7 @@
 #include "protocol/ServerProtocol.hpp"
 
 #include "managers/EventManager.hpp"
+#include "managers/LobbyManager.hpp"
 #include "managers/SceneManager.hpp"
 #include "managers/ServerBinder.hpp"
 #include "managers/ServerDatabase.hpp"
@@ -109,5 +110,10 @@ namespace server::core
              * @brief The server database manager
              */
             std::shared_ptr<server::managers::ServerDatabase> _database;
+
+            /**
+             * @brief The lobby manager
+             */
+            std::shared_ptr<server::managers::LobbyManager> _lobbyManager;
     };
 }

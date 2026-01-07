@@ -9,6 +9,7 @@
 
 #include <ostream>
 #include "events/Event.hpp"
+#include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
@@ -20,8 +21,9 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              * @param mapId The ID of the map to connect to
+             * @param endpoint The endpoint of the developer (optional)
              */
-            DevDirectConnectEvent(enums::EventOrigin origin, uint8_t mapId);
+            DevDirectConnectEvent(enums::EventOrigin origin, uint8_t mapId, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Dev Direct Connect Event object
@@ -36,6 +38,13 @@ namespace rtype::events
             auto getMapId(void) const -> uint8_t;
 
             /**
+             * @brief Get the Endpoint object
+             *
+             * @return The endpoint object
+             */
+            auto getEndpoint(void) const -> game::network::Endpoint;
+
+            /**
              * @brief Set the Map ID object
              *
              * @param mapId The ID of the map to connect to
@@ -47,6 +56,11 @@ namespace rtype::events
              * @brief The ID of the map to connect to
              */
             uint8_t _mapId;
+
+            /**
+             * @brief The endpoint object
+             */
+            game::network::Endpoint _endpoint;
     };
 
     /**

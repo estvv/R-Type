@@ -34,8 +34,8 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::NetworkPongEvent>(rtype::network::unpackNetworkPongEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_FETCH_ACK, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::LobbyFetchAckEvent>(rtype::network::unpackLobbyFetchAckEvent(data));
+        receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_DATA, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::LobbyDataEvent>(rtype::network::unpackLobbyDataEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_LEAVE, [engine](game::network::NetworkData &data) -> void {
@@ -107,8 +107,12 @@ namespace client::managers
             client::logic::onNetworkPong(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyFetchAckEvent>([engine](const rtype::events::LobbyFetchAckEvent &event) -> void {
-            client::logic::onLobbyFetchAck(event);
+        engine->getEngine()->subscribe<rtype::events::LobbyFetchEvent>([engine, handler](const rtype::events::LobbyFetchEvent &event) -> void {
+            client::logic::onLobbyFetch(handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::LobbyDataEvent>([engine, handler](const rtype::events::LobbyDataEvent &event) -> void {
+            client::logic::onLobbyData(handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler](const rtype::events::LobbyCreateEvent &event) -> void {

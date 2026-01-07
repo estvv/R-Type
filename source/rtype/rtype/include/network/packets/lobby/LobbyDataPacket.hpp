@@ -2,25 +2,22 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** LobbyStatusPacket
+** LobbyDataPacket
 */
 
 #pragma once
 
 #include <cstdint>
 
-#define MAX_PLAYERS 4
-#define MAX_MESSAGES 500
-
 namespace rtype::network
 {
-    struct LobbyStatusPacket
+    struct LobbyDataPacket
     {
         public:
-            uint8_t lobbyId;
-            char lobbyName[32];
+            uint32_t lobbyId;
+            uint32_t ownerId;
+            char name[32];
             uint8_t isPrivate;
-            uint32_t ownerNetworkId;
             uint8_t currentPlayers;
     };
 }

@@ -16,7 +16,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, static_cast<std::string>(pkt.username)};
+        return {rtype::enums::EventOrigin::NETWORK, static_cast<std::string>(pkt.username), data.getEndpoint()};
     }
 
     auto unpackNetworkConnectAckEvent(const game::network::NetworkData &data) -> events::NetworkConnectAckEvent
@@ -26,17 +26,12 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, data.getEndpoint()};
     }
 
     auto unpackNetworkDisconnectEvent(const game::network::NetworkData &data) -> events::NetworkDisconnectEvent
     {
-        game::network::Packet packet = data.getPacket();
-        NetworkDisconnectPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint(), pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackNetworkPingEvent(const game::network::NetworkData &data) -> events::NetworkPingEvent
@@ -61,22 +56,17 @@ namespace rtype::network
 
     auto unpackLobbyFetchEvent(const game::network::NetworkData &data) -> events::LobbyFetchEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyFetchPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
-    auto unpackLobbyFetchAckEvent(const game::network::NetworkData &data) -> events::LobbyFetchAckEvent
+    auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent
     {
         game::network::Packet packet = data.getPacket();
-        LobbyFetchAckPacket pkt = {};
+        LobbyDataPacket pkt = {};
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyCount};
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.isPrivate != 0, pkt.currentPlayers};
     }
 
     auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent
@@ -86,7 +76,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.maxPlayers, std::string(pkt.name), std::string(pkt.password)};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.maxPlayers, std::string(pkt.name), std::string(pkt.password), data.getEndpoint()};
     }
 
     auto unpackLobbyCreateAckEvent(const game::network::NetworkData &data) -> events::LobbyCreateAckEvent
@@ -96,17 +86,12 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.status, pkt.lobbyId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.status, pkt.lobbyId, data.getEndpoint()};
     }
 
     auto unpackLobbyDeleteEvent(const game::network::NetworkData &data) -> events::LobbyDeleteEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyDeletePacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackLobbyJoinEvent(const game::network::NetworkData &data) -> events::LobbyJoinEvent
@@ -116,7 +101,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.lobbyId, static_cast<std::string>(pkt.password)};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.password), data.getEndpoint()};
     }
 
     auto unpackLobbyJoinAckEvent(const game::network::NetworkData &data) -> events::LobbyJoinAckEvent
@@ -126,17 +111,12 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.status};
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.status};
     }
 
     auto unpackLobbyLeaveEvent(const game::network::NetworkData &data) -> events::LobbyLeaveEvent
     {
-        game::network::Packet packet = data.getPacket();
-        LobbyLeavePacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId};
+        return {rtype::enums::EventOrigin::NETWORK, data.getEndpoint()};
     }
 
     auto unpackLobbyKickEvent(const game::network::NetworkData &data) -> events::LobbyKickEvent
@@ -146,7 +126,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.ownerNetworkId, pkt.kickedNetworkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.kickedNetworkId, data.getEndpoint()};
     }
 
     auto unpackLobbyPlayerEvent(const game::network::NetworkData &data) -> events::LobbyPlayerEvent
@@ -176,17 +156,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, std::string(pkt.message)};
-    }
-
-    auto unpackLobbyStatusEvent(const game::network::NetworkData &data) -> events::LobbyStatusEvent
-    {
-        game::network::Packet packet = data.getPacket();
-        LobbyStatusPacket pkt = {};
-
-        packet >> pkt;
-
-        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.lobbyName), pkt.isPrivate != 0, pkt.ownerNetworkId, pkt.currentPlayers};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, std::string(pkt.message)};
     }
 
     auto unpackGameStartEvent(const game::network::NetworkData &data) -> events::GameStartEvent
@@ -276,6 +246,6 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId, data.getEndpoint()};
     }
 }

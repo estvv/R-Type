@@ -12,7 +12,8 @@
 #include <cstdint>
 #include <deque>
 #include <iostream>
-#include <set>
+#include <string>
+#include <unordered_map>
 
 #include "logger/Logger.hpp"
 #include "network/Context.hpp"
@@ -30,6 +31,16 @@ namespace game::network::handlers
      * @brief Size of the server recv buffer
      */
     constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
+
+    /**
+     * @brief Structure representing a connected client
+     */
+    struct Client
+    {
+        public:
+            Endpoint endpoint;
+            std::string username;
+    };
 
     /**
      * @brief UDP Server for R-Type
@@ -59,6 +70,13 @@ namespace game::network::handlers
             auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
 
             /**
+             * @brief Send a packet to a specific client by ID
+             * @param packet Packet to send
+             * @param id Target client ID
+             */
+            auto sendTo(const Packet &packet, uint32_t id) -> void;
+
+            /**
              * @brief Send a packet to a specific client
              * @param data Network data containing packet and endpoint
              */
@@ -76,6 +94,41 @@ namespace game::network::handlers
              */
             auto removeClient(const Endpoint &endpoint) -> void;
 
+            /**
+             * @brief Remove a client from the known clients list by ID
+             * @param id ID of the client to remove
+             */
+            auto removeClient(uint32_t id) -> void;
+
+            /**
+             * @brief Add a client to the registry with an ID and username
+             * @param id The client's Network ID
+             * @param endpoint The client's endpoint
+             * @param username The client's username
+             */
+            auto addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void;
+
+            /**
+             * @brief Get the client endpoint from its ID
+             * @param id The client's Network ID
+             * @return The client's endpoint
+             */
+            auto getClientEndpoint(uint32_t id) -> Endpoint;
+
+            /**
+             * @brief Get the client ID from its endpoint
+             * @param endpoint The client's endpoint
+             * @return The client's Network ID
+             */
+            auto getClientNetworkID(const Endpoint &endpoint) -> uint32_t;
+
+            /**
+             * @brief Get the client username from its ID
+             * @param id The client's Network ID
+             * @return The client's username
+             */
+            auto getClientUsername(uint32_t id) -> std::string;
+
         private:
             /**
              * @brief Asynchronous receive loop
@@ -88,8 +141,8 @@ namespace game::network::handlers
             Endpoint _remoteEndpoint;
 
             /**
-             * @brief Set of known clients
+             * @brief Map of known clients (ID -> Client Info)
              */
-            std::set<Endpoint> _clients;
+            std::unordered_map<uint32_t, Client> _clients;
     };
 }

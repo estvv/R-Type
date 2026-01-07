@@ -22,32 +22,12 @@ namespace rtype::events
              * @param origin The origin of the event
              * @param networkId The network ID
              */
-            LobbyFetchEvent(enums::EventOrigin origin, uint32_t networkId);
+            LobbyFetchEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Fetch Event object
              */
             ~LobbyFetchEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID
-             */
-            auto getNetworkId(void) const -> uint32_t;
-
-            /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId The network ID
-             */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
-
-        private:
-            /**
-             * @brief The network ID
-             */
-            uint32_t _networkId;
     };
 
     /**

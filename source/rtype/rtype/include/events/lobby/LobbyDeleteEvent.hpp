@@ -20,34 +20,14 @@ namespace rtype::events
              * @brief Construct a new Lobby Delete Event object
              *
              * @param origin The origin of the event
-             * @param networkId The network ID
+             * @param endpoint The endpoint of the player
              */
-            LobbyDeleteEvent(enums::EventOrigin origin, uint32_t networkId);
+            LobbyDeleteEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Delete Event object
              */
             ~LobbyDeleteEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID
-             */
-            auto getNetworkId(void) const -> uint32_t;
-
-            /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId The network ID
-             */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
-
-        private:
-            /**
-             * @brief The network ID
-             */
-            uint32_t _networkId;
     };
 
     /**

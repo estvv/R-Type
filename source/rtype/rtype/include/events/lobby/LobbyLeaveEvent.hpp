@@ -22,32 +22,12 @@ namespace rtype::events
              * @param origin The origin of the event
              * @param networkId The network ID
              */
-            LobbyLeaveEvent(enums::EventOrigin origin, uint32_t networkId);
+            LobbyLeaveEvent(enums::EventOrigin origin, const game::network::Endpoint &endpoint);
 
             /**
              * @brief Destroy the Lobby Leave Event object
              */
             ~LobbyLeaveEvent() = default;
-
-            /**
-             * @brief Get the Network ID object
-             *
-             * @return The network ID
-             */
-            auto getNetworkId(void) const -> uint32_t;
-
-            /**
-             * @brief Set the Network ID object
-             *
-             * @param networkId The network ID
-             */
-            auto setNetworkId(uint32_t networkId) -> void = delete;
-
-        private:
-            /**
-             * @brief The network ID
-             */
-            uint32_t _networkId;
     };
 
     /**

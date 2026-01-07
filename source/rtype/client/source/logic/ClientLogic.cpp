@@ -63,13 +63,9 @@ namespace client::logic
         }
     }
 
-    auto onLobbyFetchAck(const rtype::events::LobbyFetchAckEvent &event) -> void
+    auto onLobbyData(const std::shared_ptr<Handler> &, const rtype::events::LobbyDataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
-
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            // TODO Handle lobby fetch ack event (update UI)
-        }
     }
 
     auto onLobbyCreate(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event) -> void

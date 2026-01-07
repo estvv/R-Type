@@ -11,18 +11,13 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyCreateEvent &event) -> std::ostream &
     {
-        return os << "LobbyCreateEvent { networkId: " << event.getNetworkId() << ", maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName()
-                  << ", lobbyPassword: " << event.getLobbyPassword() << " }";
+        return os << "LobbyCreateEvent { maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName() << ", lobbyPassword: " << event.getLobbyPassword()
+                  << ", endpoint: " << event.getIssuer() << " }";
     }
 
-    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint32_t networkId, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword) :
-        Event(origin), _networkId(networkId), _maxPlayers(maxPlayers), _lobbyName(lobbyName), _lobbyPassword(lobbyPassword)
+    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint), _maxPlayers(maxPlayers), _lobbyName(lobbyName), _lobbyPassword(lobbyPassword)
     {
-    }
-
-    auto LobbyCreateEvent::getNetworkId(void) const -> uint32_t
-    {
-        return this->_networkId;
     }
 
     auto LobbyCreateEvent::getMaxPlayers(void) const -> uint8_t

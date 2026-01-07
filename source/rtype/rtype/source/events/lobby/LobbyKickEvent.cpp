@@ -11,17 +11,12 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyKickEvent &event) -> std::ostream &
     {
-        return os << "LobbyKickEvent { ownerNetworkId: " << event.getOwnerNetworkId() << ", kickedNetworkId: " << event.getKickedNetworkId() << " }";
+        return os << "LobbyKickEvent { ownerNetworkId: " << event.getIssuer() << ", kickedNetworkId: " << event.getKickedNetworkId() << " }";
     }
 
-    LobbyKickEvent::LobbyKickEvent(enums::EventOrigin origin, uint32_t ownerNetworkId, uint32_t kickedNetworkId) :
-        Event(origin), _ownerNetworkId(ownerNetworkId), _kickedNetworkId(kickedNetworkId)
+    LobbyKickEvent::LobbyKickEvent(enums::EventOrigin origin, uint32_t kickedNetworkId, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint), _kickedNetworkId(kickedNetworkId)
     {
-    }
-
-    auto LobbyKickEvent::getOwnerNetworkId(void) const -> uint32_t
-    {
-        return this->_ownerNetworkId;
     }
 
     auto LobbyKickEvent::getKickedNetworkId(void) const -> uint32_t

@@ -25,16 +25,14 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
+        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_CONNECT_ACK), packet}};
     }
 
     auto packNetworkDisconnectEvent(const events::NetworkDisconnectEvent &event) -> game::network::NetworkData
     {
         NetworkDisconnectPacket packet = empty<NetworkDisconnectPacket>();
 
-        packet.networkId = event.getNetworkId();
-
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+        return {event.getIssuer(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
     }
 
     auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData
@@ -55,29 +53,33 @@ namespace rtype::network
         return {event.getSender(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_PONG), packet}};
     }
 
-    auto packLobbyFetchEvent(const events::LobbyFetchEvent &event) -> game::network::NetworkData
+    auto packLobbyFetchEvent(const events::LobbyFetchEvent &) -> game::network::NetworkData
     {
-        LobbyFetchPacket packet = empty<LobbyFetchPacket>();
-
-        packet.networkId = event.getNetworkId();
+        LobbyFetchPacket packet;
+        std::memset(&packet, 0, sizeof(LobbyFetchPacket));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH), packet}};
     }
 
-    auto packLobbyFetchAckEvent(const events::LobbyFetchAckEvent &event) -> game::network::NetworkData
+    auto packLobbyDataEvent(const events::LobbyDataEvent &event) -> game::network::NetworkData
     {
-        LobbyFetchAckPacket packet = empty<LobbyFetchAckPacket>();
+        LobbyDataPacket packet = empty<LobbyDataPacket>();
 
-        packet.lobbyCount = event.getLobbyCounter();
+        packet.lobbyId = event.getLobbyId();
+        packet.ownerId = event.getOwnerId();
+        packet.isPrivate = event.isPrivate() ? 1 : 0;
+        packet.currentPlayers = event.getCurrentPlayers();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_FETCH_ACK), packet}};
+        std::memset(packet.name, 0, sizeof(packet.name));
+        std::memcpy(packet.name, event.getName().c_str(), std::min(event.getName().size(), sizeof(packet.name) - 1));
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DATA), packet}};
     }
 
     auto packLobbyCreateEvent(const events::LobbyCreateEvent &event) -> game::network::NetworkData
     {
         LobbyCreatePacket packet = empty<LobbyCreatePacket>();
 
-        packet.networkId = event.getNetworkId();
         packet.maxPlayers = event.getMaxPlayers();
 
         std::memset(packet.name, 0, sizeof(packet.name));
@@ -99,11 +101,11 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE_ACK), packet}};
     }
 
-    auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &event) -> game::network::NetworkData
+    auto packLobbyDeleteEvent(const events::LobbyDeleteEvent &) -> game::network::NetworkData
     {
-        LobbyDeletePacket packet = empty<LobbyDeletePacket>();
+        LobbyDeletePacket packet;
+        std::memset(&packet, 0, sizeof(LobbyDeletePacket));
 
-        packet.networkId = event.getNetworkId();
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DELETE), packet}};
     }
 
@@ -111,7 +113,6 @@ namespace rtype::network
     {
         LobbyJoinPacket packet = empty<LobbyJoinPacket>();
 
-        packet.networkId = event.getNetworkId();
         packet.lobbyId = event.getLobbyId();
 
         std::memset(packet.password, 0, sizeof(packet.password));
@@ -129,11 +130,10 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN_ACK), packet}};
     }
 
-    auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &event) -> game::network::NetworkData
+    auto packLobbyLeaveEvent(const events::LobbyLeaveEvent &) -> game::network::NetworkData
     {
-        LobbyLeavePacket packet = empty<LobbyLeavePacket>();
-
-        packet.networkId = event.getNetworkId();
+        LobbyLeavePacket packet;
+        std::memset(&packet, 0, sizeof(LobbyLeavePacket));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_LEAVE), packet}};
     }
@@ -142,7 +142,6 @@ namespace rtype::network
     {
         LobbyKickPacket packet = empty<LobbyKickPacket>();
 
-        packet.ownerNetworkId = event.getOwnerNetworkId();
         packet.kickedNetworkId = event.getKickedNetworkId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_KICK), packet}};
@@ -175,26 +174,12 @@ namespace rtype::network
     {
         LobbyMessagePacket packet = empty<LobbyMessagePacket>();
 
-        packet.playerNetworkId = event.getSenderNetworkId();
+        packet.networkId = event.getSenderNetworkId();
 
         std::memset(packet.message, 0, sizeof(packet.message));
         std::memcpy(packet.message, event.getMessage().c_str(), std::min(event.getMessage().size(), sizeof(packet.message) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_MESSAGE), packet}};
-    }
-
-    auto packLobbyStatusEvent(const events::LobbyStatusEvent &event) -> game::network::NetworkData
-    {
-        LobbyStatusPacket packet = empty<LobbyStatusPacket>();
-
-        packet.lobbyId = event.getLobbyId();
-
-        std::memset(packet.lobbyName, 0, sizeof(packet.lobbyName));
-        std::memcpy(packet.lobbyName, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.lobbyName) - 1));
-
-        packet.ownerNetworkId = event.getOwnerNetworkId();
-
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_STATUS), packet}};
     }
 
     auto packGameStartEvent(const events::GameStartEvent &event) -> game::network::NetworkData

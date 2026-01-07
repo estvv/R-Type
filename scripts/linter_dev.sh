@@ -9,7 +9,7 @@ if [ -z "$CLANG_TIDY" ] || [ -z "$BUILD_DIR" ]; then
     exit 1
 fi
 
-FILES=$(git diff --name-only --diff-filter=ACM | grep -E '\.(cpp|hpp)$' || true)
+FILES=$((git diff --name-only --diff-filter=ACM && git ls-files --others --exclude-standard) | grep -E '\.(cpp|hpp)$' || true)
 
 if [ -z "$FILES" ]; then
     echo "No modified files to lint."

@@ -1,0 +1,49 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** LobbyManager
+*/
+
+#include "managers/LobbyManager.hpp"
+
+namespace server::managers
+{
+    auto LobbyManager::createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password) -> uint32_t
+    {
+        uint32_t id = (this->_nextLobbyId)++;
+        this->_lobbies.emplace(id, std::make_shared<Lobby>(id, ownerId, maxPlayers, name, password));
+        return id;
+    }
+
+    auto LobbyManager::deleteLobby(uint32_t id) -> bool
+    {
+        return this->_lobbies.erase(id) > 0;
+    }
+
+    auto LobbyManager::getLobby(uint32_t id) -> std::shared_ptr<Lobby>
+    {
+        if (this->_lobbies.find(id) != this->_lobbies.end()) {
+            return this->_lobbies[id];
+        }
+        return nullptr;
+    }
+
+    auto LobbyManager::getLobbies(void) -> const std::map<uint32_t, std::shared_ptr<Lobby>> &
+    {
+        return this->_lobbies;
+    }
+
+    auto LobbyManager::getLobbyByPlayer(const game::network::Endpoint &endpoint) -> std::shared_ptr<Lobby>
+    {
+        for (auto &[id, lobby] : this->_lobbies) {
+            const auto &players = lobby->getPlayers();
+            for (const auto &[playerId, playerInfo] : players) {
+                if (playerInfo.endpoint == endpoint) {
+                    return lobby;
+                }
+            }
+        }
+        return nullptr;
+    }
+}
