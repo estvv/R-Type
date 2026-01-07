@@ -1,3 +1,6 @@
 [submodule "vcpkg"]
 	path = vcpkg
 	url = https://github.com/microsoft/vcpkg.git
+[submodule "tools/map-editor"]
+	path = tools/map-editor
+	url = git@github.com:chaipasdutou/rtype-map-editor.git
