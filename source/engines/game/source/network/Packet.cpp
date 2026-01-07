@@ -36,8 +36,10 @@ namespace game::network
 
         std::vector<uint8_t> compressed_payload;
         compressed_payload.resize(LZ4_compressBound(static_cast<int>(this->_payload.size())));
+        const void *source_ptr = this->_payload.data();
+        void *dest_ptr = compressed_payload.data();
         int compressed_size =
-            LZ4_compress_default(reinterpret_cast<const char *>(this->_payload.data()), reinterpret_cast<char *>(compressed_payload.data()), this->_payload.size(), compressed_payload.size());
+            LZ4_compress_default(static_cast<const char *>(source_ptr), static_cast<char *>(dest_ptr), static_cast<int>(this->_payload.size()), static_cast<int>(compressed_payload.size()));
 
         if (compressed_size > 0 && compressed_size < static_cast<int>(this->_payload.size())) {
             compressed_payload.resize(compressed_size);
@@ -95,7 +97,9 @@ namespace game::network
         if (size < originalSize) {
             std::vector<uint8_t> decompressed_payload;
             decompressed_payload.resize(originalSize);
-            int decompressed_size = LZ4_decompress_safe(reinterpret_cast<const char *>(data.data() + 9), reinterpret_cast<char *>(decompressed_payload.data()), size, originalSize);
+            const void *source_ptr = &data[9];
+            void *dest_ptr = decompressed_payload.data();
+            int decompressed_size = LZ4_decompress_safe(static_cast<const char *>(source_ptr), static_cast<char *>(dest_ptr), static_cast<int>(size), static_cast<int>(originalSize));
             if (decompressed_size < 0) {
                 throw engine::errors::PacketError("Decompression failed.");
             }
