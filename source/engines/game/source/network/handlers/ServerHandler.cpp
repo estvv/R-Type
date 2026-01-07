@@ -33,6 +33,7 @@ namespace game::network::handlers
             if (client.second.endpoint == endpoint) {
                 p.setSequenceId(client.second.currentSequenceId);
                 p.setAckId(client.second.lastReceivedSequenceId);
+                p.setAckBitfield(client.second.receivedBitfield);
                 client.second.currentSequenceId++;
                 break;
             }
@@ -89,7 +90,7 @@ namespace game::network::handlers
 
     auto ServerHandler::addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void
     {
-        this->_clients[id] = {.endpoint = endpoint, .username = username, .currentSequenceId = 0, .lastReceivedSequenceId = 0};
+        this->_clients[id] = {.endpoint = endpoint, .username = username, .currentSequenceId = 0, .lastReceivedSequenceId = 0, .receivedBitfield = 0};
         engine::logger::Logger::info("Client added: " + username + " (" + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()) + ") with ID: " + std::to_string(id));
     }
 
@@ -127,8 +128,21 @@ namespace game::network::handlers
 
                     for (auto &client : this->_clients) {
                         if (client.second.endpoint == this->_remoteEndpoint) {
-                            if (packet.getSequenceId() > client.second.lastReceivedSequenceId) {
-                                client.second.lastReceivedSequenceId = packet.getSequenceId();
+                            uint32_t seq = packet.getSequenceId();
+                            if (seq > client.second.lastReceivedSequenceId) {
+                                uint32_t diff = seq - client.second.lastReceivedSequenceId;
+                                if (diff > 32) {
+                                    client.second.receivedBitfield = 0;
+                                } else {
+                                    client.second.receivedBitfield <<= diff;
+                                    client.second.receivedBitfield |= (1 << (diff - 1));
+                                }
+                                client.second.lastReceivedSequenceId = seq;
+                            } else if (seq < client.second.lastReceivedSequenceId) {
+                                uint32_t diff = client.second.lastReceivedSequenceId - seq;
+                                if (diff <= 32) {
+                                    client.second.receivedBitfield |= (1 << (diff - 1));
+                                }
                             }
                             break;
                         }

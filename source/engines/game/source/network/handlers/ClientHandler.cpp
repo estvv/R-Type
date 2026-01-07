@@ -46,6 +46,7 @@ namespace game::network::handlers
         Packet p = packet;
         p.setSequenceId(this->_currentSequenceId);
         p.setAckId(this->_lastReceivedSequenceId);
+        p.setAckBitfield(this->_receivedBitfield);
         this->_currentSequenceId++;
 
         this->_socket.asyncSendTo(p, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
@@ -72,8 +73,21 @@ namespace game::network::handlers
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
 
-                    if (packet.getSequenceId() > this->_lastReceivedSequenceId) {
-                        this->_lastReceivedSequenceId = packet.getSequenceId();
+                    uint32_t seq = packet.getSequenceId();
+                    if (seq > this->_lastReceivedSequenceId) {
+                        uint32_t diff = seq - this->_lastReceivedSequenceId;
+                        if (diff > 32) {
+                            this->_receivedBitfield = 0;
+                        } else {
+                            this->_receivedBitfield <<= diff;
+                            this->_receivedBitfield |= (1 << (diff - 1));
+                        }
+                        this->_lastReceivedSequenceId = seq;
+                    } else if (seq < this->_lastReceivedSequenceId) {
+                        uint32_t diff = this->_lastReceivedSequenceId - seq;
+                        if (diff <= 32) {
+                            this->_receivedBitfield |= (1 << (diff - 1));
+                        }
                     }
 
                     std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());

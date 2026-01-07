@@ -148,6 +148,34 @@ namespace game::network
              */
             auto setAckId(uint32_t ackId) -> void;
 
+            /**
+             * @brief Get the Ack Bitfield object
+             *
+             * @return uint32_t The ack bitfield
+             */
+            auto getAckBitfield(void) const -> uint32_t;
+
+            /**
+             * @brief Set the Ack Bitfield object
+             *
+             * @param ackBitfield The ack bitfield
+             */
+            auto setAckBitfield(uint32_t ackBitfield) -> void;
+
+            /**
+             * @brief Check if the packet is reliable
+             *
+             * @return true if the packet is reliable, false otherwise
+             */
+            auto isReliable(void) const -> bool;
+
+            /**
+             * @brief Set the reliability of the packet
+             *
+             * @param isReliable true to make the packet reliable, false otherwise
+             */
+            auto setReliable(bool isReliable) -> void;
+
         private:
             /**
              * @brief Magic byte to identify valid packets
@@ -168,6 +196,16 @@ namespace game::network
              * @brief Acknowledgment ID for reliable delivery
              */
             uint32_t _ackId;
+
+            /**
+             * @brief Bitfield for redundant acknowledgments (last 32 packets)
+             */
+            uint32_t _ackBitfield;
+
+            /**
+             * @brief Flag to determine if the packet is reliable
+             */
+            bool _isReliable;
 
             /**
              * @brief Size of the payload

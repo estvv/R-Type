@@ -11,20 +11,20 @@
 namespace game::network
 {
     Packet::Packet() :
-        _magic(PACKET_MAGIC_BYTE), _opcode(0), _sequenceId(0), _ackId(0), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(0), _sequenceId(0), _ackId(0), _ackBitfield(0), _isReliable(false), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
     {
     }
 
     Packet::Packet(uint8_t op) :
-        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceId(0), _ackId(0), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceId(0), _ackId(0), _ackBitfield(0), _isReliable(false), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
     {
     }
 
     auto Packet::serialize(void) const -> std::vector<uint8_t>
     {
         std::vector<uint8_t> buffer;
-        // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + Payload Size (2) + Original Size (2) = 17 bytes
-        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
+        // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + AckBitfield (4) + Reliable (1) + Payload Size (2) + Original Size (2) = 22 bytes
+        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_ackBitfield) + sizeof(this->_isReliable) + sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
 
         // Serialize Magic (uint32_t) - Little Endian
         buffer.push_back(static_cast<uint8_t>(this->_magic & 0xFF));
@@ -45,6 +45,15 @@ namespace game::network
         buffer.push_back(static_cast<uint8_t>((this->_ackId >> 8) & 0xFF));
         buffer.push_back(static_cast<uint8_t>((this->_ackId >> 16) & 0xFF));
         buffer.push_back(static_cast<uint8_t>((this->_ackId >> 24) & 0xFF));
+
+        // Serialize Ack Bitfield (uint32_t) - Little Endian
+        buffer.push_back(static_cast<uint8_t>(this->_ackBitfield & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackBitfield >> 8) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackBitfield >> 16) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackBitfield >> 24) & 0xFF));
+
+        // Serialize Reliable (bool)
+        buffer.push_back(this->_isReliable ? 1 : 0);
 
         std::vector<uint8_t> compressed_payload;
         compressed_payload.resize(LZ4_compressBound(static_cast<int>(this->_payload.size())));
@@ -81,7 +90,7 @@ namespace game::network
 
     auto Packet::deserialize(const std::vector<uint8_t> &data) -> Packet
     {
-        if (data.size() < 17) {
+        if (data.size() < 22) {
             throw engine::errors::PacketError("Packet too small to contain header.");
         }
 
@@ -94,11 +103,13 @@ namespace game::network
         uint8_t opcode = data[4];
         uint32_t sequenceId = data[5] | (static_cast<uint32_t>(data[6]) << 8) | (static_cast<uint32_t>(data[7]) << 16) | (static_cast<uint32_t>(data[8]) << 24);
         uint32_t ackId = data[9] | (static_cast<uint32_t>(data[10]) << 8) | (static_cast<uint32_t>(data[11]) << 16) | (static_cast<uint32_t>(data[12]) << 24);
+        uint32_t ackBitfield = data[13] | (static_cast<uint32_t>(data[14]) << 8) | (static_cast<uint32_t>(data[15]) << 16) | (static_cast<uint32_t>(data[16]) << 24);
+        bool isReliable = data[17] != 0;
 
-        uint16_t size = data[13] | (static_cast<uint16_t>(data[14]) << 8);
-        uint16_t originalSize = data[15] | (static_cast<uint16_t>(data[16]) << 8);
+        uint16_t size = data[18] | (static_cast<uint16_t>(data[19]) << 8);
+        uint16_t originalSize = data[20] | (static_cast<uint16_t>(data[21]) << 8);
 
-        if (data.size() - 17 != size) {
+        if (data.size() - 22 != size) {
             throw engine::errors::PacketError("Payload size mismatch.");
         }
 
@@ -108,13 +119,15 @@ namespace game::network
         packet._opcode = opcode;
         packet._sequenceId = sequenceId;
         packet._ackId = ackId;
+        packet._ackBitfield = ackBitfield;
+        packet._isReliable = isReliable;
         packet._payloadSize = size;
         packet._originalPayloadSize = originalSize;
 
         if (size < originalSize) {
             std::vector<uint8_t> decompressed_payload;
             decompressed_payload.resize(originalSize);
-            const void *source_ptr = &data[17];
+            const void *source_ptr = &data[22];
             void *dest_ptr = decompressed_payload.data();
             int decompressed_size = LZ4_decompress_safe(static_cast<const char *>(source_ptr), static_cast<char *>(dest_ptr), static_cast<int>(size), static_cast<int>(originalSize));
             if (decompressed_size < 0) {
@@ -128,7 +141,7 @@ namespace game::network
 
             engine::logger::Logger::debug("Packet Decompressed [Seq: " + std::to_string(packet._sequenceId) + ", Ack: " + std::to_string(packet._ackId) + "]: " + std::to_string(size) + " -> " + std::to_string(originalSize));
         } else {
-            packet._payload.assign(data.begin() + 17, data.end());
+            packet._payload.assign(data.begin() + 22, data.end());
             engine::logger::Logger::debug("Packet Received (Uncompressed) [Seq: " + std::to_string(packet._sequenceId) + ", Ack: " + std::to_string(packet._ackId) + "]: " + std::to_string(size));
         }
 
@@ -163,6 +176,26 @@ namespace game::network
     auto Packet::setAckId(uint32_t ackId) -> void
     {
         this->_ackId = ackId;
+    }
+
+    auto Packet::getAckBitfield(void) const -> uint32_t
+    {
+        return this->_ackBitfield;
+    }
+
+    auto Packet::setAckBitfield(uint32_t ackBitfield) -> void
+    {
+        this->_ackBitfield = ackBitfield;
+    }
+
+    auto Packet::isReliable(void) const -> bool
+    {
+        return this->_isReliable;
+    }
+
+    auto Packet::setReliable(bool isReliable) -> void
+    {
+        this->_isReliable = isReliable;
     }
 
     auto Packet::operator>>(std::string &data) -> Packet &

@@ -88,5 +88,10 @@ namespace game::network::handlers
              * @brief Last sequence ID received from server
              */
             uint32_t _lastReceivedSequenceId{0};
+
+            /**
+             * @brief Bitfield of received packets from server
+             */
+            uint32_t _receivedBitfield{0};
     };
 }
