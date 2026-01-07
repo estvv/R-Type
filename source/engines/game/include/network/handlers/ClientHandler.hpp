@@ -78,5 +78,15 @@ namespace game::network::handlers
              * @brief Endpoint of the server
              */
             Endpoint _serverEndpoint;
+
+            /**
+             * @brief Current sequence ID to send
+             */
+            uint32_t _currentSequenceId{0};
+
+            /**
+             * @brief Last sequence ID received from server
+             */
+            uint32_t _lastReceivedSequenceId{0};
     };
 }

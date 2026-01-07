@@ -120,6 +120,34 @@ namespace game::network
              */
             auto operator<<(std::string &data) -> Packet &;
 
+            /**
+             * @brief Get the Sequence Id object
+             *
+             * @return uint32_t The sequence ID
+             */
+            auto getSequenceId(void) const -> uint32_t;
+
+            /**
+             * @brief Set the Sequence Id object
+             *
+             * @param sequenceId The sequence ID
+             */
+            auto setSequenceId(uint32_t sequenceId) -> void;
+
+            /**
+             * @brief Get the Ack Id object
+             *
+             * @return uint32_t The ack ID
+             */
+            auto getAckId(void) const -> uint32_t;
+
+            /**
+             * @brief Set the Ack Id object
+             *
+             * @param ackId The ack ID
+             */
+            auto setAckId(uint32_t ackId) -> void;
+
         private:
             /**
              * @brief Magic byte to identify valid packets
@@ -134,7 +162,12 @@ namespace game::network
             /**
              * @brief Sequence ID for ordering packets
              */
-            // uint32_t _sequenceID; // Currently unused
+            uint32_t _sequenceId;
+
+            /**
+             * @brief Acknowledgment ID for reliable delivery
+             */
+            uint32_t _ackId;
 
             /**
              * @brief Size of the payload

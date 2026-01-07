@@ -27,7 +27,18 @@ namespace game::network::handlers
 
     auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
-        this->_socket.asyncSendTo(packet, endpoint, [](const std::error_code &error, std::size_t) -> void {
+        Packet p = packet;
+
+        for (auto &client : this->_clients) {
+            if (client.second.endpoint == endpoint) {
+                p.setSequenceId(client.second.currentSequenceId);
+                p.setAckId(client.second.lastReceivedSequenceId);
+                client.second.currentSequenceId++;
+                break;
+            }
+        }
+
+        this->_socket.asyncSendTo(p, endpoint, [](const std::error_code &error, std::size_t) -> void {
             if (error) {
                 engine::logger::Logger::error("Server send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -78,7 +89,7 @@ namespace game::network::handlers
 
     auto ServerHandler::addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void
     {
-        this->_clients[id] = {.endpoint = endpoint, .username = username};
+        this->_clients[id] = {.endpoint = endpoint, .username = username, .currentSequenceId = 0, .lastReceivedSequenceId = 0};
         engine::logger::Logger::info("Client added: " + username + " (" + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()) + ") with ID: " + std::to_string(id));
     }
 
@@ -113,6 +124,15 @@ namespace game::network::handlers
                     std::vector<uint8_t> data(bytes_transferred);
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
+
+                    for (auto &client : this->_clients) {
+                        if (client.second.endpoint == this->_remoteEndpoint) {
+                            if (packet.getSequenceId() > client.second.lastReceivedSequenceId) {
+                                client.second.lastReceivedSequenceId = packet.getSequenceId();
+                            }
+                            break;
+                        }
+                    }
 
                     std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
 

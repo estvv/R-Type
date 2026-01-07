@@ -40,6 +40,8 @@ namespace game::network::handlers
         public:
             Endpoint endpoint;
             std::string username;
+            uint32_t currentSequenceId{0};
+            uint32_t lastReceivedSequenceId{0};
     };
 
     /**

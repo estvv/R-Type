@@ -43,7 +43,12 @@ namespace game::network::handlers
 
     auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, const std::function<void()> &onSent) -> void
     {
-        this->_socket.asyncSendTo(packet, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
+        Packet p = packet;
+        p.setSequenceId(this->_currentSequenceId);
+        p.setAckId(this->_lastReceivedSequenceId);
+        this->_currentSequenceId++;
+
+        this->_socket.asyncSendTo(p, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
             if (error) {
                 engine::logger::Logger::error("Client send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -66,6 +71,10 @@ namespace game::network::handlers
                     std::vector<uint8_t> data(bytes_transferred);
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
+
+                    if (packet.getSequenceId() > this->_lastReceivedSequenceId) {
+                        this->_lastReceivedSequenceId = packet.getSequenceId();
+                    }
 
                     std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
 

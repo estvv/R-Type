@@ -11,20 +11,20 @@
 namespace game::network
 {
     Packet::Packet() :
-        _magic(PACKET_MAGIC_BYTE), _opcode(0), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(0), _sequenceId(0), _ackId(0), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
     {
     }
 
     Packet::Packet(uint8_t op) :
-        _magic(PACKET_MAGIC_BYTE), _opcode(op), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
+        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceId(0), _ackId(0), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
     {
     }
 
     auto Packet::serialize(void) const -> std::vector<uint8_t>
     {
         std::vector<uint8_t> buffer;
-        // Header: Magic (4) + Opcode (1) + Payload Size (2) + Original Size (2) = 9 bytes
-        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
+        // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + Payload Size (2) + Original Size (2) = 17 bytes
+        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
 
         // Serialize Magic (uint32_t) - Little Endian
         buffer.push_back(static_cast<uint8_t>(this->_magic & 0xFF));
@@ -33,6 +33,18 @@ namespace game::network
         buffer.push_back(static_cast<uint8_t>((this->_magic >> 24) & 0xFF));
 
         buffer.push_back(this->_opcode);
+
+        // Serialize Sequence ID (uint32_t) - Little Endian
+        buffer.push_back(static_cast<uint8_t>(this->_sequenceId & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_sequenceId >> 8) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_sequenceId >> 16) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_sequenceId >> 24) & 0xFF));
+
+        // Serialize Ack ID (uint32_t) - Little Endian
+        buffer.push_back(static_cast<uint8_t>(this->_ackId & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackId >> 8) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackId >> 16) & 0xFF));
+        buffer.push_back(static_cast<uint8_t>((this->_ackId >> 24) & 0xFF));
 
         std::vector<uint8_t> compressed_payload;
         compressed_payload.resize(LZ4_compressBound(static_cast<int>(this->_payload.size())));
@@ -69,7 +81,7 @@ namespace game::network
 
     auto Packet::deserialize(const std::vector<uint8_t> &data) -> Packet
     {
-        if (data.size() < 9) {
+        if (data.size() < 17) {
             throw engine::errors::PacketError("Packet too small to contain header.");
         }
 
@@ -80,10 +92,13 @@ namespace game::network
         }
 
         uint8_t opcode = data[4];
-        uint16_t size = data[5] | (static_cast<uint16_t>(data[6]) << 8);
-        uint16_t originalSize = data[7] | (static_cast<uint16_t>(data[8]) << 8);
+        uint32_t sequenceId = data[5] | (static_cast<uint32_t>(data[6]) << 8) | (static_cast<uint32_t>(data[7]) << 16) | (static_cast<uint32_t>(data[8]) << 24);
+        uint32_t ackId = data[9] | (static_cast<uint32_t>(data[10]) << 8) | (static_cast<uint32_t>(data[11]) << 16) | (static_cast<uint32_t>(data[12]) << 24);
 
-        if (data.size() - 9 != size) {
+        uint16_t size = data[13] | (static_cast<uint16_t>(data[14]) << 8);
+        uint16_t originalSize = data[15] | (static_cast<uint16_t>(data[16]) << 8);
+
+        if (data.size() - 17 != size) {
             throw engine::errors::PacketError("Payload size mismatch.");
         }
 
@@ -91,13 +106,15 @@ namespace game::network
 
         packet._magic = magic;
         packet._opcode = opcode;
+        packet._sequenceId = sequenceId;
+        packet._ackId = ackId;
         packet._payloadSize = size;
         packet._originalPayloadSize = originalSize;
 
         if (size < originalSize) {
             std::vector<uint8_t> decompressed_payload;
             decompressed_payload.resize(originalSize);
-            const void *source_ptr = &data[9];
+            const void *source_ptr = &data[17];
             void *dest_ptr = decompressed_payload.data();
             int decompressed_size = LZ4_decompress_safe(static_cast<const char *>(source_ptr), static_cast<char *>(dest_ptr), static_cast<int>(size), static_cast<int>(originalSize));
             if (decompressed_size < 0) {
@@ -111,7 +128,7 @@ namespace game::network
 
             engine::logger::Logger::debug("Packet Decompressed: " + std::to_string(size) + " -> " + std::to_string(originalSize));
         } else {
-            packet._payload.assign(data.begin() + 9, data.end());
+            packet._payload.assign(data.begin() + 17, data.end());
             engine::logger::Logger::debug("Packet Received (Uncompressed): " + std::to_string(size));
         }
 
@@ -126,6 +143,26 @@ namespace game::network
     auto Packet::getPayload(void) const -> const std::vector<uint8_t> &
     {
         return this->_payload;
+    }
+
+    auto Packet::getSequenceId(void) const -> uint32_t
+    {
+        return this->_sequenceId;
+    }
+
+    auto Packet::setSequenceId(uint32_t sequenceId) -> void
+    {
+        this->_sequenceId = sequenceId;
+    }
+
+    auto Packet::getAckId(void) const -> uint32_t
+    {
+        return this->_ackId;
+    }
+
+    auto Packet::setAckId(uint32_t ackId) -> void
+    {
+        this->_ackId = ackId;
     }
 
     auto Packet::operator>>(std::string &data) -> Packet &
