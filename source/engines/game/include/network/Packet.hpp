@@ -9,8 +9,10 @@
 
 #include <cstdint>
 #include <cstring>
+#include <lz4.h>
 #include <string>
 #include <vector>
+
 #include "errors/Errors.hpp"
 
 namespace game::network
@@ -18,7 +20,7 @@ namespace game::network
     /**
      * @brief Constant Magic Byte to validate packets
      */
-    constexpr uint8_t PACKET_MAGIC_BYTE = 0x42;
+    constexpr uint32_t PACKET_MAGIC_BYTE = 0xCAFEBABE;
 
     /**
      * @brief Maximum size of a packet in bytes
@@ -122,7 +124,7 @@ namespace game::network
             /**
              * @brief Magic byte to identify valid packets
              */
-            uint8_t _magic;
+            uint32_t _magic;
 
             /**
              * @brief Operation code of the packet
@@ -138,6 +140,11 @@ namespace game::network
              * @brief Size of the payload
              */
             uint16_t _payloadSize;
+
+            /**
+             * @brief Original size of the payload
+             */
+            uint16_t _originalPayloadSize;
 
             /**
              * @brief Payload data
