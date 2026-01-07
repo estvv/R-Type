@@ -184,7 +184,8 @@ namespace game::network::handlers
 
     auto ServerHandler::_handlePacket(const Packet &packet) -> void
     {
-        engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) + " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
+        engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
+                                      " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
 
         bool isDuplicate = false;
         for (auto &client : this->_clients) {
@@ -241,7 +242,8 @@ namespace game::network::handlers
                     for (auto &pending : client.second.pendingPackets) {
                         if (std::chrono::duration_cast<std::chrono::milliseconds>(now - pending.lastSentTime).count() > static_cast<int64_t>(PACKET_RETRY_TIMEOUT_MS)) {
                             engine::logger::Logger::warn("Server Resending packet " + std::to_string(pending.packet.getSequenceId()) + " to " + client.second.username);
-                            this->_socket.asyncSendTo(pending.packet, client.second.endpoint, [](const std::error_code &, std::size_t) -> void {});
+                            this->_socket.asyncSendTo(pending.packet, client.second.endpoint, [](const std::error_code &, std::size_t) -> void {
+                            });
                             pending.lastSentTime = now;
                         }
                     }

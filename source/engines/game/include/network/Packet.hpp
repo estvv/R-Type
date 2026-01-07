@@ -41,17 +41,19 @@ namespace game::network
             /**
              * @brief Construct a Packet with a specific opcode
              * @param op The operation code
+             * @param isReliable Whether the packet is reliable (default: false)
              */
-            explicit Packet(uint8_t op);
+            explicit Packet(uint8_t op, bool isReliable = false);
 
             /**
              * @brief Construct a Packet with a specific opcode and data
              * @tparam T Data type
              * @param op The operation code
              * @param packetData The data to include in the packet
+             * @param isReliable Whether the packet is reliable (default: false)
              */
             template <typename T>
-            Packet(uint8_t op, const T &packetData);
+            Packet(uint8_t op, const T &packetData, bool isReliable = false);
 
             /**
              * @brief Serialize the packet into a byte buffer

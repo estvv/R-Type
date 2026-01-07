@@ -15,8 +15,8 @@ namespace game::network
     {
     }
 
-    Packet::Packet(uint8_t op) :
-        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceId(0), _ackId(0), _ackBitfield(0), _isReliable(false), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
+    Packet::Packet(uint8_t op, bool isReliable) :
+        _magic(PACKET_MAGIC_BYTE), _opcode(op), _sequenceId(0), _ackId(0), _ackBitfield(0), _isReliable(isReliable), _payloadSize(0), _originalPayloadSize(0), _extractOffset(0)
     {
     }
 
@@ -24,7 +24,8 @@ namespace game::network
     {
         std::vector<uint8_t> buffer;
         // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + AckBitfield (4) + Reliable (1) + Payload Size (2) + Original Size (2) = 22 bytes
-        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_ackBitfield) + sizeof(this->_isReliable) + sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
+        buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_ackBitfield) + sizeof(this->_isReliable) +
+                       sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
 
         // Serialize Magic (uint32_t) - Little Endian
         buffer.push_back(static_cast<uint8_t>(this->_magic & 0xFF));
@@ -70,7 +71,8 @@ namespace game::network
             buffer.push_back(static_cast<uint8_t>((this->_payload.size() >> 8) & 0xFF));
             buffer.insert(buffer.end(), compressed_payload.begin(), compressed_payload.end());
 
-            engine::logger::Logger::debug("Packet Compressed [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) + "]: " + std::to_string(this->_payload.size()) + " -> " + std::to_string(compressed_payload.size()));
+            engine::logger::Logger::debug("Packet Compressed [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) + "]: " + std::to_string(this->_payload.size()) +
+                                          " -> " + std::to_string(compressed_payload.size()));
         } else {
             buffer.push_back(static_cast<uint8_t>(this->_payload.size() & 0xFF));
             buffer.push_back(static_cast<uint8_t>((this->_payload.size() >> 8) & 0xFF));
@@ -79,9 +81,11 @@ namespace game::network
             buffer.insert(buffer.end(), this->_payload.begin(), this->_payload.end());
 
             if (compressed_size <= 0) {
-                engine::logger::Logger::debug("Packet Uncompressed (Compression failed) [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) + "]: " + std::to_string(this->_payload.size()));
+                engine::logger::Logger::debug("Packet Uncompressed (Compression failed) [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) +
+                                              "]: " + std::to_string(this->_payload.size()));
             } else {
-                engine::logger::Logger::debug("Packet Uncompressed (Inefficient) [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) + "]: " + std::to_string(this->_payload.size()) + " vs " + std::to_string(compressed_size));
+                engine::logger::Logger::debug("Packet Uncompressed (Inefficient) [Seq: " + std::to_string(this->_sequenceId) + ", Ack: " + std::to_string(this->_ackId) +
+                                              "]: " + std::to_string(this->_payload.size()) + " vs " + std::to_string(compressed_size));
             }
         }
 
@@ -139,7 +143,8 @@ namespace game::network
             packet._payload.assign(decompressed_payload.begin(), decompressed_payload.end());
             packet._payloadSize = originalSize;
 
-            engine::logger::Logger::debug("Packet Decompressed [Seq: " + std::to_string(packet._sequenceId) + ", Ack: " + std::to_string(packet._ackId) + "]: " + std::to_string(size) + " -> " + std::to_string(originalSize));
+            engine::logger::Logger::debug("Packet Decompressed [Seq: " + std::to_string(packet._sequenceId) + ", Ack: " + std::to_string(packet._ackId) + "]: " + std::to_string(size) + " -> " +
+                                          std::to_string(originalSize));
         } else {
             packet._payload.assign(data.begin() + 22, data.end());
             engine::logger::Logger::debug("Packet Received (Uncompressed) [Seq: " + std::to_string(packet._sequenceId) + ", Ack: " + std::to_string(packet._ackId) + "]: " + std::to_string(size));

@@ -30,8 +30,9 @@ namespace game::network::handlers
      */
     struct PendingPacket
     {
-        Packet packet;
-        std::chrono::steady_clock::time_point lastSentTime;
+        public:
+            Packet packet;
+            std::chrono::steady_clock::time_point lastSentTime;
     };
 
     /**

@@ -9,12 +9,12 @@
 
 #include <array>
 #include <asio.hpp>
+#include <chrono>
 #include <cstdint>
 #include <deque>
 #include <iostream>
 #include <string>
 #include <unordered_map>
-#include <chrono>
 
 #include "logger/Logger.hpp"
 #include "network/Context.hpp"

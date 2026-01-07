@@ -8,10 +8,10 @@
 #pragma once
 
 #include <asio.hpp>
+#include <chrono>
 #include <deque>
 #include <mutex>
 #include <thread>
-#include <chrono>
 
 #include "logger/Logger.hpp"
 

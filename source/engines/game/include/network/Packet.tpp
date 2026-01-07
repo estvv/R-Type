@@ -10,8 +10,8 @@
 namespace game::network
 {
     template <typename T>
-    Packet::Packet(uint8_t op, const T &packetData) :
-        Packet(op)
+    Packet::Packet(uint8_t op, const T &packetData, bool isReliable) :
+        Packet(op, isReliable)
     {
         *this << packetData;
     }
