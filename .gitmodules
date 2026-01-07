@@ -3,4 +3,4 @@
 	url = https://github.com/microsoft/vcpkg.git
 [submodule "tools/map-editor"]
 	path = tools/map-editor
-	url = git@github.com:chaipasdutou/rtype-map-editor.git
+	url = git@github.com:Epitech-Lyon-R-Type/rtype-map-editor.git
