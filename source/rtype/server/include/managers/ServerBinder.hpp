@@ -13,7 +13,7 @@
 
 #include "components/AIPattern.hpp"
 
-// #include "systems/WaveSystem.hpp"
+#include "systems/WaveSystem.hpp"
 // #include "systems/AISystem.hpp"
 #include "systems/WeaponSystem.hpp"
 

@@ -24,14 +24,14 @@ namespace game::components
              * @param vx new x velocity
              * @param vy new y velocity
              */
-            Velocity(int8_t vx, int8_t vy);
+            Velocity(float vx, float vy);
 
             /**
              * @brief Construct a new Velocity object
              *
              * @param v new velocity vector
              */
-            Velocity(engine::math::Vector2D<int8_t> v);
+            Velocity(engine::math::Vector2D<float> v);
 
             /**
              * @brief Copy constructor
@@ -73,46 +73,46 @@ namespace game::components
              *
              * @return velocity x
              */
-            auto getVx(void) const -> int8_t;
+            auto getVx(void) const -> float;
 
             /**
              * @brief Get the Vy object
              *
              * @return velocity y
              */
-            auto getVy(void) const -> int8_t;
+            auto getVy(void) const -> float;
             /**
              * @brief Get the V object
              *
              * @return velocity vector
              */
-            auto getV(void) const -> engine::math::Vector2D<int8_t>;
+            auto getV(void) const -> engine::math::Vector2D<float>;
 
             /**
              * @brief Set the Vx object
              *
              * @param vx new x velocity
              */
-            auto setVx(int8_t vx) -> void;
+            auto setVx(float vx) -> void;
 
             /**
              * @brief Set the Vy object
              *
              * @param vy new y velocity
              */
-            auto setVy(int8_t vy) -> void;
+            auto setVy(float vy) -> void;
 
             /**
              * @brief Set the V object
              *
              * @param v new velocity vector
              */
-            auto setV(const engine::math::Vector2D<int8_t> &v) -> void;
+            auto setV(const engine::math::Vector2D<float> &v) -> void;
 
         private:
             /**
              * @brief velocity vector
              */
-            engine::math::Vector2D<int8_t> _v;
+            engine::math::Vector2D<float> _v;
     };
 }

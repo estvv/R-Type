@@ -14,11 +14,11 @@ namespace server::systems
     {
     }
 
-    void WeaponSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
+    void WeaponSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
     {
         float dt = static_cast<float>(this->_timer.getSeconds());
-        // auto &colliders = registry.getComponents<rtype::components::Collider>();
-        // auto &scales = registry.getComponents<engine::components::Scale>();
+        auto &colliders = registry.getComponents<rtype::components::Collider>();
+        auto &scales = registry.getComponents<engine::components::Scale>();
 
         this->_timer.restart();
 
@@ -34,12 +34,12 @@ namespace server::systems
                 float spawnX = pos.getX();
                 float spawnY = pos.getY();
 
-                // if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
-                //     float scale = scales[i]->getFactor();
+                if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
+                    float scale = scales[i]->getFactor();
 
-                //     spawnX = pos.getX() + (colliders[i]->getWidth() * scale);
-                //     spawnY = pos.getY() + ((colliders[i]->getHeight() / 2.0F) * scale);
-                // }
+                    spawnX = pos.getX() + ((colliders[i]->getWidth() + colliders[i]->getXOffset()) * scale);
+                    spawnY = pos.getY() + (((colliders[i]->getHeight() + colliders[i]->getYOffset()) / 2.0F) * scale);
+                }
 
                 this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getProjectileRef()});
                 this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint16_t>(spawnX), static_cast<uint16_t>(spawnY)});

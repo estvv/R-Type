@@ -14,7 +14,7 @@ namespace rtype::events
         return os << "EntityUpdateVelocityEvent {" << " networkId: " << event.getNetworkId() << ", velocity: { x: " << static_cast<int>(event.getVelocity().getX()) << ", y: " << static_cast<int>(event.getVelocity().getY()) << " }" << " }";
     }
 
-    EntityUpdateVelocityEvent::EntityUpdateVelocityEvent(enums::EventOrigin origin, uint32_t networkId, int8_t vx, int8_t vy) :
+    EntityUpdateVelocityEvent::EntityUpdateVelocityEvent(enums::EventOrigin origin, uint32_t networkId, float vx, float vy) :
         Event(origin), _networkId(networkId), _velocity(vx, vy)
     {
     }
@@ -24,7 +24,7 @@ namespace rtype::events
         return this->_networkId;
     }
 
-    auto EntityUpdateVelocityEvent::getVelocity(void) const -> engine::math::Vector2D<int8_t>
+    auto EntityUpdateVelocityEvent::getVelocity(void) const -> engine::math::Vector2D<float>
     {
         return this->_velocity;
     }

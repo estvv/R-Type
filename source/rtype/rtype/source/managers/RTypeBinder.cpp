@@ -97,8 +97,8 @@ namespace rtype::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 uint8_t projectile_ref = static_cast<uint8_t>(config["projectile_ref"]);
                 uint8_t fire_rate = static_cast<uint8_t>(config["fire_rate"]);
-                int8_t vx = static_cast<int8_t>(config["velocity"]["x"]);
-                int8_t vy = static_cast<int8_t>(config["velocity"]["y"]);
+                float vx = static_cast<float>(config["velocity"]["x"]);
+                float vy = static_cast<float>(config["velocity"]["y"]);
 
                 builder.with<rtype::components::Weapon>(projectile_ref, fire_rate, vx, vy);
             });

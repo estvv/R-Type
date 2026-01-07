@@ -1,7 +1,8 @@
 {
     "game": "config/game/rtype.json",
     "systems": [
-        "WeaponSystem"
+        "WeaponSystem",
+        "WaveSystem"
     ],
     "spawn_points": [
         {

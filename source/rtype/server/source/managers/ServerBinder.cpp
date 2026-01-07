@@ -40,5 +40,11 @@ namespace server::managers
         factory.bindSystem("WeaponSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
             r.addSystem<engine::components::Position, rtype::components::Weapon>(server::systems::WeaponSystem(e));
         });
+
+        factory.bindSystem("WaveSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            engine::config::JsonObject levelConfig(std::string("config/scenes/maps/level_1-server.json")); //! tout moche pas beau
+
+            r.addSystem<>(server::systems::WaveSystem(e, levelConfig));
+        });
     }
 }

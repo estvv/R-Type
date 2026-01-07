@@ -9,7 +9,7 @@
 
 namespace rtype::components
 {
-    Weapon::Weapon(uint8_t projectileRef, float fireRate, int8_t vx, int8_t vy) :
+    Weapon::Weapon(uint8_t projectileRef, float fireRate, float vx, float vy) :
         _projectileRef(projectileRef), _fireRate(fireRate), _velocity(vx, vy), _cooldown(0.0F), _isShootingRequest(false)
     {
     }
@@ -19,7 +19,7 @@ namespace rtype::components
     {
         other._projectileRef = 0;
         other._fireRate = 0.0F;
-        other._velocity = engine::math::Vector2D<int8_t>(0, 0);
+        other._velocity = engine::math::Vector2D<float>(0, 0);
         other._cooldown = 0.0F;
         other._isShootingRequest = false;
     }
@@ -47,7 +47,7 @@ namespace rtype::components
 
             other._projectileRef = 0;
             other._fireRate = 0.0F;
-            other._velocity = engine::math::Vector2D<int8_t>(0, 0);
+            other._velocity = engine::math::Vector2D<float>(0, 0);
             other._cooldown = 0.0F;
             other._isShootingRequest = false;
         }
@@ -64,7 +64,7 @@ namespace rtype::components
         return this->_fireRate;
     }
 
-    auto Weapon::getVelocity(void) const -> engine::math::Vector2D<int8_t>
+    auto Weapon::getVelocity(void) const -> engine::math::Vector2D<float>
     {
         return this->_velocity;
     }
@@ -89,7 +89,7 @@ namespace rtype::components
         this->_fireRate = fire_rate;
     }
 
-    auto Weapon::setVelocity(engine::math::Vector2D<int8_t> velocity) -> void
+    auto Weapon::setVelocity(const engine::math::Vector2D<float> &velocity) -> void
     {
         this->_velocity = velocity;
     }

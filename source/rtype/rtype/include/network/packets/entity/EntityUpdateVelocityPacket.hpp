@@ -15,7 +15,7 @@ namespace rtype::network
     {
         public:
             uint32_t networkId;
-            int8_t vx;
-            int8_t vy;
+            float vx;
+            float vy;
     };
 }

@@ -24,24 +24,24 @@ namespace server::logic
         return nextNetworkId++;
     }
 
-    auto spawnNetworkEntity(const std::shared_ptr<game::core::GameEngine> &engine, const engine::config::JsonObject &spawnEntry) -> void
+    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry) -> void
     {
         uint32_t networkId = server::logic::getNextNetworkId();
 
-        engine->getEngine()->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
+        eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
 
         if (spawnEntry.hasKey("position")) {
             uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
             uint16_t spawnY = static_cast<uint16_t>(spawnEntry["position"]["y"]);
 
-            engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, spawnX, spawnY});
+            eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, spawnX, spawnY});
         }
 
         if (spawnEntry.hasKey("velocity")) {
-            int8_t velX = static_cast<int8_t>(spawnEntry["velocity"]["x"]);
-            int8_t velY = static_cast<int8_t>(spawnEntry["velocity"]["y"]);
+            float velX = static_cast<float>(spawnEntry["velocity"]["x"]);
+            float velY = static_cast<float>(spawnEntry["velocity"]["y"]);
 
-            engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, velX, velY});
+            eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, velX, velY});
         }
     }
 
@@ -57,7 +57,7 @@ namespace server::logic
 
         if (mapConfig.hasKey("startup")) {
             for (const auto &spawnEntry : mapConfig["startup"].getArray()) {
-                server::logic::spawnNetworkEntity(engine, spawnEntry);
+                server::logic::spawnNetworkEntity(engine->getEngine()->getEventManager(), spawnEntry);
             }
         }
     }
@@ -484,6 +484,13 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             if (event.getAction() != rtype::enums::GameAction::SHOOT) {
                 rtype::logic::onMoveClientAction(engine, event);
+                auto &registry = engine->getEngine()->getRegistry();
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &positions = registry.getComponents<engine::components::Position>();
+
+                if (entity < positions.size() && positions[entity]) {
+                    engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), static_cast<uint16_t>(positions[entity]->getX()), static_cast<uint16_t>(positions[entity]->getY())});
+                }
             } else {
                 server::logic::onShootClientAction(engine, event);
             }
@@ -619,7 +626,7 @@ namespace server::logic
 
             engine::config::JsonObject mapConfig(mapPath);
 
-            spawnNetworkEntity(engine, mapConfig["spawn_points"].getArray()[0]);
+            spawnNetworkEntity(engine->getEngine()->getEventManager(), mapConfig["spawn_points"].getArray()[0]);
         }
     }
 }

@@ -9,12 +9,12 @@
 
 namespace game::components
 {
-    Velocity::Velocity(int8_t vx, int8_t vy) :
+    Velocity::Velocity(float vx, float vy) :
         _v(vx, vy)
     {
     }
 
-    Velocity::Velocity(engine::math::Vector2D<int8_t> v) :
+    Velocity::Velocity(engine::math::Vector2D<float> v) :
         _v(v)
     {
     }
@@ -22,7 +22,7 @@ namespace game::components
     Velocity::Velocity(Velocity &&other) noexcept :
         _v(std::move(other._v))
     {
-        other._v = engine::math::Vector2D<int8_t>();
+        other._v = engine::math::Vector2D<float>();
     }
 
     auto Velocity::operator=(const Velocity &other) -> Velocity &
@@ -37,37 +37,37 @@ namespace game::components
     {
         if (this != &other) {
             this->_v = std::move(other._v);
-            other._v = engine::math::Vector2D<int8_t>();
+            other._v = engine::math::Vector2D<float>();
         }
         return *this;
     }
 
-    auto Velocity::getVx(void) const -> int8_t
+    auto Velocity::getVx(void) const -> float
     {
         return this->_v.getX();
     }
 
-    auto Velocity::getVy(void) const -> int8_t
+    auto Velocity::getVy(void) const -> float
     {
         return this->_v.getY();
     }
 
-    auto Velocity::getV(void) const -> engine::math::Vector2D<int8_t>
+    auto Velocity::getV(void) const -> engine::math::Vector2D<float>
     {
         return this->_v;
     }
 
-    auto Velocity::setVx(int8_t vx) -> void
+    auto Velocity::setVx(float vx) -> void
     {
         this->_v.setX(vx);
     }
 
-    auto Velocity::setVy(int8_t vy) -> void
+    auto Velocity::setVy(float vy) -> void
     {
         this->_v.setY(vy);
     }
 
-    auto Velocity::setV(const engine::math::Vector2D<int8_t> &v) -> void
+    auto Velocity::setV(const engine::math::Vector2D<float> &v) -> void
     {
         this->_v = v;
     }
