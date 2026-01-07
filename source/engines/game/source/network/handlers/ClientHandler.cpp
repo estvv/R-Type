@@ -95,7 +95,7 @@ namespace game::network::handlers
             if (acked) {
                 it = this->_pendingPackets.erase(it);
             } else {
-                ++it;
+                it++;
             }
         }
     }
