@@ -28,6 +28,12 @@ namespace game::network::handlers
     }
 
     template <uint16_t BufferSize>
+    ANetworkHandler<BufferSize>::ANetworkHandler(Context &context) :
+        _socket(context), _recvBuffer{}
+    {
+    }
+
+    template <uint16_t BufferSize>
     auto ANetworkHandler<BufferSize>::hasMessages(void) const -> bool
     {
         std::scoped_lock lock(this->_queueMutex.getInstance());

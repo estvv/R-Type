@@ -17,7 +17,8 @@ namespace server::managers
         engine->getEngine()->registerComponent<ServerDriver>();
     }
 
-    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         auto receiveSystem = ServerReceiveSystem(handler);
 
@@ -79,7 +80,14 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::LobbyMessageEvent>(rtype::network::unpackLobbyMessageEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::GAME_CLIENT_ACTION, [engine](game::network::NetworkData &data) -> void {
+        receiveSystem.setHandler(rtype::protocol::OpCode::GAME_CLIENT_ACTION, [engine, lobbyManager](game::network::NetworkData &data) -> void {
+            if (lobbyManager) {
+                auto lobby = lobbyManager->getLobbyByPlayer(data.getEndpoint());
+                if (lobby && lobby->isGameRunning()) {
+                    lobby->getNetworkHandler()->pushPacket(data);
+                    return;
+                }
+            }
             engine->getEngine()->publish<rtype::events::GameClientActionEvent>(rtype::network::unpackGameClientActionEvent(data));
         });
 
