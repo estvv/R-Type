@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "components/Position.hpp"
 #include "components/Drawable.hpp"
+#include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 
@@ -47,8 +47,8 @@ namespace graphic::systems
              * @param rectangles Sparse array of Rectangle components
              * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
-                            engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+                            engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

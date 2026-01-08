@@ -9,10 +9,10 @@
 
 #include <iostream>
 
-#include "components/Rectangle.hpp"
 #include "components/Hitbox.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 
 #include "core/Engine.hpp"
@@ -45,7 +45,8 @@ namespace rtype::systems
              * @param hitboxes The Hitbox components sparse array
              * @param scales The Scale components sparse array
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes,
+                            engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
 
         private:
             /**
@@ -53,9 +54,7 @@ namespace rtype::systems
              */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
 
-            auto _isColliding(
-                const engine::components::Position &posA, const rtype::components::Hitbox &hitboxA, const engine::components::Rectangle &rectA, float scaleA,
-                const engine::components::Position &posB, const rtype::components::Hitbox &hitboxB, const engine::components::Rectangle &rectB, float scaleB
-            ) -> bool;
+            auto _isColliding(const engine::components::Position &posA, const rtype::components::Hitbox &hitboxA, const engine::components::Rectangle &rectA, float scaleA,
+                              const engine::components::Position &posB, const rtype::components::Hitbox &hitboxB, const engine::components::Rectangle &rectB, float scaleB) -> bool;
     };
 }

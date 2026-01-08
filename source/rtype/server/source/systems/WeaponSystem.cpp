@@ -47,11 +47,15 @@ namespace server::systems
                     float hitboxWidth = (rectangles[i]->getWidth() - hitboxes[i]->getRightMargin() - hitboxes[i]->getLeftMargin()) * scale;
                     float hitboxHeight = (rectangles[i]->getHeight() - hitboxes[i]->getBottomMargin() - hitboxes[i]->getTopMargin()) * scale;
 
-                    spawnX = hitboxStartX + hitboxWidth - (2.0F * scale);
+                    if (weapon.getVelocity().getX() < 0) {
+                        spawnX = hitboxStartX - (16.0F * scale);
+                    } else {
+                        spawnX = hitboxStartX + hitboxWidth;
+                    }
                     spawnY = hitboxStartY + (hitboxHeight / 2.0F) - (2.0F * scale);
                 }
                 this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getProjectileRef()});
-                this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint16_t>(spawnX), static_cast<uint16_t>(spawnY)});
+                this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<int16_t>(spawnX), static_cast<int16_t>(spawnY)});
                 this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getVelocity().getX(), weapon.getVelocity().getY()});
             }
         }

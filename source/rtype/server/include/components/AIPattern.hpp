@@ -7,19 +7,42 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace server::components
 {
+    enum class AIPatternType : uint8_t
+    {
+        NONE = 0,
+        VERTICAL = 1 << 0,
+        SHOOT_ON_SIGHT = 1 << 1
+    };
+
+    inline auto operator|(AIPatternType a, AIPatternType b) -> AIPatternType
+    {
+        return static_cast<AIPatternType>(static_cast<uint8_t>(a) | static_cast<uint8_t>(b));
+    }
+
+    inline auto operator&(AIPatternType a, AIPatternType b) -> bool
+    {
+        return static_cast<bool>(static_cast<uint8_t>(a) & static_cast<uint8_t>(b));
+    }
+
+    inline auto operator|=(AIPatternType &a, AIPatternType b) -> AIPatternType &
+    {
+        a = a | b;
+        return a;
+    }
+
     class AIPattern
     {
         public:
             /**
-             * @brief Construct a new AIPattern object with require values
+             * @brief Construct a new AIPattern object
              *
-             * @param minY min y
-             * @param maxY max y
-             * @param frequency frequency
+             * @param type pattern type
              */
-            AIPattern(float minY, float maxY, float frequency);
+            AIPattern(AIPatternType type);
 
             /**
              * @brief Copy constructor
@@ -57,66 +80,78 @@ namespace server::components
             auto operator=(AIPattern &&other) noexcept -> AIPattern &;
 
             /**
-             * @brief Get min y object
+             * @brief Bitwise OR operator
              *
-             * @return minY
+             * @param other AIPatternType to OR with
+             * @return Resulting AIPatternType
              */
-            auto getMinY(void) const -> float;
+            auto operator|(AIPatternType other) -> AIPatternType;
 
             /**
-             * @brief Get max y object
+             * @brief Bitwise AND operator
              *
-             * @return maxY
+             * @param other AIPatternType to AND with
+             * @return true if the pattern includes the other type, false otherwise
              */
-            auto getMaxY(void) const -> float;
+            auto operator&(AIPatternType other) -> bool;
 
             /**
-             * @brief Get frequency object
+             * @brief Bitwise OR assignment operator
              *
-             * @return frequency
+             * @param other AIPatternType to OR with
+             * @return The reference of the updated AIPattern object
              */
-            auto getFrequency(void) const -> float;
+            auto operator|=(AIPatternType other) -> AIPatternType &;
 
             /**
-             * @brief Get timer object
+             * @brief Get the Type object
              *
-             * @return timer
+             * @return AIPatternType
              */
-            auto getTimer(void) const -> float;
+            auto getType(void) const -> AIPatternType;
 
             /**
-             * @brief Set timer value
+             * @brief Get the Start X object
              *
-             * @param timer new timer
+             * @return float
              */
-            auto setTimer(float timer) -> void;
+            auto getStartX(void) const -> float;
 
             /**
-             * @brief Decrease timer value
+             * @brief Get the Start Y object
              *
-             * @param dt decrease value
+             * @return float
              */
-            auto decreaseTimer(float dt) -> void;
+            auto getStartY(void) const -> float;
+
+            /**
+             * @brief Set the Start X object
+             *
+             * @param x
+             */
+            auto setStartX(float x) -> void;
+
+            /**
+             * @brief Set the Start Y object
+             *
+             * @param y
+             */
+            auto setStartY(float y) -> void;
 
         private:
             /**
-             * @brief min y element
+             * @brief pattern type
              */
-            float _minY;
+            AIPatternType _type;
 
             /**
-             * @brief max y element
+             * @brief start x position
              */
-            float _maxY;
+            float _startX;
 
             /**
-             * @brief frequency element
+             * @brief start y position
              */
-            float _frequency;
-
-            /**
-             * @brief timer element
-             */
-            float _timer;
+            float _startY;
     };
 }

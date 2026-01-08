@@ -7,11 +7,11 @@
 
 #include "systems/MovementSystem.hpp"
 #include "components/Controllable.hpp"
-#include "components/Scroll.hpp"
-#include "components/Viewport.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
-#include "components/Hitbox.hpp"
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
 
 namespace rtype::systems
 {
@@ -90,8 +90,8 @@ namespace rtype::systems
                 }
             }
 
-            p.setX(static_cast<uint16_t>(std::max(0.0f, newX)));
-            p.setY(static_cast<uint16_t>(std::max(0.0f, newY)));
+            p.setX(static_cast<int16_t>(std::round(newX)));
+            p.setY(static_cast<int16_t>(std::round(newY)));
         }
     }
 }

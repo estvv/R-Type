@@ -7,12 +7,12 @@
 
 #pragma once
 
+#include "config/JsonObject.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "config/JsonObject.hpp"
 
-#include "managers/EventManager.hpp"
 #include "logic/ServerLogic.hpp"
+#include "managers/EventManager.hpp"
 
 #include "events/entity/EntitySpawnEvent.hpp"
 

@@ -31,15 +31,15 @@ namespace server::logic
         eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
 
         if (spawnEntry.hasKey("position")) {
-            uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
-            uint16_t spawnY = static_cast<uint16_t>(spawnEntry["position"]["y"]);
+            int16_t spawnX = static_cast<int16_t>(spawnEntry["position"]["x"]);
+            int16_t spawnY = static_cast<int16_t>(spawnEntry["position"]["y"]);
 
             eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, spawnX, spawnY});
         }
 
         if (spawnEntry.hasKey("velocity")) {
-            float velX = static_cast<float>(spawnEntry["velocity"]["x"]);
-            float velY = static_cast<float>(spawnEntry["velocity"]["y"]);
+            int16_t velX = static_cast<int16_t>(spawnEntry["velocity"]["x"]);
+            int16_t velY = static_cast<int16_t>(spawnEntry["velocity"]["y"]);
 
             eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, velX, velY});
         }
@@ -489,7 +489,8 @@ namespace server::logic
                 auto &positions = registry.getComponents<engine::components::Position>();
 
                 if (entity < positions.size() && positions[entity]) {
-                    engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), static_cast<uint16_t>(positions[entity]->getX()), static_cast<uint16_t>(positions[entity]->getY())});
+                    engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(
+                        {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), static_cast<int16_t>(positions[entity]->getX()), static_cast<int16_t>(positions[entity]->getY())});
                 }
             } else {
                 server::logic::onShootClientAction(engine, event);

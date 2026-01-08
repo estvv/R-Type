@@ -42,7 +42,8 @@ namespace graphic::systems
              *
              * @param r The ECS registry
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Scroll> &scrolls);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::Camera> &cameras, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<engine::components::Scroll> &scrolls);
 
         private:
             /**

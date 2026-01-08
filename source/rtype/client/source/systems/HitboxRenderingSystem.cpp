@@ -14,7 +14,9 @@ namespace client::systems
     {
     }
 
-    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
+    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                           engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes,
+                                           engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         for (auto &&[i, pos, rect, hitbox] : engine::ecs::Zipper(positions, rectangles, hitboxes)) {
             float scale = 1.0F;

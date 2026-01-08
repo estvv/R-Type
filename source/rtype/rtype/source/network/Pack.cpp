@@ -6,6 +6,7 @@
 */
 
 #include "network/Pack.hpp"
+#include <cmath>
 
 namespace rtype::network
 {
@@ -254,8 +255,8 @@ namespace rtype::network
         EntityUpdatePositionPacket packet = empty<EntityUpdatePositionPacket>();
 
         packet.networkId = event.getNetworkId();
-        packet.x = static_cast<int16_t>(event.getPosition().getX());
-        packet.y = static_cast<int16_t>(event.getPosition().getY());
+        packet.x = static_cast<int16_t>(std::round(event.getPosition().getX()));
+        packet.y = static_cast<int16_t>(std::round(event.getPosition().getY()));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_POSITION), packet}};
     }

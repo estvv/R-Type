@@ -7,9 +7,9 @@
 
 #pragma once
 
-#include "components/Rectangle.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
+#include "components/Rectangle.hpp"
 #include "managers/GameBinder.hpp"
 // #include "components/AIPattern.hpp"
 #include "components/Life.hpp"

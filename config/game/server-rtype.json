@@ -2,7 +2,10 @@
    "game": "./config/game/rtype.json",
    "entities": {
         "SUOTRON": {
-            "behavior": { "pattern" : "vertical" }
+            "patterns": [
+                "vertical",
+                "shoot_on_sight"
+            ]
         }
     }
 }

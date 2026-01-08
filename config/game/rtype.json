@@ -1,16 +1,12 @@
 {
     "systems": [
-        "ScrollSystem",
-        "MovementSystem",
-        "HitboxSystem"
     ],
     "entities": {
         "WORLD": {
             "type": { "ref": 0 },
             "viewport": { "w": 768, "h": 512 },
             "scroll": { "speed": 50, "offset": 0 },
-            "position": { "x": 0, "y": 0 },
-            "camera": { "zoom": 1.0, "offset": { "x": 0, "y": 0 } }
+            "position": { "x": 0, "y": 0 }
         },
         "PLAYER": {
             "type": { "ref": 1 },
@@ -23,7 +19,8 @@
                 "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 }
             },
             "scale": { "factor": 1 },
-            "controllable": { "speed": 200 },
+            "controllable": {},
+            "speed": { "speed": 200 },
             "life": { "health": 50, "maxHealth": 50 },
             "weapon": {
                 "projectile_ref": 2,
@@ -48,8 +45,9 @@
             "type": { "ref": 3 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": 0, "y": 2 },
+            "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
+            "speed": { "speed": 100 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 }
@@ -57,8 +55,8 @@
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
                 "projectile_ref": 4,
-                "fire_rate": 0.5,
-                "velocity": { "x": -10, "y": 0 }
+                "fire_rate": 0.8,
+                "velocity": { "x": -100, "y": 0 }
             },
             "scale": { "factor": 2.5 }
         },
@@ -66,13 +64,13 @@
             "type": { "ref": 4 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": 10, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 8, "h": 8 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
             },
-            "scale": { "factor": 2.5 },
+            "scale": { "factor": 4 },
             "damage": { "factor": 25 }
         }
     }

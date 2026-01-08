@@ -24,7 +24,7 @@ namespace rtype::events
              * @param vx The x value
              * @param vy The y value
              */
-            EntityUpdateVelocityEvent(enums::EventOrigin origin, uint32_t networkId, float vx, float vy);
+            EntityUpdateVelocityEvent(enums::EventOrigin origin, uint32_t networkId, int16_t vx, int16_t vy);
 
             /**
              * @brief Destroy the EntityUpdateVelocityEvent Event object
@@ -43,7 +43,7 @@ namespace rtype::events
              *
              * @return The velocity
              */
-            auto getVelocity(void) const -> engine::math::Vector2D<float>;
+            auto getVelocity(void) const -> engine::math::Vector2D<int16_t>;
 
             /**
              * @brief Set the Network ID object
@@ -57,7 +57,7 @@ namespace rtype::events
              *
              * @param velocity The new velocity
              */
-            auto setVelocity(engine::math::Vector2D<float> velocity) const -> void = delete;
+            auto setVelocity(engine::math::Vector2D<int16_t> velocity) const -> void = delete;
 
         private:
             /**
@@ -68,7 +68,7 @@ namespace rtype::events
             /**
              * @brief The velocity of the entity
              */
-            engine::math::Vector2D<float> _velocity;
+            engine::math::Vector2D<int16_t> _velocity;
     };
 
     /**

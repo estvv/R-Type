@@ -14,7 +14,8 @@ namespace graphic::systems
     {
     }
 
-    void RectRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<engine::components::Scale> &scales)
+    void RectRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                         engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<engine::components::Scale> &scales)
     {
         for (auto &&[i, pos, rect] : engine::ecs::Zipper(positions, rectangles)) {
             float scale = 1.0F;

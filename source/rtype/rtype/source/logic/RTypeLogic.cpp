@@ -6,9 +6,10 @@
 */
 
 #include "logic/RTypeLogic.hpp"
-#include "components/Scale.hpp"
 #include <algorithm>
 #include <optional>
+#include "components/Scale.hpp"
+#include "components/Speed.hpp"
 
 namespace rtype::logic
 {
@@ -31,11 +32,16 @@ namespace rtype::logic
             auto &velocities = registry.getComponents<game::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
+            auto &speeds = registry.getComponents<rtype::components::Speed>();
 
-            for (auto &&[_, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
+            for (auto &&[i, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
                 if (netId.getID() == event.getNetworkId()) {
 
-                    float speed = ctrl.getSpeed();
+                    float speed = 0.0F;
+                    if (registry.entityHasComponent<rtype::components::Speed>(speeds, i)) {
+                        speed = speeds[i]->getSpeed();
+                    }
+
                     float targetVx = vel.getVx();
                     float targetVy = vel.getVy();
 
@@ -107,8 +113,7 @@ namespace rtype::logic
             HITBOX_TYPE typeA = hitboxes[entA]->getType();
             HITBOX_TYPE typeB = hitboxes[entB]->getType();
 
-            if ((typeA == ALLY_BULLET && typeB == ENEMY) || (typeA == ENEMY && typeB == ALLY_BULLET) ||
-                (typeA == ENEMY_BULLET && typeB == ALLY) || (typeA == ALLY && typeB == ENEMY_BULLET)) {
+            if ((typeA == ALLY_BULLET && typeB == ENEMY) || (typeA == ENEMY && typeB == ALLY_BULLET) || (typeA == ENEMY_BULLET && typeB == ALLY) || (typeA == ALLY && typeB == ENEMY_BULLET)) {
                 return true;
             }
 

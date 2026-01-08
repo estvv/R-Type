@@ -18,9 +18,6 @@ namespace client::systems
         -> void
     {
         for (auto &&[i, ctrl, netId] : engine::ecs::Zipper(ctrls, netIds)) {
-            if (ctrl.isFrozen()) {
-                continue;
-            }
             for (const auto &[key, bindData] : this->_keybinds) {
                 uint8_t action = bindData.first;
                 bool triggerOnPress = bindData.second;

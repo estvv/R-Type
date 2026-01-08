@@ -24,14 +24,14 @@ namespace game::components
              * @param vx new x velocity
              * @param vy new y velocity
              */
-            Velocity(float vx, float vy);
+            Velocity(int16_t vx, int16_t vy);
 
             /**
              * @brief Construct a new Velocity object
              *
              * @param v new velocity vector
              */
-            Velocity(engine::math::Vector2D<float> v);
+            Velocity(engine::math::Vector2D<int16_t> v);
 
             /**
              * @brief Copy constructor
@@ -73,46 +73,46 @@ namespace game::components
              *
              * @return velocity x
              */
-            auto getVx(void) const -> float;
+            auto getVx(void) const -> int16_t;
 
             /**
              * @brief Get the Vy object
              *
              * @return velocity y
              */
-            auto getVy(void) const -> float;
+            auto getVy(void) const -> int16_t;
             /**
              * @brief Get the V object
              *
              * @return velocity vector
              */
-            auto getV(void) const -> engine::math::Vector2D<float>;
+            auto getV(void) const -> engine::math::Vector2D<int16_t>;
 
             /**
              * @brief Set the Vx object
              *
              * @param vx new x velocity
              */
-            auto setVx(float vx) -> void;
+            auto setVx(int16_t vx) -> void;
 
             /**
              * @brief Set the Vy object
              *
              * @param vy new y velocity
              */
-            auto setVy(float vy) -> void;
+            auto setVy(int16_t vy) -> void;
 
             /**
              * @brief Set the V object
              *
              * @param v new velocity vector
              */
-            auto setV(const engine::math::Vector2D<float> &v) -> void;
+            auto setV(const engine::math::Vector2D<int16_t> &v) -> void;
 
         private:
             /**
              * @brief velocity vector
              */
-            engine::math::Vector2D<float> _v;
+            engine::math::Vector2D<int16_t> _v;
     };
 }

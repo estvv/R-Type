@@ -24,7 +24,7 @@ namespace rtype::events
              * @param x The x position
              * @param y The y position
              */
-            EntityUpdatePositionEvent(enums::EventOrigin origin, uint32_t networkId, uint16_t x, uint16_t y);
+            EntityUpdatePositionEvent(enums::EventOrigin origin, uint32_t networkId, int16_t x, int16_t y);
 
             /**
              * @brief Destroy the EntityUpdatePositionEvent Event object
@@ -43,7 +43,7 @@ namespace rtype::events
              *
              * @return The position
              */
-            auto getPosition(void) const -> engine::math::Point2D<uint16_t>;
+            auto getPosition(void) const -> engine::math::Point2D<int16_t>;
 
             /**
              * @brief Set the Network ID object
@@ -57,7 +57,7 @@ namespace rtype::events
              *
              * @param position The new position
              */
-            auto setPosition(engine::math::Point2D<uint16_t> position) const -> void = delete;
+            auto setPosition(engine::math::Point2D<int16_t> position) const -> void = delete;
 
         private:
             /**
@@ -68,7 +68,7 @@ namespace rtype::events
             /**
              * @brief The position of the entity
              */
-            engine::math::Point2D<uint16_t> _position;
+            engine::math::Point2D<int16_t> _position;
     };
 
     /**

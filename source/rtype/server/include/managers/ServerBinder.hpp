@@ -13,8 +13,9 @@
 
 #include "components/AIPattern.hpp"
 
+#include "systems/AISystem.hpp"
+#include "systems/CleanupSystem.hpp"
 #include "systems/WaveSystem.hpp"
-// #include "systems/AISystem.hpp"
 #include "systems/WeaponSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"

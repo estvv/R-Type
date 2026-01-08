@@ -14,7 +14,8 @@ namespace rtype::systems
     {
     }
 
-    auto HitboxSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
+    auto HitboxSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes,
+                                  engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         auto &netIds = registry.getComponents<game::components::NetworkID>();
         auto &rectangles = registry.getComponents<engine::components::Rectangle>();
@@ -42,7 +43,8 @@ namespace rtype::systems
         }
     }
 
-    auto HitboxSystem::_isColliding(const engine::components::Position &posA, const rtype::components::Hitbox &hitboxA, const engine::components::Rectangle &rectA, float scaleA, const engine::components::Position &posB, const rtype::components::Hitbox &hitboxB, const engine::components::Rectangle &rectB, float scaleB) -> bool
+    auto HitboxSystem::_isColliding(const engine::components::Position &posA, const rtype::components::Hitbox &hitboxA, const engine::components::Rectangle &rectA, float scaleA,
+                                    const engine::components::Position &posB, const rtype::components::Hitbox &hitboxB, const engine::components::Rectangle &rectB, float scaleB) -> bool
     {
         float leftA = static_cast<float>(posA.getX()) + (hitboxA.getLeftMargin() * scaleA);
         float topA = static_cast<float>(posA.getY()) + (hitboxA.getTopMargin() * scaleA);

@@ -9,11 +9,11 @@
 
 #include <any>
 #include <cstddef>
+#include <exception>
 #include <functional>
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
-#include <exception>
 
 #include "Entity.hpp"
 #include "SparseArray.hpp"

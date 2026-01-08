@@ -10,8 +10,8 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "components/Scroll.hpp"
 #include "Timer.hpp"
+#include "components/Scroll.hpp"
 
 namespace engine::systems
 {

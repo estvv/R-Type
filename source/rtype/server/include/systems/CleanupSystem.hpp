@@ -7,17 +7,17 @@
 
 #pragma once
 
+#include "components/Controllable.hpp"
+#include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Scroll.hpp"
 #include "components/Viewport.hpp"
-#include "components/NetworkID.hpp"
-#include "components/Controllable.hpp"
 
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "managers/EventManager.hpp"
 #include "events/entity/EntityKillEvent.hpp"
+#include "managers/EventManager.hpp"
 
 namespace server::systems
 {

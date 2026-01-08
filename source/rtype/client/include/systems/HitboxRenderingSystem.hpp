@@ -7,10 +7,10 @@
 
 #pragma once
 
-#include "components/Position.hpp"
-#include "components/Scale.hpp"
-#include "components/Rectangle.hpp"
 #include "components/Hitbox.hpp"
+#include "components/Position.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
 
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
@@ -47,7 +47,8 @@ namespace client::systems
              * @param hitboxes Sparse array of Hitbox components
              * @param scales Sparse array of Scale components
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                            engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
 
         private:
             /**

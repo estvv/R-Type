@@ -111,7 +111,6 @@ namespace rtype::components
              */
             auto getType(void) const -> HITBOX_TYPE;
 
-
             /**
              * @brief Get the top margin of the Hitbox
              *

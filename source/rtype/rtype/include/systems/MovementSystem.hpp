@@ -13,12 +13,12 @@
 #include "Timer.hpp"
 
 #include "components/Controllable.hpp"
-#include "components/Scroll.hpp"
-#include "components/Viewport.hpp"
+#include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
-#include "components/Position.hpp"
+#include "components/Scroll.hpp"
 #include "components/Velocity.hpp"
+#include "components/Viewport.hpp"
 
 namespace rtype::systems
 {

@@ -19,8 +19,8 @@ namespace engine::managers
                 r.registerComponent<engine::components::Position>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                auto x = static_cast<uint16_t>(config["x"]);
-                auto y = static_cast<uint16_t>(config["y"]);
+                auto x = static_cast<int16_t>(config["x"]);
+                auto y = static_cast<int16_t>(config["y"]);
 
                 builder.with<engine::components::Position>(x, y);
             });

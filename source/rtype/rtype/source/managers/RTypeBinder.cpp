@@ -6,6 +6,7 @@
 */
 
 #include "managers/RTypeBinder.hpp"
+#include "components/Speed.hpp"
 
 namespace rtype::managers
 {
@@ -83,10 +84,19 @@ namespace rtype::managers
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<rtype::components::Controllable>();
             },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<rtype::components::Controllable>();
+            });
+
+        factory.bindComponent(
+            "speed",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Speed>();
+            },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 float speed = static_cast<float>(config["speed"]);
 
-                builder.with<rtype::components::Controllable>(speed);
+                builder.with<rtype::components::Speed>(speed);
             });
 
         factory.bindComponent(
@@ -96,7 +106,7 @@ namespace rtype::managers
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 uint8_t projectile_ref = static_cast<uint8_t>(config["projectile_ref"]);
-                uint8_t fire_rate = static_cast<uint8_t>(config["fire_rate"]);
+                float fire_rate = static_cast<float>(config["fire_rate"]);
                 float vx = static_cast<float>(config["velocity"]["x"]);
                 float vy = static_cast<float>(config["velocity"]["y"]);
 

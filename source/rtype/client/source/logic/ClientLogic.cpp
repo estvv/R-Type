@@ -6,12 +6,12 @@
 */
 
 #include "logic/ClientLogic.hpp"
-#include "components/Scroll.hpp"
-#include "components/Viewport.hpp"
 #include "components/Controllable.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
-#include "components/Hitbox.hpp"
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
 #include "ecs/Zipper.hpp"
 
 namespace client::logic
@@ -228,8 +228,8 @@ namespace client::logic
         auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
         if (entity < positions.size() && positions[entity]) {
-            uint16_t newX = event.getPosition().getX();
-            uint16_t newY = event.getPosition().getY();
+            int16_t newX = static_cast<int16_t>(event.getPosition().getX());
+            int16_t newY = static_cast<int16_t>(event.getPosition().getY());
 
             if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
                 auto &scrolls = registry.getComponents<engine::components::Scroll>();
@@ -258,9 +258,6 @@ namespace client::logic
                     if (registry.entityHasComponent<engine::components::Scale>(scales, entity))
                         scale = scales[entity]->getFactor();
 
-                    float fNewX = static_cast<float>(newX);
-                    float fNewY = static_cast<float>(newY);
-
                     if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, entity) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
                         float leftMargin = hitboxes[entity]->getLeftMargin() * scale;
                         float rightMargin = hitboxes[entity]->getRightMargin() * scale;
@@ -269,22 +266,39 @@ namespace client::logic
                         float rectWidth = rectangles[entity]->getWidth() * scale;
                         float rectHeight = rectangles[entity]->getHeight() * scale;
 
-                        if (fNewX + leftMargin < minX) fNewX = minX - leftMargin;
-                        if (fNewX + rectWidth - rightMargin > maxX) fNewX = maxX - (rectWidth - rightMargin);
-                        if (fNewY + topMargin < minY) fNewY = minY - topMargin;
-                        if (fNewY + rectHeight - bottomMargin > maxY) fNewY = maxY - (rectHeight - bottomMargin);
+                        float fNewX = static_cast<float>(newX);
+                        float fNewY = static_cast<float>(newY);
+
+                        if (fNewX + leftMargin < minX)
+                            fNewX = minX - leftMargin;
+                        if (fNewX + rectWidth - rightMargin > maxX)
+                            fNewX = maxX - (rectWidth - rightMargin);
+                        if (fNewY + topMargin < minY)
+                            fNewY = minY - topMargin;
+                        if (fNewY + rectHeight - bottomMargin > maxY)
+                            fNewY = maxY - (rectHeight - bottomMargin);
+
+                        newX = static_cast<int16_t>(std::round(fNewX));
+                        newY = static_cast<int16_t>(std::round(fNewY));
                     } else if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
                         float width = rectangles[entity]->getWidth() * scale;
                         float height = rectangles[entity]->getHeight() * scale;
 
-                        if (fNewX < minX) fNewX = minX;
-                        if (fNewX + width > maxX) fNewX = maxX - width;
-                        if (fNewY < minY) fNewY = minY;
-                        if (fNewY + height > maxY) fNewY = maxY - height;
-                    }
+                        float fNewX = static_cast<float>(newX);
+                        float fNewY = static_cast<float>(newY);
 
-                    newX = static_cast<uint16_t>(std::max(0.0f, fNewX));
-                    newY = static_cast<uint16_t>(std::max(0.0f, fNewY));
+                        if (fNewX < minX)
+                            fNewX = minX;
+                        if (fNewX + width > maxX)
+                            fNewX = maxX - width;
+                        if (fNewY < minY)
+                            fNewY = minY;
+                        if (fNewY + height > maxY)
+                            fNewY = maxY - height;
+
+                        newX = static_cast<int16_t>(std::round(fNewX));
+                        newY = static_cast<int16_t>(std::round(fNewY));
+                    }
                 }
             }
             positions[entity]->setX(newX);

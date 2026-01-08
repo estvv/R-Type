@@ -1,7 +1,11 @@
 {
     "game": "config/game/rtype.json",
     "systems": [
+        "ScrollSystem",
         "WaveSystem",
+        "AISystem",
+        "MovementSystem",
+        "HitboxSystem",
         "WeaponSystem",
         "CleanupSystem"
     ],
@@ -19,15 +23,18 @@
     "level_data": [
         {
             "ref": 3,
-            "position": { "x": 500, "y": 200 }
+            "position": { "x": 500, "y": 200 },
+            "speed": { "speed": 50 }
         },
         {
             "ref": 3,
-            "position": { "x": 800, "y": 200 }
+            "position": { "x": 600, "y": 400 },
+            "speed": { "speed": 100 }
         },
         {
             "ref": 3,
-            "position": { "x": 900, "y": 100 }
+            "position": { "x": 900, "y": 100 },
+            "speed": { "speed": 300 }
         }
     ]
 }

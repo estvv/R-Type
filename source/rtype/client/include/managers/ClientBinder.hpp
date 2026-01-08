@@ -21,9 +21,9 @@
 #include "components/Drawable.hpp"
 #include "components/Text.hpp"
 
+#include "systems/HitboxRenderingSystem.hpp"
 #include "systems/game/GameInteractionSystem.hpp"
 #include "systems/menu/MenuInteractionSystem.hpp"
-#include "systems/HitboxRenderingSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"
