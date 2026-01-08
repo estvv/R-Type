@@ -18,7 +18,7 @@ namespace graphic::systems
                                        engine::ecs::SparseArray<engine::components::Scroll> &scrolls) -> void
     {
         for (auto &&[_, pos, cam, scroll] : engine::ecs::Zipper(positions, cameras, scrolls)) {
-            pos.setX(scroll.getOffset());
+            pos.setX(static_cast<float>(scroll.getOffset()));
             this->_graphics->beginMode2D(engine::math::Point2D<float>(static_cast<float>(pos.getX()), static_cast<float>(pos.getY())), cam.getOffset(), cam.getRotation(), cam.getZoom());
             break;
         }

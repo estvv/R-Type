@@ -35,8 +35,10 @@ namespace rtype::systems
                     scaleB = scales[j]->getFactor();
 
                 if (this->_isColliding(posA, hitboxA, rectA, scaleA, posB, hitboxB, rectB, scaleB)) {
-                    if (registry.entityHasComponent<game::components::NetworkID>(netIds, i) && registry.entityHasComponent<game::components::NetworkID>(netIds, j)) {
-                        this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), netIds[j]->getID()});
+                    if (hitboxA.collidesWith(hitboxB.getType()) && hitboxB.collidesWith(hitboxA.getType())) {
+                        if (registry.entityHasComponent<game::components::NetworkID>(netIds, i) && registry.entityHasComponent<game::components::NetworkID>(netIds, j)) {
+                            this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), netIds[j]->getID()});
+                        }
                     }
                 }
             }

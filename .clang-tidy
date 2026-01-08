@@ -47,6 +47,8 @@ Checks: >
   -readability-simplify-boolean-expr,
   -readability-implicit-bool-conversion,
   -modernize-use-integer-sign-comparison,
+  -readability-use-std-min-max,
+  -Readability-function-cognitive-complexity,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

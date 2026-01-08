@@ -14,7 +14,8 @@ namespace server::systems
     {
         std::size_t count = 0;
 
-        for (auto it = this->_spawnsConfig["level_data"].getArray().begin(); it != this->_spawnsConfig["level_data"].getArray().end(); it++) {
+        auto levelDataArray = this->_spawnsConfig["level_data"].getArray();
+        for (auto it = levelDataArray.begin(); it != levelDataArray.end(); it++) {
             count++;
         }
         this->_spawned.resize(count, false);
@@ -44,7 +45,7 @@ namespace server::systems
                 const auto &spawnEntry = levelDataArray[i];
                 uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
 
-                if (spawnX <= spawnLine && spawnX >= currentX) {
+                if (static_cast<float>(spawnX) <= spawnLine && static_cast<float>(spawnX) >= currentX) {
                     server::logic::spawnNetworkEntity(this->_eventManager, spawnEntry);
                     this->_spawned[i] = true;
                 }

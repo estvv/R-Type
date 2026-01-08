@@ -6,13 +6,6 @@
 */
 
 #include "logic/ClientLogic.hpp"
-#include "components/Controllable.hpp"
-#include "components/Hitbox.hpp"
-#include "components/Rectangle.hpp"
-#include "components/Scale.hpp"
-#include "components/Scroll.hpp"
-#include "components/Viewport.hpp"
-#include "ecs/Zipper.hpp"
 
 namespace client::logic
 {

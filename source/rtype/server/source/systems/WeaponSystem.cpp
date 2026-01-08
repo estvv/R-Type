@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** mirror
+** R-Type
 ** File description:
 ** WeaponSystem
 */
@@ -41,8 +41,8 @@ namespace server::systems
                 }
 
                 if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, i) && registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, i)) {
-                    float hitboxStartX = pos.getX() + (hitboxes[i]->getLeftMargin() * scale);
-                    float hitboxStartY = pos.getY() + (hitboxes[i]->getTopMargin() * scale);
+                    float hitboxStartX = static_cast<float>(pos.getX()) + (hitboxes[i]->getLeftMargin() * scale);
+                    float hitboxStartY = static_cast<float>(pos.getY()) + (hitboxes[i]->getTopMargin() * scale);
 
                     float hitboxWidth = (rectangles[i]->getWidth() - hitboxes[i]->getRightMargin() - hitboxes[i]->getLeftMargin()) * scale;
                     float hitboxHeight = (rectangles[i]->getHeight() - hitboxes[i]->getBottomMargin() - hitboxes[i]->getTopMargin()) * scale;

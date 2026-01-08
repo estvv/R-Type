@@ -490,7 +490,7 @@ namespace server::logic
 
                 if (entity < positions.size() && positions[entity]) {
                     engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(
-                        {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), static_cast<int16_t>(positions[entity]->getX()), static_cast<int16_t>(positions[entity]->getY())});
+                        {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), positions[entity]->getX(), positions[entity]->getY()});
                 }
             } else {
                 server::logic::onShootClientAction(engine, event);
@@ -550,7 +550,7 @@ namespace server::logic
                     auto &lives = registry.getComponents<rtype::components::Life>();
                     auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
 
-                    auto handleDamage = [&](engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId) {
+                    auto handleDamage = [&](engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId) -> void {
                         if (damages[attacker]) {
                             int damage = damages[attacker]->getDamageAmount();
 
@@ -560,12 +560,12 @@ namespace server::logic
                                     engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
                                 }
                             } else {
-                                if (hitboxes[victim] && hitboxes[victim]->getType() != WALL) {
+                                if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
                                     engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
                                 }
                             }
 
-                            if (hitboxes[attacker] && (hitboxes[attacker]->getType() == ALLY_BULLET || hitboxes[attacker]->getType() == ENEMY_BULLET)) {
+                            if (hitboxes[attacker] && (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
                                 uint32_t attackerNetId = (attacker == entA) ? event.getNetworkIdA() : event.getNetworkIdB();
                                 engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
                             }

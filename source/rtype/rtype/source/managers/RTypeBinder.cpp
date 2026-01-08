@@ -33,19 +33,42 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Hitbox>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string typeStr = static_cast<std::string>(config["type"]);
-                HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
+                rtype::components::HitboxType hitboxType = rtype::components::HitboxType::NONE;
+                rtype::components::HitboxType mask = rtype::components::HitboxType::NONE;
 
-                if (typeStr == "enemy" || typeStr == "ENEMY") {
-                    hitboxType = HITBOX_TYPE::ENEMY;
-                } else if (typeStr == "ally" || typeStr == "ALLY") {
-                    hitboxType = HITBOX_TYPE::ALLY;
-                } else if (typeStr == "enemy_bullet" || typeStr == "ENEMY_BULLET") {
-                    hitboxType = HITBOX_TYPE::ENEMY_BULLET;
-                } else if (typeStr == "ally_bullet" || typeStr == "ALLY_BULLET") {
-                    hitboxType = HITBOX_TYPE::ALLY_BULLET;
-                } else if (typeStr == "wall" || typeStr == "WALL") {
-                    hitboxType = HITBOX_TYPE::WALL;
+                auto type = static_cast<std::string>(config["type"]);
+
+                if (type == "enemy" || type == "ENEMY") {
+                    hitboxType |= rtype::components::HitboxType::ENEMY;
+                } else if (type == "ally" || type == "ALLY") {
+                    hitboxType |= rtype::components::HitboxType::ALLY;
+                } else if (type == "enemy_bullet" || type == "ENEMY_BULLET") {
+                    hitboxType |= rtype::components::HitboxType::ENEMY_BULLET;
+                } else if (type == "ally_bullet" || type == "ALLY_BULLET") {
+                    hitboxType |= rtype::components::HitboxType::ALLY_BULLET;
+                } else if (type == "wall" || type == "WALL") {
+                    hitboxType |= rtype::components::HitboxType::WALL;
+                } else if (type == "ally_powerup" || type == "ALLY_POWERUP") {
+                    hitboxType |= rtype::components::HitboxType::ALLY_POWERUP;
+                }
+
+                for (const auto &val : config["mask"].getArray()) {
+                    auto m = static_cast<std::string>(val);
+
+                    if (m == "enemy" || m == "ENEMY") {
+                        mask |= rtype::components::HitboxType::ENEMY;
+                    } else if (m == "ally" || m == "ALLY") {
+                        mask |= rtype::components::HitboxType::ALLY;
+                    } else if (m == "enemy_bullet" || m == "ENEMY_BULLET") {
+                        mask |= rtype::components::HitboxType::ENEMY_BULLET;
+                    } else if (m == "ally_bullet" || m == "ALLY_BULLET") {
+                        mask |= rtype::components::HitboxType::ALLY_BULLET;
+                    } else if (m == "wall" || m == "WALL") {
+                        mask |= rtype::components::HitboxType::WALL;
+                    } else if (m == "ally_powerup" || m == "ALLY_POWERUP") {
+                        mask |= rtype::components::HitboxType::ALLY_POWERUP;
+                    }
+                    mask |= rtype::components::HitboxType::NONE;
                 }
 
                 float topMargin = static_cast<float>(config["margins"]["top"]);
@@ -53,7 +76,7 @@ namespace rtype::managers
                 float bottomMargin = static_cast<float>(config["margins"]["bottom"]);
                 float leftMargin = static_cast<float>(config["margins"]["left"]);
 
-                builder.with<rtype::components::Hitbox>(topMargin, rightMargin, bottomMargin, leftMargin, hitboxType);
+                builder.with<rtype::components::Hitbox>(topMargin, rightMargin, bottomMargin, leftMargin, hitboxType, mask);
             });
 
         factory.bindComponent(

@@ -16,7 +16,11 @@
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
                 "type": "ally",
-                "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 }
+                "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 },
+                "mask": [
+                    "enemy",
+                    "enemy_bullet"
+                ]
             },
             "scale": { "factor": 1 },
             "controllable": {},
@@ -36,7 +40,10 @@
             "rectangle": { "w": 16, "h": 16 },
             "hitbox": {
                 "type": "ally_bullet",
-                "margins": { "top": 4, "right": 0, "bottom": 4, "left": 0 }
+                "margins": { "top": 4, "right": 0, "bottom": 4, "left": 0 },
+                "mask": [
+                    "enemy"
+                ]
             },
             "scale": { "factor": 1 },
             "damage": { "factor": 10 }
@@ -50,7 +57,11 @@
             "speed": { "speed": 100 },
             "hitbox": {
                 "type": "enemy",
-                "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 }
+                "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
             },
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
@@ -68,7 +79,10 @@
             "rectangle": { "w": 8, "h": 8 },
             "hitbox": {
                 "type": "enemy_bullet",
-                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
             },
             "scale": { "factor": 4 },
             "damage": { "factor": 25 }

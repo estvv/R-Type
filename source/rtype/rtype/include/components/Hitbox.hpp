@@ -11,19 +11,41 @@
 #include <cstdint>
 #include "math/Vector2D.hpp"
 
-enum HITBOX_TYPE : uint8_t
-{
-    NONE,
-    WALL,
-    ALLY,
-    ALLY_BULLET,
-    ALLY_POWERUP,
-    ENEMY,
-    ENEMY_BULLET
-};
 
 namespace rtype::components
 {
+    enum class HitboxType : uint16_t
+    {
+        NONE = 0,
+        WALL = 1 << 0,
+        ALLY = 1 << 1,
+        ALLY_BULLET = 1 << 2,
+        ALLY_POWERUP = 1 << 3,
+        ENEMY = 1 << 4,
+        ENEMY_BULLET = 1 << 5
+    };
+
+    inline auto operator|(HitboxType a, HitboxType b) -> HitboxType
+    {
+        return static_cast<HitboxType>(static_cast<uint16_t>(a) | static_cast<uint16_t>(b));
+    }
+
+    inline auto operator&(HitboxType a, HitboxType b) -> HitboxType
+    {
+        return static_cast<HitboxType>(static_cast<uint16_t>(a) & static_cast<uint16_t>(b));
+    }
+
+    inline auto operator!(HitboxType a) -> bool
+    {
+        return static_cast<uint16_t>(a) == 0;
+    }
+
+    inline auto operator|=(HitboxType &a, HitboxType b) -> HitboxType &
+    {
+        a = a | b;
+        return a;
+    }
+
     /**
      * @brief Represents a Hitbox for game entities
      */
@@ -38,8 +60,9 @@ namespace rtype::components
              * @param margingBottom The bottom margin of the Hitbox
              * @param margingLeft The left margin of the Hitbox
              * @param type The type of the Hitbox
+             * @param mask The collision mask of the Hitbox (default: NONE)
              */
-            Hitbox(float margingTop, float margingRight, float margingBottom, float margingLeft, HITBOX_TYPE type);
+            Hitbox(float margingTop, float margingRight, float margingBottom, float margingLeft, HitboxType type, HitboxType mask = HitboxType::NONE);
 
             /**
              * @brief Copy constructor
@@ -109,7 +132,14 @@ namespace rtype::components
              *
              * @return type
              */
-            auto getType(void) const -> HITBOX_TYPE;
+            auto getType(void) const -> HitboxType;
+
+            /**
+             * @brief Get the mask object
+             *
+             * @return mask
+             */
+            auto getMask(void) const -> HitboxType;
 
             /**
              * @brief Get the top margin of the Hitbox
@@ -144,7 +174,22 @@ namespace rtype::components
              *
              * @param type new type
              */
-            auto setType(HITBOX_TYPE type) -> void;
+            auto setType(HitboxType type) -> void;
+
+            /**
+             * @brief Set the mask object
+             *
+             * @param mask new mask
+             */
+            auto setMask(HitboxType mask) -> void;
+
+            /**
+             * @brief Check if this hitbox collides with another type
+             *
+             * @param otherType The type to check against
+             * @return true if collision is allowed, false otherwise
+             */
+            auto collidesWith(HitboxType otherType) const -> bool;
 
         private:
             /**
@@ -170,6 +215,11 @@ namespace rtype::components
             /**
              * @brief type element
              */
-            HITBOX_TYPE _type;
+            HitboxType _type;
+
+            /**
+             * @brief collision mask
+             */
+            HitboxType _mask;
     };
 }

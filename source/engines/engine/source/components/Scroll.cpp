@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** mirror
+** R-Type
 ** File description:
 ** Scroll
 */

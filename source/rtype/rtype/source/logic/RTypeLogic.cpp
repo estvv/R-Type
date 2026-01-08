@@ -42,21 +42,21 @@ namespace rtype::logic
                         speed = speeds[i]->getSpeed();
                     }
 
-                    float targetVx = vel.getVx();
-                    float targetVy = vel.getVy();
+                    int16_t targetVx = vel.getVx();
+                    int16_t targetVy = vel.getVy();
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            targetVy = -speed;
+                            targetVy = static_cast<int16_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            targetVy = speed;
+                            targetVy = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            targetVx = -speed;
+                            targetVx = static_cast<int16_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            targetVx = speed;
+                            targetVx = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::IDLE:
                             targetVx = 0;
@@ -110,15 +110,15 @@ namespace rtype::logic
             if (!hitboxes[entA] || !hitboxes[entB] || !positions[entA] || !positions[entB] || !rectangles[entA] || !rectangles[entB])
                 return false;
 
-            HITBOX_TYPE typeA = hitboxes[entA]->getType();
-            HITBOX_TYPE typeB = hitboxes[entB]->getType();
+            rtype::components::HitboxType typeA = hitboxes[entA]->getType();
+            rtype::components::HitboxType typeB = hitboxes[entB]->getType();
 
-            if ((typeA == ALLY_BULLET && typeB == ENEMY) || (typeA == ENEMY && typeB == ALLY_BULLET) || (typeA == ENEMY_BULLET && typeB == ALLY) || (typeA == ALLY && typeB == ENEMY_BULLET)) {
-                return true;
+            if (typeA == rtype::components::HitboxType::NONE || typeB == rtype::components::HitboxType::NONE) {
+                return false;
             }
 
-            auto isSolid = [](HITBOX_TYPE type) {
-                return type == ALLY || type == ENEMY || type == WALL;
+            auto isSolid = [](rtype::components::HitboxType type) -> bool {
+                return type == rtype::components::HitboxType::ALLY || type == rtype::components::HitboxType::ENEMY || type == rtype::components::HitboxType::WALL;
             };
 
             if (isSolid(typeA) && isSolid(typeB)) {
@@ -127,7 +127,7 @@ namespace rtype::logic
                 engine::ecs::Entity against = entB;
                 uint32_t againstNetId = event.getNetworkIdB();
 
-                if (typeA == WALL && typeB != WALL) {
+                if (typeA == rtype::components::HitboxType::WALL && typeB != rtype::components::HitboxType::WALL) {
                     std::swap(toPush, against);
                     std::swap(toPushNetId, againstNetId);
                 }
@@ -160,18 +160,18 @@ namespace rtype::logic
 
                 if (minOverlapX < minOverlapY) {
                     if (overlapLeft < overlapRight)
-                        positions[toPush]->setX(positions[toPush]->getX() - static_cast<uint16_t>(overlapLeft));
+                        positions[toPush]->setX(positions[toPush]->getX() - static_cast<int16_t>(overlapLeft));
                     else
-                        positions[toPush]->setX(positions[toPush]->getX() + static_cast<uint16_t>(overlapRight));
+                        positions[toPush]->setX(positions[toPush]->getX() + static_cast<int16_t>(overlapRight));
                 } else {
                     if (overlapTop < overlapBottom)
-                        positions[toPush]->setY(positions[toPush]->getY() - static_cast<uint16_t>(overlapTop));
+                        positions[toPush]->setY(positions[toPush]->getY() - static_cast<int16_t>(overlapTop));
                     else
-                        positions[toPush]->setY(positions[toPush]->getY() + static_cast<uint16_t>(overlapBottom));
+                        positions[toPush]->setY(positions[toPush]->getY() + static_cast<int16_t>(overlapBottom));
                 }
 
-                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, HITBOX_TYPE type) {
-                    if (type != WALL && ent < velocities.size() && velocities[ent]) {
+                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, rtype::components::HitboxType type) -> void {
+                    if (type != rtype::components::HitboxType::WALL && ent < velocities.size() && velocities[ent]) {
                         velocities[ent]->setVx(0);
                         velocities[ent]->setVy(0);
                         engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netId, 0, 0));
@@ -183,7 +183,7 @@ namespace rtype::logic
                 return true;
             }
 
-            return false;
+            return true;
 
         } catch (const std::exception &) {
             return false;

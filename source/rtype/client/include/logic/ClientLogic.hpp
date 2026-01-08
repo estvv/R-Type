@@ -16,6 +16,14 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
+#include "components/Controllable.hpp"
+#include "components/Hitbox.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
+#include "ecs/Zipper.hpp"
+
 #include "events/Events.hpp"
 
 namespace client::logic
