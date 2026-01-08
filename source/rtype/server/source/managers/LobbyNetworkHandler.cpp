@@ -31,6 +31,7 @@ namespace server::managers
 
     auto LobbyNetworkHandler::broadcast(const game::network::Packet &packet) -> void
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         for (const auto &client : this->_lobbyClients) {
             this->_mainServer->sendTo(packet, client.second.endpoint);
         }
@@ -38,11 +39,13 @@ namespace server::managers
 
     auto LobbyNetworkHandler::addClient(uint32_t id, const game::network::Endpoint &endpoint, const std::string &username) -> void
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         this->_lobbyClients[id] = {.endpoint = endpoint, .username = username};
     }
 
     auto LobbyNetworkHandler::removeClient(const game::network::Endpoint &endpoint) -> void
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         for (auto it = this->_lobbyClients.begin(); it != this->_lobbyClients.end();) {
             if (it->second.endpoint == endpoint) {
                 it = this->_lobbyClients.erase(it);
@@ -54,11 +57,13 @@ namespace server::managers
 
     auto LobbyNetworkHandler::removeClient(uint32_t id) -> void
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         this->_lobbyClients.erase(id);
     }
 
     auto LobbyNetworkHandler::getClientEndpoint(uint32_t id) -> game::network::Endpoint
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         if (this->_lobbyClients.find(id) != this->_lobbyClients.end()) {
             return this->_lobbyClients.at(id).endpoint;
         }
@@ -67,6 +72,7 @@ namespace server::managers
 
     auto LobbyNetworkHandler::getClientNetworkID(const game::network::Endpoint &endpoint) -> uint32_t
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         for (const auto &client : this->_lobbyClients) {
             if (client.second.endpoint == endpoint) {
                 return client.first;
@@ -77,6 +83,7 @@ namespace server::managers
 
     auto LobbyNetworkHandler::getClientUsername(uint32_t id) -> std::string
     {
+        std::lock_guard<std::mutex> lock(this->_clientsMutex);
         if (this->_lobbyClients.find(id) != this->_lobbyClients.end()) {
             return this->_lobbyClients.at(id).username;
         }
