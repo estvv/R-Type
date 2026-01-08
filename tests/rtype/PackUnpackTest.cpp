@@ -56,8 +56,8 @@ TEST(PackUnpackTest, SpawnEventRoundTrip)
 
     EXPECT_EQ(unpackedEvent.getNetworkId(), originalEvent.getNetworkId());
     EXPECT_EQ(unpackedEvent.getRef(), originalEvent.getRef());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getX(), originalEvent.getPosition().getX());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getY(), originalEvent.getPosition().getY());
-    EXPECT_FLOAT_EQ(unpackedEvent.getVelocity().getX(), originalEvent.getVelocity().getX());
-    EXPECT_FLOAT_EQ(unpackedEvent.getVelocity().getY(), originalEvent.getVelocity().getY());
+    EXPECT_EQ(unpackedEvent.getPosition().getX(), originalEvent.getPosition().getX());
+    EXPECT_EQ(unpackedEvent.getPosition().getY(), originalEvent.getPosition().getY());
+    EXPECT_EQ(unpackedEvent.getVelocity().getX(), originalEvent.getVelocity().getX());
+    EXPECT_EQ(unpackedEvent.getVelocity().getY(), originalEvent.getVelocity().getY());
 }

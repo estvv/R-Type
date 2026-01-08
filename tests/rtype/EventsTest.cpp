@@ -44,8 +44,8 @@ TEST(SpawnEventTest, Creation)
 
     EXPECT_EQ(event.getNetworkId(), 42);
     EXPECT_EQ(event.getRef(), 100);
-    EXPECT_FLOAT_EQ(event.getPosition().getX(), 150);
-    EXPECT_FLOAT_EQ(event.getPosition().getY(), 200);
-    EXPECT_FLOAT_EQ(event.getVelocity().getX(), 0);
-    EXPECT_FLOAT_EQ(event.getVelocity().getY(), 0);
+    EXPECT_EQ(event.getPosition().getX(), 150);
+    EXPECT_EQ(event.getPosition().getY(), 200);
+    EXPECT_EQ(event.getVelocity().getX(), 0);
+    EXPECT_EQ(event.getVelocity().getY(), 0);
 }
