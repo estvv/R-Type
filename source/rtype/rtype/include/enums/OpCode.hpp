@@ -23,7 +23,7 @@ namespace rtype::protocol
         LEADERBOARD_DATA = 0x11,
 
         LOBBY_FETCH = 0x20,
-        LOBBY_FETCH_ACK = 0x21,
+        LOBBY_DATA = 0x21,
         LOBBY_CREATE = 0x22,
         LOBBY_CREATE_ACK = 0x23,
         LOBBY_DELETE = 0x24,
@@ -34,7 +34,6 @@ namespace rtype::protocol
         LOBBY_PLAYER = 0x29,
         LOBBY_READY = 0x2A,
         LOBBY_MESSAGE = 0x2B,
-        LOBBY_STATUS = 0x2C,
 
         GAME_START = 0x30,
         GAME_UPDATE_METADATA = 0x31,
