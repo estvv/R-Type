@@ -48,7 +48,7 @@ Checks: >
   -readability-implicit-bool-conversion,
   -modernize-use-integer-sign-comparison,
   -readability-use-std-min-max,
-  -Readability-function-cognitive-complexity,
+  -readability-function-cognitive-complexity,
   -clang-analyzer-optin.core.EnumCastOutOfRange
 
 WarningsAsErrors: true
