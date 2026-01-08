@@ -565,7 +565,8 @@ namespace server::logic
                                 }
                             }
 
-                            if (hitboxes[attacker] && (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
+                            if (hitboxes[attacker] &&
+                                (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
                                 uint32_t attackerNetId = (attacker == entA) ? event.getNetworkIdA() : event.getNetworkIdB();
                                 engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
                             }

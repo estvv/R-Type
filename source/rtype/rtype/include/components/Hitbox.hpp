@@ -11,7 +11,6 @@
 #include <cstdint>
 #include "math/Vector2D.hpp"
 
-
 namespace rtype::components
 {
     enum class HitboxType : uint16_t
