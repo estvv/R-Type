@@ -43,8 +43,8 @@ namespace rtype::systems
         }
 
         for (auto &&[i, p, v] : engine::ecs::Zipper(pos, vel)) {
-            float newX = static_cast<int16_t>(p.getX()) + (static_cast<float>(v.getVx()) * dt);
-            float newY = static_cast<int16_t>(p.getY()) + (static_cast<float>(v.getVy()) * dt);
+            float newX = p.getX() + (static_cast<float>(v.getVx()) * dt);
+            float newY = p.getY() + (static_cast<float>(v.getVy()) * dt);
 
             if (worldFound && registry.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
                 float scale = 1.0F;

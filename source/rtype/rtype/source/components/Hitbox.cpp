@@ -6,6 +6,7 @@
 */
 
 #include "components/Hitbox.hpp"
+
 namespace rtype::components
 {
     Hitbox::Hitbox(float margingTop, float margingRight, float margingBottom, float margingLeft, HitboxType type, HitboxType mask) :

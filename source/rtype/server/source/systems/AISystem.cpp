@@ -51,16 +51,16 @@ namespace server::systems
 
         bool velocityChanged = false;
 
-        if (vel.getVy() == 0.0F) {
-            vel.setVy(speed);
+        if (vel.getVy() == 0) {
+            vel.setVy(static_cast<int16_t>(speed));
             velocityChanged = true;
         }
 
         if (currentY <= startY - amplitude && vel.getVy() < 0) {
-            vel.setVy(speed);
+            vel.setVy(static_cast<int16_t>(speed));
             velocityChanged = true;
         } else if (currentY >= startY + amplitude && vel.getVy() > 0) {
-            vel.setVy(-speed);
+            vel.setVy(static_cast<int16_t>(-speed));
             velocityChanged = true;
         }
 

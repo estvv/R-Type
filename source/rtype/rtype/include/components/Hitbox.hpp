@@ -13,7 +13,7 @@
 
 namespace rtype::components
 {
-    enum class HitboxType : uint16_t
+    enum class HitboxType : uint8_t
     {
         NONE = 0,
         WALL = 1 << 0,
