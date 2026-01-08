@@ -5,6 +5,10 @@
 ** Zipper
 */
 
+#pragma once
+
+#include "ecs/Zipper.hpp"
+
 #include <algorithm>
 
 namespace engine::ecs
@@ -13,7 +17,10 @@ namespace engine::ecs
     //! tout le début / fin des containers, la taille minimale, et les containers eux mêmes
     template <class... Containers>
     Zipper<Containers...>::Zipper(Containers &...cs) :
-        _size(this->_computeSize(cs...)), _containers(cs...), _begin(this->_computeBegin(cs...)), _end(this->_computeEnd(cs...))
+        _size(Zipper::_computeSize(cs...)),
+        _containers(cs...),
+        _begin(Zipper::_computeBegin(cs...)),
+        _end(Zipper::_computeEnd(cs...))
     {
     }
 

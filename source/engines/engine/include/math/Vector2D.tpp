@@ -5,6 +5,8 @@
 ** Vector2D
 */
 
+#pragma once
+
 #include "math/Vector2D.hpp"
 
 namespace engine::math

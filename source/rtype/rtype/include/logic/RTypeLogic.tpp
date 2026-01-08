@@ -5,6 +5,10 @@
 ** RTypeLogic
 */
 
+#pragma once
+
+#include "logic/RTypeLogic.hpp"
+
 #include "enums/EventOrigin.hpp"
 #include "logger/Logger.hpp"
 

@@ -5,14 +5,18 @@
 ** Argument
 */
 
-#include <limits.h>
+#pragma once
+
+#include "arguments/Argument.hpp"
+
+#include <climits>
 #include <sstream>
 #include "errors/Errors.hpp"
 
 namespace engine::arguments
 {
     template <>
-    inline bool Argument::as<bool>() const
+    inline auto Argument::as<bool>() const -> bool
     {
         std::string value;
 
@@ -35,7 +39,7 @@ namespace engine::arguments
     }
 
     template <typename T>
-    T Argument::as(void) const
+    auto Argument::as(void) const -> T
     {
         try {
             return std::any_cast<T>(this->_value);

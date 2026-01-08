@@ -5,6 +5,8 @@
 ** Rectangle2D
 */
 
+#pragma once
+
 #include "math/Rectangle2D.hpp"
 
 namespace engine::math

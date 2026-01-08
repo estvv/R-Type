@@ -5,6 +5,8 @@
 ** GameEngine
 */
 
+#pragma once
+
 #include "core/GameEngine.hpp"
 
 namespace game::core

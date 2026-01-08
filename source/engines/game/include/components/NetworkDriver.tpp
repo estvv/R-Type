@@ -5,6 +5,8 @@
 ** NetworkDriver
 */
 
+#pragma once
+
 #include "components/NetworkDriver.hpp"
 
 namespace game::components

@@ -5,6 +5,8 @@
 ** NetworkReceiveSystem
 */
 
+#pragma once
+
 #include "systems/NetworkReceiveSystem.hpp"
 
 namespace game::systems

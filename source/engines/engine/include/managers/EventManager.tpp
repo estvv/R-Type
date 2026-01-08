@@ -5,6 +5,8 @@
 ** EventManager
 */
 
+#pragma once
+
 #include "managers/EventManager.hpp"
 
 namespace engine::managers

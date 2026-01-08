@@ -5,6 +5,8 @@
 ** Point2D
 */
 
+#pragma once
+
 #include "math/Point2D.hpp"
 
 namespace engine::math

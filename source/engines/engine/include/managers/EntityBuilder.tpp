@@ -5,6 +5,8 @@
 ** EntityBuilder
 */
 
+#pragma once
+
 #include "managers/EntityBuilder.hpp"
 
 namespace engine::managers
