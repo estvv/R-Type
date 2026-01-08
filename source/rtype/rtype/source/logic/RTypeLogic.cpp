@@ -160,14 +160,14 @@ namespace rtype::logic
 
                 if (minOverlapX < minOverlapY) {
                     if (overlapLeft < overlapRight)
-                        positions[toPush]->setX(positions[toPush]->getX() - static_cast<int16_t>(overlapLeft));
+                        positions[toPush]->setX(static_cast<int16_t>(positions[toPush]->getX() - static_cast<int16_t>(overlapLeft)));
                     else
-                        positions[toPush]->setX(positions[toPush]->getX() + static_cast<int16_t>(overlapRight));
+                        positions[toPush]->setX(static_cast<int16_t>(positions[toPush]->getX() + static_cast<int16_t>(overlapRight)));
                 } else {
                     if (overlapTop < overlapBottom)
-                        positions[toPush]->setY(positions[toPush]->getY() - static_cast<int16_t>(overlapTop));
+                        positions[toPush]->setY(static_cast<int16_t>(positions[toPush]->getY() - static_cast<int16_t>(overlapTop)));
                     else
-                        positions[toPush]->setY(positions[toPush]->getY() + static_cast<int16_t>(overlapBottom));
+                        positions[toPush]->setY(static_cast<int16_t>(positions[toPush]->getY() + static_cast<int16_t>(overlapBottom)));
                 }
 
                 auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, rtype::components::HitboxType type) -> void {
