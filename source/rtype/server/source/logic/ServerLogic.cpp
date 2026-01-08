@@ -537,7 +537,47 @@ namespace server::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             server::protocol::handleSendEntityCollision(handler, event);
-            rtype::logic::onEntityCollision(engine, event);
+
+            if (rtype::logic::onEntityCollision(engine, event)) {
+                auto &registry = engine->getEngine()->getRegistry();
+
+                try {
+                    auto entA = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdA());
+                    auto entB = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdB());
+
+                    auto &damages = registry.getComponents<rtype::components::Damage>();
+                    auto &lives = registry.getComponents<rtype::components::Life>();
+                    auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+
+                    auto handleDamage = [&](engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId) {
+                        if (damages[attacker]) {
+                            int damage = damages[attacker]->getDamageAmount();
+
+                            if (lives[victim]) {
+                                lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
+                                if (lives[victim]->getHealth() <= 0) {
+                                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                                }
+                            } else {
+                                if (hitboxes[victim] && hitboxes[victim]->getType() != WALL) {
+                                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                                }
+                            }
+
+                            if (hitboxes[attacker] && (hitboxes[attacker]->getType() == ALLY_BULLET || hitboxes[attacker]->getType() == ENEMY_BULLET)) {
+                                uint32_t attackerNetId = (attacker == entA) ? event.getNetworkIdA() : event.getNetworkIdB();
+                                engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
+                            }
+                        }
+                    };
+
+                    handleDamage(entA, entB, event.getNetworkIdB());
+                    handleDamage(entB, entA, event.getNetworkIdA());
+
+                } catch (const std::exception &e) {
+                    engine::logger::Logger::error("Server Logic Error in onEntityCollision: " + std::string(e.what()));
+                }
+            }
         }
     }
 
@@ -570,34 +610,6 @@ namespace server::logic
             server::protocol::handleSendEntityUpdateVelocity(handler, event);
         }
     }
-
-    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void
-    // {
-    //     rtype::logic::displayEvent(event);
-
-    //     (void)handler;
-    //     (void)engine;
-    //     rtype::logic::onDamage(engine, event);
-    // }
-
-    // auto onEnemyShoot(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EnemyShootEvent &event) -> void
-    // {
-    //     auto &registry = engine->getEngine()->getRegistry();
-    //     auto shooterEntity = rtype::logic::findEntityByNetworkID(registry, event.getShooterNetworkId());
-
-    //     auto &positions = registry.getComponents<engine::components::Position>();
-    //     auto &weapons = registry.getComponents<rtype::components::Weapon>();
-
-    //     if (shooterEntity < positions.size() && positions[shooterEntity] && shooterEntity < weapons.size() && weapons[shooterEntity]) {
-    //         float spawnX = positions[shooterEntity]->getX() - 30.0F;
-    //         float spawnY = positions[shooterEntity]->getY();
-    //         std::string projectileName = weapons[shooterEntity]->getProjectileRef();
-
-    //         engine->getEngine()->publish<rtype::events::SpawnEvent>({rtype::enums::EventOrigin::LOCAL, getNextNetworkId(), engine->getTemplateId(projectileName), spawnX, spawnY});
-
-    //         engine::logger::Logger::debug("Enemy " + std::to_string(event.getShooterNetworkId()) + " fired " + projectileName);
-    //     }
-    // }
 
     auto onDevDirectConnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event,
                             const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void

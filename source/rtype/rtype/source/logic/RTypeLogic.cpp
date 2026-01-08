@@ -6,6 +6,9 @@
 */
 
 #include "logic/RTypeLogic.hpp"
+#include "components/Scale.hpp"
+#include <algorithm>
+#include <optional>
 
 namespace rtype::logic
 {
@@ -84,35 +87,101 @@ namespace rtype::logic
         }
     }
 
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> bool
     {
         auto &registry = engine->getEngine()->getRegistry();
-        auto entA = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdA());
-        auto entB = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdB());
 
-        auto &colliders = registry.getComponents<rtype::components::Collider>();
+        try {
+            auto entA = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdA());
+            auto entB = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdB());
 
-        HITBOX_TYPE typeA = colliders[entA]->getType();
-        HITBOX_TYPE typeB = colliders[entB]->getType();
+            auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+            auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+            auto &positions = registry.getComponents<engine::components::Position>();
+            auto &velocities = registry.getComponents<game::components::Velocity>();
+            auto &scales = registry.getComponents<engine::components::Scale>();
 
-        if ((typeA == ALLY_BULLET && typeB == ENEMY) || (typeA == ENEMY && typeB == ALLY_BULLET) || (typeA == ALLY && typeB == ENEMY)) {
-            tryApplyDamage(registry, entA, entB);
-            tryApplyDamage(registry, entB, entA);
-        }
-    }
+            if (!hitboxes[entA] || !hitboxes[entB] || !positions[entA] || !positions[entB] || !rectangles[entA] || !rectangles[entB])
+                return false;
 
-    auto tryApplyDamage(engine::ecs::Registry &r, std::size_t attacker, std::size_t victim) -> void
-    {
-        auto &lifes = r.getComponents<rtype::components::Life>();
-        auto &damages = r.getComponents<rtype::components::Damage>();
+            HITBOX_TYPE typeA = hitboxes[entA]->getType();
+            HITBOX_TYPE typeB = hitboxes[entB]->getType();
 
-        if (attacker < damages.size() && damages[attacker] &&
-            victim < lifes.size() && lifes[victim]) {
+            if ((typeA == ALLY_BULLET && typeB == ENEMY) || (typeA == ENEMY && typeB == ALLY_BULLET) ||
+                (typeA == ENEMY_BULLET && typeB == ALLY) || (typeA == ALLY && typeB == ENEMY_BULLET)) {
+                return true;
+            }
 
-            int damage = damages[attacker]->getDamageAmount();
-            int newHealth = lifes[victim]->getHealth() - damage;
+            auto isSolid = [](HITBOX_TYPE type) {
+                return type == ALLY || type == ENEMY || type == WALL;
+            };
 
-            lifes[victim]->setHealth(newHealth);
+            if (isSolid(typeA) && isSolid(typeB)) {
+                engine::ecs::Entity toPush = entA;
+                uint32_t toPushNetId = event.getNetworkIdA();
+                engine::ecs::Entity against = entB;
+                uint32_t againstNetId = event.getNetworkIdB();
+
+                if (typeA == WALL && typeB != WALL) {
+                    std::swap(toPush, against);
+                    std::swap(toPushNetId, againstNetId);
+                }
+
+                float scalePush = 1.0F;
+                if (registry.entityHasComponent<engine::components::Scale>(scales, toPush))
+                    scalePush = scales[toPush]->getFactor();
+
+                float scaleAgainst = 1.0F;
+                if (registry.entityHasComponent<engine::components::Scale>(scales, against))
+                    scaleAgainst = scales[against]->getFactor();
+
+                float pushLeft = static_cast<float>(positions[toPush]->getX()) + (hitboxes[toPush]->getLeftMargin() * scalePush);
+                float pushRight = pushLeft + ((rectangles[toPush]->getWidth() - hitboxes[toPush]->getLeftMargin() - hitboxes[toPush]->getRightMargin()) * scalePush);
+                float pushTop = static_cast<float>(positions[toPush]->getY()) + (hitboxes[toPush]->getTopMargin() * scalePush);
+                float pushBottom = pushTop + ((rectangles[toPush]->getHeight() - hitboxes[toPush]->getTopMargin() - hitboxes[toPush]->getBottomMargin()) * scalePush);
+
+                float againstLeft = static_cast<float>(positions[against]->getX()) + (hitboxes[against]->getLeftMargin() * scaleAgainst);
+                float againstRight = againstLeft + ((rectangles[against]->getWidth() - hitboxes[against]->getLeftMargin() - hitboxes[against]->getRightMargin()) * scaleAgainst);
+                float againstTop = static_cast<float>(positions[against]->getY()) + (hitboxes[against]->getTopMargin() * scaleAgainst);
+                float againstBottom = againstTop + ((rectangles[against]->getHeight() - hitboxes[against]->getTopMargin() - hitboxes[against]->getBottomMargin()) * scaleAgainst);
+
+                float overlapLeft = pushRight - againstLeft;
+                float overlapRight = againstRight - pushLeft;
+                float overlapTop = pushBottom - againstTop;
+                float overlapBottom = againstBottom - pushTop;
+
+                float minOverlapX = std::min(overlapLeft, overlapRight);
+                float minOverlapY = std::min(overlapTop, overlapBottom);
+
+                if (minOverlapX < minOverlapY) {
+                    if (overlapLeft < overlapRight)
+                        positions[toPush]->setX(positions[toPush]->getX() - static_cast<uint16_t>(overlapLeft));
+                    else
+                        positions[toPush]->setX(positions[toPush]->getX() + static_cast<uint16_t>(overlapRight));
+                } else {
+                    if (overlapTop < overlapBottom)
+                        positions[toPush]->setY(positions[toPush]->getY() - static_cast<uint16_t>(overlapTop));
+                    else
+                        positions[toPush]->setY(positions[toPush]->getY() + static_cast<uint16_t>(overlapBottom));
+                }
+
+                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, HITBOX_TYPE type) {
+                    if (type != WALL && ent < velocities.size() && velocities[ent]) {
+                        velocities[ent]->setVx(0);
+                        velocities[ent]->setVy(0);
+                        engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netId, 0, 0));
+                    }
+                };
+                stopEntity(entA, event.getNetworkIdA(), typeA);
+                stopEntity(entB, event.getNetworkIdB(), typeB);
+
+                return true;
+            }
+
+            return false;
+
+        } catch (const std::exception &) {
+            return false;
         }
     }
 

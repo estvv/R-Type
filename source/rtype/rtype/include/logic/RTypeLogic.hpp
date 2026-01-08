@@ -10,7 +10,8 @@
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "components/Collider.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
 #include "components/Life.hpp"
@@ -64,16 +65,7 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity collision event
      */
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
-
-    /**
-     * @brief Try to apply damage from attacker to victim
-     *
-     * @param r The ECS registry
-     * @param attacker The attacking entity
-     * @param victim The victim entity
-     */
-    auto tryApplyDamage(engine::ecs::Registry &r, std::size_t attacker, std::size_t victim) -> void;
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> bool;
 
     /**
      * @brief Kill an entity based on a EntityKillEvent

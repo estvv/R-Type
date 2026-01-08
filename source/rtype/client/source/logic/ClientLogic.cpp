@@ -6,6 +6,13 @@
 */
 
 #include "logic/ClientLogic.hpp"
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
+#include "components/Controllable.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Hitbox.hpp"
+#include "ecs/Zipper.hpp"
 
 namespace client::logic
 {
@@ -215,7 +222,74 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
-        rtype::logic::onEntityUpdatePosition(engine, event);
+        auto &registry = engine->getEngine()->getRegistry();
+        auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+        auto &positions = registry.getComponents<engine::components::Position>();
+        auto &controllables = registry.getComponents<rtype::components::Controllable>();
+
+        if (entity < positions.size() && positions[entity]) {
+            uint16_t newX = event.getPosition().getX();
+            uint16_t newY = event.getPosition().getY();
+
+            if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
+                auto &scrolls = registry.getComponents<engine::components::Scroll>();
+                auto &viewports = registry.getComponents<engine::components::Viewport>();
+                auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+                auto &scales = registry.getComponents<engine::components::Scale>();
+                auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+
+                float minX = 0;
+                float maxX = 0;
+                float minY = 0;
+                float maxY = 0;
+                bool worldFound = false;
+
+                for (auto &&[_, scroll, viewport] : engine::ecs::Zipper(scrolls, viewports)) {
+                    minX = scroll.getOffset();
+                    maxX = minX + viewport.getWidth();
+                    minY = 0;
+                    maxY = viewport.getHeight();
+                    worldFound = true;
+                    break;
+                }
+
+                if (worldFound) {
+                    float scale = 1.0F;
+                    if (registry.entityHasComponent<engine::components::Scale>(scales, entity))
+                        scale = scales[entity]->getFactor();
+
+                    float fNewX = static_cast<float>(newX);
+                    float fNewY = static_cast<float>(newY);
+
+                    if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, entity) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
+                        float leftMargin = hitboxes[entity]->getLeftMargin() * scale;
+                        float rightMargin = hitboxes[entity]->getRightMargin() * scale;
+                        float topMargin = hitboxes[entity]->getTopMargin() * scale;
+                        float bottomMargin = hitboxes[entity]->getBottomMargin() * scale;
+                        float rectWidth = rectangles[entity]->getWidth() * scale;
+                        float rectHeight = rectangles[entity]->getHeight() * scale;
+
+                        if (fNewX + leftMargin < minX) fNewX = minX - leftMargin;
+                        if (fNewX + rectWidth - rightMargin > maxX) fNewX = maxX - (rectWidth - rightMargin);
+                        if (fNewY + topMargin < minY) fNewY = minY - topMargin;
+                        if (fNewY + rectHeight - bottomMargin > maxY) fNewY = maxY - (rectHeight - bottomMargin);
+                    } else if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
+                        float width = rectangles[entity]->getWidth() * scale;
+                        float height = rectangles[entity]->getHeight() * scale;
+
+                        if (fNewX < minX) fNewX = minX;
+                        if (fNewX + width > maxX) fNewX = maxX - width;
+                        if (fNewY < minY) fNewY = minY;
+                        if (fNewY + height > maxY) fNewY = maxY - height;
+                    }
+
+                    newX = static_cast<uint16_t>(std::max(0.0f, fNewX));
+                    newY = static_cast<uint16_t>(std::max(0.0f, fNewY));
+                }
+            }
+            positions[entity]->setX(newX);
+            positions[entity]->setY(newY);
+        }
     }
 
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void

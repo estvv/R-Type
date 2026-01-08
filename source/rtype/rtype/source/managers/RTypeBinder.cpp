@@ -27,9 +27,9 @@ namespace rtype::managers
             });
 
         factory.bindComponent(
-            "collider",
+            "hitbox",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<rtype::components::Collider>();
+                r.registerComponent<rtype::components::Hitbox>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string typeStr = static_cast<std::string>(config["type"]);
@@ -47,12 +47,12 @@ namespace rtype::managers
                     hitboxType = HITBOX_TYPE::WALL;
                 }
 
-                float width = static_cast<float>(config["size"]["w"]);
-                float height = static_cast<float>(config["size"]["h"]);
-                float xOffset = static_cast<float>(config["offset"]["x"]);
-                float yOffset = static_cast<float>(config["offset"]["y"]);
+                float topMargin = static_cast<float>(config["margins"]["top"]);
+                float rightMargin = static_cast<float>(config["margins"]["right"]);
+                float bottomMargin = static_cast<float>(config["margins"]["bottom"]);
+                float leftMargin = static_cast<float>(config["margins"]["left"]);
 
-                builder.with<rtype::components::Collider>(width, height, xOffset, yOffset, hitboxType);
+                builder.with<rtype::components::Hitbox>(topMargin, rightMargin, bottomMargin, leftMargin, hitboxType);
             });
 
         factory.bindComponent(
@@ -114,8 +114,8 @@ namespace rtype::managers
             r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
         });
 
-        factory.bindSystem("CollisionSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
-            r.addSystem<engine::components::Position, rtype::components::Collider, game::components::NetworkID, engine::components::Scale>(rtype::systems::CollisionSystem(e));
+        factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, rtype::components::Hitbox, engine::components::Scale>(rtype::systems::HitboxSystem(e));
         });
     }
 }

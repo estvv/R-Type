@@ -29,20 +29,25 @@ namespace server::systems
             float currentX = scroll.getOffset();
             float viewWidth = viewport.getWidth();
             float spawnLine = currentX + viewWidth;
-            std::size_t index = 0;
+            auto levelDataArray = this->_spawnsConfig["level_data"].getArray();
+            std::size_t dataSize = levelDataArray.size();
 
-            for (const auto &spawnEntry : this->_spawnsConfig["level_data"].getArray()) {
-                if (index >= this->_spawned.size() || this->_spawned[index]) {
-                    index++;
+            if (this->_spawned.size() < dataSize) {
+                this->_spawned.resize(dataSize, false);
+            }
+
+            for (std::size_t i = 0; i < dataSize; i++) {
+                if (this->_spawned[i]) {
                     continue;
                 }
 
+                const auto &spawnEntry = levelDataArray[i];
                 uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
 
-                if (spawnX >= currentX && spawnX < spawnLine) {
+                if (spawnX <= spawnLine && spawnX >= currentX) {
                     server::logic::spawnNetworkEntity(this->_eventManager, spawnEntry);
+                    this->_spawned[i] = true;
                 }
-                index++;
             }
         }
     }

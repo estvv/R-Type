@@ -17,7 +17,8 @@ namespace server::systems
     void WeaponSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
     {
         float dt = static_cast<float>(this->_timer.getSeconds());
-        auto &colliders = registry.getComponents<rtype::components::Collider>();
+        auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+        auto &rectangles = registry.getComponents<engine::components::Rectangle>();
         auto &scales = registry.getComponents<engine::components::Scale>();
 
         this->_timer.restart();
@@ -33,14 +34,22 @@ namespace server::systems
 
                 float spawnX = pos.getX();
                 float spawnY = pos.getY();
+                float scale = 1.0F;
 
-                if (i < colliders.size() && colliders[i] && i < scales.size() && scales[i]) {
-                    float scale = scales[i]->getFactor();
-
-                    spawnX = pos.getX() + ((colliders[i]->getWidth() + colliders[i]->getXOffset()) * scale);
-                    spawnY = pos.getY() + (((colliders[i]->getHeight() + colliders[i]->getYOffset()) / 2.0F) * scale);
+                if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
+                    scale = scales[i]->getFactor();
                 }
 
+                if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, i) && registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, i)) {
+                    float hitboxStartX = pos.getX() + (hitboxes[i]->getLeftMargin() * scale);
+                    float hitboxStartY = pos.getY() + (hitboxes[i]->getTopMargin() * scale);
+
+                    float hitboxWidth = (rectangles[i]->getWidth() - hitboxes[i]->getRightMargin() - hitboxes[i]->getLeftMargin()) * scale;
+                    float hitboxHeight = (rectangles[i]->getHeight() - hitboxes[i]->getBottomMargin() - hitboxes[i]->getTopMargin()) * scale;
+
+                    spawnX = hitboxStartX + hitboxWidth - (2.0F * scale);
+                    spawnY = hitboxStartY + (hitboxHeight / 2.0F) - (2.0F * scale);
+                }
                 this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getProjectileRef()});
                 this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint16_t>(spawnX), static_cast<uint16_t>(spawnY)});
                 this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getVelocity().getX(), weapon.getVelocity().getY()});

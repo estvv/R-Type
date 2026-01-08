@@ -14,6 +14,7 @@
 #include "components/Scale.hpp"
 #include "components/Viewport.hpp"
 #include "components/Scroll.hpp"
+#include "components/Rectangle.hpp"
 
 #include "systems/ScrollSystem.hpp"
 

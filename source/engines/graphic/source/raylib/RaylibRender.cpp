@@ -83,6 +83,13 @@ namespace graphic::raylib
         DrawText(text.c_str(), x, y, fontSize, raylibColor);
     }
 
+    auto RaylibRender::drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void
+    {
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        DrawRectangleLines(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), raylibColor);
+    }
+
     auto RaylibRender::clearBackground(engine::math::ColorRGBA color) -> void
     {
         Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};

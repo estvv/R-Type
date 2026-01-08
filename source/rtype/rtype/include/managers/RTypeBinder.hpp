@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "components/Collider.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
 #include "managers/GameBinder.hpp"
@@ -20,7 +20,7 @@
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
 
-#include "systems/CollisionSystem.hpp"
+#include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"
 
 #include "config/JsonObjectIterator.hpp"

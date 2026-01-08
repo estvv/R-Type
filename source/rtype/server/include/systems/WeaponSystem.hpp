@@ -8,7 +8,8 @@
 #pragma once
 
 #include "Timer.hpp"
-#include "components/Collider.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
 #include "components/Weapon.hpp"

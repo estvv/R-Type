@@ -7,15 +7,16 @@
 
 #pragma once
 
-#include "components/Camera.hpp"
-#include "components/Drawable.hpp"
 #include "components/Position.hpp"
+#include "components/Drawable.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
+
 #include "library/IRender.hpp"
-#include "logger/Logger.hpp"
 
 namespace graphic::systems
 {
@@ -43,9 +44,10 @@ namespace graphic::systems
              * @param r The ECS registry
              * @param positions Sparse array of Position components
              * @param sprites Sparse array of Drawable components
+             * @param rectangles Sparse array of Rectangle components
              * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                             engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:

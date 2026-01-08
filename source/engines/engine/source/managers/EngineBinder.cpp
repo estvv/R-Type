@@ -70,6 +70,18 @@ namespace engine::managers
 
                 builder.with<engine::components::Scroll>(speed, offset);
             });
+
+        factory.bindComponent(
+            "rectangle",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<engine::components::Rectangle>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float w = static_cast<float>(config["w"]);
+                float h = static_cast<float>(config["h"]);
+
+                builder.with<engine::components::Rectangle>(w, h);
+            });
     }
 
     auto bindEngineSystems(engine::managers::SystemFactory &factory) -> void

@@ -6,6 +6,9 @@
 */
 
 #include "managers/ServerBinder.hpp"
+#include "systems/WeaponSystem.hpp"
+#include "systems/WaveSystem.hpp"
+#include "systems/CleanupSystem.hpp"
 
 namespace server::managers
 {
@@ -45,6 +48,10 @@ namespace server::managers
             engine::config::JsonObject levelConfig(std::string("config/scenes/maps/level_1-server.json")); //! tout moche pas beau
 
             r.addSystem<>(server::systems::WaveSystem(e, levelConfig));
+        });
+
+        factory.bindSystem("CleanupSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position>(server::systems::CleanupSystem(e));
         });
     }
 }

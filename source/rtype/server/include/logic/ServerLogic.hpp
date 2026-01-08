@@ -11,6 +11,9 @@
 
 #include "logger/Logger.hpp"
 
+#include "components/Damage.hpp"
+#include "components/Life.hpp"
+
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
@@ -272,15 +275,6 @@ namespace server::logic
      * @param event The EntityCollisionEvent
      */
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void;
-
-    /**
-     * @brief Handle damage application on COLLISION event
-     *
-     * @param engine The game engine
-     * @param handler The server handler
-     * @param event The CollisionEvent
-     */
-    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

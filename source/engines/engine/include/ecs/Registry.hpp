@@ -59,14 +59,6 @@ namespace engine::ecs
             auto getComponents(void) const -> const SparseArray<Component> &;
 
             /**
-             * @brief Get the Entity From Index object
-             *
-             * @param index index of the entity
-             * @return Type of the entity
-             */
-            // auto getEntityFromIndex(std::size_t index) const -> Entity;
-
-            /**
              * @brief Add a component to an entity
              *
              * @tparam Component
@@ -144,6 +136,17 @@ namespace engine::ecs
              * @return true if the entity is valid, false otherwise
              */
             auto isValidEntity(const Entity &e) const -> bool;
+
+            /**
+             * @brief Check if an entity has a specific component
+             *
+             * @tparam T Component type
+             * @param components The component storage
+             * @param id The entity ID
+             * @return true if the entity has the component, false otherwise
+             */
+            template <typename T>
+            auto entityHasComponent(engine::ecs::SparseArray<T> &components, std::size_t id) const -> bool;
 
             /**
              * @brief Remove all systems

@@ -6,6 +6,8 @@
         "DrawingStartSystem",
         "CameraStartSystem",
         "SpriteRenderingSystem",
+        "RectRenderingSystem",
+        "HitboxRenderingSystem",
         "TextRenderingSystem",
         "CameraEndSystem",
         "DrawingEndSystem"

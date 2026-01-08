@@ -11,6 +11,7 @@
 #include "ecs/Zipper.hpp"
 
 #include "components/Scroll.hpp"
+#include "Timer.hpp"
 
 namespace engine::systems
 {
@@ -34,5 +35,11 @@ namespace engine::systems
              * @param scrolls Sparse array of Scroll components
              */
             auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Scroll> &scrolls) -> void;
+
+        private:
+            /**
+             * @brief Timer to track time between updates
+             */
+            engine::Timer _timer;
     };
 }
