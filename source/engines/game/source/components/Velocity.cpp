@@ -20,7 +20,7 @@ namespace game::components
     }
 
     Velocity::Velocity(Velocity &&other) noexcept :
-        _v(other._v)
+        _v(std::move(other._v))
     {
     }
 
@@ -35,7 +35,9 @@ namespace game::components
     auto Velocity::operator=(Velocity &&other) noexcept -> Velocity &
     {
         if (this != &other) {
-            this->_v = other._v;
+            this->_v = std::move(other._v);
+
+            other._v = engine::math::Vector2D<int16_t>(0, 0);
         }
         return *this;
     }

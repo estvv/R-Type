@@ -20,7 +20,7 @@ namespace engine::components
     }
 
     Position::Position(Position &&other) noexcept :
-        _point(other._point)
+        _point(std::move(other._point))
     {
     }
 
@@ -35,7 +35,9 @@ namespace engine::components
     auto Position::operator=(Position &&other) noexcept -> Position &
     {
         if (this != &other) {
-            this->_point = other._point;
+            this->_point = std::move(other._point);
+
+            other._point = engine::math::Point2D<int16_t>(0, 0);
         }
         return *this;
     }

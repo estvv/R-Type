@@ -15,7 +15,7 @@ namespace engine::components
     }
 
     Viewport::Viewport(Viewport &&other) noexcept :
-        _size(other._size)
+        _size(std::move(other._size))
     {
     }
 
@@ -30,7 +30,9 @@ namespace engine::components
     auto Viewport::operator=(Viewport &&other) noexcept -> Viewport &
     {
         if (this != &other) {
-            this->_size = other._size;
+            this->_size = std::move(other._size);
+
+            other._size = engine::math::Vector2D<float>(0.0F, 0.0F);
         }
         return *this;
     }

@@ -36,7 +36,8 @@ namespace graphic::systems
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            this->_graphics->drawTexture(spr.getKey(), srcX, srcY, width, height, destX, destY, destW, destH);
+            this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(width), static_cast<int>(height), static_cast<int>(destX),
+                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH));
         }
     }
 }

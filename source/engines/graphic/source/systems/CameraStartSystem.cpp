@@ -19,7 +19,7 @@ namespace graphic::systems
     {
         for (auto &&[_, pos, cam, scroll] : engine::ecs::Zipper(positions, cameras, scrolls)) {
             pos.setX(scroll.getOffset());
-            this->_graphics->beginMode2D(engine::math::Point2D<float>(pos.getX(), pos.getY()), cam.getOffset(), cam.getRotation(), cam.getZoom());
+            this->_graphics->beginMode2D(engine::math::Point2D<float>(static_cast<float>(pos.getX()), static_cast<float>(pos.getY())), cam.getOffset(), cam.getRotation(), cam.getZoom());
             break;
         }
     }
