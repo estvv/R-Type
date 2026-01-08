@@ -7,12 +7,14 @@
 
 #pragma once
 
-#include "components/Camera.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
+
 #include "library/IRender.hpp"
 
 namespace graphic::systems
@@ -36,13 +38,15 @@ namespace graphic::systems
             ~RectRenderingSystem() = default;
 
             /**
-             * @brief Render drawable entities based on their positions
+             * @brief Operator to render rectangles
              *
-             * @param r The ECS registry
+             * @param registry The ECS registry
              * @param positions Sparse array of Position components
+             * @param rectangles Sparse array of Rectangle components
              * @param scales Sparse array of Scale components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Scale> &scales);
+            void operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                            engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

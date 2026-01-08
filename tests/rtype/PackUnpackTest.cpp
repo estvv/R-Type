@@ -48,7 +48,7 @@ TEST(PackUnpackTest, PongEventRoundTrip)
 // Test: Pack and unpack SpawnEvent
 TEST(PackUnpackTest, SpawnEventRoundTrip)
 {
-    EntitySpawnEvent originalEvent(rtype::enums::EventOrigin::NETWORK, 42, 2, 100, 200, 0, 0);
+    EntitySpawnEvent originalEvent(rtype::enums::EventOrigin::NETWORK, 42, 2);
 
     NetworkData networkData = rtype::network::packEntitySpawnEvent(originalEvent);
 
@@ -56,8 +56,4 @@ TEST(PackUnpackTest, SpawnEventRoundTrip)
 
     EXPECT_EQ(unpackedEvent.getNetworkId(), originalEvent.getNetworkId());
     EXPECT_EQ(unpackedEvent.getRef(), originalEvent.getRef());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getX(), originalEvent.getPosition().getX());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getY(), originalEvent.getPosition().getY());
-    EXPECT_FLOAT_EQ(unpackedEvent.getVelocity().getX(), originalEvent.getVelocity().getX());
-    EXPECT_FLOAT_EQ(unpackedEvent.getVelocity().getY(), originalEvent.getVelocity().getY());
 }

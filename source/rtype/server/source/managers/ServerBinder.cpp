@@ -17,16 +17,22 @@ namespace server::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Server", MY_YELLOW) + " Components");
 
         factory.bindComponent(
-            "behavior",
+            "patterns",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<server::components::AIPattern>();
             },
-            [](engine::managers::EntityBuilder &, const engine::config::JsonObject &) -> void {
-                // float minY = (float)(config["min_y"]);
-                // float maxY = (float)(config["max_y"]);
-                // float freq = (float)(config["frequency"]);
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                server::components::AIPatternType type = server::components::AIPatternType::NONE;
 
-                // builder.with<rtype::components::EntityAI>(minY, maxY, freq);
+                for (const auto &p : config.getArray()) {
+                    if (static_cast<std::string>(p) == "vertical") {
+                        type |= server::components::AIPatternType::VERTICAL;
+                    } else if (static_cast<std::string>(p) == "shoot_on_sight") {
+                        type |= server::components::AIPatternType::SHOOT_ON_SIGHT;
+                    }
+                }
+
+                builder.with<server::components::AIPattern>(type);
             });
     }
 
@@ -39,6 +45,20 @@ namespace server::managers
 
         factory.bindSystem("WeaponSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
             r.addSystem<engine::components::Position, rtype::components::Weapon>(server::systems::WeaponSystem(e));
+        });
+
+        factory.bindSystem("WaveSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            engine::config::JsonObject levelConfig(std::string("config/scenes/maps/level_1-server.json")); //! tout moche pas beau
+
+            r.addSystem<>(server::systems::WaveSystem(e, levelConfig));
+        });
+
+        factory.bindSystem("CleanupSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position>(server::systems::CleanupSystem(e));
+        });
+
+        factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed>(server::systems::AISystem(e));
         });
     }
 }

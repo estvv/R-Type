@@ -139,6 +139,11 @@ namespace engine::config
             explicit operator uint16_t(void) const;
 
             /**
+             * @brief Construct a new operator int16_t object
+             */
+            explicit operator int16_t(void) const;
+
+            /**
              * @brief Construct a new operator uint32_t object
              */
             explicit operator uint32_t(void) const;
@@ -185,6 +190,15 @@ namespace engine::config
              * @return Vector of JsonObjects
              */
             auto getArray(void) const -> std::vector<JsonObject>;
+
+            /**
+             * @brief Check if the JSON object has a specific key
+             *
+             * @param key Key to check
+             * @return true if key exists
+             * @return false otherwise
+             */
+            auto hasKey(const std::string &key) const -> bool;
 
         private:
             /**

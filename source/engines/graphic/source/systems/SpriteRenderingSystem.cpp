@@ -6,6 +6,7 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
+#include <iostream>
 
 namespace graphic::systems
 {
@@ -14,28 +15,29 @@ namespace graphic::systems
     {
     }
 
-    auto SpriteRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Drawable> &sprites,
+    auto SpriteRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                           engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                            engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
-        for (auto &&[i, pos, spr] : engine::ecs::Zipper(positions, sprites)) {
+        for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
             float scaleFactor = 1.0F;
 
-            if (i < scales.size() && scales[i].has_value()) {
+            if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
                 scaleFactor = scales[i]->getFactor();
             }
 
-            float srcX = spr.getX();
-            float srcY = spr.getY();
-            float srcW = spr.getWidth();
-            float srcH = spr.getHeight();
+            auto srcX = spr.getX();
+            auto srcY = spr.getY();
+            auto width = spr.getWidth();
+            auto height = spr.getHeight();
 
-            float destX = pos.getX();
-            float destY = pos.getY();
-            float destW = srcW * scaleFactor;
-            float destH = srcH * scaleFactor;
+            auto destW = rect.getWidth() * scaleFactor;
+            auto destH = rect.getHeight() * scaleFactor;
+            auto destX = static_cast<float>(pos.getX());
+            auto destY = static_cast<float>(pos.getY());
 
-            this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(srcW), static_cast<int>(srcH), static_cast<int>(destX), static_cast<int>(destY),
-                                         static_cast<int>(destW), static_cast<int>(destH));
+            this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(width), static_cast<int>(height), static_cast<int>(destX),
+                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH));
         }
     }
 }

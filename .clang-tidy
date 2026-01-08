@@ -47,6 +47,9 @@ Checks: >
   -readability-simplify-boolean-expr,
   -readability-implicit-bool-conversion,
   -modernize-use-integer-sign-comparison,
+  -readability-use-std-min-max,
+  -readability-function-cognitive-complexity,
+  -clang-analyzer-optin.core.EnumCastOutOfRange
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

@@ -6,6 +6,10 @@
 */
 
 #include "logic/RTypeLogic.hpp"
+#include <algorithm>
+#include <optional>
+#include "components/Scale.hpp"
+#include "components/Speed.hpp"
 
 namespace rtype::logic
 {
@@ -25,30 +29,34 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
-            auto &positions = registry.getComponents<engine::components::Position>();
             auto &velocities = registry.getComponents<game::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
+            auto &speeds = registry.getComponents<rtype::components::Speed>();
 
-            for (auto &&[_, pos, vel, netId, ctrl] : engine::ecs::Zipper(positions, velocities, netIds, controllables)) {
+            for (auto &&[i, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
                 if (netId.getID() == event.getNetworkId()) {
 
-                    float speed = ctrl.getSpeed();
-                    int8_t targetVx = vel.getVx();
-                    int8_t targetVy = vel.getVy();
+                    float speed = 0.0F;
+                    if (registry.entityHasComponent<rtype::components::Speed>(speeds, i)) {
+                        speed = speeds[i]->getSpeed();
+                    }
+
+                    int16_t targetVx = vel.getVx();
+                    int16_t targetVy = vel.getVy();
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            targetVy = static_cast<int8_t>(-speed);
+                            targetVy = static_cast<int16_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            targetVy = static_cast<int8_t>(speed);
+                            targetVy = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            targetVx = static_cast<int8_t>(-speed);
+                            targetVx = static_cast<int16_t>(-speed);
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            targetVx = static_cast<int8_t>(speed);
+                            targetVx = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::IDLE:
                             targetVx = 0;
@@ -59,46 +67,126 @@ namespace rtype::logic
                     }
 
                     if (targetVx != vel.getVx() || targetVy != vel.getVy()) {
-                        engine->getEngine()->publish(rtype::events::EntityMoveEvent(rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), pos.getX(), pos.getY(), targetVx, targetVy));
+                        engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), targetVx, targetVy));
                     }
                     break;
                 }
             }
         } catch (const std::exception &e) {
-            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+            engine::logger::Logger::error("Logic Error in onMoveClientAction: " + std::string(e.what()));
         }
     }
 
-    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntitySpawnEvent event) -> void
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void
     {
         try {
             std::string templateName = engine->getTemplateName(event.getRef());
-
             auto entity = engine->spawnEntity(templateName);
+            auto &netIds = engine->getEngine()->getRegistry().getComponents<game::components::NetworkID>();
 
-            auto &registry = engine->getEngine()->getRegistry();
-
-            registry.addComponent(entity, game::components::NetworkID(event.getNetworkId()));
-            registry.addComponent(entity, rtype::components::Type(event.getRef()));
-
-            auto &posArray = registry.getComponents<engine::components::Position>();
-
-            if (posArray.size() > static_cast<std::size_t>(entity) && posArray[entity]) {
-                posArray[entity]->setX(event.getPosition().getX());
-                posArray[entity]->setY(event.getPosition().getY());
+            if (entity.getID() < netIds.size() && netIds[entity]) {
+                netIds[entity]->setID(event.getNetworkId());
             }
-
-            auto &velArray = registry.getComponents<game::components::Velocity>();
-
-            if (velArray.size() > static_cast<std::size_t>(entity) && velArray[entity]) {
-                velArray[entity]->setVx(event.getVelocity().getX());
-                velArray[entity]->setVy(event.getVelocity().getY());
-            }
-
-            engine::logger::Logger::debug("Logic: Spawn " + templateName + " (ID: " + std::to_string(event.getRef()) + ")");
 
         } catch (const std::exception &e) {
-            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+            engine::logger::Logger::error("Logic Error in onEntitySpawn: " + std::string(e.what()));
+        }
+    }
+
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> bool
+    {
+        auto &registry = engine->getEngine()->getRegistry();
+
+        try {
+            auto entA = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdA());
+            auto entB = rtype::logic::findEntityByNetworkID(registry, event.getNetworkIdB());
+
+            auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+            auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+            auto &positions = registry.getComponents<engine::components::Position>();
+            auto &velocities = registry.getComponents<game::components::Velocity>();
+            auto &scales = registry.getComponents<engine::components::Scale>();
+
+            if (!hitboxes[entA] || !hitboxes[entB] || !positions[entA] || !positions[entB] || !rectangles[entA] || !rectangles[entB])
+                return false;
+
+            rtype::components::HitboxType typeA = hitboxes[entA]->getType();
+            rtype::components::HitboxType typeB = hitboxes[entB]->getType();
+
+            if (typeA == rtype::components::HitboxType::NONE || typeB == rtype::components::HitboxType::NONE) {
+                return false;
+            }
+
+            auto isSolid = [](rtype::components::HitboxType type) -> bool {
+                return type == rtype::components::HitboxType::ALLY || type == rtype::components::HitboxType::ENEMY || type == rtype::components::HitboxType::WALL;
+            };
+
+            if (isSolid(typeA) && isSolid(typeB)) {
+                engine::ecs::Entity toPush = entA;
+                uint32_t toPushNetId = event.getNetworkIdA();
+                engine::ecs::Entity against = entB;
+                uint32_t againstNetId = event.getNetworkIdB();
+
+                if (typeA == rtype::components::HitboxType::WALL && typeB != rtype::components::HitboxType::WALL) {
+                    std::swap(toPush, against);
+                    std::swap(toPushNetId, againstNetId);
+                }
+
+                float scalePush = 1.0F;
+                if (registry.entityHasComponent<engine::components::Scale>(scales, toPush))
+                    scalePush = scales[toPush]->getFactor();
+
+                float scaleAgainst = 1.0F;
+                if (registry.entityHasComponent<engine::components::Scale>(scales, against))
+                    scaleAgainst = scales[against]->getFactor();
+
+                float pushLeft = static_cast<float>(positions[toPush]->getX()) + (hitboxes[toPush]->getLeftMargin() * scalePush);
+                float pushRight = pushLeft + ((rectangles[toPush]->getWidth() - hitboxes[toPush]->getLeftMargin() - hitboxes[toPush]->getRightMargin()) * scalePush);
+                float pushTop = static_cast<float>(positions[toPush]->getY()) + (hitboxes[toPush]->getTopMargin() * scalePush);
+                float pushBottom = pushTop + ((rectangles[toPush]->getHeight() - hitboxes[toPush]->getTopMargin() - hitboxes[toPush]->getBottomMargin()) * scalePush);
+
+                float againstLeft = static_cast<float>(positions[against]->getX()) + (hitboxes[against]->getLeftMargin() * scaleAgainst);
+                float againstRight = againstLeft + ((rectangles[against]->getWidth() - hitboxes[against]->getLeftMargin() - hitboxes[against]->getRightMargin()) * scaleAgainst);
+                float againstTop = static_cast<float>(positions[against]->getY()) + (hitboxes[against]->getTopMargin() * scaleAgainst);
+                float againstBottom = againstTop + ((rectangles[against]->getHeight() - hitboxes[against]->getTopMargin() - hitboxes[against]->getBottomMargin()) * scaleAgainst);
+
+                float overlapLeft = pushRight - againstLeft;
+                float overlapRight = againstRight - pushLeft;
+                float overlapTop = pushBottom - againstTop;
+                float overlapBottom = againstBottom - pushTop;
+
+                float minOverlapX = std::min(overlapLeft, overlapRight);
+                float minOverlapY = std::min(overlapTop, overlapBottom);
+
+                if (minOverlapX < minOverlapY) {
+                    if (overlapLeft < overlapRight)
+                        positions[toPush]->setX(static_cast<int16_t>(positions[toPush]->getX() - static_cast<int16_t>(overlapLeft)));
+                    else
+                        positions[toPush]->setX(static_cast<int16_t>(positions[toPush]->getX() + static_cast<int16_t>(overlapRight)));
+                } else {
+                    if (overlapTop < overlapBottom)
+                        positions[toPush]->setY(static_cast<int16_t>(positions[toPush]->getY() - static_cast<int16_t>(overlapTop)));
+                    else
+                        positions[toPush]->setY(static_cast<int16_t>(positions[toPush]->getY() + static_cast<int16_t>(overlapBottom)));
+                }
+
+                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, rtype::components::HitboxType type) -> void {
+                    if (type != rtype::components::HitboxType::WALL && ent < velocities.size() && velocities[ent]) {
+                        velocities[ent]->setVx(0);
+                        velocities[ent]->setVy(0);
+                        engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netId, 0, 0));
+                    }
+                };
+                stopEntity(entA, event.getNetworkIdA(), typeA);
+                stopEntity(entB, event.getNetworkIdB(), typeB);
+
+                return true;
+            }
+
+            return true;
+
+        } catch (const std::exception &) {
+            return false;
         }
     }
 
@@ -116,249 +204,39 @@ namespace rtype::logic
         }
     }
 
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntityMoveEvent event) -> void
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
 
-            auto &velocities = registry.getComponents<game::components::Velocity>();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+
             auto &positions = registry.getComponents<engine::components::Position>();
-            auto &netIds = registry.getComponents<game::components::NetworkID>();
 
-            for (auto &&[_, vel, pos, netId] : engine::ecs::Zipper(velocities, positions, netIds)) {
-                if (netId.getID() == event.getNetworkId()) {
-                    vel.setVx(event.getVelocity().getX());
-                    vel.setVy(event.getVelocity().getY());
-
-                    // server envoie à client et donc il doit mettre à jour pos direct
-                    if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-                        pos.setPosition(event.getPosition());
-                    }
-                    break;
-                }
+            if (entity < positions.size() && positions[entity]) {
+                positions[entity]->setX(event.getPosition().getX());
+                positions[entity]->setY(event.getPosition().getY());
             }
         } catch (const std::exception &e) {
-            engine::logger::Logger::error("Logic Error: " + std::string(e.what()));
+            engine::logger::Logger::warn("Logic: Failed to update position: " + std::string(e.what()));
         }
     }
 
-    // static auto applyDamageLogic(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &registry, engine::ecs::Entity victim, engine::ecs::Entity attacker) -> void
-    // {
-    //     auto &lifes = registry.getComponents<rtype::components::Life>();
-    //     auto &damages = registry.getComponents<rtype::components::Damage>();
-
-    //     if (victim >= lifes.size() || !lifes[victim].has_value()) {
-    //         return;
-    //     }
-
-    //     auto &life = lifes[victim].value();
-
-    //     if (life.getIsDead() || life.getInvincibleTime() > 0.0F) {
-    //         return;
-    //     }
-
-    //     int damageAmount = 50;
-
-    //     if (attacker < damages.size() && damages[attacker].has_value()) {
-    //         damageAmount = damages[attacker]->getDamageAmount();
-    //     }
-
-    //     life.setHealth(life.getHealth() - static_cast<float>(damageAmount));
-    //     engine::logger::Logger::debug("Logic: Entity " + std::to_string(victim) + " HP: " + std::to_string(life.getHealth()));
-
-    //     if (life.getHealth() <= 0.0F) {
-    //         life.setHealth(0.0F);
-    //         life.setIsDead(true);
-
-    //         auto &netIds = registry.getComponents<game::components::NetworkID>();
-    //         int netId = -1;
-
-    //         if (victim < netIds.size() && netIds[victim].has_value()) {
-    //             netId = netIds[victim]->getID();
-    //         }
-
-    //         engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
-    //         registry.killEntity(victim);
-    //     }
-    // }
-
-    // static auto handlePlayerEnemy(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
-    // HITBOX_TYPE typeB) -> bool
-    // {
-    //     auto &netIds = r.getComponents<game::components::NetworkID>();
-
-    //     if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::ENEMY) {
-    //         if (entityA < netIds.size() && netIds[entityA]) {
-    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
-    //         }
-    //         r.killEntity(entityA);
-    //         return true;
-    //     }
-    //     if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::PLAYER) {
-    //         if (entityB < netIds.size() && netIds[entityB]) {
-    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
-    //         }
-    //         r.killEntity(entityB);
-    //         return true;
-    //     }
-    //     return false;
-    // }
-
-    // static auto handleBulletEnemy(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
-    // HITBOX_TYPE typeB) -> bool
-    // {
-    //     auto &netIds = r.getComponents<game::components::NetworkID>();
-
-    //     if (typeA == HITBOX_TYPE::BULLET && typeB == HITBOX_TYPE::ENEMY) {
-    //         applyDamageLogic(engine, r, entityB, entityA);
-    //         if (entityA < netIds.size() && netIds[entityA]) {
-    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityA]->getID()));
-    //         }
-    //         r.killEntity(entityA);
-    //         return true;
-    //     }
-    //     if (typeA == HITBOX_TYPE::ENEMY && typeB == HITBOX_TYPE::BULLET) {
-    //         applyDamageLogic(engine, r, entityA, entityB);
-    //         if (entityB < netIds.size() && netIds[entityB]) {
-    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityB]->getID()));
-    //         }
-    //         r.killEntity(entityB);
-    //         return true;
-    //     }
-    //     return false;
-    // }
-
-    // static auto handlePlayerWall(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Registry &r, engine::ecs::Entity entityA, HITBOX_TYPE typeA, engine::ecs::Entity entityB,
-    // HITBOX_TYPE typeB) -> bool
-    // {
-    //     auto &lifes = r.getComponents<rtype::components::Life>();
-    //     auto checkWallDeath = [&](engine::ecs::Entity player) -> void {
-    //         if (player >= lifes.size() || !lifes[player].has_value()) {
-    //             return;
-    //         }
-
-    //         auto &life = lifes[player].value();
-
-    //         if (!life.getIsDead() && life.getInvincibleTime() <= 0.0F) {
-    //             life.setHealth(0.0F);
-    //             life.setIsDead(true);
-
-    //             auto &netIds = r.getComponents<game::components::NetworkID>();
-    //             int netId = (player < netIds.size() && netIds[player].has_value()) ? netIds[player]->getID() : -1;
-
-    //             engine->getEngine()->publish(rtype::events::KillEntityEvent(rtype::enums::EventOrigin::LOCAL, netId));
-    //             r.killEntity(player);
-    //         }
-    //     };
-
-    //     if (typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::WALL) {
-    //         checkWallDeath(entityA);
-    //         return true;
-    //     }
-    //     if (typeA == HITBOX_TYPE::WALL && typeB == HITBOX_TYPE::PLAYER) {
-    //         checkWallDeath(entityB);
-    //         return true;
-    //     }
-    //     return false;
-    // }
-
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void
     {
-        engine::ecs::Entity entityA{0};
-        engine::ecs::Entity entityB{0};
-        auto &registry = engine->getEngine()->getRegistry();
-
         try {
-            entityA = findEntityByNetworkID(registry, event.getNetworkIdA());
-            entityB = findEntityByNetworkID(registry, event.getNetworkIdB());
-        } catch (const std::exception &e) {
-            engine::logger::Logger::error("Logic Error in Collision Handling: " + std::string(e.what()));
-            return;
-        }
+            auto &registry = engine->getEngine()->getRegistry();
 
-        try {
-            auto &colliders = registry.getComponents<rtype::components::Collider>();
-
-            if (entityA < colliders.size() && colliders[entityA] && entityB < colliders.size() && colliders[entityB]) {
-
-                HITBOX_TYPE typeA = colliders[entityA]->getType();
-                HITBOX_TYPE typeB = colliders[entityB]->getType();
-
-                if ((typeA == HITBOX_TYPE::PLAYER && typeB == HITBOX_TYPE::BULLET) || (typeA == HITBOX_TYPE::BULLET && typeB == HITBOX_TYPE::PLAYER)) {
-                    return;
-                }
-            }
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
 
             auto &velocities = registry.getComponents<game::components::Velocity>();
-            auto &positions = registry.getComponents<engine::components::Position>();
 
-            auto applyPhysics = [&](engine::ecs::Entity e) -> void {
-                if (!registry.isValidEntity(e)) {
-                    return;
-                }
-
-                if (e >= velocities.size() || !velocities[e].has_value()) {
-                    return;
-                }
-
-                auto &vel = velocities[e].value();
-
-                if (e < positions.size() && positions[e].has_value()) {
-                    auto &pos = positions[e].value();
-                    pos.setX(pos.getX() - static_cast<uint16_t>(vel.getVx()));
-                    pos.setY(pos.getY() - static_cast<uint16_t>(vel.getVy()));
-                }
-                vel.setVx(0.0F);
-                vel.setVy(0.0F);
-            };
-
-            applyPhysics(entityA);
-            applyPhysics(entityB);
-
-            // onDamage(engine, event);
-
+            if (entity < velocities.size() && velocities[entity]) {
+                velocities[entity]->setVx(event.getVelocity().getX());
+                velocities[entity]->setVy(event.getVelocity().getY());
+            }
         } catch (const std::exception &e) {
-            engine::logger::Logger::error("Logic Error in Collisions: " + std::string(e.what()));
+            engine::logger::Logger::warn("Logic: Failed to update velocity: " + std::string(e.what()));
         }
     }
-
-    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::CollisionEvent &event) -> void
-    // {
-    //     auto &registry = engine->getEngine()->getRegistry();
-    //     engine::ecs::Entity entityA{0};
-    //     engine::ecs::Entity entityB{0};
-
-    //     try {
-    //         entityA = findEntityByNetworkID(registry, event.getNetworkIdA());
-    //         entityB = findEntityByNetworkID(registry, event.getNetworkIdB());
-    //     } catch (const std::exception &e) {
-    //         engine::logger::Logger::error("Logic Error in Damage Handling: " + std::string(e.what()));
-    //         return;
-    //     }
-
-    //     auto &colliders = registry.getComponents<rtype::components::Collider>();
-
-    //     if (!colliders[entityA].has_value() || !colliders[entityB].has_value()) {
-    //         return;
-    //     }
-
-    //     HITBOX_TYPE typeA = colliders[entityA]->getType();
-    //     HITBOX_TYPE typeB = colliders[entityB]->getType();
-
-    //     if (typeA == HITBOX_TYPE::ALLY && typeB == HITBOX_TYPE::ALLY) {
-    //         return;
-    //     }
-
-    //     if (handlePlayerEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
-    //         return;
-    //     }
-
-    //     if (handleBulletEnemy(engine, registry, entityA, typeA, entityB, typeB)) {
-    //         return;
-    //     }
-
-    //     if (handlePlayerWall(engine, registry, entityA, typeA, entityB, typeB)) {
-    //         return;
-    //     }
-    // }
 }

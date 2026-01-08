@@ -10,12 +10,14 @@
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Speed.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
@@ -56,7 +58,15 @@ namespace rtype::logic
      * @param engine The game engine
      * @param event The entity spawn event
      */
-    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntitySpawnEvent event) -> void;
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void;
+
+    /**
+     * @brief Handle collisions based on a EntityCollisionEvent
+     *
+     * @param engine The game engine
+     * @param event The entity collision event
+     */
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> bool;
 
     /**
      * @brief Kill an entity based on a EntityKillEvent
@@ -67,20 +77,20 @@ namespace rtype::logic
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Move an entity based on a EntityMoveEvent
+     * @brief Move an entity based on a EntityUpdatePositionEvent
      *
      * @param engine The game engine
-     * @param event The entity move event
+     * @param event The entity update position event
      */
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, rtype::events::EntityMoveEvent event) -> void;
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void;
 
     /**
-     * @brief Handle collisions based on a EntityCollisionEvent
+     * @brief Move an entity based on a EntityUpdateVelocityEvent
      *
      * @param engine The game engine
-     * @param event The entity collision event
+     * @param event The entity update velocity event
      */
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

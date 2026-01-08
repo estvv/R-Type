@@ -1,0 +1,61 @@
+/*
+** EPITECH PROJECT, 2025
+** R-Type
+** File description:
+** CleanupSystem
+*/
+
+#include "systems/CleanupSystem.hpp"
+
+namespace server::systems
+{
+    CleanupSystem::CleanupSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager) :
+        _eventManager(eventManager)
+    {
+    }
+
+    auto CleanupSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions) -> void
+    {
+        auto &scrolls = r.getComponents<engine::components::Scroll>();
+        auto &viewports = r.getComponents<engine::components::Viewport>();
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+        auto &controllables = r.getComponents<rtype::components::Controllable>();
+
+        float minX = 0;
+        float maxX = 0;
+        float minY = 0;
+        float maxY = 0;
+        bool worldFound = false;
+
+        for (auto &&[_, scroll, viewport] : engine::ecs::Zipper(scrolls, viewports)) {
+            minX = scroll.getOffset();
+            maxX = minX + viewport.getWidth();
+            minY = 0;
+            maxY = viewport.getHeight();
+            worldFound = true;
+            break;
+        }
+
+        if (!worldFound)
+            return;
+
+        float margin = 200.0F;
+
+        for (auto &&[i, pos] : engine::ecs::Zipper(positions)) {
+            if (!r.entityHasComponent<game::components::NetworkID>(netIds, i)) {
+                continue;
+            }
+
+            if (r.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
+                continue;
+            }
+
+            float x = static_cast<float>(pos.getX());
+            float y = static_cast<float>(pos.getY());
+
+            if (x < minX - margin || x > maxX + margin || y < minY - margin || y > maxY + margin) {
+                this->_eventManager->publish<rtype::events::EntityKillEvent>({rtype::enums::EventOrigin::LOCAL, netIds[i]->getID()});
+            }
+        }
+    }
+}

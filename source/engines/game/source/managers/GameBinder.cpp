@@ -19,8 +19,8 @@ namespace game::managers
                 r.registerComponent<game::components::Velocity>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = static_cast<int8_t>(config["x"]);
-                float y = static_cast<int8_t>(config["y"]);
+                auto x = static_cast<int16_t>(config["x"]);
+                auto y = static_cast<int16_t>(config["y"]);
 
                 builder.with<game::components::Velocity>(x, y);
             });

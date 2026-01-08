@@ -9,6 +9,8 @@
 
 namespace client::logic
 {
+    // static uint32_t g_myPlayerNetworkId = 0;
+
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -138,9 +140,14 @@ namespace client::logic
         // update UI with the new message
     }
 
-    auto onGameStart(const std::shared_ptr<Handler> &, const rtype::events::GameStartEvent &event) -> void
+    auto onGameStart(const std::shared_ptr<Handler> &, const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
         rtype::logic::displayEvent(event);
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            engine::logger::Logger::info("Game Start received. Loading Map ID: " + std::to_string(event.getMapId()));
+
+            sceneManager->changeScene(event.getMapId(), true);
+        }
     }
 
     auto onGameUpdateMetadata(const std::shared_ptr<Handler> &, const rtype::events::GameUpdateMetadataEvent &event) -> void
@@ -169,12 +176,30 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
-    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event, uint32_t myNetworkID) -> void
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void
     {
-        (void)myNetworkID;
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntitySpawn(engine, event);
+
+        // if (event.getNetworkId() != g_myPlayerNetworkId) {
+        //     auto &registry = engine->getEngine()->getRegistry();
+        //     auto &netIds = registry.getComponents<game::components::NetworkID>();
+
+        //     for (std::size_t i = 0; i < netIds.size(); i++) {
+        //         if (netIds[i] && netIds[i]->getID() == g_myPlayerNetworkId) {
+        //             registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
+        //             break;
+        //         }
+        //     }
+        // }
+    }
+
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        rtype::logic::onEntityCollision(engine, event);
     }
 
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void
@@ -186,18 +211,99 @@ namespace client::logic
         engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityMoveEvent &event) -> void
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        rtype::logic::onEntityMove(engine, event);
+        auto &registry = engine->getEngine()->getRegistry();
+        auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+        auto &positions = registry.getComponents<engine::components::Position>();
+        auto &controllables = registry.getComponents<rtype::components::Controllable>();
+
+        if (entity < positions.size() && positions[entity]) {
+            int16_t newX = static_cast<int16_t>(event.getPosition().getX());
+            int16_t newY = static_cast<int16_t>(event.getPosition().getY());
+
+            if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
+                auto &scrolls = registry.getComponents<engine::components::Scroll>();
+                auto &viewports = registry.getComponents<engine::components::Viewport>();
+                auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+                auto &scales = registry.getComponents<engine::components::Scale>();
+                auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+
+                float minX = 0;
+                float maxX = 0;
+                float minY = 0;
+                float maxY = 0;
+                bool worldFound = false;
+
+                for (auto &&[_, scroll, viewport] : engine::ecs::Zipper(scrolls, viewports)) {
+                    minX = scroll.getOffset();
+                    maxX = minX + viewport.getWidth();
+                    minY = 0;
+                    maxY = viewport.getHeight();
+                    worldFound = true;
+                    break;
+                }
+
+                if (worldFound) {
+                    float scale = 1.0F;
+                    if (registry.entityHasComponent<engine::components::Scale>(scales, entity))
+                        scale = scales[entity]->getFactor();
+
+                    if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, entity) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
+                        float leftMargin = hitboxes[entity]->getLeftMargin() * scale;
+                        float rightMargin = hitboxes[entity]->getRightMargin() * scale;
+                        float topMargin = hitboxes[entity]->getTopMargin() * scale;
+                        float bottomMargin = hitboxes[entity]->getBottomMargin() * scale;
+                        float rectWidth = rectangles[entity]->getWidth() * scale;
+                        float rectHeight = rectangles[entity]->getHeight() * scale;
+
+                        float fNewX = static_cast<float>(newX);
+                        float fNewY = static_cast<float>(newY);
+
+                        if (fNewX + leftMargin < minX)
+                            fNewX = minX - leftMargin;
+                        if (fNewX + rectWidth - rightMargin > maxX)
+                            fNewX = maxX - (rectWidth - rightMargin);
+                        if (fNewY + topMargin < minY)
+                            fNewY = minY - topMargin;
+                        if (fNewY + rectHeight - bottomMargin > maxY)
+                            fNewY = maxY - (rectHeight - bottomMargin);
+
+                        newX = static_cast<int16_t>(std::round(fNewX));
+                        newY = static_cast<int16_t>(std::round(fNewY));
+                    } else if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
+                        float width = rectangles[entity]->getWidth() * scale;
+                        float height = rectangles[entity]->getHeight() * scale;
+
+                        float fNewX = static_cast<float>(newX);
+                        float fNewY = static_cast<float>(newY);
+
+                        if (fNewX < minX)
+                            fNewX = minX;
+                        if (fNewX + width > maxX)
+                            fNewX = maxX - width;
+                        if (fNewY < minY)
+                            fNewY = minY;
+                        if (fNewY + height > maxY)
+                            fNewY = maxY - height;
+
+                        newX = static_cast<int16_t>(std::round(fNewX));
+                        newY = static_cast<int16_t>(std::round(fNewY));
+                    }
+                }
+            }
+            positions[entity]->setX(newX);
+            positions[entity]->setY(newY);
+        }
     }
 
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
-        rtype::logic::onEntityCollision(engine, event);
+        rtype::logic::onEntityUpdateVelocity(engine, event);
     }
 
     auto onDevDirectConnect(const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void

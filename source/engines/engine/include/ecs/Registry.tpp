@@ -105,4 +105,12 @@ namespace engine::ecs
             });
         }
     }
+
+    template <typename T>
+    auto Registry::entityHasComponent(engine::ecs::SparseArray<T> &components, std::size_t id) const -> bool
+    {
+        if (id >= components.size())
+            return false;
+        return components[id].has_value();
+    }
 }

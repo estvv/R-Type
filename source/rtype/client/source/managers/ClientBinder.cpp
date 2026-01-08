@@ -52,5 +52,9 @@ namespace client::managers
         factory.bindSystem("MenuInteractionSystem", [input](const auto &e, engine::ecs::Registry &r) -> void {
             r.addSystem<engine::components::Position, graphic::components::Clickable>(client::systems::MenuInteractionSystem(input, e));
         });
+
+        factory.bindSystem("HitboxRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Hitbox, engine::components::Scale>(client::systems::HitboxRenderingSystem(graphics));
+        });
     }
 }

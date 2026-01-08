@@ -25,7 +25,7 @@ namespace rtype::components
              * @param vx The x velocity of the projectile
              * @param vy The y velocity of the projectile
              */
-            Weapon(uint8_t projectileRef, float fireRate, int8_t vx, int8_t vy);
+            Weapon(uint8_t projectileRef, float fireRate, int16_t vx, int16_t vy);
 
             /**
              * @brief Copy constructor
@@ -81,7 +81,7 @@ namespace rtype::components
              *
              * @return The velocity of the projectile
              */
-            auto getVelocity(void) const -> engine::math::Vector2D<int8_t>;
+            auto getVelocity(void) const -> engine::math::Vector2D<int16_t>;
 
             /**
              * @brief Check if there is an active shooting request
@@ -102,21 +102,21 @@ namespace rtype::components
              *
              * @param projectile_ref The new template id of the projectile
              */
-            auto setProjectileRef(uint8_t projectile_ref) -> void;
+            auto setProjectileRef(uint8_t projectile_ref) -> void = delete;
 
             /**
              * @brief Set the Fire Rate
              *
              * @param fire_rate The new fire rate
              */
-            auto setFireRate(float fire_rate) -> void;
+            auto setFireRate(float fire_rate) -> void = delete;
 
             /**
              * @brief Set the Velocity object
              *
              * @param velocity The new velocity of the projectile
              */
-            auto setVelocity(engine::math::Vector2D<int8_t> velocity) -> void;
+            auto setVelocity(const engine::math::Vector2D<int16_t> &velocity) -> void = delete;
 
             /**
              * @brief Set the Cooldown time
@@ -153,7 +153,7 @@ namespace rtype::components
             /**
              * @brief The velocity of the projectile
              */
-            engine::math::Vector2D<int8_t> _velocity;
+            engine::math::Vector2D<int16_t> _velocity;
 
             /**
              * @brief The time since the last shot was fired

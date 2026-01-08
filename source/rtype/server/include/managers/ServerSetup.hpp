@@ -20,7 +20,7 @@
 #include "components/NetworkDriver.hpp"
 
 #include "systems/AISystem.hpp"
-#include "systems/CollisionSystem.hpp"
+#include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/WaveSystem.hpp"

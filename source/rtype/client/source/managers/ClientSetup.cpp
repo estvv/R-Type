@@ -78,18 +78,23 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityKillEvent>(rtype::network::unpackEntityKillEvent(data));
         });
 
-        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_MOVE, [engine](game::network::NetworkData &data) -> void {
-            engine->getEngine()->publish<rtype::events::EntityMoveEvent>(rtype::network::unpackEntityMoveEvent(data));
-        });
-
         receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_COLLISION, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::EntityCollisionEvent>(rtype::network::unpackEntityCollisionEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_POSITION, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(rtype::network::unpackEntityUpdatePositionEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>(rtype::network::unpackEntityUpdateVelocityEvent(data));
         });
 
         engine->addSystem<ClientDriver>(receiveSystem, true);
     }
 
-    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler) -> void
+    auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine, handler](const rtype::events::NetworkConnectEvent &event) -> void {
             client::logic::onNetworkConnect(handler, event);
@@ -151,8 +156,8 @@ namespace client::managers
             client::logic::onLobbyMessage(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler](const rtype::events::GameStartEvent &event) -> void {
-            client::logic::onGameStart(handler, event);
+        engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler, sceneManager](const rtype::events::GameStartEvent &event) -> void {
+            client::logic::onGameStart(handler, event, sceneManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine, handler](const rtype::events::GameUpdateMetadataEvent &event) -> void {
@@ -171,8 +176,12 @@ namespace client::managers
             client::logic::onEntityKill(engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntityMoveEvent>([engine](const rtype::events::EntityMoveEvent &event) -> void {
-            client::logic::onEntityMove(engine, event);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdatePositionEvent>([engine](const rtype::events::EntityUpdatePositionEvent &event) -> void {
+            client::logic::onEntityUpdatePosition(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateVelocityEvent>([engine](const rtype::events::EntityUpdateVelocityEvent &event) -> void {
+            client::logic::onEntityUpdateVelocity(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine](const rtype::events::EntityCollisionEvent &event) -> void {

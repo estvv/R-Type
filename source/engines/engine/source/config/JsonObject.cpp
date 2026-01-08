@@ -135,6 +135,15 @@ namespace engine::config
         }
     }
 
+    JsonObject::operator int16_t(void) const
+    {
+        try {
+            return this->_json.get<int16_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "int16_t");
+        }
+    }
+
     JsonObject::operator uint32_t(void) const
     {
         try {
@@ -208,5 +217,10 @@ namespace engine::config
             }
         }
         return result;
+    }
+
+    auto JsonObject::hasKey(const std::string &key) const -> bool
+    {
+        return this->_json.contains(key);
     }
 }

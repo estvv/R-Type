@@ -25,7 +25,9 @@ namespace client::core
 
         client::managers::setup(this->_gameEngine, this->_wrapper, this->_wrapper, clientConfig);
         client::managers::setupNetworkSystems(this->_gameEngine, this->_client);
-        client::managers::setupSubscribers(this->_gameEngine, this->_client);
+        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->_sceneManager);
+
+        this->_sceneManager->init(clientConfig);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([this](const rtype::events::NetworkConnectAckEvent &event) -> void {
             this->_myNetworkID = event.getNetworkId();
@@ -33,7 +35,7 @@ namespace client::core
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([this](const rtype::events::EntitySpawnEvent &event) -> void {
-            client::logic::onEntitySpawn(this->_gameEngine, event, this->_myNetworkID);
+            client::logic::onEntitySpawn(this->_gameEngine, event);
         });
 
         this->_loadAssets(clientConfig);
@@ -44,16 +46,13 @@ namespace client::core
         this->_initConfig(clientConfig);
     }
 
-    auto ClientApplication::_initConfig(const engine::config::JsonObject &clientConfig) -> void
+    auto ClientApplication::_initConfig(const engine::config::JsonObject &) -> void
     {
-        rtype::managers::SceneManager manager(this->_gameEngine);
-
-        manager.init(clientConfig);
         if (this->_isDevMode) {
             this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, 1, game::network::Endpoint{}});
-            manager.changeScene(1);
+            this->_sceneManager->changeScene(1, true);
         } else {
-            manager.changeScene(10);
+            this->_sceneManager->changeScene(10, true);
         }
     }
 

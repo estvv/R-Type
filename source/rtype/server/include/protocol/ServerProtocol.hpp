@@ -144,6 +144,14 @@ namespace server::protocol
     auto handleSendEntitySpawn(const std::shared_ptr<Handler> &server, const rtype::events::EntitySpawnEvent &event) -> void;
 
     /**
+     * @brief Send a ENTITY_COLLISION command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityCollision(const std::shared_ptr<Handler> &server, const rtype::events::EntityCollisionEvent &event) -> void;
+
+    /**
      * @brief Send a ENTITY_KILL command
      *
      * @param server The server network handler
@@ -152,18 +160,18 @@ namespace server::protocol
     auto handleSendEntityKill(const std::shared_ptr<Handler> &server, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Send a ENTITY_MOVE command
+     * @brief Send a ENTITY_UPDATE_POSITION command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendEntityMove(const std::shared_ptr<Handler> &server, const rtype::events::EntityMoveEvent &event) -> void;
+    auto handleSendEntityUpdatePosition(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdatePositionEvent &event) -> void;
 
     /**
-     * @brief Send a ENTITY_COLLISION command
+     * @brief Send a ENTITY_UPDATE_VELOCITY command
      *
      * @param server The server network handler
      * @param data The network data
      */
-    auto handleSendEntityCollision(const std::shared_ptr<Handler> &server, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto handleSendEntityUpdateVelocity(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 }

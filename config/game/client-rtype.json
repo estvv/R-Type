@@ -1,24 +1,27 @@
 {
     "game": "config/game/rtype.json",
-    "systems": [
-        "AudioSystem"
-    ],
     "sprites": {
         "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",
         "MISSILE": "assets/sprites/shoots.png",
-        "SUOTRON": "assets/sprites/suotron.png"
+        "SUOTRON": "assets/sprites/SUOTRON.png"
     },
     "sounds": {
         "shoot": "assets/sounds/shot.mp3",
         "explosion": "assets/sounds/explosion.mp3"
     },
     "entities": {
+        "WORLD": {
+            "camera": {
+                "zoom": 1.0,
+                "offset": { "x": 0, "y": 0 }
+            }
+        },
         "PLAYER": {
             "text": { "value": "Player1" },
             "render": {
                 "key": "PLAYER",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+                "rect": { "x": 1, "y": 1, "w": 32, "h": 32 }
             },
             "animator": {
                 "IDLE": {
@@ -30,7 +33,7 @@
         "PLAYER_MISSILE": {
             "render": {
                 "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+                "rect": { "x": 1, "y": 1, "w": 16, "h": 16 }
             }
         },
         "SUOTRON": {
@@ -47,17 +50,8 @@
         },
         "SUOTRON_MISSILE": {
             "render": {
-                "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
-            }
-        },
-        "CAMERA": {
-            "type": { "ref": 5 },
-            "position": { "x": 400, "y": 300 },
-            "velocity": { "x": 1, "y": 0 },
-            "camera": {
-                "zoom": 1.0,
-                "offset": { "x": 400, "y": 300 }
+                "key": "SUOTRON",
+                "rect": { "x": 0, "y": 32, "w": 8, "h": 8 }
             }
         }
     }

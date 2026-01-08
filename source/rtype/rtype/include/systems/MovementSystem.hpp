@@ -10,8 +10,15 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
+#include "Timer.hpp"
+
+#include "components/Controllable.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
 #include "components/Velocity.hpp"
+#include "components/Viewport.hpp"
 
 namespace rtype::systems
 {
@@ -36,5 +43,11 @@ namespace rtype::systems
              * @param vel SparseArray of Velocity components
              */
             auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void;
+
+        private:
+            /**
+             * @brief Timer to track time between updates
+             */
+            engine::Timer _timer;
     };
 }

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** mirror
+** R-Type
 ** File description:
 ** AIPattern
 */
@@ -9,27 +9,25 @@
 
 namespace server::components
 {
-    AIPattern::AIPattern(float minY, float maxY, float frequency) :
-        _minY(minY), _maxY(maxY), _frequency(frequency), _timer(0)
+    AIPattern::AIPattern(AIPatternType type) :
+        _type(type), _startX(-1.0F), _startY(-1.0F)
     {
     }
 
     AIPattern::AIPattern(AIPattern &&other) noexcept :
-        _minY(other._minY), _maxY(other._maxY), _frequency(other._frequency), _timer(other._timer)
+        _type(other._type), _startX(other._startX), _startY(other._startY)
     {
-        other._minY = 0.0F;
-        other._maxY = 0.0F;
-        other._frequency = 0.0F;
-        other._timer = 0.0F;
+        other._type = AIPatternType::NONE;
+        other._startX = -1.0F;
+        other._startY = -1.0F;
     }
 
     auto AIPattern::operator=(const AIPattern &other) -> AIPattern &
     {
         if (this != &other) {
-            this->_minY = other._minY;
-            this->_maxY = other._maxY;
-            this->_frequency = other._frequency;
-            this->_timer = other._timer;
+            this->_type = other._type;
+            this->_startX = other._startX;
+            this->_startY = other._startY;
         }
         return *this;
     }
@@ -37,46 +35,55 @@ namespace server::components
     auto AIPattern::operator=(AIPattern &&other) noexcept -> AIPattern &
     {
         if (this != &other) {
-            this->_minY = other._minY;
-            this->_maxY = other._maxY;
-            this->_frequency = other._frequency;
-            this->_timer = other._timer;
+            this->_type = other._type;
+            this->_startX = other._startX;
+            this->_startY = other._startY;
 
-            other._minY = 0.0F;
-            other._maxY = 0.0F;
-            other._frequency = 0.0F;
-            other._timer = 0.0F;
+            other._type = AIPatternType::NONE;
+            other._startX = -1.0F;
+            other._startY = -1.0F;
         }
         return *this;
     }
 
-    auto AIPattern::getMinY(void) const -> float
+    auto AIPattern::operator|(AIPatternType other) -> AIPatternType
     {
-        return this->_minY;
+        return static_cast<AIPatternType>(static_cast<uint8_t>(this->_type) | static_cast<uint8_t>(other));
     }
 
-    auto AIPattern::getMaxY(void) const -> float
+    auto AIPattern::operator&(AIPatternType other) -> bool
     {
-        return this->_maxY;
+        return (static_cast<uint8_t>(this->_type) & static_cast<uint8_t>(other)) != 0;
     }
 
-    auto AIPattern::getFrequency(void) const -> float
+    auto AIPattern::operator|=(AIPatternType other) -> AIPatternType &
     {
-        return this->_frequency;
+        this->_type = static_cast<AIPatternType>(static_cast<uint8_t>(this->_type) | static_cast<uint8_t>(other));
+        return this->_type;
     }
 
-    auto AIPattern::getTimer(void) const -> float
+    auto AIPattern::getType(void) const -> AIPatternType
     {
-        return this->_timer;
+        return this->_type;
     }
 
-    auto AIPattern::setTimer(float timer) -> void
+    auto AIPattern::getStartX(void) const -> float
     {
-        this->_timer = timer;
+        return this->_startX;
     }
 
-    auto AIPattern::decreaseTimer(float dt) -> void
+    auto AIPattern::getStartY(void) const -> float
     {
-        this->_timer -= dt;
+        return this->_startY;
+    }
+
+    auto AIPattern::setStartX(float x) -> void
+    {
+        this->_startX = x;
+    }
+
+    auto AIPattern::setStartY(float y) -> void
+    {
+        this->_startY = y;
     }
 }

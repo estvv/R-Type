@@ -14,6 +14,14 @@ namespace rtype::managers
     {
     }
 
+    auto SceneManager::getScenePath(int sceneId) const -> std::tuple<std::string, std::string>
+    {
+        if (this->_scenePaths.find(sceneId) != this->_scenePaths.end()) {
+            return this->_scenePaths.at(sceneId);
+        }
+        return {"", ""};
+    }
+
     auto SceneManager::init(const engine::config::JsonObject &config) -> void
     {
         engine::config::JsonObject rtypeSideConfig((std::string)(config["game"]));
@@ -30,7 +38,7 @@ namespace rtype::managers
         }
     }
 
-    auto SceneManager::changeScene(int sceneId) -> void
+    auto SceneManager::changeScene(int sceneId, bool isClient) -> void
     {
         this->_engine->getEngine()->getRegistry().killEntities();
         this->_engine->getEngine()->getRegistry().removeSystems();
@@ -42,6 +50,8 @@ namespace rtype::managers
         engine::logger::Logger::info("Loading scene from: " + path);
 
         this->_engine->registerSystemsFromConfig(sceneConfig);
-        this->_engine->spawnEntitiesFromConfig(sceneConfig);
+        if (isClient) {
+            this->_engine->spawnStartupEntitiesFromConfig(sceneConfig);
+        }
     }
 }

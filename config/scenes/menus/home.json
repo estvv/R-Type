@@ -18,15 +18,11 @@
         "BUTTON": {
             "type": { "ref": 6 },
             "text": { "value": "" },
-            "collider": {
-                "type": "button",
-                "size": { "w": 0, "h": 0 },
-                "offset": { "x": 0, "y": 0 }
-            },
+            "rectangle": { "width": 0, "height": 0 },
             "position": { "x": 0, "y": 0 }
         }
     },
-    "spawns": [
+    "startup": [
         {
             "ref": 5,
             "text": { "value": "R-TYPE" },
@@ -36,33 +32,21 @@
             "type": { "ref": 6 },
             "text": { "value": "PLAY" },
             "position": { "x": 800, "y": 400 },
-            "collider": {
-                "type": "button",
-                "size": { "w": 200, "h": 100 },
-                "offset": { "x": 0, "y": 0 }
-            },
+            "rectangle": { "width": 200, "height": 100 },
             "callback": { "action": "GOTO_LOBBY_BROWSER" }
         },
         {
             "type": { "ref": 6 },
             "text": { "value": "SETTINGS" },
             "position": { "x": 800, "y": 550 },
-            "collider": {
-                "type": "button",
-                "size": { "w": 200, "h": 100 },
-                "offset": { "x": 0, "y": 0 }
-            },
+            "rectangle": { "width": 200, "height": 100 },
             "callback": { "action": "GOTO_SETTINGS" }
         },
         {
             "type": { "ref": 6 },
             "text": { "value": "EXIT" },
             "position": { "x": 800, "y": 700 },
-            "collider": {
-                "type": "button",
-                "size": { "w": 200, "h": 100 },
-                "offset": { "x": 0, "y": 0 }
-            },
+            "rectangle": { "width": 200, "height": 100 },
             "callback": { "action": "EXIT_GAME" }
         }
     ]

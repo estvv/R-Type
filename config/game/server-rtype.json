@@ -1,12 +1,11 @@
 {
    "game": "./config/game/rtype.json",
-    "systems": [
-        "AISystem",
-        "WaveSystem"
-    ],
    "entities": {
         "SUOTRON": {
-            "behavior": { "pattern" : "vertical" }
+            "patterns": [
+                "vertical",
+                "shoot_on_sight"
+            ]
         }
     }
 }

@@ -40,12 +40,8 @@ TEST(PongEventTest, Creation)
 // Test: SpawnEvent creation
 TEST(SpawnEventTest, Creation)
 {
-    EntitySpawnEvent event(rtype::enums::EventOrigin::NETWORK, 42, 100, 150, 200, 0, 0);
+    EntitySpawnEvent event(rtype::enums::EventOrigin::NETWORK, 42, 100);
 
     EXPECT_EQ(event.getNetworkId(), 42);
     EXPECT_EQ(event.getRef(), 100);
-    EXPECT_FLOAT_EQ(event.getPosition().getX(), 150);
-    EXPECT_FLOAT_EQ(event.getPosition().getY(), 200);
-    EXPECT_FLOAT_EQ(event.getVelocity().getX(), 0);
-    EXPECT_FLOAT_EQ(event.getVelocity().getY(), 0);
 }

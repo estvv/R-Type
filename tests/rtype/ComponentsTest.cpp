@@ -33,31 +33,31 @@ TEST(PositionTest, Setters)
 // Test: Velocity creation
 TEST(VelocityTest, Creation)
 {
-    game::components::Velocity vel(5.0F, 10.0F);
+    game::components::Velocity vel(5, 10);
 
-    EXPECT_FLOAT_EQ(vel.getVx(), 5.0F);
-    EXPECT_FLOAT_EQ(vel.getVy(), 10.0F);
+    EXPECT_FLOAT_EQ(vel.getVx(), 5);
+    EXPECT_FLOAT_EQ(vel.getVy(), 10);
 }
 
 // Test: Velocity setters
 TEST(VelocityTest, Setters)
 {
-    game::components::Velocity vel(0.0F, 0.0F);
+    game::components::Velocity vel(0, 0);
 
-    vel.setVx(3.0F);
-    vel.setVy(7.0F);
+    vel.setVx(3);
+    vel.setVy(7);
 
-    EXPECT_FLOAT_EQ(vel.getVx(), 3.0F);
-    EXPECT_FLOAT_EQ(vel.getVy(), 7.0F);
+    EXPECT_FLOAT_EQ(vel.getVx(), 3);
+    EXPECT_FLOAT_EQ(vel.getVy(), 7);
 }
 
 // Test: Velocity with zero values
 TEST(VelocityTest, ZeroVelocity)
 {
-    game::components::Velocity vel(0.0F, 0.0F);
+    game::components::Velocity vel(0, 0);
 
-    EXPECT_FLOAT_EQ(vel.getVx(), 0.0F);
-    EXPECT_FLOAT_EQ(vel.getVy(), 0.0F);
+    EXPECT_FLOAT_EQ(vel.getVx(), 0);
+    EXPECT_FLOAT_EQ(vel.getVy(), 0);
 }
 
 // Test: Position copy constructor

@@ -1,58 +1,73 @@
 {
-    "rules": {
-        "scroll_speed": 50
-    },
     "systems": [
-        "MovementSystem",
-        "CollisionSystem"
     ],
     "entities": {
+        "WORLD": {
+            "type": { "ref": 0 },
+            "viewport": { "w": 768, "h": 512 },
+            "scroll": { "speed": 50, "offset": 0 },
+            "position": { "x": 0, "y": 0 }
+        },
         "PLAYER": {
             "type": { "ref": 1 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
-            "collider": {
-                "type": "player",
-                "size": { "w": 28, "h": 25 },
-                "offset": { "x": 4, "y": 7 }
+            "rectangle": { "w": 32, "h": 32 },
+            "hitbox": {
+                "type": "ally",
+                "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 },
+                "mask": [
+                    "enemy",
+                    "enemy_bullet"
+                ]
             },
-            "controllable": { "speed": 10 },
+            "scale": { "factor": 1 },
+            "controllable": {},
+            "speed": { "speed": 200 },
             "life": { "health": 50, "maxHealth": 50 },
             "weapon": {
                 "projectile_ref": 2,
                 "fire_rate": 0.5,
-                "velocity": { "x": 10, "y": 0 }
+                "velocity": { "x": 500, "y": 0 }
             }
         },
         "PLAYER_MISSILE": {
             "type": { "ref": 2 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": 10, "y": 0 },
-            "collider": {
-                "type": "enemy",
-                "size": { "w": 8, "h": 4 },
-                "offset": { "x": 0, "y": 0 }
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 16, "h": 16 },
+            "hitbox": {
+                "type": "ally_bullet",
+                "margins": { "top": 4, "right": 0, "bottom": 4, "left": 0 },
+                "mask": [
+                    "enemy"
+                ]
             },
-            "scale": { "factor": 2.5 },
+            "scale": { "factor": 1 },
             "damage": { "factor": 10 }
         },
         "SUOTRON": {
             "type": { "ref": 3 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": 0, "y": 2 },
-            "collider": {
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "speed": { "speed": 100 },
+            "hitbox": {
                 "type": "enemy",
-                "size": { "w": 30, "h": 30 },
-                "offset": { "x": 0, "y": 0 }
+                "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
             },
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
                 "projectile_ref": 4,
-                "fire_rate": 0.5,
-                "velocity": { "x": -10, "y": 0 }
+                "fire_rate": 0.8,
+                "velocity": { "x": -100, "y": 0 }
             },
             "scale": { "factor": 2.5 }
         },
@@ -60,13 +75,16 @@
             "type": { "ref": 4 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
-            "velocity": { "x": 10, "y": 0 },
-            "collider": {
-                "type": "bullet",
-                "size": { "w": 8, "h": 4 },
-                "offset": { "x": 0, "y": 0 }
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 8, "h": 8 },
+            "hitbox": {
+                "type": "enemy_bullet",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
             },
-            "scale": { "factor": 2.5 },
+            "scale": { "factor": 4 },
             "damage": { "factor": 25 }
         }
     }

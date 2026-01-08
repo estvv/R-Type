@@ -11,6 +11,9 @@
 
 #include "logger/Logger.hpp"
 
+#include "components/Damage.hpp"
+#include "components/Life.hpp"
+
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
@@ -32,6 +35,14 @@ namespace server::logic
      * @return network id
      */
     auto getNextNetworkId(void) -> uint32_t;
+
+    /**
+     * @brief Spawn a network entity based on spawn entry configuration
+     *
+     * @param eventManager The event manager
+     * @param spawnEntry The spawn entry configuration
+     */
+    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry) -> void;
 
     /**
      * @brief Handle a NETWORK_CONNECT event
@@ -240,13 +251,22 @@ namespace server::logic
     auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Handle a ENTITY_MOVE event
+     * @brief Handle a ENTITY_UPDATE_POSITION event
      *
      * @param engine The game engine
      * @param handler The server handler
-     * @param event The EntityMoveEvent
+     * @param event The EntityUpdatePositionEvent
      */
-    auto onEntityMove(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityMoveEvent &event) -> void;
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdatePositionEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_VELOCITY event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The EntityUpdateVelocityEvent
+     */
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_COLLISION event
@@ -255,15 +275,6 @@ namespace server::logic
      * @param event The EntityCollisionEvent
      */
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void;
-
-    /**
-     * @brief Handle damage application on COLLISION event
-     *
-     * @param engine The game engine
-     * @param handler The server handler
-     * @param event The CollisionEvent
-     */
-    // auto onDamage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::CollisionEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

@@ -34,6 +34,14 @@ namespace rtype::managers
             ~SceneManager() = default;
 
             /**
+             * @brief Get the scene path and name by its ID
+             *
+             * @param sceneId ID of the scene
+             * @return Tuple containing the scene path and name
+             */
+            auto getScenePath(int sceneId) const -> std::tuple<std::string, std::string>;
+
+            /**
              * @brief Initialize the Scene Manager with configuration
              *
              * @param config Configuration JSON object
@@ -45,7 +53,7 @@ namespace rtype::managers
              *
              * @param sceneId ID of the scene to change to
              */
-            auto changeScene(int sceneId) -> void;
+            auto changeScene(int sceneId, bool isClient = false) -> void;
 
         private:
             /**

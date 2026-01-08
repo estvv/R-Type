@@ -15,5 +15,6 @@ namespace rtype::network
     {
         public:
             uint8_t mapId;
+            uint32_t playerControllableNetworkId;
     };
 }

@@ -38,8 +38,9 @@
 // Entity Events
 #include "events/entity/EntityCollisionEvent.hpp"
 #include "events/entity/EntityKillEvent.hpp"
-#include "events/entity/EntityMoveEvent.hpp"
 #include "events/entity/EntitySpawnEvent.hpp"
+#include "events/entity/EntityUpdatePositionEvent.hpp"
+#include "events/entity/EntityUpdateVelocityEvent.hpp"
 
 // Dev Events
 #include "events/dev/DevDirectConnectEvent.hpp"

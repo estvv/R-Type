@@ -22,10 +22,10 @@ namespace graphic::managers
                 std::string key = (std::string)(config["key"]);
                 float x = static_cast<float>(config["rect"]["x"]);
                 float y = static_cast<float>(config["rect"]["y"]);
-                float width = static_cast<float>(config["rect"]["w"]);
-                float height = static_cast<float>(config["rect"]["h"]);
+                float w = static_cast<float>(config["rect"]["w"]);
+                float h = static_cast<float>(config["rect"]["h"]);
 
-                builder.with<graphic::components::Drawable>(key, x, y, width, height);
+                builder.with<graphic::components::Drawable>(key, x, y, w, h);
             });
 
         factory.bindComponent(
@@ -80,7 +80,7 @@ namespace graphic::managers
         });
 
         factory.bindSystem("CameraStartSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<graphic::components::Camera, engine::components::Position>(graphic::systems::CameraStartSystem(graphics));
+            r.addSystem<graphic::components::Camera, engine::components::Position, engine::components::Scroll>(graphic::systems::CameraStartSystem(graphics));
         });
 
         factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
@@ -88,11 +88,11 @@ namespace graphic::managers
         });
 
         factory.bindSystem("RectRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<engine::components::Position, engine::components::Scale>(graphic::systems::RectRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, engine::components::Rectangle, engine::components::Scale>(graphic::systems::RectRenderingSystem(graphics));
         });
 
         factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
         });
 
         factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {

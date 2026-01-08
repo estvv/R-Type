@@ -76,7 +76,7 @@ namespace engine::config
     auto Parser::parseSpawns(const JsonObject &config) -> std::vector<JsonObject>
     {
         try {
-            auto spawnList = config["spawns"];
+            auto spawnList = config["local-spawns"];
 
             return spawnList.getArray();
         } catch (const std::exception &e) {

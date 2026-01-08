@@ -9,6 +9,7 @@
 
 #include <any>
 #include <cstddef>
+#include <exception>
 #include <functional>
 #include <typeindex>
 #include <unordered_map>
@@ -135,6 +136,17 @@ namespace engine::ecs
              * @return true if the entity is valid, false otherwise
              */
             auto isValidEntity(const Entity &e) const -> bool;
+
+            /**
+             * @brief Check if an entity has a specific component
+             *
+             * @tparam T Component type
+             * @param components The component storage
+             * @param id The entity ID
+             * @return true if the entity has the component, false otherwise
+             */
+            template <typename T>
+            auto entityHasComponent(engine::ecs::SparseArray<T> &components, std::size_t id) const -> bool;
 
             /**
              * @brief Remove all systems
