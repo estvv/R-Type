@@ -5,14 +5,18 @@
 ** Argument
 */
 
-#include <limits.h>
+#pragma once
+
+#include "arguments/Argument.hpp"
+
+#include <climits>
 #include <sstream>
 #include "errors/Errors.hpp"
 
 namespace engine::arguments
 {
     template <>
-    inline bool Argument::as<bool>() const
+    inline auto Argument::as<bool>() const -> bool
     {
         std::string value;
 
@@ -35,14 +39,14 @@ namespace engine::arguments
     }
 
     template <typename T>
-    T Argument::as(void) const
+    auto Argument::as(void) const -> T
     {
         try {
             return std::any_cast<T>(this->_value);
         } catch (const std::bad_any_cast &) {
             if (this->_value.type() == typeid(std::string)) {
                 std::istringstream iss(std::any_cast<std::string>(this->_value));
-                T                  result;
+                T result;
                 if (!(iss >> result))
                     throw engine::errors::ArgumentTypeError(this->_shortFlag, typeid(T).name());
                 return result;

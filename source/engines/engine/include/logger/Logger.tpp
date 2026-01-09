@@ -5,6 +5,10 @@
 ** Logger
 */
 
+#pragma once
+
+#include "logger/Logger.hpp"
+
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -12,7 +16,7 @@
 namespace engine::logger
 {
     template <typename T>
-    static std::string toString(const T &value)
+    static auto toString(const T &value) -> std::string
     {
         std::ostringstream oss;
         oss << value;

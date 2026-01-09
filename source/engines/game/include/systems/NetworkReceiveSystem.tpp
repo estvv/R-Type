@@ -5,6 +5,8 @@
 ** NetworkReceiveSystem
 */
 
+#pragma once
+
 #include "systems/NetworkReceiveSystem.hpp"
 
 namespace game::systems
@@ -24,10 +26,10 @@ namespace game::systems
             while (this->_server->hasMessages()) {
                 auto msg = this->_server->popMessage();
 
-                game::network::Packet      packet   = msg.getPacket();
-                game::network::Endpoint    endpoint = msg.getEndpoint();
+                game::network::Packet packet = msg.getPacket();
+                game::network::Endpoint endpoint = msg.getEndpoint();
                 game::network::NetworkData data(packet, endpoint);
-                OpCodeType                 op = static_cast<OpCodeType>(packet.getOpcode());
+                OpCodeType op = static_cast<OpCodeType>(packet.getOpcode());
 
                 if (this->_handlers.find(op) != this->_handlers.end()) {
                     this->_handlers[op](data);

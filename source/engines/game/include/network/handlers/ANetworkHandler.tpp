@@ -5,6 +5,8 @@
 ** ANetworkHandler
 */
 
+#pragma once
+
 #include "network/handlers/ANetworkHandler.hpp"
 
 namespace game::network::handlers
@@ -26,7 +28,7 @@ namespace game::network::handlers
     template <uint16_t BufferSize>
     auto ANetworkHandler<BufferSize>::hasMessages(void) const -> bool
     {
-        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+        std::scoped_lock lock(this->_queueMutex.getInstance());
 
         return !this->_incomingPackets.empty();
     }
@@ -34,7 +36,7 @@ namespace game::network::handlers
     template <uint16_t BufferSize>
     auto ANetworkHandler<BufferSize>::popMessage(void) -> NetworkData
     {
-        std::lock_guard<std::mutex> lock(this->_queueMutex.getInstance());
+        std::scoped_lock lock(this->_queueMutex.getInstance());
 
         if (this->_incomingPackets.empty()) {
             throw std::runtime_error("Queue empty");

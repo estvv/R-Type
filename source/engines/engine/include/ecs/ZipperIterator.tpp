@@ -5,14 +5,18 @@
 ** ZipperIterator
 */
 
+#pragma once
+
+#include "ecs/ZipperIterator.hpp"
+
 namespace engine::ecs
 {
     template <class... Containers>
     ZipperIterator<Containers...>::ZipperIterator(const ZipperIterator::iterator_tuple &it_tuple, std::size_t max) :
         _current(it_tuple), _max(max), _idx(0)
     {
-        while (this->_idx < this->_max && !this->_allSet(this->_seq)) {
-            this->_incrAll(this->_seq);
+        while (this->_idx < this->_max && !this->_allSet(ZipperIterator::_seq)) {
+            this->_incrAll(ZipperIterator::_seq);
         }
     }
 
@@ -32,7 +36,7 @@ namespace engine::ecs
     auto ZipperIterator<Containers...>::operator++(void) -> ZipperIterator &
     {
         //! incrémentation normale
-        this->_incrAll(this->_seq);
+        this->_incrAll(ZipperIterator::_seq);
 
         //! check si l'index i actuel, donc celui déjà incrémenté, est valide
         //! si ya un trou, on passe au suivant
@@ -42,8 +46,8 @@ namespace engine::ecs
         //! Entity B a un composant Position mais pas de composant Velocity
         //! Quand on arrive à l'itération de l'Entity B, on veut sauter car Velocity n'est pas set
         //! et donc on peut pas "extraire" une valeur valide
-        while (this->_idx < this->_max && !this->_allSet(this->_seq)) {
-            this->_incrAll(this->_seq);
+        while (this->_idx < this->_max && !this->_allSet(ZipperIterator::_seq)) {
+            this->_incrAll(ZipperIterator::_seq);
         }
         return *this;
     }
@@ -63,13 +67,13 @@ namespace engine::ecs
     template <class... Containers>
     auto ZipperIterator<Containers...>::operator*(void) -> value_type
     {
-        return this->_toValue(this->_seq);
+        return this->_toValue(ZipperIterator::_seq);
     }
 
     template <class... Containers>
     auto ZipperIterator<Containers...>::operator->(void) -> value_type
     {
-        return this->_toValue(this->_seq);
+        return this->_toValue(ZipperIterator::_seq);
     }
 
     //! un index sequence est utile pour "déplier" des tuples

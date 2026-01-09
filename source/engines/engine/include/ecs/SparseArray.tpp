@@ -5,6 +5,10 @@
 ** SparseArray
 */
 
+#pragma once
+
+#include "ecs/SparseArray.hpp"
+
 namespace engine::ecs
 {
     template <typename Component>

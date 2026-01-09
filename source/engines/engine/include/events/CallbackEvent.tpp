@@ -5,6 +5,8 @@
 ** CallbackEvent
 */
 
+#pragma once
+
 #include "events/CallbackEvent.hpp"
 
 namespace engine::events

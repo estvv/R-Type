@@ -5,6 +5,10 @@
 ** Thread
 */
 
+#pragma once
+
+#include "utils/Thread.hpp"
+
 namespace engine::utils
 {
     template <typename Function, typename... Args>

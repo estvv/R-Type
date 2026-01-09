@@ -5,6 +5,10 @@
 ** Registery
 */
 
+#pragma once
+
+#include "ecs/Registry.hpp"
+
 namespace engine::ecs
 {
     template <class Component>
@@ -12,7 +16,7 @@ namespace engine::ecs
     {
         //! on chope l'id du type via typeid
         auto type = std::type_index(typeid(Component));
-        auto it   = this->_components.find(type);
+        auto it = this->_components.find(type);
 
         //! si type pas trouvé, on l'ajoute
         if (it == this->_components.end()) {
@@ -24,9 +28,9 @@ namespace engine::ecs
             //! pour chaque type de component et genre le erase fait référence au
             //! SparseArray<Component> et supprime l'élément à l'idx de l'entité faut
             //! regarder la fonction erase dans SparseArray
-            this->_erasers.push_back([this, type](const Entity &e) {
+            this->_erasers.push_back([this, type](const Entity &e) -> auto {
                 auto &any_arr = this->_components.at(type);
-                auto &arr     = std::any_cast<SparseArray<Component> &>(any_arr);
+                auto &arr = std::any_cast<SparseArray<Component> &>(any_arr);
 
                 arr.erase(static_cast<std::size_t>(e));
             });
@@ -74,13 +78,13 @@ namespace engine::ecs
     auto Registry::addSystem(const Function &f, bool isGlobal) -> void
     {
         if (isGlobal) {
-            this->_globalSystems.push_back([this, f]() {
+            this->_globalSystems.push_back([this, f]() -> auto {
                 f(*this, this->getComponents<Components>()...);
             });
         } else {
             //! ici on utilise une lambda car f est elle même une fonction
             //! donc on crée une fonction lambda qui appelle f avec les bons arguments
-            this->_systems.push_back([this, f]() {
+            this->_systems.push_back([this, f]() -> auto {
                 f(*this, this->getComponents<Components>()...);
             });
         }
@@ -96,11 +100,11 @@ namespace engine::ecs
         //! https://stackoverflow.com/questions/5501959/why-does-c11s-lambda-require-mutable-keyword-for-capture-by-value-by-defau
 
         if (isGlobal) {
-            this->_globalSystems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+            this->_globalSystems.push_back([this, newF = std::forward<Function>(f)]() mutable -> auto {
                 newF(*this, this->getComponents<Components>()...);
             });
         } else {
-            this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable {
+            this->_systems.push_back([this, newF = std::forward<Function>(f)]() mutable -> auto {
                 newF(*this, this->getComponents<Components>()...);
             });
         }
