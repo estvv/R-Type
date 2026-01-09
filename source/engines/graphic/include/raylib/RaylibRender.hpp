@@ -124,7 +124,7 @@ namespace graphic::raylib
              * @param fontSize Font size
              * @param color Color to use
              */
-            auto drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void override;
+            auto drawText(const std::string &text, int x, int y, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void override;
 
             /**
              * @brief Draw a rectangle on the window
@@ -136,6 +136,15 @@ namespace graphic::raylib
              * @param color Color to use
              */
             auto drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void override;
+
+            /**
+             * @brief Get the size of a text
+             *
+             * @param text text to get size
+             * @param fontSize font size of text
+             * @return Vector2D with text size
+             */
+            auto getTextSize(const std::string &text, float fontSize) -> engine::math::Vector2D<float> override;
 
             /**
              * @brief Clear the window background with a color
