@@ -16,7 +16,7 @@ namespace engine::ecs
     {
         //! on chope l'id du type via typeid
         auto type = std::type_index(typeid(Component));
-        auto it   = this->_components.find(type);
+        auto it = this->_components.find(type);
 
         //! si type pas trouvé, on l'ajoute
         if (it == this->_components.end()) {
@@ -30,7 +30,7 @@ namespace engine::ecs
             //! regarder la fonction erase dans SparseArray
             this->_erasers.push_back([this, type](const Entity &e) -> auto {
                 auto &any_arr = this->_components.at(type);
-                auto &arr     = std::any_cast<SparseArray<Component> &>(any_arr);
+                auto &arr = std::any_cast<SparseArray<Component> &>(any_arr);
 
                 arr.erase(static_cast<std::size_t>(e));
             });
