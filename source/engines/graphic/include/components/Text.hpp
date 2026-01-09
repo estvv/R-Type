@@ -8,6 +8,7 @@
 #pragma once
 
 #include <string>
+
 #include "math/ColorRGBA.hpp"
 
 namespace graphic::components
@@ -23,7 +24,7 @@ namespace graphic::components
              * @param color the text color
              * @param bgColor the background color
              */
-            Text(const std::string &text, int fontSize = 10, engine::math::ColorRGBA color = engine::math::DEFAULT_BLACK, engine::math::ColorRGBA bgColor = engine::math::DEFAULT_TRANSPARENT);
+            Text(const std::string &text, float fontSize = 10.0F, engine::math::ColorRGBA color = engine::math::DEFAULT_BLACK, engine::math::ColorRGBA bgColor = engine::math::DEFAULT_TRANSPARENT);
 
             /**
              * @brief Copy constructor
@@ -72,7 +73,7 @@ namespace graphic::components
              *
              * @return the font size
              */
-            auto getFontSize(void) const -> int;
+            auto getFontSize(void) const -> float;
 
             /**
              * @brief Get the Color
@@ -100,7 +101,7 @@ namespace graphic::components
              *
              * @param fontSize the font size
              */
-            auto setFontSize(int fontSize) -> void;
+            auto setFontSize(float fontSize) -> void;
 
             /**
              * @brief Set the Color
@@ -125,7 +126,7 @@ namespace graphic::components
             /**
              * @brief The font size
              */
-            int _fontSize;
+            float _fontSize;
 
             /**
              * @brief The text color

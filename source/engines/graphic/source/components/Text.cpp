@@ -9,7 +9,7 @@
 
 namespace graphic::components
 {
-    Text::Text(const std::string &text, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) :
+    Text::Text(const std::string &text, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) :
         _text(text), _fontSize(fontSize), _color(color), _bgColor(bgColor)
     {
     }
@@ -55,7 +55,7 @@ namespace graphic::components
         return this->_text;
     }
 
-    auto Text::getFontSize(void) const -> int
+    auto Text::getFontSize(void) const -> float
     {
         return this->_fontSize;
     }
@@ -75,7 +75,7 @@ namespace graphic::components
         this->_text = text;
     }
 
-    auto Text::setFontSize(int fontSize) -> void
+    auto Text::setFontSize(float fontSize) -> void
     {
         this->_fontSize = fontSize;
     }
