@@ -55,8 +55,9 @@ namespace graphic::managers
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string text = static_cast<std::string>(config["value"]);
+                float fontSize = config.hasKey("size") ? static_cast<float>(config["size"]) : 20.0F;
 
-                builder.with<graphic::components::Text>(text, 10, engine::math::DEFAULT_BLACK, engine::math::ColorRGBA(255, 255, 255, 200));
+                builder.with<graphic::components::Text>(text, fontSize, engine::math::DEFAULT_BLACK, engine::math::DEFAULT_TRANSPARENT);
             });
 
         factory.bindComponent(
