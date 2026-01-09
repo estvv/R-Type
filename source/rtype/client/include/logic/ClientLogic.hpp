@@ -233,6 +233,15 @@ namespace client::logic
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
+     * @brief Handle a UI_ACTION event
+     *
+     * @param engine The game engine
+     * @param event The UIActionEvent
+     * @param sceneManager The scene manager
+     */
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+
+    /**
      * @brief Handle a DEV_DIRECT_CONNECT event
      *
      * @param handler The client handler

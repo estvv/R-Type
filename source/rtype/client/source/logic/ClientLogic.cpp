@@ -306,6 +306,25 @@ namespace client::logic
         rtype::logic::onEntityUpdateVelocity(engine, event);
     }
 
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        const std::string &action = event.getAction();
+
+        if (action == "EXIT_GAME") {
+            engine::logger::Logger::info("Button: Exit");
+
+            engine->getEngine()->publish<rtype::events::UIButtonExitEvent>({});
+        } else if (action == "GOTO_LOBBY_BROWSER") {
+            engine::logger::Logger::info("Button: Lobby Browser");
+
+            sceneManager->changeScene(11, true);
+        } else if (action == "GOTO_SETTINGS") {
+            engine::logger::Logger::info("Button: Settings");
+        }
+    }
+
     auto onDevDirectConnect(const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
