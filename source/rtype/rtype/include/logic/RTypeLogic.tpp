@@ -5,12 +5,16 @@
 ** RTypeLogic
 */
 
+#pragma once
+
+#include "logic/RTypeLogic.hpp"
+
 #include "enums/EventOrigin.hpp"
 #include "logger/Logger.hpp"
 
 namespace rtype::logic
 {
-    template<typename EventType>
+    template <typename EventType>
     auto displayEvent(const EventType &event) -> void
     {
         engine::logger::Logger::debug("Event Received:");

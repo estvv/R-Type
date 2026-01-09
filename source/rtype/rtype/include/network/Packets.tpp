@@ -5,6 +5,10 @@
 ** Packets
 */
 
+#pragma once
+
+#include "network/Packets.hpp"
+
 namespace rtype::network
 {
     template <typename Packet>

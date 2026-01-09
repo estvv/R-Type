@@ -5,6 +5,8 @@
 ** Engine
 */
 
+#pragma once
+
 #include "core/Engine.hpp"
 
 namespace engine::core
