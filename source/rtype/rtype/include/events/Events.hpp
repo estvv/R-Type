@@ -42,5 +42,9 @@
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 
+// UI Events
+#include "events/ui/UIActionEvent.hpp"
+#include "events/ui/UIButtonExitEvent.hpp"
+
 // Dev Events
 #include "events/dev/DevDirectConnectEvent.hpp"

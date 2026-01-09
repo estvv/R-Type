@@ -38,6 +38,10 @@ namespace client::core
             client::logic::onEntitySpawn(this->_gameEngine, event);
         });
 
+        this->_gameEngine->getEngine()->subscribe<rtype::events::UIButtonExitEvent>([this](const rtype::events::UIButtonExitEvent &) -> void {
+            this->_isRunning = false;
+        });
+
         this->_loadAssets(clientConfig);
 
         auto clientEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();

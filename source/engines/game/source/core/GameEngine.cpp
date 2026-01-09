@@ -144,7 +144,17 @@ namespace game::core
             if (!spawnData.hasKey("ref")) {
                 continue;
             }
-            this->spawnEntity(this->getTemplateName(static_cast<int>(spawnData["ref"])));
+
+            auto entity = this->spawnEntity(this->getTemplateName(static_cast<int>(spawnData["ref"])));
+            engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
+
+            for (const auto &compName : spawnData.getKeys()) {
+                if (compName == "ref" || compName == "type") {
+                    continue;
+                }
+
+                this->_componentFactory->attachComponent(builder, compName, spawnData[compName]);
+            }
         }
     }
 

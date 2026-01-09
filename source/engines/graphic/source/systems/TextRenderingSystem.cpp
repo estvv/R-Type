@@ -14,10 +14,23 @@ namespace graphic::systems
     {
     }
 
-    auto TextRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts) -> void
+    auto TextRenderingSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts)
+        -> void
     {
-        for (auto &&[_, pos, txt] : engine::ecs::Zipper(positions, texts)) {
-            this->_graphics->drawText(txt.getText(), static_cast<int>(pos.getX()), static_cast<int>(pos.getY()) - 10, txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
+        auto &rects = r.getComponents<engine::components::Rectangle>();
+
+        for (auto &&[i, pos, txt] : engine::ecs::Zipper(positions, texts)) {
+            float x = static_cast<float>(pos.getX());
+            float y = static_cast<float>(pos.getY());
+
+            if (r.entityHasComponent<engine::components::Rectangle>(rects, i)) {
+                auto textSize = this->_graphics->getTextSize(txt.getText(), txt.getFontSize());
+
+                x += (rects[i]->getWidth() / 2.0F) - (textSize.getX() / 2.0F);
+                y += (rects[i]->getHeight() / 2.0F) - (textSize.getY() / 2.0F);
+            }
+
+            this->_graphics->drawText(txt.getText(), static_cast<int>(x), static_cast<int>(y), txt.getFontSize(), txt.getColor(), txt.getBackgroundColor());
         }
     }
 }

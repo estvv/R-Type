@@ -10,6 +10,7 @@
 #include "components/Camera.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Text.hpp"
 #include "ecs/Registry.hpp"

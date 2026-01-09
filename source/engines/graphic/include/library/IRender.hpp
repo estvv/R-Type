@@ -117,7 +117,7 @@ namespace graphic::library
              * @param fontSize Font size
              * @param color Color to use
              */
-            virtual auto drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void = 0;
+            virtual auto drawText(const std::string &text, int x, int y, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void = 0;
 
             /**
              * @brief Draw a rectangle on the window
@@ -129,6 +129,15 @@ namespace graphic::library
              * @param color Color to use
              */
             virtual auto drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void = 0;
+
+            /**
+             * @brief Get the size of a text
+             *
+             * @param text text to get size
+             * @param fontSize font size of text
+             * @return Vector2D with text size
+             */
+            virtual auto getTextSize(const std::string &text, float fontSize) -> engine::math::Vector2D<float> = 0;
 
             /**
              * @brief Clear the window background with a color
