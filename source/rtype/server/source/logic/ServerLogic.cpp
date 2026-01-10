@@ -290,7 +290,18 @@ namespace server::logic
 
         engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
 
-        // TODO: notify the lobby that a new player has joined
+        auto newPlayerPacket =
+            rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, networkId, rtype::enums::LobbyPlayerStatus::NOT_READY, handler->getClientUsername(networkId)}).getPacket();
+        lobby->broadcast(handler, newPlayerPacket, networkId);
+
+        for (const auto &[id, info] : lobby->getPlayers()) {
+            if (id == networkId) {
+                continue;
+            }
+            auto status = info.isReady ? rtype::enums::LobbyPlayerStatus::READY : rtype::enums::LobbyPlayerStatus::NOT_READY;
+            auto packet = rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, id, status, info.username}).getPacket();
+            handler->sendTo(packet, networkId);
+        }
     }
 
     auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void
@@ -339,18 +350,20 @@ namespace server::logic
         server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, endpoint});
 
         if (lobby->getPlayerCount() > 0) {
-            // TODO: notify the lobby that the player has left
+            auto leavePacket = rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, networkId, rtype::enums::LobbyPlayerStatus::LEFT, username}).getPacket();
+            lobby->broadcast(handler, leavePacket);
 
             if (lobby->getOwnerId() == networkId) {
                 uint32_t newOwnerId = lobby->getPlayers().begin()->first;
                 lobby->setOwnerId(newOwnerId);
 
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + ": New owner is " + std::to_string(newOwnerId));
-                // TODO: notify the lobby about the new owner
+
+                auto ownerPacket =
+                    rtype::network::packLobbyDataEvent({rtype::enums::EventOrigin::LOCAL, 0, lobby->getId(), newOwnerId, lobby->getName(), !lobby->isPublic(), lobby->getPlayerCount()}).getPacket();
+                lobby->broadcast(handler, ownerPacket);
             }
         }
-
-        // TODO: broadcast updated lobby status to all players in the lobby
 
         if (lobby->getPlayerCount() == 0) {
             engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is empty. Deleting.");
@@ -385,13 +398,16 @@ namespace server::logic
             return;
         }
 
+        std::string kickedUsername = lobby->getPlayer(targetId).username;
         lobby->removePlayer(targetId);
 
         const game::network::Endpoint &targetEndpoint = handler->getClientEndpoint(targetId);
         server::protocol::handleSendLobbyLeave(handler, {rtype::enums::EventOrigin::LOCAL, targetEndpoint});
 
         engine::logger::Logger::info("LobbyKick: Player " + std::to_string(targetId) + " kicked from Lobby " + std::to_string(lobby->getId()));
-        // TODO: broadcast the lobby that the player has been kicked
+
+        auto kickPacket = rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, targetId, rtype::enums::LobbyPlayerStatus::LEFT, kickedUsername}).getPacket();
+        lobby->broadcast(handler, kickPacket);
     }
 
     auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void
@@ -403,7 +419,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
@@ -430,7 +446,10 @@ namespace server::logic
 
             if (lobby->getPlayerCount() > 0 && lobby->areAllPlayersReady()) {
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
-                // TODO: Trigger GameStart logic
+
+                for (const auto &[id, info] : lobby->getPlayers()) {
+                    engine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, 1, id});
+                }
             }
         }
     }
