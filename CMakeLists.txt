@@ -111,6 +111,8 @@ set(CPACK_PACKAGE_INSTALL_DIRECTORY "RType")
 
 include(CPack)
 
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/config" DESTINATION bin)
+
 if(WIN32)
     file(GLOB VCPKG_BIN_DIRS "${CMAKE_BINARY_DIR}/vcpkg_installed/*/bin")
 
