@@ -41,10 +41,6 @@ namespace game::network::handlers
         public:
             Endpoint endpoint;
             std::string username;
-            uint32_t currentSequenceId{0};
-            uint32_t lastReceivedSequenceId{0};
-            uint32_t receivedBitfield{0};
-            std::vector<PendingPacket> pendingPackets;
     };
 
     /**
@@ -141,24 +137,9 @@ namespace game::network::handlers
             auto _startReceive(void) -> void;
 
             /**
-             * @brief Process ACK for a client
-             */
-            auto _processAck(Client &client, const Packet &packet) -> void;
-
-            /**
-             * @brief Check if packet is a duplicate and update sequence
-             */
-            auto _handleSequence(Client &client, const Packet &packet) -> bool;
-
-            /**
              * @brief Handle a received packet
              */
             auto _handlePacket(const Packet &packet) -> void;
-
-            /**
-             * @brief Periodically resend pending reliable packets
-             */
-            auto _resendPackets(void) -> void;
 
             /**
              * @brief Endpoint of the remote client
@@ -169,10 +150,5 @@ namespace game::network::handlers
              * @brief Map of known clients (ID -> Client Info)
              */
             std::unordered_map<uint32_t, Client> _clients;
-
-            /**
-             * @brief Timer for packet retransmission
-             */
-            asio::steady_timer _resendTimer;
     };
 }

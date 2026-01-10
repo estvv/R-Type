@@ -13,16 +13,18 @@ namespace game::network::handlers
 {
     template <uint16_t BufferSize>
     ANetworkHandler<BufferSize>::ANetworkHandler(unsigned short port) :
-        _socket(this->_ioContext, Endpoint(asio::ip::udp::v4(), port)), _recvBuffer{}
+        _socket(this->_ioContext, Endpoint(asio::ip::udp::v4(), port)), _reliabilityLayer(this->_socket), _reliabilityTimer(this->_ioContext.getInstance()), _recvBuffer{}
     {
+        this->_startReliabilityLoop();
     }
 
     template <uint16_t BufferSize>
     ANetworkHandler<BufferSize>::ANetworkHandler(const std::string &host, const std::string &port) :
-        _socket(this->_ioContext), _recvBuffer{}
+        _socket(this->_ioContext), _reliabilityLayer(this->_socket), _reliabilityTimer(this->_ioContext.getInstance()), _recvBuffer{}
     {
         (void)host;
         (void)port;
+        this->_startReliabilityLoop();
     }
 
     template <uint16_t BufferSize>
@@ -46,5 +48,17 @@ namespace game::network::handlers
 
         this->_incomingPackets.pop_front();
         return msg;
+    }
+
+    template <uint16_t BufferSize>
+    auto ANetworkHandler<BufferSize>::_startReliabilityLoop(void) -> void
+    {
+        this->_reliabilityTimer.expires_after(std::chrono::milliseconds(10));
+        this->_reliabilityTimer.async_wait([this](const std::error_code &ec) -> void {
+            if (!ec) {
+                this->_reliabilityLayer.update();
+                this->_startReliabilityLoop();
+            }
+        });
     }
 }

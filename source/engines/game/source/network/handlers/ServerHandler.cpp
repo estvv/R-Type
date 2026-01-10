@@ -10,10 +10,9 @@
 namespace game::network::handlers
 {
     ServerHandler::ServerHandler(unsigned short port) :
-        ANetworkHandler(port), _resendTimer(this->_ioContext.getInstance())
+        ANetworkHandler(port)
     {
         this->_startReceive();
-        this->_resendPackets();
         this->_ioThread.start([this]() -> void {
             this->_ioContext.run();
         });
@@ -21,11 +20,6 @@ namespace game::network::handlers
 
     ServerHandler::~ServerHandler()
     {
-        try {
-            this->_resendTimer.cancel();
-        } catch (const std::exception &e) {
-            engine::logger::Logger::error("Error canceling timer in ServerHandler destructor: " + std::string(e.what()));
-        }
         this->_socket.close();
         this->_ioContext.stop();
         this->_ioThread.stop();
@@ -34,22 +28,7 @@ namespace game::network::handlers
     auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
         Packet p = packet;
-
-        for (auto &client : this->_clients) {
-            if (client.second.endpoint == endpoint) {
-                p.setSequenceId(client.second.currentSequenceId);
-                p.setAckId(client.second.lastReceivedSequenceId);
-                p.setAckBitfield(client.second.receivedBitfield);
-                client.second.currentSequenceId++;
-
-                if (p.isReliable()) {
-                    client.second.pendingPackets.push_back({p, std::chrono::steady_clock::now()});
-                }
-                break;
-            }
-        }
-
-        this->_socket.asyncSendTo(p, endpoint, [](const std::error_code &error, std::size_t) -> void {
+        this->_reliabilityLayer.sendReliablePacket(p, endpoint, [](const std::error_code &error, std::size_t) -> void {
             if (error) {
                 engine::logger::Logger::error("Server send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -100,7 +79,7 @@ namespace game::network::handlers
 
     auto ServerHandler::addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void
     {
-        this->_clients[id] = {.endpoint = endpoint, .username = username, .currentSequenceId = 0, .lastReceivedSequenceId = 0, .receivedBitfield = 0, .pendingPackets = {}};
+        this->_clients[id] = {.endpoint = endpoint, .username = username};
         engine::logger::Logger::info("Client added: " + username + " (" + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()) + ") with ID: " + std::to_string(id));
     }
 
@@ -127,78 +106,12 @@ namespace game::network::handlers
         return "Anonymous";
     }
 
-    auto ServerHandler::_processAck(Client &client, const Packet &packet) -> void
-    {
-        uint32_t ack = packet.getAckId();
-        uint32_t ackBitfield = packet.getAckBitfield();
-
-        for (auto it = client.pendingPackets.begin(); it != client.pendingPackets.end();) {
-            bool acked = false;
-            uint32_t seq = it->packet.getSequenceId();
-
-            if (seq == ack) {
-                acked = true;
-            } else if (seq < ack) {
-                uint32_t diff = ack - seq;
-                if (diff <= 32 && (ackBitfield & (1 << (diff - 1)))) {
-                    acked = true;
-                }
-            }
-
-            if (acked) {
-                it = client.pendingPackets.erase(it);
-            } else {
-                it++;
-            }
-        }
-    }
-
-    auto ServerHandler::_handleSequence(Client &client, const Packet &packet) -> bool
-    {
-        uint32_t seq = packet.getSequenceId();
-
-        if (seq > client.lastReceivedSequenceId) {
-            uint32_t diff = seq - client.lastReceivedSequenceId;
-            if (diff > 32) {
-                client.receivedBitfield = 0;
-            } else {
-                client.receivedBitfield <<= diff;
-                client.receivedBitfield |= (1 << (diff - 1));
-            }
-            client.lastReceivedSequenceId = seq;
-            return true;
-        }
-        if (seq < client.lastReceivedSequenceId) {
-            uint32_t diff = client.lastReceivedSequenceId - seq;
-            if (diff <= 32) {
-                if (client.receivedBitfield & (1 << (diff - 1))) {
-                    return false; // Duplicate
-                }
-                client.receivedBitfield |= (1 << (diff - 1));
-                return true;
-            }
-            return false; // Too old
-        }
-        return false; // Duplicate (seq == last)
-    }
-
     auto ServerHandler::_handlePacket(const Packet &packet) -> void
     {
         engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
                                       " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
 
-        bool isDuplicate = false;
-        for (auto &client : this->_clients) {
-            if (client.second.endpoint == this->_remoteEndpoint) {
-                this->_processAck(client.second, packet);
-                if (!this->_handleSequence(client.second, packet)) {
-                    isDuplicate = true;
-                }
-                break;
-            }
-        }
-
-        if (!isDuplicate) {
+        if (this->_reliabilityLayer.onPacketReceived(packet, this->_remoteEndpoint)) {
             std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
             this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
         } else {
@@ -228,27 +141,6 @@ namespace game::network::handlers
 
             if (error != asio::error::operation_aborted) {
                 this->_startReceive();
-            }
-        });
-    }
-
-    auto ServerHandler::_resendPackets(void) -> void
-    {
-        this->_resendTimer.expires_after(asio::chrono::milliseconds(PACKET_RETRY_TIMEOUT_MS / 2));
-        this->_resendTimer.async_wait([this](const std::error_code &error) -> void {
-            if (!error) {
-                auto now = std::chrono::steady_clock::now();
-                for (auto &client : this->_clients) {
-                    for (auto &pending : client.second.pendingPackets) {
-                        if (std::chrono::duration_cast<std::chrono::milliseconds>(now - pending.lastSentTime).count() > static_cast<int64_t>(PACKET_RETRY_TIMEOUT_MS)) {
-                            engine::logger::Logger::warn("Server Resending packet " + std::to_string(pending.packet.getSequenceId()) + " to " + client.second.username);
-                            this->_socket.asyncSendTo(pending.packet, client.second.endpoint, [](const std::error_code &, std::size_t) -> void {
-                            });
-                            pending.lastSentTime = now;
-                        }
-                    }
-                }
-                this->_resendPackets();
             }
         });
     }

@@ -71,21 +71,6 @@ namespace game::network::handlers
             auto _startReceive(void) -> void;
 
             /**
-             * @brief Process ACK from server
-             */
-            auto _processAck(const Packet &packet) -> void;
-
-            /**
-             * @brief Check if packet is a duplicate and update sequence
-             */
-            auto _handleSequence(const Packet &packet) -> bool;
-
-            /**
-             * @brief Periodically resend pending reliable packets
-             */
-            auto _resendPackets(void) -> void;
-
-            /**
              * @brief Endpoint of the server
              */
             Endpoint _senderEndpoint;
@@ -94,30 +79,5 @@ namespace game::network::handlers
              * @brief Endpoint of the server
              */
             Endpoint _serverEndpoint;
-
-            /**
-             * @brief Current sequence ID to send
-             */
-            uint32_t _currentSequenceId{0};
-
-            /**
-             * @brief Last sequence ID received from server
-             */
-            uint32_t _lastReceivedSequenceId{0};
-
-            /**
-             * @brief Bitfield of received packets from server
-             */
-            uint32_t _receivedBitfield{0};
-
-            /**
-             * @brief List of pending reliable packets
-             */
-            std::vector<PendingPacket> _pendingPackets;
-
-            /**
-             * @brief Timer for packet retransmission
-             */
-            asio::steady_timer _resendTimer;
     };
 }
