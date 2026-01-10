@@ -126,11 +126,26 @@ if(WIN32)
         )
     endforeach()
 
-    if(EXISTS "/usr/x86_64-w64-mingw32/bin/")
-        install(DIRECTORY "/usr/x86_64-w64-mingw32/bin/"
-                DESTINATION bin
-                FILES_MATCHING
-                PATTERN "*.dll"
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        execute_process(
+            COMMAND ${CMAKE_CXX_COMPILER} -print-file-name=libstdc++.dll.a
+            OUTPUT_VARIABLE MINGW_IMPLIB_PATH
+            OUTPUT_STRIP_TRAILING_WHITESPACE
         )
+        
+        if(EXISTS "${MINGW_IMPLIB_PATH}")
+            get_filename_component(MINGW_IMPLIB_REAL "${MINGW_IMPLIB_PATH}" REALPATH)
+            get_filename_component(MINGW_LIB_DIR "${MINGW_IMPLIB_REAL}" DIRECTORY)
+            get_filename_component(MINGW_ROOT_DIR "${MINGW_LIB_DIR}" DIRECTORY)
+            set(MINGW_BIN_DIR "${MINGW_ROOT_DIR}/bin")
+            
+            if(EXISTS "${MINGW_BIN_DIR}")
+                install(DIRECTORY "${MINGW_BIN_DIR}/"
+                    DESTINATION bin
+                    FILES_MATCHING
+                    PATTERN "*.dll"
+                )
+            endif()
+        endif()
     endif()
 endif()
