@@ -137,19 +137,25 @@ namespace rtype::managers
             });
 
         factory.bindComponent(
-            "tracker",
+            "rate",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<rtype::components::Tracker>();
+                r.registerComponent<rtype::components::Rate>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float followRate = static_cast<float>(config["follow_rate"]);
-                float maxDistance = static_cast<float>(config["max_distance"]);
-                float speed = static_cast<float>(config["speed"]);
+                float rate = static_cast<float>(config["rate"]);
 
-                builder.with<rtype::components::Tracker>(followRate, maxDistance, speed);
+                builder.with<rtype::components::Rate>(rate);
             });
 
-        std::cout << "Binding Tracker Component\n";
+        factory.bindComponent(
+            "range",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Range>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float range = static_cast<float>(config["range"]);
+                builder.with<rtype::components::Range>(range);
+            });
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void

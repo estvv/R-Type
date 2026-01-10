@@ -6,6 +6,11 @@
                 "vertical",
                 "shoot_on_sight"
             ]
+        },
+        "SUOTRON_MISSILE": {
+            "patterns": [
+                "tracker"
+            ]
         }
     }
 }

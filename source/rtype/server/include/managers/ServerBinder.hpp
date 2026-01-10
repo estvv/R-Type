@@ -16,7 +16,6 @@
 
 #include "systems/AISystem.hpp"
 #include "systems/CleanupSystem.hpp"
-#include "systems/TrackerSystem.hpp"
 #include "systems/WaveSystem.hpp"
 #include "systems/WeaponSystem.hpp"
 

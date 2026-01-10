@@ -16,11 +16,12 @@ namespace server::systems
 
     auto AISystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
                               engine::ecs::SparseArray<server::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
-                              engine::ecs::SparseArray<rtype::components::Speed> &speeds) -> void
+                              engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Range> &ranges,
+                              engine::ecs::SparseArray<rtype::components::Rate> &rates) -> void
     {
         this->_timer.restart();
 
-        for (auto &&[i, pos, vel, ai, weapon] : engine::ecs::Zipper(positions, velocities, ais, weapons)) {
+        for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
             float speed = 100.0F;
             if (r.entityHasComponent<rtype::components::Speed>(speeds, i)) {
                 speed = speeds[i]->getSpeed();
@@ -35,8 +36,12 @@ namespace server::systems
                 this->_updateVerticalPattern(r, pos, vel, ai, i, speed);
             }
 
-            if (ai.getType() & server::components::AIPatternType::SHOOT_ON_SIGHT) {
-                this->_updateShootOnSightPattern(r, pos, weapon);
+            if (ai.getType() & server::components::AIPatternType::SHOOT_ON_SIGHT && r.entityHasComponent<rtype::components::Weapon>(weapons, i)) {
+                this->_updateShootOnSightPattern(r, pos, *weapons[i]);
+            }
+
+            if (ai.getType() & server::components::AIPatternType::TRACKER && r.entityHasComponent<rtype::components::Range>(ranges, i) && r.entityHasComponent<rtype::components::Rate>(rates, i)) {
+                this->_updateTrackerPattern(r, pos, vel, *ranges[i], *rates[i], i, speed);
             }
         }
     }
@@ -93,6 +98,67 @@ namespace server::systems
 
             if (playerInSight) {
                 weapon.setShootingRequest(true);
+            }
+        }
+    }
+
+    auto AISystem::_updateTrackerPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Range &range, rtype::components::Rate &rate,
+                                         std::size_t entityId, float speed) -> void
+    {
+        auto &positions = r.getComponents<engine::components::Position>();
+        auto &types = r.getComponents<rtype::components::Type>();
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+
+        engine::math::Point2D<uint16_t> bestTarget = {0, 0};
+        float minDistSq = std::numeric_limits<float>::max();
+        bool found = false;
+
+        for (auto &&[j, targetPos, type] : engine::ecs::Zipper(positions, types)) {
+            if (type.getType() == static_cast<uint8_t>(rtype::enums::EntityType::PLAYER)) {
+
+                float dx = static_cast<float>(targetPos.getX()) - static_cast<float>(pos.getX());
+                float dy = static_cast<float>(targetPos.getY()) - static_cast<float>(pos.getY());
+                float distSq = (dx * dx) + (dy * dy);
+
+                if (distSq < (range.getMax() * range.getMax()) && distSq < minDistSq) {
+                    minDistSq = distSq;
+                    bestTarget = engine::math::Point2D<uint16_t>(static_cast<uint16_t>(targetPos.getX()), static_cast<uint16_t>(targetPos.getY()));
+                    found = true;
+                }
+            }
+        }
+
+        if (!found) {
+            return;
+        }
+
+        float targetDirX = static_cast<float>(bestTarget.getX()) - static_cast<float>(pos.getX());
+        float targetDirY = static_cast<float>(bestTarget.getY()) - static_cast<float>(pos.getY());
+        float length = std::sqrt((targetDirX * targetDirX) + (targetDirY * targetDirY));
+
+        if (length != 0) {
+            float currentVx = static_cast<float>(vel.getVx());
+            float currentVy = static_cast<float>(vel.getVy());
+
+            targetDirX /= length;
+            targetDirY /= length;
+
+            float newVx = currentVx + ((targetDirX * speed - currentVx) * rate.getRate());
+            float newVy = currentVy + ((targetDirY * speed - currentVy) * rate.getRate());
+            float newLength = std::sqrt((newVx * newVx) + (newVy * newVy));
+
+            if (newLength != 0) {
+                int16_t finalVx = static_cast<int16_t>((newVx / newLength) * speed);
+                int16_t finalVy = static_cast<int16_t>((newVy / newLength) * speed);
+
+                if (finalVx != vel.getVx() || finalVy != vel.getVy()) {
+                    vel.setVx(finalVx);
+                    vel.setVy(finalVy);
+
+                    if (entityId < netIds.size() && netIds[entityId]) {
+                        this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+                    }
+                }
             }
         }
     }

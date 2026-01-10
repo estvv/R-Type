@@ -7,8 +7,7 @@
         "MovementSystem",
         "HitboxSystem",
         "WeaponSystem",
-        "CleanupSystem",
-        "TrackerSystem"
+        "CleanupSystem"
     ],
     "spawn_points": [
         {

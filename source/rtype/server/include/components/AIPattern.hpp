@@ -1,3 +1,4 @@
+
 /*
 ** EPITECH PROJECT, 2025
 ** R-Type
@@ -15,7 +16,8 @@ namespace server::components
     {
         NONE = 0,
         VERTICAL = 1 << 0,
-        SHOOT_ON_SIGHT = 1 << 1
+        SHOOT_ON_SIGHT = 1 << 1,
+        TRACKER = 1 << 2
     };
 
     inline auto operator|(AIPatternType a, AIPatternType b) -> AIPatternType
