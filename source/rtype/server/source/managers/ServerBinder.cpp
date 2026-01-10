@@ -60,5 +60,9 @@ namespace server::managers
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed>(server::systems::AISystem(e));
         });
+
+        factory.bindSystem("TrackerSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+            r.addSystem<engine::components::Position, game::components::Velocity, rtype::components::Tracker, game::components::NetworkID>(server::systems::TrackerSystem(e));
+        });
     }
 }

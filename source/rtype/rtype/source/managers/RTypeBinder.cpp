@@ -135,6 +135,21 @@ namespace rtype::managers
 
                 builder.with<rtype::components::Weapon>(projectile_ref, fire_rate, vx, vy);
             });
+
+        factory.bindComponent(
+            "tracker",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Tracker>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float followRate = static_cast<float>(config["follow_rate"]);
+                float maxDistance = static_cast<float>(config["max_distance"]);
+                float speed = static_cast<float>(config["speed"]);
+
+                builder.with<rtype::components::Tracker>(followRate, maxDistance, speed);
+            });
+
+        std::cout << "Binding Tracker Component\n";
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void
