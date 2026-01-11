@@ -22,7 +22,7 @@ namespace client::managers
                            const engine::config::JsonObject &clientConfig) -> void
     {
         engine::managers::bindEngineSystems(factory);
-        graphic::managers::bindGraphicSystems(factory, graphics);
+        graphic::managers::bindGraphicSystems(factory, graphics, input);
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Client", MY_YELLOW) + " Systems");

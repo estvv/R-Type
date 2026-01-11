@@ -61,6 +61,29 @@ namespace graphic::managers
             });
 
         factory.bindComponent(
+            "text_input",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::TextInput>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::size_t maxLen = config.hasKey("maxLen") ? static_cast<std::size_t>((int)config["maxLen"]) : 16;
+                std::string defaultValue;
+
+                if (config.hasKey("defaults")) {
+                    auto defaults = config["defaults"].getArray();
+
+                    if (!defaults.empty()) {
+                        static std::mt19937 rng(std::random_device{}());
+                        std::uniform_int_distribution<std::size_t> dist(0, defaults.size() - 1);
+
+                        defaultValue = static_cast<std::string>(defaults[dist(rng)]);
+                    }
+                }
+
+                builder.with<graphic::components::TextInput>(maxLen, defaultValue);
+            });
+
+        factory.bindComponent(
             "callback",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Clickable>();
@@ -69,6 +92,33 @@ namespace graphic::managers
                 std::string action = static_cast<std::string>(config["action"]);
 
                 builder.with<graphic::components::Clickable>(action);
+            });
+
+        factory.bindComponent(
+            "highlight",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Highlight>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                builder.with<graphic::components::Highlight>(static_cast<bool>(config));
+            });
+
+        factory.bindComponent(
+            "hoverable",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Hoverable>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<graphic::components::Hoverable>();
+            });
+
+        factory.bindComponent(
+            "focusable",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Focusable>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<graphic::components::Focusable>();
             });
 
         factory.bindComponent(
@@ -81,7 +131,7 @@ namespace graphic::managers
             });
     }
 
-    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics) -> void
+    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
@@ -120,6 +170,16 @@ namespace graphic::managers
 
         factory.bindSystem("DrawingEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingEndSystem(graphics));
+        });
+
+        factory.bindSystem("TextInputSystem", [input](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<graphic::components::TextInput, graphic::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
+                        graphic::components::Focusable>(graphic::systems::TextInputSystem(input));
+        });
+
+        factory.bindSystem("HighlightRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<engine::components::Position, engine::components::Rectangle, graphic::components::Highlight, graphic::components::Hoverable, graphic::components::Focusable>(
+                graphic::systems::HighlightRenderingSystem(graphics));
         });
     }
 }
