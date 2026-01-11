@@ -64,6 +64,13 @@ namespace game::network::handlers
             auto sendTo(const Packet &packet, const Endpoint &e = Endpoint(), const std::function<void()> &onSent = nullptr) -> void;
 
             /**
+             * @brief Send a packet to a specific endpoint (Override for ANetworkHandler)
+             * @param packet Packet to send
+             * @param endpoint Endpoint to send the packet to
+             */
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void override;
+
+            /**
              * @brief Send network data to the server
              * @param data Network data to send
              */

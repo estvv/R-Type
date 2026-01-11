@@ -74,7 +74,7 @@ namespace game::network::handlers
              * @param packet Packet to send
              * @param endpoint Target client
              */
-            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void override;
 
             /**
              * @brief Send a packet to a specific client by ID

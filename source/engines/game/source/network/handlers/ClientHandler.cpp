@@ -41,7 +41,7 @@ namespace game::network::handlers
         return this->_senderEndpoint;
     }
 
-    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, const std::function<void()> &onSent) -> void
+    auto ClientHandler::sendTo(const Packet &packet, const Endpoint & /*e*/, const std::function<void()> &onSent) -> void
     {
         this->_lastPacketSentTime = std::chrono::steady_clock::now();
         Packet p = packet;
@@ -53,6 +53,18 @@ namespace game::network::handlers
                 onSent();
             }
         });
+    }
+
+    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
+    {
+        (void)endpoint; // Client usually sends to serverEndpoint stored internally, but we can respect this if needed.
+        // The original sendTo uses _serverEndpoint regardless of 'e' argument?
+        // Let's check the original implementation logic.
+        // Original: sendReliablePacket(p, this->_serverEndpoint ...
+        // It IGNORED the 'e' argument!
+
+        // So we just call the original.
+        this->sendTo(packet, Endpoint(), nullptr);
     }
 
     auto ClientHandler::sendTo(const NetworkData &data, const std::function<void()> &onSent) -> void

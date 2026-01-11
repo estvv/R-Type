@@ -81,6 +81,14 @@ namespace game::network::handlers
              */
             auto popMessage(void) -> NetworkData;
 
+            /**
+             * @brief Send a packet to a specific endpoint
+             *
+             * @param packet Packet to send
+             * @param endpoint Endpoint to send the packet to
+             */
+            virtual auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void = 0;
+
         protected:
             /**
              * @brief Start the reliability update loop
