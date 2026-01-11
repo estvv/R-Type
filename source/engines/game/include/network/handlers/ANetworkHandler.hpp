@@ -82,12 +82,34 @@ namespace game::network::handlers
             auto popMessage(void) -> NetworkData;
 
         protected:
+            /**
+             * @brief Start the reliability update loop
+             */
             auto _startReliabilityLoop(void) -> void;
 
+            /**
+             * @brief ASIO IO context
+             */
             Context _ioContext;
+
+            /**
+             * @brief UDP Socket for network communication
+             */
             UDPSocket _socket;
+
+            /**
+             * @brief Reliability layer for handling packet loss and ordering
+             */
             ReliabilityLayer _reliabilityLayer;
+
+            /**
+             * @brief Timer for periodic reliability updates
+             */
             asio::steady_timer _reliabilityTimer;
+
+            /**
+             * @brief Thread for running the ASIO IO context
+             */
             engine::utils::Thread _ioThread;
 
             /**
