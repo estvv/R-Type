@@ -43,7 +43,10 @@ namespace graphic::raylib
         this->_keyMap[engine::enums::Key::X] = KEY_X;
         this->_keyMap[engine::enums::Key::Y] = KEY_Y;
         this->_keyMap[engine::enums::Key::Z] = KEY_Z;
+        this->_keyMap[engine::enums::Key::BACKSPACE] = KEY_BACKSPACE;
         this->_keyMap[engine::enums::Key::SEMICOLON] = KEY_SEMICOLON;
+        this->_keyMap[engine::enums::Key::LEFT_SHIFT] = KEY_LEFT_SHIFT;
+        this->_keyMap[engine::enums::Key::RIGHT_SHIFT] = KEY_RIGHT_SHIFT;
     }
 
     auto RaylibInput::update(void) -> void

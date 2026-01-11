@@ -46,6 +46,9 @@ namespace engine::enums
         SPACE = 32,
         ENTER = 257,
         ESCAPE = 256,
-        SEMICOLON = 59
+        BACKSPACE = 259,
+        SEMICOLON = 59,
+        LEFT_SHIFT = 340,
+        RIGHT_SHIFT = 344
     };
 }
