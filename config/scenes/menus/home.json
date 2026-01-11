@@ -6,6 +6,8 @@
         "DrawingStartSystem",
         "RectRenderingSystem",
         "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
         "DrawingEndSystem"
     ],
     "sprites": {
@@ -38,7 +40,30 @@
             "position": {
                 "x": 0,
                 "y": 0
-            }
+            },
+            "highlight": true,
+            "hoverable": {}
+        },
+        "INPUT": {
+            "type": {
+                "ref": 10
+            },
+            "text": {
+                "value": "",
+                "size": 30
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "rectangle": {
+                "w": 0,
+                "h": 0
+            },
+            "highlight": true,
+            "hoverable": {},
+            "focusable": {},
+            "text_input": {}
         }
     },
     "startup": [
@@ -102,6 +127,27 @@
             },
             "callback": {
                 "action": "EXIT_GAME"
+            }
+        },
+        {
+            "ref": 10,
+            "position": {
+                "x": 50,
+                "y": 990
+            },
+            "rectangle": {
+                "w": 400,
+                "h": 50
+            },
+            "text_input": {
+                "maxLen": 32,
+                "defaults": [
+                    "Chichi",
+                    "Mimi",
+                    "Gogo",
+                    "Tonio",
+                    "Steve"
+                ]
             }
         }
     ]
