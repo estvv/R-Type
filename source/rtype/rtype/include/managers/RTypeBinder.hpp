@@ -15,6 +15,8 @@
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Range.hpp"
+#include "components/Rate.hpp"
 #include "components/Scale.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"

@@ -17,7 +17,6 @@ namespace rtype::components
             /**
              * @brief Construct a new Type component
              *
-             * @param id The type ID
              */
             Type(uint8_t id);
 

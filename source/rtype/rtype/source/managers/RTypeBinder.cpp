@@ -135,6 +135,27 @@ namespace rtype::managers
 
                 builder.with<rtype::components::Weapon>(projectile_ref, fire_rate, vx, vy);
             });
+
+        factory.bindComponent(
+            "rate",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Rate>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float rate = static_cast<float>(config["rate"]);
+
+                builder.with<rtype::components::Rate>(rate);
+            });
+
+        factory.bindComponent(
+            "range",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Range>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float range = static_cast<float>(config["range"]);
+                builder.with<rtype::components::Range>(range);
+            });
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void

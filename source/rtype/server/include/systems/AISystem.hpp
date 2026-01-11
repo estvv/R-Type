@@ -18,6 +18,8 @@
 #include "components/AIPattern.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Range.hpp"
+#include "components/Rate.hpp"
 #include "components/Speed.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
@@ -55,9 +57,10 @@ namespace server::systems
              * @param weapons Sparse array of weapons
              * @param speeds Sparse array of speeds
              */
-            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
                             engine::ecs::SparseArray<server::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
-                            engine::ecs::SparseArray<rtype::components::Speed> &speeds) -> void;
+                            engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Range> &ranges,
+                            engine::ecs::SparseArray<rtype::components::Rate> &rates);
 
         private:
             /**
@@ -70,8 +73,8 @@ namespace server::systems
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
              */
-            auto _updateVerticalPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, server::components::AIPattern &ai, std::size_t entityId,
-                                        float speed) -> void;
+            void _updateVerticalPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, server::components::AIPattern &ai, std::size_t entityId,
+                                        float speed);
 
             /**
              * @brief Update shoot-on-sight pattern
@@ -80,7 +83,20 @@ namespace server::systems
              * @param pos The position component
              * @param weapon The weapon component
              */
-            auto _updateShootOnSightPattern(engine::ecs::Registry &r, engine::components::Position &pos, rtype::components::Weapon &weapon) -> void;
+            void _updateShootOnSightPattern(engine::ecs::Registry &r, engine::components::Position &pos, rtype::components::Weapon &weapon);
+
+            /**
+             * @brief Update tracker pattern
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param vel The velocity component
+             * @param ai The AI pattern component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             */
+            void _updateTrackerPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Range &range, rtype::components::Rate &rate,
+                                       std::size_t entityId, float speed);
 
             /**
              * @brief Shared pointer to the EventManager

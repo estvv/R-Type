@@ -12,6 +12,7 @@
 #include "managers/RTypeBinder.hpp"
 
 #include "components/AIPattern.hpp"
+#include "components/NetworkID.hpp"
 
 #include "systems/AISystem.hpp"
 #include "systems/CleanupSystem.hpp"

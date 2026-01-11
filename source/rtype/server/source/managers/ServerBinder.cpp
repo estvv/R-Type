@@ -29,6 +29,8 @@ namespace server::managers
                         type |= server::components::AIPatternType::VERTICAL;
                     } else if (static_cast<std::string>(p) == "shoot_on_sight") {
                         type |= server::components::AIPatternType::SHOOT_ON_SIGHT;
+                    } else if (static_cast<std::string>(p) == "tracker") {
+                        type |= server::components::AIPatternType::TRACKER;
                     }
                 }
 
@@ -58,7 +60,8 @@ namespace server::managers
         });
 
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r) -> void {
-            r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed>(server::systems::AISystem(e));
+            r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed, rtype::components::Range,
+                        rtype::components::Rate>(server::systems::AISystem(e));
         });
     }
 }
