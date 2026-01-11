@@ -29,6 +29,11 @@
 namespace game::network::handlers
 {
     /**
+     * @brief Timeout in seconds before a client is considered disconnected
+     */
+    constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
+
+    /**
      * @brief Size of the server recv buffer
      */
     constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
@@ -41,6 +46,7 @@ namespace game::network::handlers
         public:
             Endpoint endpoint;
             std::string username;
+            std::chrono::steady_clock::time_point lastActivity;
     };
 
     /**
@@ -129,6 +135,11 @@ namespace game::network::handlers
              * @return The client's username
              */
             auto getClientUsername(uint32_t id) -> std::string;
+
+            /**
+             * @brief Check for inactive clients and remove them
+             */
+            auto checkTimeouts(void) -> void;
 
         private:
             /**

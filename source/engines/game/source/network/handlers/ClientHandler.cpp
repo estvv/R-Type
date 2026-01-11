@@ -10,7 +10,7 @@
 namespace game::network::handlers
 {
     ClientHandler::ClientHandler(const std::string &host, const std::string &port) :
-        ANetworkHandler(host, port)
+        ANetworkHandler(host, port), _lastPacketSentTime(std::chrono::steady_clock::now())
     {
         Resolver resolver(_ioContext);
 
@@ -43,6 +43,7 @@ namespace game::network::handlers
 
     auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, const std::function<void()> &onSent) -> void
     {
+        this->_lastPacketSentTime = std::chrono::steady_clock::now();
         Packet p = packet;
         this->_reliabilityLayer.sendReliablePacket(p, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t) -> void {
             if (error) {
@@ -57,6 +58,11 @@ namespace game::network::handlers
     auto ClientHandler::sendTo(const NetworkData &data, const std::function<void()> &onSent) -> void
     {
         this->sendTo(data.getPacket(), data.getEndpoint(), onSent);
+    }
+
+    auto ClientHandler::getLastPacketSentTime(void) const -> std::chrono::steady_clock::time_point
+    {
+        return this->_lastPacketSentTime;
     }
 
     auto ClientHandler::_startReceive(void) -> void

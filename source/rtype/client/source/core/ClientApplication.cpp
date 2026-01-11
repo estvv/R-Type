@@ -83,6 +83,11 @@ namespace client::core
             }
 
             if (this->_wrapper->windowIsOpen()) {
+                auto now = std::chrono::steady_clock::now();
+                if (std::chrono::duration_cast<std::chrono::milliseconds>(now - this->_client->getLastPacketSentTime()).count() >= game::network::handlers::KEEP_ALIVE_TIMEOUT_MS) {
+                    this->_client->sendTo(game::network::Packet(static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_ALIVE)));
+                }
+
                 this->_gameEngine->update();
             }
         }

@@ -18,6 +18,7 @@ namespace rtype::protocol
         NETWORK_DISCONNECT = 0x03,
         NETWORK_PING = 0x04,
         NETWORK_PONG = 0x05,
+        NETWORK_ALIVE = 0x06,
 
         LEADERBOARD_FETCH = 0x10,
         LEADERBOARD_DATA = 0x11,

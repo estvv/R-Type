@@ -27,6 +27,11 @@
 namespace game::network::handlers
 {
     /**
+     * @brief Interval in milliseconds to send keep-alive packets
+     */
+    constexpr uint16_t KEEP_ALIVE_TIMEOUT_MS = 200;
+
+    /**
      * @brief Size of the client recv buffer
      */
     constexpr uint16_t CLIENT_RECV_BUFFER_SIZE = 1024;
@@ -64,6 +69,12 @@ namespace game::network::handlers
              */
             auto sendTo(const NetworkData &data, const std::function<void()> &onSent = nullptr) -> void;
 
+            /**
+             * @brief Get the last packet sent time
+             * @return std::chrono::steady_clock::time_point The last packet sent time
+             */
+            auto getLastPacketSentTime(void) const -> std::chrono::steady_clock::time_point;
+
         private:
             /**
              * @brief Asynchronous receive loop
@@ -79,5 +90,10 @@ namespace game::network::handlers
              * @brief Endpoint of the server
              */
             Endpoint _serverEndpoint;
+
+            /**
+             * @brief Last packet sent time
+             */
+            std::chrono::steady_clock::time_point _lastPacketSentTime;
     };
 }

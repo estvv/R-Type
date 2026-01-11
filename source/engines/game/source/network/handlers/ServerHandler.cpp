@@ -81,7 +81,7 @@ namespace game::network::handlers
 
     auto ServerHandler::addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void
     {
-        this->_clients[id] = {.endpoint = endpoint, .username = username};
+        this->_clients[id] = {.endpoint = endpoint, .username = username, .lastActivity = std::chrono::steady_clock::now()};
         engine::logger::Logger::info("Client added: " + username + " (" + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()) + ") with ID: " + std::to_string(id));
     }
 
@@ -113,11 +113,36 @@ namespace game::network::handlers
         engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
                                       " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
 
+        for (auto &[id, client] : this->_clients) {
+            if (client.endpoint == this->_remoteEndpoint) {
+                client.lastActivity = std::chrono::steady_clock::now();
+                break;
+            }
+        }
+
         if (this->_reliabilityLayer.onPacketReceived(packet, this->_remoteEndpoint)) {
             std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
             this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
         } else {
             engine::logger::Logger::debug("Server ignored duplicate packet");
+        }
+    }
+
+    auto ServerHandler::checkTimeouts(void) -> void
+    {
+        auto now = std::chrono::steady_clock::now();
+        std::vector<uint32_t> toRemove;
+
+        for (const auto &client : this->_clients) {
+            auto duration = std::chrono::duration_cast<std::chrono::seconds>(now - client.second.lastActivity);
+            if (duration.count() > CLIENT_TIMEOUT_SECONDS) {
+                toRemove.push_back(client.first);
+            }
+        }
+
+        for (auto id : toRemove) {
+            engine::logger::Logger::info("Client timed out: " + std::to_string(id));
+            this->removeClient(id);
         }
     }
 

@@ -37,6 +37,10 @@ namespace server::managers
             engine->getEngine()->publish<rtype::events::NetworkPongEvent>(rtype::network::unpackNetworkPongEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_ALIVE, [](game::network::NetworkData &) -> void {
+            // Keep-alive packet, no action needed
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_FETCH, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>(rtype::network::unpackLobbyFetchEvent(data));
         });
