@@ -232,4 +232,14 @@ namespace game::network
 
         return *this;
     }
+
+    auto Packet::appendPayload(const std::vector<uint8_t> &data) -> Packet &
+    {
+        this->_payload.insert(this->_payload.end(), data.begin(), data.end());
+
+        this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
+        this->_originalPayloadSize = static_cast<uint16_t>(this->_payload.size());
+
+        return *this;
+    }
 }

@@ -123,6 +123,13 @@ namespace game::network
             auto operator<<(std::string &data) -> Packet &;
 
             /**
+             * @brief Append raw data to the payload
+             *
+             * @param data The raw data to append
+             */
+            auto appendPayload(const std::vector<uint8_t> &data) -> Packet &;
+
+            /**
              * @brief Get the Sequence Id object
              *
              * @return uint32_t The sequence ID
