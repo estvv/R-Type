@@ -61,6 +61,7 @@ namespace game::network::handlers
         for (auto it = this->_clients.begin(); it != this->_clients.end();) {
             if (it->second.endpoint == endpoint) {
                 engine::logger::Logger::info("Client removed from registry: " + endpoint.getAddress() + ":" + std::to_string(endpoint.getPort()));
+                this->_reliabilityLayer.removePeer(endpoint);
                 it = this->_clients.erase(it);
             } else {
                 it++;
@@ -73,6 +74,7 @@ namespace game::network::handlers
         if (this->_clients.find(id) != this->_clients.end()) {
             Endpoint ep = this->_clients[id].endpoint;
             engine::logger::Logger::info("Client removed from registry (by ID): " + ep.getAddress() + ":" + std::to_string(ep.getPort()));
+            this->_reliabilityLayer.removePeer(ep);
             this->_clients.erase(id);
         }
     }

@@ -6,6 +6,7 @@
 */
 
 #include "network/ReliabilityLayer.hpp"
+#include <iostream>
 
 namespace game::network
 {
@@ -16,6 +17,7 @@ namespace game::network
 
     auto ReliabilityLayer::sendReliablePacket(Packet &packet, const Endpoint &endpoint, const std::function<void(const std::error_code &, std::size_t)> &callback) -> void
     {
+        std::scoped_lock lock(this->_peersMutex);
         PeerState &state = this->_peers[endpoint];
 
         state._localSequenceId++;
@@ -38,6 +40,7 @@ namespace game::network
 
     auto ReliabilityLayer::onPacketReceived(const Packet &packet, const Endpoint &endpoint) -> bool
     {
+        std::scoped_lock lock(this->_peersMutex);
         PeerState &state = this->_peers[endpoint];
         uint32_t seq = packet.getSequenceId();
         uint32_t ack = packet.getAckId();
@@ -117,6 +120,7 @@ namespace game::network
 
     auto ReliabilityLayer::update(void) -> void
     {
+        std::scoped_lock lock(this->_peersMutex);
         auto now = std::chrono::steady_clock::now();
 
         for (auto &[endpoint, state] : this->_peers) {
@@ -140,5 +144,11 @@ namespace game::network
                 }
             }
         }
+    }
+
+    auto ReliabilityLayer::removePeer(const Endpoint &endpoint) -> void
+    {
+        std::scoped_lock lock(this->_peersMutex);
+        this->_peers.erase(endpoint);
     }
 }

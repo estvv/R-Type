@@ -9,6 +9,7 @@
 
 #include <chrono>
 #include <map>
+#include <mutex>
 #include <vector>
 #include "network/Endpoint.hpp"
 #include "network/Packet.hpp"
@@ -16,33 +17,6 @@
 
 namespace game::network
 {
-    /**
-     * @brief Information about a sent packet for retransmission
-     */
-    struct SentPacketInfo
-    {
-        public:
-            Packet _packet;
-            std::chrono::steady_clock::time_point _sendTime;
-            uint32_t _sequenceId = 0;
-            bool _reliable = false;
-            int _resendCount = 0;
-    };
-
-    /**
-     * @brief Reliability state for a specific peer
-     */
-    struct PeerState
-    {
-        public:
-            uint32_t _localSequenceId = 0;
-            uint32_t _remoteSequenceId = 0;
-            uint32_t _ackBitfield = 0;
-            double _rtt = 100.0;
-            std::vector<SentPacketInfo> _pendingPackets;
-            bool _initialized = false;
-    };
-
     /**
      * @brief Layer adding reliability to UDP communications
      */
@@ -67,7 +41,40 @@ namespace game::network
              */
             auto update(void) -> void;
 
+            /**
+             * @brief Remove a peer from the reliability tracking
+             * @param endpoint The endpoint to remove
+             */
+            auto removePeer(const Endpoint &endpoint) -> void;
+
         private:
+            /**
+             * @brief Information about a sent packet for retransmission
+             */
+            struct SentPacketInfo
+            {
+                public:
+                    Packet _packet;
+                    std::chrono::steady_clock::time_point _sendTime;
+                    uint32_t _sequenceId = 0;
+                    bool _reliable = false;
+                    int _resendCount = 0;
+            };
+
+            /**
+             * @brief Reliability state for a specific peer
+             */
+            struct PeerState
+            {
+                public:
+                    uint32_t _localSequenceId = 0;
+                    uint32_t _remoteSequenceId = 0;
+                    uint32_t _ackBitfield = 0;
+                    double _rtt = 100.0;
+                    std::vector<SentPacketInfo> _pendingPackets;
+                    bool _initialized = false;
+            };
+
             /**
              * @brief Process ACKs from a received packet
              */
@@ -82,5 +89,10 @@ namespace game::network
              * @brief Map of peer states indexed by endpoint
              */
             std::map<Endpoint, PeerState> _peers;
+
+            /**
+             * @brief Mutex for thread safety
+             */
+            std::mutex _peersMutex;
     };
 }
