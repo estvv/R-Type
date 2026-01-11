@@ -18,6 +18,33 @@
 namespace game::network
 {
     /**
+     * @brief Information about a sent packet for retransmission
+     */
+    struct SentPacketInfo
+    {
+        public:
+            Packet _packet;
+            std::chrono::steady_clock::time_point _sendTime;
+            uint32_t _sequenceId = 0;
+            bool _reliable = false;
+            int _resendCount = 0;
+    };
+
+    /**
+     * @brief Reliability state for a specific peer
+     */
+    struct PeerState
+    {
+        public:
+            uint32_t _localSequenceId = 0;
+            uint32_t _remoteSequenceId = 0;
+            uint32_t _ackBitfield = 0;
+            double _rtt = 100.0;
+            std::vector<SentPacketInfo> _pendingPackets;
+            bool _initialized = false;
+    };
+
+    /**
      * @brief Layer adding reliability to UDP communications
      */
     class ReliabilityLayer
@@ -48,33 +75,6 @@ namespace game::network
             auto removePeer(const Endpoint &endpoint) -> void;
 
         private:
-            /**
-             * @brief Information about a sent packet for retransmission
-             */
-            struct SentPacketInfo
-            {
-                public:
-                    Packet _packet;
-                    std::chrono::steady_clock::time_point _sendTime;
-                    uint32_t _sequenceId = 0;
-                    bool _reliable = false;
-                    int _resendCount = 0;
-            };
-
-            /**
-             * @brief Reliability state for a specific peer
-             */
-            struct PeerState
-            {
-                public:
-                    uint32_t _localSequenceId = 0;
-                    uint32_t _remoteSequenceId = 0;
-                    uint32_t _ackBitfield = 0;
-                    double _rtt = 100.0;
-                    std::vector<SentPacketInfo> _pendingPackets;
-                    bool _initialized = false;
-            };
-
             /**
              * @brief Process ACKs from a received packet
              */
