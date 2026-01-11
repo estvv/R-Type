@@ -11,6 +11,11 @@
             "patterns": [
                 "tracker"
             ]
+        },
+        "PLAYER_MISSILE" : {
+            "patterns": [
+                "tracker"
+            ]
         }
     }
 }

@@ -61,7 +61,7 @@ namespace server::managers
 
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed, rtype::components::Range,
-                        rtype::components::Rate>(server::systems::AISystem(e));
+                        rtype::components::Rate, rtype::components::Hitbox>(server::systems::AISystem(e));
         });
     }
 }
