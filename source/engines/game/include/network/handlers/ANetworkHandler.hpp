@@ -87,7 +87,7 @@ namespace game::network::handlers
              * @param packet Packet to send
              * @param endpoint Endpoint to send the packet to
              */
-            virtual auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void = 0;
+            virtual auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void = 0; // NOLINT(portability-template-virtual-member-function)
 
         protected:
             /**

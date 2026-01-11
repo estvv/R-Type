@@ -64,7 +64,7 @@ namespace game::network::handlers
             /**
              * @brief Destroy the Server object
              */
-            ~ServerHandler();
+            ~ServerHandler() override;
 
             ServerHandler(const ServerHandler &) = delete;
             ServerHandler(ServerHandler &&) = delete;

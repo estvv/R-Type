@@ -52,9 +52,18 @@ namespace game::network::handlers
             /**
              * @brief Destroy the Client object
              */
-            ~ClientHandler();
+            ~ClientHandler() override;
 
+            /**
+             * @brief Get the Server Endpoint object
+             * @return const Endpoint& The server endpoint
+             */
             auto getServerEndpoint(void) const -> const Endpoint &;
+
+            /**
+             * @brief Get the Client Endpoint object
+             * @return const Endpoint& The client endpoint
+             */
             auto getClientEndpoint(void) const -> const Endpoint &;
 
             /**
