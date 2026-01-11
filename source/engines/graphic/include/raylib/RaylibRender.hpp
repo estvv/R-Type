@@ -138,6 +138,17 @@ namespace graphic::raylib
             auto drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void override;
 
             /**
+             * @brief Draw a rectangle line on the window
+             *
+             * @param x x position of the rectangle
+             * @param y y position of the rectangle
+             * @param w width of the rectangle
+             * @param h height of the rectangle
+             * @param color Color to use
+             */
+            auto drawRectangleLines(float x, float y, float w, float h, float thickness, engine::math::ColorRGBA color) -> void override;
+
+            /**
              * @brief Get the size of a text
              *
              * @param text text to get size
