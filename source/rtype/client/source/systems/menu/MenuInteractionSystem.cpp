@@ -23,8 +23,9 @@ namespace client::systems
         for (auto &&[i, pos, click, rect] : engine::ecs::Zipper(positions, clickables, rectangles)) {
             bool isHovered = (mousePos.getX() >= pos.getX() && mousePos.getX() <= pos.getX() + rect.getWidth() && mousePos.getY() >= pos.getY() && mousePos.getY() <= pos.getY() + rect.getHeight());
 
-            if (i < hovers.size() && hovers[i])
+            if (hovers[i]) {
                 hovers[i]->setHovered(isHovered);
+            }
 
             if (isHovered && this->_input->isMouseButtonPressed(0)) {
                 this->_eventManager->publish<rtype::events::UIActionEvent>(rtype::events::UIActionEvent(rtype::enums::EventOrigin::LOCAL, click.getCallback()));
