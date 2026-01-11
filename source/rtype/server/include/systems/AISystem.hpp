@@ -16,6 +16,7 @@
 #include "enums/EntityType.hpp"
 
 #include "components/AIPattern.hpp"
+#include "components/Hitbox.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Range.hpp"
@@ -60,7 +61,7 @@ namespace server::systems
             void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
                             engine::ecs::SparseArray<server::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
                             engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Range> &ranges,
-                            engine::ecs::SparseArray<rtype::components::Rate> &rates);
+                            engine::ecs::SparseArray<rtype::components::Rate> &rates, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes);
 
         private:
             /**
@@ -96,7 +97,7 @@ namespace server::systems
              * @param speed The speed of the entity
              */
             void _updateTrackerPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Range &range, rtype::components::Rate &rate,
-                                       std::size_t entityId, float speed);
+                                       rtype::components::Hitbox &hitbox, std::size_t entityId, float speed);
 
             /**
              * @brief Shared pointer to the EventManager

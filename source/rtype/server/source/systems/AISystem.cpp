@@ -17,7 +17,7 @@ namespace server::systems
     auto AISystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
                               engine::ecs::SparseArray<server::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
                               engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Range> &ranges,
-                              engine::ecs::SparseArray<rtype::components::Rate> &rates) -> void
+                              engine::ecs::SparseArray<rtype::components::Rate> &rates, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes) -> void
     {
         this->_timer.restart();
 
@@ -41,7 +41,7 @@ namespace server::systems
             }
 
             if (ai.getType() & server::components::AIPatternType::TRACKER && r.entityHasComponent<rtype::components::Range>(ranges, i) && r.entityHasComponent<rtype::components::Rate>(rates, i)) {
-                this->_updateTrackerPattern(r, pos, vel, *ranges[i], *rates[i], i, speed);
+                this->_updateTrackerPattern(r, pos, vel, *ranges[i], *rates[i], *hitboxes[i], i, speed);
             }
         }
     }
@@ -103,19 +103,26 @@ namespace server::systems
     }
 
     auto AISystem::_updateTrackerPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Range &range, rtype::components::Rate &rate,
-                                         std::size_t entityId, float speed) -> void
+                                         rtype::components::Hitbox &hitbox, std::size_t entityId, float speed) -> void
     {
         auto &positions = r.getComponents<engine::components::Position>();
-        auto &types = r.getComponents<rtype::components::Type>();
+        auto &targetHitbox = r.getComponents<rtype::components::Hitbox>();
         auto &netIds = r.getComponents<game::components::NetworkID>();
 
         engine::math::Point2D<uint16_t> bestTarget = {0, 0};
         float minDistSq = std::numeric_limits<float>::max();
         bool found = false;
 
-        for (auto &&[j, targetPos, type] : engine::ecs::Zipper(positions, types)) {
-            if (type.getType() == static_cast<uint8_t>(rtype::enums::EntityType::PLAYER)) {
+        for (auto &&[j, targetPos, targetHit] : engine::ecs::Zipper(positions, targetHitbox)) {
+            if (entityId == j) {
+                continue;
+            }
 
+            int myMask = static_cast<int>(hitbox.getMask());
+            int targetType = static_cast<int>(targetHit.getType());
+            bool isTargetable = (myMask & targetType);
+
+            if (isTargetable) {
                 float dx = static_cast<float>(targetPos.getX()) - static_cast<float>(pos.getX());
                 float dy = static_cast<float>(targetPos.getY()) - static_cast<float>(pos.getY());
                 float distSq = (dx * dx) + (dy * dy);
