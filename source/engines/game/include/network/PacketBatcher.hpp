@@ -90,7 +90,7 @@ namespace game::network
             /**
              * @brief Maximum delay for a batch in milliseconds
              */
-            static constexpr std::chrono::milliseconds _maxDelay{10};
+            static constexpr std::chrono::milliseconds _maxDelay{2};
 
             /**
              * @brief Batches for reliable packets, indexed by endpoint

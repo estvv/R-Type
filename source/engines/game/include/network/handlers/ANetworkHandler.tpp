@@ -55,7 +55,7 @@ namespace game::network::handlers
     template <uint16_t BufferSize>
     auto ANetworkHandler<BufferSize>::_startReliabilityLoop(void) -> void
     {
-        this->_reliabilityTimer.expires_after(std::chrono::milliseconds(10));
+        this->_reliabilityTimer.expires_after(std::chrono::milliseconds(2));
         this->_reliabilityTimer.async_wait([this](const std::error_code &ec) -> void {
             if (!ec) {
                 this->_reliabilityLayer.update();
