@@ -64,7 +64,7 @@ namespace game::network::handlers
              * @brief Destroy the ANetworkHandler object
              *
              */
-            ~ANetworkHandler() = default;
+            virtual ~ANetworkHandler() = default;
 
             /**
              * @brief Send a packet to a specific endpoint

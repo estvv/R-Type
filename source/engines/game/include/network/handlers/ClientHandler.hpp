@@ -39,7 +39,7 @@ namespace game::network::handlers
     /**
      * @brief UDP Client for R-Type
      */
-    class ClientHandler : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
+    class ClientHandler final : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
     {
         public:
             /**
