@@ -137,6 +137,7 @@ namespace graphic::library
              * @param y y position of the rectangle
              * @param w width of the rectangle
              * @param h height of the rectangle
+             * @param thickness thickness of the lines
              * @param color Color to use
              */
             virtual auto drawRectangleLines(float x, float y, float w, float h, float thickness, engine::math::ColorRGBA color) -> void = 0;
