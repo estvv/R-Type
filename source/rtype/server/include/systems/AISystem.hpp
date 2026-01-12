@@ -36,6 +36,18 @@ namespace server::systems
     class AISystem
     {
         public:
+            using Registry = engine::ecs::Registry;
+            using Position = engine::components::Position;
+            using Velocity = game::components::Velocity;
+            using AIPattern = server::components::AIPattern;
+            using Weapon = rtype::components::Weapon;
+            using Speed = rtype::components::Speed;
+            using Range = rtype::components::Range;
+            using Rate = rtype::components::Rate;
+            using Hitbox = rtype::components::Hitbox;
+            using NetworkID = game::components::NetworkID;
+            using AIPatternType = server::components::AIPatternType;
+
             /**
              * @brief Construct a new AISystem object
              *
@@ -58,10 +70,9 @@ namespace server::systems
              * @param weapons Sparse array of weapons
              * @param speeds Sparse array of speeds
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
-                            engine::ecs::SparseArray<server::components::AIPattern> &ais, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
-                            engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Range> &ranges,
-                            engine::ecs::SparseArray<rtype::components::Rate> &rates, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes);
+            void operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, ::engine::ecs::SparseArray<AIPattern> &ais,
+                            engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
+                            engine::ecs::SparseArray<Hitbox> &hitboxes);
 
         private:
             /**
@@ -74,8 +85,7 @@ namespace server::systems
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
              */
-            void _updateVerticalPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, server::components::AIPattern &ai, std::size_t entityId,
-                                        float speed);
+            auto _updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void;
 
             /**
              * @brief Update shoot-on-sight pattern
@@ -84,7 +94,7 @@ namespace server::systems
              * @param pos The position component
              * @param weapon The weapon component
              */
-            void _updateShootOnSightPattern(engine::ecs::Registry &r, engine::components::Position &pos, rtype::components::Weapon &weapon);
+            auto _updateShootOnSightPattern(Registry &r, Position &pos, Weapon &weapon) -> void;
 
             /**
              * @brief Update tracker pattern
@@ -96,8 +106,47 @@ namespace server::systems
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
              */
-            void _updateTrackerPattern(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Range &range, rtype::components::Rate &rate,
-                                       rtype::components::Hitbox &hitbox, std::size_t entityId, float speed);
+            auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt) -> void;
+
+            /**
+             * @brief Handle tracker timer
+             *
+             * @param r The ECS registry
+             * @param vel The velocity component
+             * @param hitbox The hitbox component
+             * @param ai The AI pattern component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             */
+            auto _handleTrackerTimer(Velocity &vel, Hitbox &hitbox, AIPattern &ai, float speed) -> bool;
+
+            /**
+             * @brief Find the nearest target within range
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param hitbox The hitbox component
+             * @param range The range component
+             * @param entityId The ID of the entity
+             * @return Optional point of the nearest target
+             */
+            auto _findNearestTarget(Registry &r, Position &pos, Hitbox &hitbox, Range &range, std::size_t entityId) -> std::optional<engine::math::Point2D<uint16_t>>;
+
+            /**
+             * @brief Apply tracker movement towards target
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param vel The velocity component
+             * @param rate The rate component
+             * @param ai The AI pattern component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             * @param dt Delta time since last update
+             * @param target The target position
+             */
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target)
+                -> void;
 
             /**
              * @brief Shared pointer to the EventManager

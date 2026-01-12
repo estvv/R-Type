@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cstdint>
+#include "Timer.hpp"
 
 namespace server::components
 {
@@ -140,6 +141,25 @@ namespace server::components
              */
             auto setStartY(float y) -> void;
 
+            /**
+             * @brief Get the Tracking Time object
+             *
+             * @return double
+             */
+            auto getTrackingTime(void) const -> double;
+
+            /**
+             * @brief Add time to the tracking timer
+             *
+             * @param time
+             */
+            auto addTrackerTime(double time) -> void;
+
+            /**
+             * @brief Reset the tracking timer
+             */
+            auto resetTrackingTime(void) -> void;
+
         private:
             /**
              * @brief pattern type
@@ -155,5 +175,10 @@ namespace server::components
              * @brief start y position
              */
             float _startY;
+
+            /**
+             * @brief tracking time for tracker pattern
+             */
+            double _trackerTime;
     };
 }
