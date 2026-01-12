@@ -4,7 +4,8 @@
         "PLAYER": "assets/sprites/players.png",
         "SKIMMER": "assets/sprites/skimmer.png",
         "MISSILE": "assets/sprites/shoots.png",
-        "SUOTRON": "assets/sprites/SUOTRON.png"
+        "SUOTRON": "assets/sprites/SUOTRON.png",
+        "POWER_UP": "assets/sprites/power_ups.png"
     },
     "sounds": {
         "shoot": "assets/sounds/shot.mp3",
@@ -33,7 +34,13 @@
         "PLAYER_MISSILE": {
             "render": {
                 "key": "MISSILE",
-                "rect": { "x": 1, "y": 1, "w": 16, "h": 16 }
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+            }
+        },
+        "BIG_PLAYER_MISSILE": {
+            "render": {
+                "key": "MISSILE",
+                "rect": { "x": 0, "y": 16, "w": 48, "h": 16 }
             }
         },
         "SUOTRON": {
@@ -52,6 +59,18 @@
             "render": {
                 "key": "SUOTRON",
                 "rect": { "x": 0, "y": 32, "w": 8, "h": 8 }
+            }
+        },
+        "HEAL_UP": {
+            "render": {
+                "key": "POWER_UP",
+                "rect": { "x": 64, "y": 0, "w": 32, "h": 32 }
+            }
+        },
+        "BIG_WEAPON_UP": {
+            "render": {
+                "key": "POWER_UP",
+                "rect": { "x": 32, "y": 0, "w": 32, "h": 32 }
             }
         }
     }

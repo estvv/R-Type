@@ -37,8 +37,8 @@ namespace server::systems
                 this->_updateVerticalPattern(r, pos, vel, ai, i, speed);
             }
 
-            if (ai.getType() & AIPatternType::SHOOT_ON_SIGHT && r.entityHasComponent<Weapon>(weapons, i)) {
-                this->_updateShootOnSightPattern(r, pos, *weapons[i]);
+            if (ai.getType() & server::components::AIPatternType::SHOOT_ON_SIGHT && r.entityHasComponent<rtype::components::Weapon>(weapons, i)) {
+                this->_updateShootOnSightPattern(r, pos, *weapons[i], ai);
             }
 
             if (ai.getType() & AIPatternType::TRACKER && r.entityHasComponent<Range>(ranges, i) && r.entityHasComponent<Rate>(rates, i)) {
@@ -74,10 +74,12 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateShootOnSightPattern(Registry &r, Position &pos, Weapon &weapon) -> void
+    auto AISystem::_updateShootOnSightPattern(engine::ecs::Registry &r, engine::components::Position &pos, rtype::components::Weapon &weapon, server::components::AIPattern &ai) -> void
     {
         auto &types = r.getComponents<rtype::components::Type>();
-        auto &positions = r.getComponents<Position>();
+        auto &positions = r.getComponents<engine::components::Position>();
+        float sightRange = ai.getParam(server::components::AIPatternType::SHOOT_ON_SIGHT, "sight_range", 1000.0F);
+        float sightToleranceY = ai.getParam(server::components::AIPatternType::SHOOT_ON_SIGHT, "sight_tolerance_y", 80.0F);
 
         if (!weapon.isShootingRequest() && weapon.getCooldown() <= 0) {
             bool playerInSight = false;
@@ -89,7 +91,7 @@ namespace server::systems
                     float myX = static_cast<float>(pos.getX());
                     float myY = static_cast<float>(pos.getY());
 
-                    if (targetX < myX && (myX - targetX) < 1000.0F && std::abs(targetY - myY) < 80.0F) {
+                    if (targetX < myX && (myX - targetX) < sightRange && std::abs(targetY - myY) < sightToleranceY) {
                         playerInSight = true;
                         break;
                     }

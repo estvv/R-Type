@@ -15,6 +15,8 @@
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
 #include "managers/EventManager.hpp"
+#include "config/JsonObject.hpp"
+
 
 namespace engine::managers
 {
@@ -27,7 +29,7 @@ namespace engine::managers
             /**
              * @brief Type alias for system creation function
              */
-            using SystemCreator = std::function<void(const std::shared_ptr<managers::EventManager> &, engine::ecs::Registry &)>;
+            using SystemCreator = std::function<void(const std::shared_ptr<managers::EventManager> &, engine::ecs::Registry &, const engine::config::JsonObject &)>;
 
             /**
              * @brief Construct a new System Factory object
@@ -53,8 +55,9 @@ namespace engine::managers
              * @param eventManager The event manager
              * @param r The ECS registry
              * @param systemList List of system names to add
+             * @param config The configuration object
              */
-            auto addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList) -> void;
+            auto addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList, const engine::config::JsonObject &config) -> void;
 
             /**
              * @brief Add a single system to the registry based on its name
@@ -62,8 +65,9 @@ namespace engine::managers
              * @param eventManager The event manager
              * @param r The ECS registry
              * @param system Name of the system to add
+             * @param config The configuration object
              */
-            auto addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system) -> void;
+            auto addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system, const engine::config::JsonObject &config) -> void;
 
         private:
             /**

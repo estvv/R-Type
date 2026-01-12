@@ -19,7 +19,8 @@
                 "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 },
                 "mask": [
                     "enemy",
-                    "enemy_bullet"
+                    "enemy_bullet",
+                    "pickup"
                 ]
             },
             "scale": { "factor": 1 },
@@ -42,16 +43,32 @@
             "rate": { "rate": 0.15 },
             "hitbox": {
                 "type": "ally_bullet",
-                "margins": { "top": 4, "right": 0, "bottom": 4, "left": 0 },
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
                 "mask": [
                     "enemy"
                 ]
             },
-            "scale": { "factor": 1 },
+            "scale": { "factor": 1.5 },
+            "damage": { "factor": 10 }
+        },
+        "BIG_PLAYER_MISSILE": {
+            "type": { "ref": 3 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 48, "h": 16 },
+            "hitbox": {
+                "type": "ally_bullet",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "enemy"
+                ]
+            },
+            "scale": { "factor": 1.5 },
             "damage": { "factor": 10 }
         },
         "SUOTRON": {
-            "type": { "ref": 3 },
+            "type": { "ref": 4 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -74,7 +91,7 @@
             "scale": { "factor": 2.5 }
         },
         "SUOTRON_MISSILE": {
-            "type": { "ref": 4 },
+            "type": { "ref": 5 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -90,6 +107,42 @@
             },
             "scale": { "factor": 4 },
             "damage": { "factor": 25 }
+        },
+        "HEAL_UP": {
+            "type": { "ref": 6 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "hitbox": {
+                "type": "pickup",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "scale": { "factor": 1 },
+            "powerup": {
+                "type": "heal",
+                "value": 20
+            }
+        },
+        "BIG_WEAPON_UP": {
+            "type": { "ref": 7 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "hitbox": {
+                "type": "pickup",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "scale": { "factor": 1 },
+            "powerup": {
+                "type": "big_weapon",
+                "value": 0
+            }
         }
     }
 }

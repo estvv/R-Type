@@ -14,8 +14,13 @@ namespace server::components
     {
     }
 
+    AIPattern::AIPattern(AIPatternType type, const std::map<AIPatternType, std::unordered_map<std::string, float>> &params) :
+        _type(type), _startX(-1.0F), _startY(-1.0F), _params(params)
+    {
+    }
+
     AIPattern::AIPattern(AIPattern &&other) noexcept :
-        _type(other._type), _startX(other._startX), _startY(other._startY), _trackerTime(other._trackerTime)
+        _type(other._type), _startX(other._startX), _startY(other._startY), _trackerTime(other._trackerTime), _params(std::move(other._params))
     {
         other._type = AIPatternType::NONE;
         other._startX = -1.0F;
@@ -30,6 +35,7 @@ namespace server::components
             this->_startX = other._startX;
             this->_startY = other._startY;
             this->_trackerTime = other._trackerTime;
+            this->_params = other._params;
         }
         return *this;
     }
@@ -42,8 +48,6 @@ namespace server::components
             this->_startY = other._startY;
             this->_trackerTime = other._trackerTime;
 
-            other._type = AIPatternType::NONE;
-            other._startX = -1.0F;
             other._startY = -1.0F;
             other._trackerTime = 0.0;
         }
@@ -104,5 +108,21 @@ namespace server::components
     auto AIPattern::resetTrackingTime(void) -> void
     {
         this->_trackerTime = 0.0;
+    }
+
+    auto AIPattern::getParam(AIPatternType type, const std::string &key, float defaultValue) const -> float
+    {
+        if (this->_params.find(type) == this->_params.end()) {
+            return defaultValue;
+        }
+        if (this->_params.at(type).find(key) == this->_params.at(type).end()) {
+            return defaultValue;
+        }
+        return this->_params.at(type).at(key);
+    }
+
+    auto AIPattern::setParam(AIPatternType type, const std::string &key, float value) -> void
+    {
+        this->_params[type][key] = value;
     }
 }

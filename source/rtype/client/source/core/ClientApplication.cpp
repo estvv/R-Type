@@ -53,8 +53,8 @@ namespace client::core
     auto ClientApplication::_initConfig(const engine::config::JsonObject &) -> void
     {
         if (this->_isDevMode) {
-            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, 1, game::network::Endpoint{}});
-            this->_sceneManager->changeScene(1, true);
+            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, 2, game::network::Endpoint{}});
+            this->_sceneManager->changeScene(2, true);
         } else {
             this->_sceneManager->changeScene(10, true);
         }

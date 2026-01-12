@@ -79,6 +79,21 @@ namespace rtype::components
         return this->_isShootingRequest;
     }
 
+    auto Weapon::setProjectileRef(uint8_t projectile_ref) -> void
+    {
+        this->_projectileRef = projectile_ref;
+    }
+
+    auto Weapon::setFireRate(float fire_rate) -> void
+    {
+        this->_fireRate = fire_rate;
+    }
+
+    auto Weapon::setVelocity(const engine::math::Vector2D<int16_t> &velocity) -> void
+    {
+        this->_velocity = velocity;
+    }
+
     auto Weapon::setCooldown(float cooldown) -> void
     {
         this->_cooldown = cooldown;

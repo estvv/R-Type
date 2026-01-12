@@ -6,14 +6,13 @@
 */
 
 #include "logic/ServerLogic.hpp"
-#include <cstdint>
-#include <string>
 
 namespace server::logic
 {
-    auto getPendingUsernames() -> std::unordered_map<uint32_t, std::string> &
+    auto getPendingUsernames(void) -> std::unordered_map<uint32_t, std::string> &
     {
         static std::unordered_map<uint32_t, std::string> pendingUsernames;
+
         return pendingUsernames;
     }
 
@@ -551,6 +550,88 @@ namespace server::logic
         }
     }
 
+    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA,
+                       uint32_t networkIdB, engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
+                       engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes) -> void
+    {
+        if (damages[attacker]) {
+            int damage = damages[attacker]->getDamageAmount();
+
+            if (lives[victim]) {
+                lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
+                if (lives[victim]->getHealth() <= 0) {
+                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                }
+            } else {
+                if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
+                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                }
+            }
+
+            if (hitboxes[attacker] &&
+                (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
+                uint32_t attackerNetId = (attacker == entA) ? networkIdA : networkIdB;
+                engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
+            }
+        }
+    }
+
+    auto processPowerUp(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity powerUpEnt, engine::ecs::Entity playerEnt, uint32_t powerUpNetId,
+                        engine::ecs::SparseArray<rtype::components::PowerUp> &powerups, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes,
+                        engine::ecs::SparseArray<rtype::components::Speed> &speeds, engine::ecs::SparseArray<rtype::components::Weapon> &weapons,
+                        engine::ecs::SparseArray<rtype::components::Life> &lives) -> void
+    {
+        if (powerups[powerUpEnt]) {
+            auto &pu = powerups[powerUpEnt];
+
+            if (hitboxes[playerEnt] && ((hitboxes[playerEnt]->getType() & rtype::components::HitboxType::ALLY) != rtype::components::HitboxType::NONE)) {
+                bool consumed = false;
+
+                if (pu->getType() == rtype::components::PowerUpType::SPEED_BOOST) {
+                    if (speeds[playerEnt]) {
+                        float currentSpeed = speeds[playerEnt]->getSpeed();
+                        speeds[playerEnt]->setSpeed(currentSpeed + pu->getValue());
+                        consumed = true;
+                    }
+                } else if (pu->getType() == rtype::components::PowerUpType::WEAPON_UPGRADE) {
+                    if (weapons[playerEnt]) {
+                        float currentRate = weapons[playerEnt]->getFireRate();
+                        float newRate = currentRate - pu->getValue();
+                        if (newRate < 0.1F) newRate = 0.1F;
+                        weapons[playerEnt]->setFireRate(newRate);
+                        consumed = true;
+                    }
+                } else if (pu->getType() == rtype::components::PowerUpType::HEAL) {
+                    if (lives[playerEnt]) {
+                        int currentHealth = static_cast<int>(lives[playerEnt]->getHealth());
+                        int maxHealth = static_cast<int>(lives[playerEnt]->getMaxHealth());
+                        int newHealth = currentHealth + static_cast<int>(pu->getValue());
+
+                        if (newHealth > maxHealth)
+                            newHealth = maxHealth;
+
+                        lives[playerEnt]->setHealth(static_cast<int8_t>(newHealth));
+                        consumed = true;
+                    }
+                } else if (pu->getType() == rtype::components::PowerUpType::DAMAGE_BOOST) {
+                    if (weapons[playerEnt]) {
+                        weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
+                        consumed = true;
+                    }
+                } else if (pu->getType() == rtype::components::PowerUpType::BIG_WEAPON) {
+                    if (weapons[playerEnt]) {
+                        weapons[playerEnt]->setProjectileRef(3);
+                    }
+                    consumed = true;
+                }
+
+                if (consumed) {
+                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, powerUpNetId));
+                }
+            }
+        }
+    }
+
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -568,32 +649,15 @@ namespace server::logic
                     auto &damages = registry.getComponents<rtype::components::Damage>();
                     auto &lives = registry.getComponents<rtype::components::Life>();
                     auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+                    auto &powerups = registry.getComponents<rtype::components::PowerUp>();
+                    auto &weapons = registry.getComponents<rtype::components::Weapon>();
+                    auto &speeds = registry.getComponents<rtype::components::Speed>();
 
-                    auto handleDamage = [&](engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId) -> void {
-                        if (damages[attacker]) {
-                            int damage = damages[attacker]->getDamageAmount();
+                    processDamage(engine, entA, entB, event.getNetworkIdB(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
+                    processDamage(engine, entB, entA, event.getNetworkIdA(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
 
-                            if (lives[victim]) {
-                                lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
-                                if (lives[victim]->getHealth() <= 0) {
-                                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
-                                }
-                            } else {
-                                if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
-                                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
-                                }
-                            }
-
-                            if (hitboxes[attacker] &&
-                                (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
-                                uint32_t attackerNetId = (attacker == entA) ? event.getNetworkIdA() : event.getNetworkIdB();
-                                engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
-                            }
-                        }
-                    };
-
-                    handleDamage(entA, entB, event.getNetworkIdB());
-                    handleDamage(entB, entA, event.getNetworkIdA());
+                    processPowerUp(engine, entA, entB, event.getNetworkIdA(), powerups, hitboxes, speeds, weapons, lives);
+                    processPowerUp(engine, entB, entA, event.getNetworkIdB(), powerups, hitboxes, speeds, weapons, lives);
 
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Server Logic Error in onEntityCollision: " + std::string(e.what()));

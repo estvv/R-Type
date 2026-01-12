@@ -10,6 +10,9 @@
 
 #include <cstdint>
 #include "Timer.hpp"
+#include <map>
+#include <string>
+#include <unordered_map>
 
 namespace server::components
 {
@@ -46,6 +49,14 @@ namespace server::components
              * @param type pattern type
              */
             AIPattern(AIPatternType type);
+
+            /**
+             * @brief Construct a new AIPattern object
+             *
+             * @param type pattern type
+             * @param params pattern parameters
+             */
+            AIPattern(AIPatternType type, const std::map<AIPatternType, std::unordered_map<std::string, float>> &params);
 
             /**
              * @brief Copy constructor
@@ -160,6 +171,25 @@ namespace server::components
              */
             auto resetTrackingTime(void) -> void;
 
+            /**
+             * @brief Get the Param object
+             *
+             * @param type pattern type
+             * @param key parameter key
+             * @param defaultValue default value if key not found
+             * @return float
+             */
+            auto getParam(AIPatternType type, const std::string &key, float defaultValue = 0.0F) const -> float;
+
+            /**
+             * @brief Set the Param object
+             *
+             * @param type pattern type
+             * @param key parameter key
+             * @param value parameter value
+             */
+            auto setParam(AIPatternType type, const std::string &key, float value) -> void;
+
         private:
             /**
              * @brief pattern type
@@ -180,5 +210,10 @@ namespace server::components
              * @brief tracking time for tracker pattern
              */
             double _trackerTime;
+
+            /**
+             * @brief pattern parameters
+             */
+            std::map<AIPatternType, std::unordered_map<std::string, float>> _params;
     };
 }

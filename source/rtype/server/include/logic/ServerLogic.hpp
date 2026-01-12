@@ -8,11 +8,16 @@
 #pragma once
 
 #include <atomic>
+#include <cstdint>
+#include <string>
 
 #include "logger/Logger.hpp"
 
 #include "components/Damage.hpp"
 #include "components/Life.hpp"
+#include "components/PowerUp.hpp"
+#include "components/Speed.hpp"
+#include "components/Weapon.hpp"
 
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"

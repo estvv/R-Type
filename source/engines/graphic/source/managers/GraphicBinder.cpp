@@ -76,35 +76,35 @@ namespace graphic::managers
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
         });
 
-        factory.bindSystem("CameraStartSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("CameraStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<graphic::components::Camera, engine::components::Position, engine::components::Scroll>(graphic::systems::CameraStartSystem(graphics));
         });
 
-        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::ClearScreenSystem(graphics));
         });
 
-        factory.bindSystem("RectRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("RectRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, engine::components::Rectangle, engine::components::Scale>(graphic::systems::RectRenderingSystem(graphics));
         });
 
-        factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
         });
 
-        factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, graphic::components::Text>(graphic::systems::TextRenderingSystem(graphics));
         });
 
-        factory.bindSystem("CameraEndSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("CameraEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<graphic::components::Camera>(graphic::systems::CameraEndSystem(graphics));
         });
 
-        factory.bindSystem("DrawingEndSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("DrawingEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingEndSystem(graphics));
         });
     }

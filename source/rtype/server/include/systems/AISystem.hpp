@@ -93,8 +93,9 @@ namespace server::systems
              * @param r The ECS registry
              * @param pos The position component
              * @param weapon The weapon component
+             * @param ai The AI pattern component
              */
-            auto _updateShootOnSightPattern(Registry &r, Position &pos, Weapon &weapon) -> void;
+            auto _updateShootOnSightPattern(engine::ecs::Registry &r, engine::components::Position &pos, rtype::components::Weapon &weapon, server::components::AIPattern &ai) -> void;
 
             /**
              * @brief Update tracker pattern
@@ -145,8 +146,7 @@ namespace server::systems
              * @param dt Delta time since last update
              * @param target The target position
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target)
-                -> void;
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target) -> void;
 
             /**
              * @brief Shared pointer to the EventManager

@@ -7,6 +7,7 @@
 
 #include "managers/RTypeBinder.hpp"
 #include "components/Speed.hpp"
+#include "components/PowerUp.hpp"
 
 namespace rtype::managers
 {
@@ -50,6 +51,8 @@ namespace rtype::managers
                     hitboxType |= rtype::components::HitboxType::WALL;
                 } else if (type == "ally_powerup" || type == "ALLY_POWERUP") {
                     hitboxType |= rtype::components::HitboxType::ALLY_POWERUP;
+                } else if (type == "pickup" || type == "PICKUP") {
+                    hitboxType |= rtype::components::HitboxType::PICKUP;
                 }
 
                 for (const auto &val : config["mask"].getArray()) {
@@ -67,6 +70,8 @@ namespace rtype::managers
                         mask |= rtype::components::HitboxType::WALL;
                     } else if (m == "ally_powerup" || m == "ALLY_POWERUP") {
                         mask |= rtype::components::HitboxType::ALLY_POWERUP;
+                    } else if (m == "pickup" || m == "PICKUP") {
+                        mask |= rtype::components::HitboxType::PICKUP;
                     }
                     mask |= rtype::components::HitboxType::NONE;
                 }
@@ -156,6 +161,29 @@ namespace rtype::managers
                 float range = static_cast<float>(config["range"]);
                 builder.with<rtype::components::Range>(range);
             });
+
+        factory.bindComponent(
+            "powerup",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::PowerUp>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                std::string typeStr = static_cast<std::string>(config["type"]);
+                float value = static_cast<float>(config["value"]);
+                rtype::components::PowerUpType type = rtype::components::PowerUpType::SPEED_BOOST;
+
+                if (typeStr == "weapon_upgrade" || typeStr == "WEAPON_UPGRADE") {
+                    type = rtype::components::PowerUpType::WEAPON_UPGRADE;
+                } else if (typeStr == "heal" || typeStr == "HEAL") {
+                    type = rtype::components::PowerUpType::HEAL;
+                } else if (typeStr == "damage_boost" || typeStr == "DAMAGE_BOOST") {
+                    type = rtype::components::PowerUpType::DAMAGE_BOOST;
+                } else if (typeStr == "big_weapon" || typeStr == "BIG_WEAPON") {
+                    type = rtype::components::PowerUpType::BIG_WEAPON;
+                }
+
+                builder.with<rtype::components::PowerUp>(type, value);
+            });
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void
@@ -164,11 +192,11 @@ namespace rtype::managers
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
         });
 
-        factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, rtype::components::Hitbox, engine::components::Scale>(rtype::systems::HitboxSystem(e));
         });
     }
