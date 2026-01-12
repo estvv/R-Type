@@ -174,4 +174,12 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendEntityUpdateVelocity(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_UPDATE_RECTANGLE command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityUpdateRectangle(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 }

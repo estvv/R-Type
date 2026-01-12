@@ -18,7 +18,8 @@
                 "mask": [
                     "enemy",
                     "enemy_bullet",
-                    "pickup"
+                    "pickup",
+                    "wall"
                 ]
             },
             "scale": { "factor": 3 },
@@ -43,7 +44,8 @@
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
                 "mask": [
-                    "enemy"
+                    "enemy",
+                    "wall"
                 ]
             },
             "scale": { "factor": 4 },
@@ -166,6 +168,24 @@
             },
             "scale": { "factor": 4 },
             "damage": { "factor": 25 }
+        },
+        "WALL": {
+            "type": { "ref": 30 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "hitbox": {
+                "type": "wall",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "scale": { "factor": 3 },
+            "life": { "health": 1000, "maxHealth": 1000 },
+            "damage": { "factor": 10000 }
         },
         "HEAL_UP": {
             "type": { "ref": 90 },

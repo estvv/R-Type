@@ -18,6 +18,11 @@
     "startup": [
         {
             "ref": 0
+        },
+        {
+            "ref": 30,
+            "rectangle": { "w": 1500, "h": 300 },
+            "position": { "x": 0, "y": 900 }
         }
     ],
     "level_data": [

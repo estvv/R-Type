@@ -272,6 +272,17 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY), packet}};
     }
 
+    auto packEntityUpdateRectangleEvent(const events::EntityUpdateRectangleEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateRectanglePacket packet = empty<EntityUpdateRectanglePacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.w = event.getSize().getX();
+        packet.h = event.getSize().getY();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE), packet}};
+    }
+
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData
     {
         DevDirectConnectPacket packet = empty<DevDirectConnectPacket>();

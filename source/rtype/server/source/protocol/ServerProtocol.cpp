@@ -178,4 +178,13 @@ namespace server::protocol
 
         server->broadcast(data.getPacket());
     }
+
+    auto handleSendEntityUpdateRectangle(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_RECTANGLE");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdateRectangleEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
 }

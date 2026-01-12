@@ -20,6 +20,7 @@ namespace server::systems
         auto &viewports = r.getComponents<engine::components::Viewport>();
         auto &netIds = r.getComponents<game::components::NetworkID>();
         auto &controllables = r.getComponents<rtype::components::Controllable>();
+        auto &hitboxes = r.getComponents<rtype::components::Hitbox>();
 
         float minX = 0;
         float maxX = 0;
@@ -49,6 +50,10 @@ namespace server::systems
             }
 
             if (r.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
+                continue;
+            }
+
+            if (r.entityHasComponent<rtype::components::Hitbox>(hitboxes, i) && hitboxes[i]->getType() == rtype::components::HitboxType::WALL) {
                 continue;
             }
 

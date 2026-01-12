@@ -9,6 +9,8 @@
         "DrawingStartSystem",
         "BackgroundRenderingSystem",
         "CameraStartSystem",
+        "HitboxRenderingSystem",
+        "RectRenderingSystem",
         "SpriteRenderingSystem",
         "TextRenderingSystem",
         "CameraEndSystem",
@@ -17,8 +19,5 @@
     "sprites": {
     },
     "startup": [
-        {
-            "ref": 1
-        }
     ]
 }

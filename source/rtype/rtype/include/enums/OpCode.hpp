@@ -46,6 +46,7 @@ namespace rtype::protocol
         ENTITY_KILL = 0x42,
         ENTITY_UPDATE_POSITION = 0x43,
         ENTITY_UPDATE_VELOCITY = 0x44,
+        ENTITY_UPDATE_RECTANGLE = 0x45,
 
         DEV_DIRECT_CONNECT = 0x90,
         DEV_GOD_MODE = 0x91,

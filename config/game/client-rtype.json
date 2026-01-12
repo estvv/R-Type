@@ -9,7 +9,8 @@
         "ROCKER": "assets/sprites/rocker.png",
         "ZIPPER": "assets/sprites/zipp.png",
         "MANX": "assets/sprites/manx.png",
-        "BIT_UNIT": "assets/sprites/bit_unit.png"
+        "BIT_UNIT": "assets/sprites/bit_unit.png",
+        "WALL": "assets/sprites/wall.png"
     },
     "sounds": {
         "shoot": "assets/sounds/shot.mp3",
@@ -91,6 +92,12 @@
             "render": {
                 "key": "ROCKER",
                 "rect": { "x": 0, "y": 64, "w": 16, "h": 16 }
+            }
+        },
+        "WALL": {
+            "render": {
+                "key": "WALL",
+                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
             }
         },
         "HEAL_UP": {

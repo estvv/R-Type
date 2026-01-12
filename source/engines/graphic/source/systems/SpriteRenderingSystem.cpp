@@ -6,6 +6,7 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
+#include <algorithm>
 
 namespace graphic::systems
 {
@@ -33,16 +34,40 @@ namespace graphic::systems
 
             auto srcX = spr.getX();
             auto srcY = spr.getY();
-            auto width = spr.getWidth();
-            auto height = spr.getHeight();
+            auto srcW = spr.getWidth();
+            auto srcH = spr.getHeight();
 
             auto destW = rect.getWidth() * scaleFactor;
             auto destH = rect.getHeight() * scaleFactor;
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(width), static_cast<int>(height), static_cast<int>(destX),
-                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH));
+            // Tiling Logic
+            float tileW = srcW * scaleFactor;
+            float tileH = srcH * scaleFactor;
+
+            // Avoid infinite loops if texture has 0 dimensions
+            if (tileW <= 0 || tileH <= 0) continue;
+
+            for (float currentY = 0; currentY < destH; currentY += tileH) {
+                for (float currentX = 0; currentX < destW; currentX += tileW) {
+                    // Calculate render size for this tile (clip if it exceeds destination)
+                    float renderW = std::min(tileW, destW - currentX);
+                    float renderH = std::min(tileH, destH - currentY);
+
+                    // Adjust source size to match the clipped render size (avoids stretching/squashing)
+                    float renderSrcW = renderW / scaleFactor;
+                    float renderSrcH = renderH / scaleFactor;
+
+                    this->_graphics->drawTexture(
+                        spr.getKey(),
+                        static_cast<int>(srcX), static_cast<int>(srcY),
+                        static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
+                        static_cast<int>(destX + currentX), static_cast<int>(destY + currentY),
+                        static_cast<int>(renderW), static_cast<int>(renderH)
+                    );
+                }
+            }
         }
     }
 }

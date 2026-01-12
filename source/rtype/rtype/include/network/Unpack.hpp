@@ -224,6 +224,14 @@ namespace rtype::network
     auto unpackEntityUpdateVelocityEvent(const game::network::NetworkData &data) -> events::EntityUpdateVelocityEvent;
 
     /**
+     * @brief Unpack NetworkData into a EntityUpdateRectangleEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityUpdateRectangleEvent
+     */
+    auto unpackEntityUpdateRectangleEvent(const game::network::NetworkData &data) -> events::EntityUpdateRectangleEvent;
+
+    /**
      * @brief Unpack NetworkData into a DevDirectConnectEvent
      *
      * @param data The network data to unpack

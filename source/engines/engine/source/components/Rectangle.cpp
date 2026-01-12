@@ -51,4 +51,14 @@ namespace engine::components
     {
         return this->_width;
     }
+
+    auto Rectangle::setHeight(float height) -> void
+    {
+        this->_height = height;
+    }
+
+    auto Rectangle::setWidth(float width) -> void
+    {
+        this->_width = width;
+    }
 }

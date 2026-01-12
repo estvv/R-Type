@@ -77,14 +77,14 @@ namespace engine::components
              *
              * @param width New width
              */
-            auto setHeight(float height) -> void = delete;
+            auto setHeight(float height) -> void;
 
             /**
              * @brief Set the Height of the Rectangle
              *
              * @param height New height
              */
-            auto setWidth(float width) -> void = delete;
+            auto setWidth(float width) -> void;
 
         private:
             /**

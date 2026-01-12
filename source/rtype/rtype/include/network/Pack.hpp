@@ -223,6 +223,14 @@ namespace rtype::network
     auto packEntityUpdateVelocityEvent(const events::EntityUpdateVelocityEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a EntityUpdateRectangleEvent into NetworkData
+     *
+     * @param event The EntityUpdateRectangleEvent to pack
+     * @return The packed network data
+     */
+    auto packEntityUpdateRectangleEvent(const events::EntityUpdateRectangleEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a DevDirectConnectEvent into NetworkData
      *
      * @param event The DevDirectConnectEvent to pack

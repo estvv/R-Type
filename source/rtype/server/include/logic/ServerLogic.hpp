@@ -250,6 +250,14 @@ namespace server::logic
     auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntitySpawnEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_COLLISION event
+     *
+     * @param engine The game engine
+     * @param event The EntityCollisionEvent
+     */
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void;
+
+    /**
      * @brief Handle a ENTITY_KILL event
      *
      * @param engine The game engine
@@ -277,12 +285,13 @@ namespace server::logic
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
-     * @brief Handle a ENTITY_COLLISION event
+     * @brief Handle a ENTITY_UPDATE_RECTANGLE event
      *
      * @param engine The game engine
-     * @param event The EntityCollisionEvent
+     * @param handler The server handler
+     * @param event The EntityUpdateRectangleEvent
      */
-    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityCollisionEvent &event) -> void;
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

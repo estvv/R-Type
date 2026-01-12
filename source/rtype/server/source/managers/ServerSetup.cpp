@@ -177,6 +177,10 @@ namespace server::managers
             server::logic::onEntitySpawn(engine, handler, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {
+            server::logic::onEntityCollision(engine, handler, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine, handler](const rtype::events::EntityKillEvent &event) -> void {
             server::logic::onEntityKill(engine, handler, event);
         });
@@ -189,8 +193,8 @@ namespace server::managers
             server::logic::onEntityUpdateVelocity(engine, handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {
-            server::logic::onEntityCollision(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateRectangleEvent>([engine, handler](const rtype::events::EntityUpdateRectangleEvent &event) -> void {
+            server::logic::onEntityUpdateRectangle(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler, sceneManager](const rtype::events::DevDirectConnectEvent &event) -> void {

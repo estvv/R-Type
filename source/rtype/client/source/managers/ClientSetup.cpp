@@ -88,6 +88,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(rtype::network::unpackEntityUpdatePositionEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdateRectangleEvent>(rtype::network::unpackEntityUpdateRectangleEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>(rtype::network::unpackEntityUpdateVelocityEvent(data));
         });
@@ -188,6 +192,10 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine](const rtype::events::EntityCollisionEvent &event) -> void {
             client::logic::onEntityCollision(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateRectangleEvent>([engine](const rtype::events::EntityUpdateRectangleEvent &event) -> void {
+            client::logic::onEntityUpdateRectangle(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {

@@ -42,6 +42,13 @@ namespace server::logic
 
             eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, velX, velY});
         }
+
+        if (spawnEntry.hasKey("rectangle")) {
+            int16_t rectW = static_cast<int16_t>(spawnEntry["rectangle"]["w"]);
+            int16_t rectH = static_cast<int16_t>(spawnEntry["rectangle"]["h"]);
+
+            eventManager->publish<rtype::events::EntityUpdateRectangleEvent>({rtype::enums::EventOrigin::LOCAL, networkId, rectW, rectH});
+        }
     }
 
     static void spawnSceneStartupEntities(const std::shared_ptr<game::core::GameEngine> &engine, int mapId, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager)
@@ -689,6 +696,16 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             rtype::logic::onEntityUpdateVelocity(engine, event);
             server::protocol::handleSendEntityUpdateVelocity(handler, event);
+        }
+    }
+
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            rtype::logic::onEntityUpdateRectangle(engine, event);
+            server::protocol::handleSendEntityUpdateRectangle(handler, event);
         }
     }
 

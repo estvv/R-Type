@@ -41,6 +41,7 @@
 #include "events/entity/EntitySpawnEvent.hpp"
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
+#include "events/entity/EntityUpdateRectangleEvent.hpp"
 
 // UI Events
 #include "events/ui/UIActionEvent.hpp"

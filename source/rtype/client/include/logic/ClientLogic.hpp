@@ -233,6 +233,14 @@ namespace client::logic
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_RECTANGLE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateRectangleEvent
+     */
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
      * @brief Handle a UI_ACTION event
      *
      * @param engine The game engine
