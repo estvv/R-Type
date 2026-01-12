@@ -18,5 +18,8 @@
     "sprites": {
     },
     "startup": [
+        {
+            "ref": 1
+        }
     ]
 }

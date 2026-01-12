@@ -70,6 +70,15 @@ namespace graphic::managers
 
                 builder.with<graphic::components::Clickable>(action);
             });
+
+        factory.bindComponent(
+            "background",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Background>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<graphic::components::Background>();
+            });
     }
 
     auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics) -> void
@@ -78,6 +87,11 @@ namespace graphic::managers
 
         factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
+        });
+
+        factory.bindSystem("BackgroundRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(
+                graphic::systems::BackgroundRenderingSystem(graphics));
         });
 
         factory.bindSystem("CameraStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

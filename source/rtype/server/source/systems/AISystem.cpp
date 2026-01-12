@@ -69,7 +69,7 @@ namespace server::systems
             velocityChanged = true;
         }
 
-        if (velocityChanged && entityId < netIds.size() && netIds[entityId]) {
+        if (velocityChanged) {
             this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
         }
     }

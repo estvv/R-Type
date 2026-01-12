@@ -1,15 +1,13 @@
 {
-    "systems": [
-    ],
     "entities": {
         "WORLD": {
             "type": { "ref": 0 },
-            "viewport": { "w": 768, "h": 512 },
-            "scroll": { "speed": 50, "offset": 0 },
+            "viewport": { "w": 1920, "h": 1080 },
+            "scroll": { "speed": 125, "offset": 0 },
             "position": { "x": 0, "y": 0 }
         },
         "PLAYER": {
-            "type": { "ref": 1 },
+            "type": { "ref": 10 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -23,18 +21,18 @@
                     "pickup"
                 ]
             },
-            "scale": { "factor": 1 },
+            "scale": { "factor": 3 },
             "controllable": {},
-            "speed": { "speed": 200 },
+            "speed": { "speed": 500 },
             "life": { "health": 50, "maxHealth": 50 },
             "weapon": {
-                "projectile_ref": 2,
+                "projectile_ref": 11,
                 "fire_rate": 0.5,
                 "velocity": { "x": 500, "y": 0 }
             }
         },
         "PLAYER_MISSILE": {
-            "type": { "ref": 2 },
+            "type": { "ref": 11 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -48,11 +46,11 @@
                     "enemy"
                 ]
             },
-            "scale": { "factor": 1.5 },
+            "scale": { "factor": 4 },
             "damage": { "factor": 10 }
         },
         "PLAYER_BIG_MISSILE": {
-            "type": { "ref": 3 },
+            "type": { "ref": 12 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -66,16 +64,16 @@
                     "enemy"
                 ]
             },
-            "scale": { "factor": 1.5 },
+            "scale": { "factor": 4 },
             "damage": { "factor": 10 }
         },
         "PLAYER_TRACKING_MISSILE": {
-            "type": { "ref": 4 },
+            "type": { "ref": 13 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
-            "range": { "range": 1000 },
+            "range": { "range": 100 },
             "rate": { "rate": 0.15 },
             "hitbox": {
                 "type": "ally_bullet",
@@ -84,16 +82,16 @@
                     "enemy"
                 ]
             },
-            "scale": { "factor": 1.5 },
+            "scale": { "factor": 4 },
             "damage": { "factor": 10 }
         },
         "SUOTRON": {
-            "type": { "ref": 5 },
+            "type": { "ref": 20 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 100 },
+            "speed": { "speed": 5 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
@@ -104,14 +102,14 @@
             },
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
-                "projectile_ref": 6,
+                "projectile_ref": 21,
                 "fire_rate": 0.8,
                 "velocity": { "x": -100, "y": 0 }
             },
             "scale": { "factor": 2.5 }
         },
         "SUOTRON_MISSILE": {
-            "type": { "ref": 6 },
+            "type": { "ref": 21 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -128,8 +126,49 @@
             "scale": { "factor": 4 },
             "damage": { "factor": 25 }
         },
+        "ROCKER": {
+            "type": { "ref": 22 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "speed": { "speed": 0 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 6, "right": 1, "bottom": 1, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "life": { "health": 25, "maxHealth": 25 },
+            "weapon": {
+                "projectile_ref": 23,
+                "fire_rate": 1.5,
+                "velocity": { "x": -100, "y": 0 }
+            },
+            "scale": { "factor": 5 }
+        },
+        "ROCKER_MISSILE": {
+            "type": { "ref": 23 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 8, "h": 8 },
+            "range": { "range": 300 },
+            "rate": { "rate": 0.15 },
+            "hitbox": {
+                "type": "enemy_bullet",
+                "margins": { "top": 5, "right": 5, "bottom": 5, "left": 5 },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "scale": { "factor": 4 },
+            "damage": { "factor": 25 }
+        },
         "HEAL_UP": {
-            "type": { "ref": 7 },
+            "type": { "ref": 90 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
@@ -147,7 +186,7 @@
             }
         },
         "BIG_WEAPON_UP": {
-            "type": { "ref": 8 },
+            "type": { "ref": 91 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
@@ -165,7 +204,7 @@
             }
         },
         "TRACKING_WEAPON_UP": {
-            "type": { "ref": 9 },
+            "type": { "ref": 92 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },

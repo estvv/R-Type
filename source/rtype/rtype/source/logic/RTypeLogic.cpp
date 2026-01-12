@@ -59,7 +59,7 @@ namespace rtype::logic
                             targetVx = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::IDLE:
-                            targetVx = 0;
+                            targetVx = static_cast<int16_t>(speed / 4);
                             targetVy = 0;
                             break;
                         default:

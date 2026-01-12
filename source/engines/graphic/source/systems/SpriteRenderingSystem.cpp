@@ -6,7 +6,6 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
-#include <iostream>
 
 namespace graphic::systems
 {
@@ -19,11 +18,17 @@ namespace graphic::systems
                                            engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                            engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
+        auto backgrounds = registry.getComponents<graphic::components::Background>();
+
         for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
             float scaleFactor = 1.0F;
 
             if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
                 scaleFactor = scales[i]->getFactor();
+            }
+
+            if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
+                continue;
             }
 
             auto srcX = spr.getX();

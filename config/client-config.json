@@ -22,7 +22,7 @@
             "path": "./config/scenes/menus/game_lobby.json"
         }
     },
-    "firstScene": "home",
+    "firstScene": 2,
     "keybinds": {
         "MOVE_UP": "KEY_Z",
         "MOVE_LEFT": "KEY_Q",

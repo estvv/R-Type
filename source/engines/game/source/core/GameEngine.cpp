@@ -79,10 +79,10 @@ namespace game::core
         this->_engine->update();
     }
 
-    auto GameEngine::fetchComponents(const engine::config::JsonObject &config) -> void
+    auto GameEngine::fetchComponents(const engine::config::JsonObject &config, const std::string &key) -> void
     {
         try {
-            auto requirements = engine::config::Parser::fetchComponents(config);
+            auto requirements = engine::config::Parser::fetchComponents(config, key);
 
             this->_componentFactory->registerFromConfig(this->_engine->getRegistry(), requirements);
 
@@ -144,6 +144,8 @@ namespace game::core
             if (!spawnData.hasKey("ref")) {
                 continue;
             }
+
+            engine::logger::Logger::info("Spawning entity from template ref: " + std::to_string(static_cast<int>(spawnData["ref"])));
 
             auto entity = this->spawnEntity(this->getTemplateName(static_cast<int>(spawnData["ref"])));
             engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);

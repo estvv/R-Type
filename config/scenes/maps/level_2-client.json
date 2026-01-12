@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/game/client-rtype.json",
     "systems": [
         "GameInteractionSystem",
         "ScrollSystem",
@@ -7,10 +7,9 @@
         "HitboxSystem",
         "ClearScreenSystem",
         "DrawingStartSystem",
+        "BackgroundRenderingSystem",
         "CameraStartSystem",
         "SpriteRenderingSystem",
-        "RectRenderingSystem",
-        "HitboxRenderingSystem",
         "TextRenderingSystem",
         "CameraEndSystem",
         "DrawingEndSystem"
@@ -18,5 +17,8 @@
     "sprites": {
     },
     "startup": [
+        {
+            "ref": 1
+        }
     ]
 }
