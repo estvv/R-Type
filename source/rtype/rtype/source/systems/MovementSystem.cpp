@@ -33,13 +33,15 @@ namespace rtype::systems
         auto &scales = registry.getComponents<engine::components::Scale>();
         auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
 
-        for (auto &&[_, scroll, viewport] : engine::ecs::Zipper(scrolls, viewports)) {
+        auto zipper = engine::ecs::Zipper(scrolls, viewports);
+        auto it = zipper.begin();
+        if (it != zipper.end()) {
+            auto &&[_, scroll, viewport] = *it;
             minX = scroll.getOffset();
             maxX = minX + viewport.getWidth();
             minY = 0;
             maxY = viewport.getHeight();
             worldFound = true;
-            break;
         }
 
         for (auto &&[i, p, v] : engine::ecs::Zipper(pos, vel)) {

@@ -11,6 +11,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 set(CMAKE_INSTALL_RPATH "$ORIGIN")
 
+if(WIN32) # Changed from MSVC to WIN32 to include MinGW
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+    # Put DLLs in 'bin' too so they are next to the .exe
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+endif()
+
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
 
@@ -113,39 +120,63 @@ include(CPack)
 
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/config" DESTINATION bin)
 
-if(WIN32)
-    file(GLOB VCPKG_BIN_DIRS "${CMAKE_BINARY_DIR}/vcpkg_installed/*/bin")
+if(MINGW)
+    execute_process(
+        COMMAND ${CMAKE_CXX_COMPILER} -print-file-name=libstdc++.a
+        OUTPUT_VARIABLE MINGW_LIBSTDCPP_PATH
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    get_filename_component(MINGW_LIB_DIR "${MINGW_LIBSTDCPP_PATH}" DIRECTORY)
+    get_filename_component(MINGW_ARCH_ROOT "${MINGW_LIB_DIR}/../../.." ABSOLUTE)
+    set(MINGW_BIN_SEARCH_PATH "${MINGW_ARCH_ROOT}/bin")
 
-    foreach(DIR ${VCPKG_BIN_DIRS})
-        install(DIRECTORY "${DIR}/"
-                DESTINATION bin
-                FILES_MATCHING
-                PATTERN "*.dll"
-                PATTERN "*gtest*" EXCLUDE
-                PATTERN "*gmock*" EXCLUDE
+    set(REQUIRED_MINGW_DLLS
+        "libgcc_s_seh-1.dll"
+        "libstdc++-6.dll"
+        "libwinpthread-1.dll"
+    )
+
+    set(FOUND_DEPENDENCY_DLLS "")
+
+    foreach(DLL_NAME ${REQUIRED_MINGW_DLLS})
+        find_file(PATH_${DLL_NAME}
+            NAMES ${DLL_NAME}
+            HINTS
+                "${MINGW_LIB_DIR}"
+                "${MINGW_BIN_SEARCH_PATH}"
+                "/usr/x86_64-w64-mingw32/bin"
+            NO_DEFAULT_PATH
         )
+        if (PATH_${DLL_NAME})
+            list(APPEND FOUND_DEPENDENCY_DLLS "${PATH_${DLL_NAME}}")
+        else()
+            message(WARNING "MinGW DLL not found: ${DLL_NAME}")
+        endif()
     endforeach()
 
-    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-        execute_process(
-            COMMAND ${CMAKE_CXX_COMPILER} -print-file-name=libstdc++.dll.a
-            OUTPUT_VARIABLE MINGW_IMPLIB_PATH
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-        )
-        
-        if(EXISTS "${MINGW_IMPLIB_PATH}")
-            get_filename_component(MINGW_IMPLIB_REAL "${MINGW_IMPLIB_PATH}" REALPATH)
-            get_filename_component(MINGW_LIB_DIR "${MINGW_IMPLIB_REAL}" DIRECTORY)
-            get_filename_component(MINGW_ROOT_DIR "${MINGW_LIB_DIR}" DIRECTORY)
-            set(MINGW_BIN_DIR "${MINGW_ROOT_DIR}/bin")
-            
-            if(EXISTS "${MINGW_BIN_DIR}")
-                install(DIRECTORY "${MINGW_BIN_DIR}/"
-                    DESTINATION bin
-                    FILES_MATCHING
-                    PATTERN "*.dll"
-                )
-            endif()
-        endif()
+    if(NOT DEFINED VCPKG_TARGET_TRIPLET)
+        set(VCPKG_TARGET_TRIPLET "x64-mingw-dynamic")
     endif()
+
+    set(VCPKG_BIN_DIR "${CMAKE_BINARY_DIR}/vcpkg_installed/${VCPKG_TARGET_TRIPLET}/bin")
+
+    file(GLOB VCPKG_GENERATED_DLLS "${VCPKG_BIN_DIR}/*.dll")
+
+    if(VCPKG_GENERATED_DLLS)
+        list(FILTER VCPKG_GENERATED_DLLS EXCLUDE REGEX "gtest|gmock")
+
+        message(STATUS "Deploying Vcpkg DLLs: ${VCPKG_GENERATED_DLLS}")
+        list(APPEND FOUND_DEPENDENCY_DLLS ${VCPKG_GENERATED_DLLS})
+    else()
+        message(WARNING "No Vcpkg DLLs found in ${VCPKG_BIN_DIR}.")
+    endif()
+
+    add_custom_target(copy_windows_dependencies ALL
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            ${FOUND_DEPENDENCY_DLLS}
+            "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+        COMMENT "Copying Runtime Dependencies (MinGW + Vcpkg) to bin/..."
+    )
+
+    install(FILES ${FOUND_DEPENDENCY_DLLS} DESTINATION bin)
 endif()
