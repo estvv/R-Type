@@ -11,6 +11,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 set(CMAKE_INSTALL_RPATH "$ORIGIN")
 
+if(MSVC)
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+endif()
+
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
 
@@ -132,13 +139,13 @@ if(WIN32)
             OUTPUT_VARIABLE MINGW_IMPLIB_PATH
             OUTPUT_STRIP_TRAILING_WHITESPACE
         )
-        
+
         if(EXISTS "${MINGW_IMPLIB_PATH}")
             get_filename_component(MINGW_IMPLIB_REAL "${MINGW_IMPLIB_PATH}" REALPATH)
             get_filename_component(MINGW_LIB_DIR "${MINGW_IMPLIB_REAL}" DIRECTORY)
             get_filename_component(MINGW_ROOT_DIR "${MINGW_LIB_DIR}" DIRECTORY)
             set(MINGW_BIN_DIR "${MINGW_ROOT_DIR}/bin")
-            
+
             if(EXISTS "${MINGW_BIN_DIR}")
                 install(DIRECTORY "${MINGW_BIN_DIR}/"
                     DESTINATION bin
