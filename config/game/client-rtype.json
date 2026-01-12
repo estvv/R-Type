@@ -37,10 +37,16 @@
                 "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
             }
         },
-        "BIG_PLAYER_MISSILE": {
+        "PLAYER_BIG_MISSILE": {
             "render": {
                 "key": "MISSILE",
                 "rect": { "x": 0, "y": 16, "w": 48, "h": 16 }
+            }
+        },
+        "PLAYER_TRACKING_MISSILE": {
+            "render": {
+                "key": "MISSILE",
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
             }
         },
         "SUOTRON": {
@@ -71,6 +77,12 @@
             "render": {
                 "key": "POWER_UP",
                 "rect": { "x": 32, "y": 0, "w": 32, "h": 32 }
+            }
+        },
+        "TRACKING_WEAPON_UP": {
+            "render": {
+                "key": "POWER_UP",
+                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
             }
         }
     }

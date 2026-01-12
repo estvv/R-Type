@@ -46,6 +46,7 @@ add_executable(rtype_tests
     rtype/ComponentsTest.cpp
     rtype/EventsTest.cpp
     rtype/PackUnpackTest.cpp
+    rtype/PowerUpTest.cpp
 )
 
 target_link_libraries(rtype_tests
@@ -68,6 +69,7 @@ add_executable(all_tests
     rtype/ComponentsTest.cpp
     rtype/EventsTest.cpp
     rtype/PackUnpackTest.cpp
+    rtype/PowerUpTest.cpp
 )
 
 target_link_libraries(all_tests

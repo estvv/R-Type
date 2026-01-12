@@ -17,7 +17,8 @@ namespace rtype::components
         WEAPON_UPGRADE = 1,
         HEAL = 2,
         DAMAGE_BOOST = 3,
-        BIG_WEAPON = 4
+        BIG_WEAPON = 4,
+        AI_TRACKING = 5
     };
 
     class PowerUp

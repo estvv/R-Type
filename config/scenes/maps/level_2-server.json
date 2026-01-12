@@ -22,12 +22,21 @@
     ],
     "level_data": [
         {
-            "ref": 6,
+            "ref": 7,
             "position": { "x": 500, "y": 100 }
         },
         {
-            "ref": 7,
-            "position": { "x": 700, "y": 100 }
+            "ref": 8,
+            "position": { "x": 500, "y": 200 }
+        },
+        {
+            "ref": 9,
+            "position": { "x": 500, "y": 300 }
+        },
+        {
+            "ref": 5,
+            "position": { "x": 600, "y": 400 },
+            "speed": { "speed": 50 }
         }
     ]
 }

@@ -51,8 +51,8 @@
 
 #include "utils/Keybinds.hpp"
 
-#define W_WIDTH 1920
-#define W_HEIGHT 1080
+#define W_WIDTH 768
+#define W_HEIGHT 512
 #define MAX_FPS 60
 
 namespace client::core

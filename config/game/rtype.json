@@ -51,12 +51,32 @@
             "scale": { "factor": 1.5 },
             "damage": { "factor": 10 }
         },
-        "BIG_PLAYER_MISSILE": {
+        "PLAYER_BIG_MISSILE": {
             "type": { "ref": 3 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 48, "h": 16 },
+            "range": { "range": 1000 },
+            "rate": { "rate": 0.15 },
+            "hitbox": {
+                "type": "ally_bullet",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "enemy"
+                ]
+            },
+            "scale": { "factor": 1.5 },
+            "damage": { "factor": 10 }
+        },
+        "PLAYER_TRACKING_MISSILE": {
+            "type": { "ref": 4 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 16, "h": 16 },
+            "range": { "range": 1000 },
+            "rate": { "rate": 0.15 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -68,7 +88,7 @@
             "damage": { "factor": 10 }
         },
         "SUOTRON": {
-            "type": { "ref": 4 },
+            "type": { "ref": 5 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -84,14 +104,14 @@
             },
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
-                "projectile_ref": 4,
+                "projectile_ref": 6,
                 "fire_rate": 0.8,
                 "velocity": { "x": -100, "y": 0 }
             },
             "scale": { "factor": 2.5 }
         },
         "SUOTRON_MISSILE": {
-            "type": { "ref": 5 },
+            "type": { "ref": 6 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
@@ -109,7 +129,7 @@
             "damage": { "factor": 25 }
         },
         "HEAL_UP": {
-            "type": { "ref": 6 },
+            "type": { "ref": 7 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
@@ -127,7 +147,7 @@
             }
         },
         "BIG_WEAPON_UP": {
-            "type": { "ref": 7 },
+            "type": { "ref": 8 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
@@ -141,7 +161,25 @@
             "scale": { "factor": 1 },
             "powerup": {
                 "type": "big_weapon",
-                "value": 0
+                "value": 3
+            }
+        },
+        "TRACKING_WEAPON_UP": {
+            "type": { "ref": 9 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "hitbox": {
+                "type": "pickup",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "scale": { "factor": 1 },
+            "powerup": {
+                "type": "ai_tracking",
+                "value": 4
             }
         }
     }

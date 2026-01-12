@@ -18,6 +18,9 @@
 #include "components/PowerUp.hpp"
 #include "components/Speed.hpp"
 #include "components/Weapon.hpp"
+#include "components/AIPattern.hpp"
+#include "components/Range.hpp"
+#include "components/Rate.hpp"
 
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"

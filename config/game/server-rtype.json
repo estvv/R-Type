@@ -20,7 +20,7 @@
                 "tracker"
             ]
         },
-        "PLAYER_MISSILE" : {
+        "PLAYER_TRACKING_MISSILE": {
             "patterns": [
                 "tracker"
             ]

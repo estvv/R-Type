@@ -613,15 +613,11 @@ namespace server::logic
                         lives[playerEnt]->setHealth(static_cast<int8_t>(newHealth));
                         consumed = true;
                     }
-                } else if (pu->getType() == rtype::components::PowerUpType::DAMAGE_BOOST) {
-                    if (weapons[playerEnt]) {
-                        weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
-                        consumed = true;
-                    }
                 } else if (pu->getType() == rtype::components::PowerUpType::BIG_WEAPON) {
-                    if (weapons[playerEnt]) {
-                        weapons[playerEnt]->setProjectileRef(3);
-                    }
+                    weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
+                    consumed = true;
+                } else if (pu->getType() == rtype::components::PowerUpType::AI_TRACKING) {
+                    weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
                     consumed = true;
                 }
 

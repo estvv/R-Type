@@ -176,10 +176,10 @@ namespace rtype::managers
                     type = rtype::components::PowerUpType::WEAPON_UPGRADE;
                 } else if (typeStr == "heal" || typeStr == "HEAL") {
                     type = rtype::components::PowerUpType::HEAL;
-                } else if (typeStr == "damage_boost" || typeStr == "DAMAGE_BOOST") {
-                    type = rtype::components::PowerUpType::DAMAGE_BOOST;
                 } else if (typeStr == "big_weapon" || typeStr == "BIG_WEAPON") {
                     type = rtype::components::PowerUpType::BIG_WEAPON;
+                } else if (typeStr == "ai_tracking" || typeStr == "AI_TRACKING") {
+                    type = rtype::components::PowerUpType::AI_TRACKING;
                 }
 
                 builder.with<rtype::components::PowerUp>(type, value);
