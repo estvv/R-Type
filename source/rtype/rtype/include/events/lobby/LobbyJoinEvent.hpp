@@ -35,7 +35,7 @@ namespace rtype::events
              *
              * @return The lobby ID
              */
-            auto getLobbyId(void) const -> uint8_t;
+            auto getLobbyId(void) const -> uint32_t;
 
             /**
              * @brief Get the Lobby Password object
@@ -62,7 +62,7 @@ namespace rtype::events
             /**
              * @brief The lobby ID
              */
-            uint8_t _lobbyId;
+            uint32_t _lobbyId;
 
             /**
              * @brief The lobby password

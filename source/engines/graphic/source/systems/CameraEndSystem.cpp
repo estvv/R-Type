@@ -16,10 +16,9 @@ namespace graphic::systems
 
     auto CameraEndSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::Camera> &cameras) -> void
     {
-        for (auto &&[_, cam] : engine::ecs::Zipper(cameras)) {
-            (void)cam;
+        auto zipper = engine::ecs::Zipper(cameras);
+        if (zipper.begin() != zipper.end()) {
             this->_graphics->endMode2D();
-            break;
         }
     }
 }

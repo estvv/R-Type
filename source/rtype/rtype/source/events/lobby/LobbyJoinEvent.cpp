@@ -19,7 +19,7 @@ namespace rtype::events
     {
     }
 
-    auto LobbyJoinEvent::getLobbyId(void) const -> uint8_t
+    auto LobbyJoinEvent::getLobbyId(void) const -> uint32_t
     {
         return this->_lobbyId;
     }

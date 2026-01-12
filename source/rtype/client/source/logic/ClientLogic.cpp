@@ -238,13 +238,15 @@ namespace client::logic
                     float maxY = 0;
                     bool worldFound = false;
 
-                    for (auto &&[_, scroll, viewport] : engine::ecs::Zipper(scrolls, viewports)) {
+                    auto zipper = engine::ecs::Zipper(scrolls, viewports);
+                    auto it = zipper.begin();
+                    if (it != zipper.end()) {
+                        auto &&[_, scroll, viewport] = *it;
                         minX = scroll.getOffset();
                         maxX = minX + viewport.getWidth();
                         minY = 0;
                         maxY = viewport.getHeight();
                         worldFound = true;
-                        break;
                     }
 
                     if (worldFound) {
