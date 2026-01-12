@@ -49,7 +49,6 @@ namespace game::network::handlers
             if (error) {
                 engine::logger::Logger::error("Client send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
             }
-            this->_packetBatcher.add(packet, this->_serverEndpoint);
             if (onSent) {
                 onSent();
             }
@@ -81,11 +80,13 @@ namespace game::network::handlers
                     Packet packet = Packet::deserialize(data);
 
                     if (this->_reliabilityLayer.onPacketReceived(packet, this->_senderEndpoint)) {
-                        if (packet.getOpcode() == BATCH_PACKET_OPCODE) {
-                            auto packets = PacketBatcher::unpack(packet);
-                            std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                        if (packet.getOpcode() == game::network::BATCH_RESEND_OPCODE) {
+                            auto packets = ReliabilityLayer::unpackBatch(packet);
                             for (auto &p : packets) {
-                                this->_incomingPackets.emplace_back(p, this->_senderEndpoint);
+                                if (this->_reliabilityLayer.onPacketReceived(p, this->_senderEndpoint)) {
+                                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                                    this->_incomingPackets.emplace_back(p, this->_senderEndpoint);
+                                }
                             }
                         } else {
                             std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());

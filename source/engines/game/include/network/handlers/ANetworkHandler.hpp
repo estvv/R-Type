@@ -15,7 +15,6 @@
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
-#include "network/PacketBatcher.hpp"
 #include "network/ReliabilityLayer.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
@@ -110,11 +109,6 @@ namespace game::network::handlers
              * @brief Reliability layer for handling packet loss and ordering
              */
             ReliabilityLayer _reliabilityLayer;
-
-            /**
-             * @brief Packet batcher for aggregating small packets
-             */
-            PacketBatcher _packetBatcher;
 
             /**
              * @brief Timer for periodic reliability updates

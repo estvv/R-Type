@@ -7,6 +7,7 @@
 
 #include "network/ReliabilityLayer.hpp"
 #include <iostream>
+#include "logger/Logger.hpp"
 
 namespace game::network
 {
@@ -47,6 +48,10 @@ namespace game::network
         uint32_t bitfield = packet.getAckBitfield();
 
         this->_processAcks(state, ack, bitfield);
+
+        if (packet.getOpcode() == BATCH_RESEND_OPCODE) {
+            return true;
+        }
 
         if (!state._initialized) {
             state._remoteSequenceId = seq;
@@ -124,6 +129,8 @@ namespace game::network
         auto now = std::chrono::steady_clock::now();
 
         for (auto &[endpoint, state] : this->_peers) {
+            std::vector<std::reference_wrapper<Packet>> resendQueue;
+
             for (auto &packetInfo : state._pendingPackets) {
                 double timeoutMs = state._rtt * 1.5;
                 if (timeoutMs < 50.0) {
@@ -135,14 +142,62 @@ namespace game::network
                 if (static_cast<double>(elapsed) > timeoutMs) {
                     packetInfo._sendTime = now;
                     packetInfo._resendCount++;
-
-                    packetInfo._packet.setAckId(state._remoteSequenceId);
-                    packetInfo._packet.setAckBitfield(state._ackBitfield);
-
-                    this->_socket->asyncSendTo(packetInfo._packet, endpoint, [](const std::error_code &, std::size_t) -> void {
-                    });
+                    resendQueue.push_back(std::ref(packetInfo._packet));
                 }
             }
+
+            if (!resendQueue.empty()) {
+                this->_sendBatchResend(resendQueue, endpoint, state);
+            }
+        }
+    }
+
+    auto ReliabilityLayer::_sendBatchResend(const std::vector<std::reference_wrapper<Packet>> &packets, const Endpoint &endpoint, PeerState &state) -> void
+    {
+        Packet batch(BATCH_RESEND_OPCODE, false);
+        batch.setSequenceId(0); // Ignored by receiver
+        batch.setAckId(state._remoteSequenceId);
+        batch.setAckBitfield(state._ackBitfield);
+
+        std::vector<uint8_t> buffer;
+        uint16_t count = 0;
+        
+        // Reserve space for count
+        buffer.push_back(0);
+        buffer.push_back(0);
+
+        for (const auto &packetRef : packets) {
+            std::vector<uint8_t> data = packetRef.get().serialize();
+            
+            if (buffer.size() + data.size() > 1000) {
+                // Buffer full, send and start new
+                // Write count
+                buffer[0] = static_cast<uint8_t>(count & 0xFF);
+                buffer[1] = static_cast<uint8_t>((count >> 8) & 0xFF);
+                
+                batch.appendPayload(buffer);
+                this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {});
+
+                // Reset
+                buffer.clear();
+                count = 0;
+                buffer.push_back(0);
+                buffer.push_back(0);
+                batch = Packet(BATCH_RESEND_OPCODE, false);
+                batch.setSequenceId(0);
+                batch.setAckId(state._remoteSequenceId);
+                batch.setAckBitfield(state._ackBitfield);
+            }
+            
+            buffer.insert(buffer.end(), data.begin(), data.end());
+            count++;
+        }
+
+        if (count > 0) {
+            buffer[0] = static_cast<uint8_t>(count & 0xFF);
+            buffer[1] = static_cast<uint8_t>((count >> 8) & 0xFF);
+            batch.appendPayload(buffer);
+            this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {});
         }
     }
 
@@ -150,5 +205,48 @@ namespace game::network
     {
         std::scoped_lock lock(this->_peersMutex);
         this->_peers.erase(endpoint);
+    }
+
+    auto ReliabilityLayer::unpackBatch(const Packet &packet) -> std::vector<Packet>
+    {
+        std::vector<Packet> packets;
+        const std::vector<uint8_t> &payload = packet.getPayload();
+
+        if (payload.size() < 2) {
+            return packets;
+        }
+
+        uint16_t count = payload[0] | (static_cast<uint16_t>(payload[1]) << 8);
+        std::size_t offset = 2;
+
+        for (uint16_t i = 0; i < count; ++i) {
+            if (offset >= payload.size()) {
+                break;
+            }
+
+            if (payload.size() - offset < 22) {
+                break;
+            }
+
+            uint16_t pSize = payload[offset + 18] | (static_cast<uint16_t>(payload[offset + 19]) << 8);
+            std::size_t totalPacketSize = 22 + pSize;
+
+            if (offset + totalPacketSize > payload.size()) {
+                break;
+            }
+
+            std::vector<uint8_t> packetData(payload.begin() + static_cast<std::ptrdiff_t>(offset), payload.begin() + static_cast<std::ptrdiff_t>(offset + totalPacketSize));
+            
+            try {
+                Packet p = Packet::deserialize(packetData);
+                packets.push_back(p);
+            } catch (const std::exception &e) {
+                engine::logger::Logger::debug("Failed to deserialize packet in resend batch: " + std::string(e.what()));
+            }
+
+            offset += totalPacketSize;
+        }
+
+        return packets;
     }
 }

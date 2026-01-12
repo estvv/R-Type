@@ -27,7 +27,12 @@ namespace game::network::handlers
 
     auto ServerHandler::sendTo(const Packet &packet, const Endpoint &endpoint) -> void
     {
-        this->_packetBatcher.add(packet, endpoint);
+        Packet p = packet;
+        this->_reliabilityLayer.sendReliablePacket(p, endpoint, [](const std::error_code &error, std::size_t) -> void {
+            if (error) {
+                engine::logger::Logger::error("Server send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
+            }
+        });
     }
 
     auto ServerHandler::sendTo(const Packet &packet, uint32_t id) -> void
@@ -116,11 +121,13 @@ namespace game::network::handlers
         }
 
         if (this->_reliabilityLayer.onPacketReceived(packet, this->_remoteEndpoint)) {
-            if (packet.getOpcode() == BATCH_PACKET_OPCODE) {
-                auto packets = PacketBatcher::unpack(packet);
-                std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+            if (packet.getOpcode() == game::network::BATCH_RESEND_OPCODE) {
+                auto packets = ReliabilityLayer::unpackBatch(packet);
                 for (auto &p : packets) {
-                    this->_incomingPackets.emplace_back(p, this->_remoteEndpoint);
+                    if (this->_reliabilityLayer.onPacketReceived(p, this->_remoteEndpoint)) {
+                        std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                        this->_incomingPackets.emplace_back(p, this->_remoteEndpoint);
+                    }
                 }
             } else {
                 std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());

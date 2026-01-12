@@ -18,6 +18,11 @@
 namespace game::network
 {
     /**
+     * @brief Opcode for batched resend packets
+     */
+    constexpr uint8_t BATCH_RESEND_OPCODE = 254;
+
+    /**
      * @brief Information about a sent packet for retransmission
      */
     struct SentPacketInfo
@@ -74,7 +79,19 @@ namespace game::network
              */
             auto removePeer(const Endpoint &endpoint) -> void;
 
+            /**
+             * @brief Unpack a batched packet into individual packets
+             * @param packet The batched packet
+             * @return std::vector<Packet> List of unpacked packets
+             */
+            static auto unpackBatch(const Packet &packet) -> std::vector<Packet>;
+
         private:
+            /**
+             * @brief Send a batch of packets to be resent
+             */
+            auto _sendBatchResend(const std::vector<std::reference_wrapper<Packet>> &packets, const Endpoint &endpoint, PeerState &state) -> void;
+
             /**
              * @brief Process ACKs from a received packet
              */
