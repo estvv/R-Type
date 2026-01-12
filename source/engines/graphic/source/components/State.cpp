@@ -5,13 +5,13 @@
 ** State
 */
 
-#include "State.hpp"
+#include "components/State.hpp"
 
 namespace graphic::components
 {
-    State::State(STATE_TYPE initialState)
+    State::State(STATE_TYPE initialState) :
+        _currentState(initialState)
     {
-        this->_currentState = initialState;
     }
 
     auto State::setState(STATE_TYPE newState) -> void

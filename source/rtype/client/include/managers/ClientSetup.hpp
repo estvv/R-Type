@@ -19,7 +19,7 @@
 
 #include "components/NetworkDriver.hpp"
 
-#include "systems/AISystem.hpp"
+// #include "systems/AISystem.hpp"
 #include "systems/AnimationSystem.hpp"
 #include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"

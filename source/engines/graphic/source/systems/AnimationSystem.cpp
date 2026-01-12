@@ -14,7 +14,7 @@ namespace graphic::systems
     {
     }
 
-    auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Hitbox> &hitbox) -> void
+    auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Rectangle> &rectangles) -> void
     {
         float dt = this->_graphics->getFrameTime();
 
@@ -45,9 +45,9 @@ namespace graphic::systems
                 drawables[i]->setY(animation.getCurrentY());
             }
 
-            if (i < hitbox.size() && hitbox[i]) {
-                hitbox[i]->setWidth((float)animation.getWidth());
-                hitbox[i]->setHeight((float)animation.getHeight());
+            if (i < rectangles.size() && rectangles[i]) {
+                rectangles[i]->setWidth((float)animation.getWidth());
+                rectangles[i]->setHeight((float)animation.getHeight());
             }
         }
     }

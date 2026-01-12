@@ -154,7 +154,7 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
         factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<graphic::components::Animation, graphic::components::Drawable, engine::components::Hitbox>(graphic::systems::AnimationSystem(graphics));
+            r.addSystem<graphic::components::Animation, graphic::components::Drawable, engine::components::Rectangle>(graphic::systems::AnimationSystem(graphics));
         });
 
     factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

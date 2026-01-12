@@ -8,9 +8,11 @@
 #pragma once
 #include "components/Animation.hpp"
 #include "components/Drawable.hpp"
-#include "components/Hitbox.hpp"
+#include "components/Rectangle.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
+
 #include "library/IRender.hpp"
 
 namespace graphic::systems
@@ -20,8 +22,9 @@ namespace graphic::systems
         public:
             using Registry = engine::ecs::Registry;
             using Animation = graphic::components::Animation;
-            using Hitbox = engine::components::Hitbox;
             using Drawable = graphic::components::Drawable;
+            using Rectangle = engine::components::Rectangle;
+
             template <typename T>
             using SparseArray = engine::ecs::SparseArray<T>;
 
@@ -43,7 +46,7 @@ namespace graphic::systems
              * @param r The ECS registry
              * @param animation Sparse array of Animation components
              */
-            auto operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Hitbox> &hitbox) -> void;
+            auto operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Rectangle> &rectangles) -> void;
 
         private:
             /**

@@ -19,6 +19,7 @@
 #include "components/Drawable.hpp"
 #include "components/MenuID.hpp"
 #include "components/Hitbox.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 

@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include <string>
 #include <cstdint>
+#include <string>
 
 enum STATE_TYPE : std::uint8_t
 {
