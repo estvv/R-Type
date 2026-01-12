@@ -15,6 +15,7 @@
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
+#include "network/ReliabilityLayer.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
 
@@ -24,16 +25,6 @@ namespace game::network::handlers
      * @brief Timeout for packet retransmission in milliseconds
      */
     constexpr uint64_t PACKET_RETRY_TIMEOUT_MS = 200;
-
-    /**
-     * @brief Structure representing a pending reliable packet
-     */
-    struct PendingPacket
-    {
-        public:
-            Packet packet;
-            std::chrono::steady_clock::time_point lastSentTime;
-    };
 
     /**
      * @brief Abstract Network Handler class
@@ -73,7 +64,7 @@ namespace game::network::handlers
              * @brief Destroy the ANetworkHandler object
              *
              */
-            ~ANetworkHandler() = default;
+            virtual ~ANetworkHandler() = default;
 
             /**
              * @brief Send a packet to a specific endpoint
@@ -90,19 +81,42 @@ namespace game::network::handlers
              */
             auto popMessage(void) -> NetworkData;
 
+            /**
+             * @brief Send a packet to a specific endpoint
+             *
+             * @param packet Packet to send
+             * @param endpoint Endpoint to send the packet to
+             */
+            virtual auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void = 0; // NOLINT(portability-template-virtual-member-function)
+
         protected:
             /**
-             * @brief Start the IO context loop
+             * @brief Start the reliability update loop
+             */
+            auto _startReliabilityLoop(void) -> void;
+
+            /**
+             * @brief ASIO IO context
              */
             Context _ioContext;
 
             /**
-             * @brief UDP Socket used for communication
+             * @brief UDP Socket for network communication
              */
             UDPSocket _socket;
 
             /**
-             * @brief Thread running the IO context
+             * @brief Reliability layer for handling packet loss and ordering
+             */
+            ReliabilityLayer _reliabilityLayer;
+
+            /**
+             * @brief Timer for periodic reliability updates
+             */
+            asio::steady_timer _reliabilityTimer;
+
+            /**
+             * @brief Thread for running the ASIO IO context
              */
             engine::utils::Thread _ioThread;
 

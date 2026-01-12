@@ -22,6 +22,8 @@ namespace client::managers
     {
         auto receiveSystem = ClientReceiveSystem(handler);
 
+        receiveSystem.setAckOpCode(rtype::protocol::OpCode::NETWORK_ALIVE);
+
         receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_DISCONNECT, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>(rtype::network::unpackNetworkDisconnectEvent(data));
         });

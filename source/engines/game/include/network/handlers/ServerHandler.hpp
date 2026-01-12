@@ -29,6 +29,11 @@
 namespace game::network::handlers
 {
     /**
+     * @brief Timeout in seconds before a client is considered disconnected
+     */
+    constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
+
+    /**
      * @brief Size of the server recv buffer
      */
     constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
@@ -41,10 +46,7 @@ namespace game::network::handlers
         public:
             Endpoint endpoint;
             std::string username;
-            uint32_t currentSequenceId{0};
-            uint32_t lastReceivedSequenceId{0};
-            uint32_t receivedBitfield{0};
-            std::vector<PendingPacket> pendingPackets;
+            std::chrono::steady_clock::time_point lastActivity;
     };
 
     /**
@@ -62,7 +64,7 @@ namespace game::network::handlers
             /**
              * @brief Destroy the Server object
              */
-            ~ServerHandler();
+            ~ServerHandler() override;
 
             ServerHandler(const ServerHandler &) = delete;
             ServerHandler(ServerHandler &&) = delete;
@@ -72,7 +74,7 @@ namespace game::network::handlers
              * @param packet Packet to send
              * @param endpoint Target client
              */
-            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void override;
 
             /**
              * @brief Send a packet to a specific client by ID
@@ -134,6 +136,11 @@ namespace game::network::handlers
              */
             auto getClientUsername(uint32_t id) -> std::string;
 
+            /**
+             * @brief Check for inactive clients and remove them
+             */
+            auto checkTimeouts(void) -> void;
+
         private:
             /**
              * @brief Asynchronous receive loop
@@ -141,24 +148,9 @@ namespace game::network::handlers
             auto _startReceive(void) -> void;
 
             /**
-             * @brief Process ACK for a client
-             */
-            auto _processAck(Client &client, const Packet &packet) -> void;
-
-            /**
-             * @brief Check if packet is a duplicate and update sequence
-             */
-            auto _handleSequence(Client &client, const Packet &packet) -> bool;
-
-            /**
              * @brief Handle a received packet
              */
             auto _handlePacket(const Packet &packet) -> void;
-
-            /**
-             * @brief Periodically resend pending reliable packets
-             */
-            auto _resendPackets(void) -> void;
 
             /**
              * @brief Endpoint of the remote client
@@ -169,10 +161,5 @@ namespace game::network::handlers
              * @brief Map of known clients (ID -> Client Info)
              */
             std::unordered_map<uint32_t, Client> _clients;
-
-            /**
-             * @brief Timer for packet retransmission
-             */
-            asio::steady_timer _resendTimer;
     };
 }

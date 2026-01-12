@@ -53,6 +53,7 @@ namespace server::core
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 
         while (this->_isRunning) {
+            this->_server->checkTimeouts();
             this->_gameEngine->update();
 
             nextTickTime += TICK_DURATION;

@@ -33,7 +33,7 @@ namespace rtype::network
     {
         NetworkDisconnectPacket packet = empty<NetworkDisconnectPacket>();
 
-        return {event.getIssuer(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet}};
+        return {event.getIssuer(), {static_cast<uint8_t>(rtype::protocol::OpCode::NETWORK_DISCONNECT), packet, true}};
     }
 
     auto packNetworkPingEvent(const events::NetworkPingEvent &event) -> game::network::NetworkData
@@ -211,14 +211,14 @@ namespace rtype::network
         packet.networkId = event.getNetworkId();
         packet.gameAction = static_cast<uint8_t>(event.getAction());
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_CLIENT_ACTION), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_CLIENT_ACTION), packet, true}};
     }
 
     auto packGameFinishedEvent(const events::GameFinishedEvent &) -> game::network::NetworkData
     {
         GameFinishedPacket packet = empty<GameFinishedPacket>();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_FINISHED), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_FINISHED), packet, true}};
     }
 
     auto packEntitySpawnEvent(const events::EntitySpawnEvent &event) -> game::network::NetworkData
@@ -228,7 +228,7 @@ namespace rtype::network
         packet.networkId = event.getNetworkId();
         packet.ref = event.getRef();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_SPAWN), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_SPAWN), packet, true}};
     }
 
     auto packEntityCollisionEvent(const events::EntityCollisionEvent &event) -> game::network::NetworkData
@@ -238,7 +238,7 @@ namespace rtype::network
         packet.networkIdA = event.getNetworkIdA();
         packet.networkIdB = event.getNetworkIdB();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_COLLISION), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_COLLISION), packet, true}};
     }
 
     auto packEntityKillEvent(const events::EntityKillEvent &event) -> game::network::NetworkData
@@ -247,7 +247,7 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_KILL), packet}};
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_KILL), packet, true}};
     }
 
     auto packEntityUpdatePositionEvent(const events::EntityUpdatePositionEvent &event) -> game::network::NetworkData

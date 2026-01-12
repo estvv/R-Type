@@ -2,8 +2,8 @@
 set -e
 
 INTERFACE="lo"
-DELAY="200ms"
-LOSS="0%"
+DELAY="${2:-100}ms"
+LOSS="${3:-0}%"
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'

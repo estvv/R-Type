@@ -27,6 +27,11 @@
 namespace game::network::handlers
 {
     /**
+     * @brief Interval in milliseconds to send keep-alive packets
+     */
+    constexpr uint16_t KEEP_ALIVE_TIMEOUT_MS = 200;
+
+    /**
      * @brief Size of the client recv buffer
      */
     constexpr uint16_t CLIENT_RECV_BUFFER_SIZE = 1024;
@@ -34,7 +39,7 @@ namespace game::network::handlers
     /**
      * @brief UDP Client for R-Type
      */
-    class ClientHandler : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
+    class ClientHandler final : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
     {
         public:
             /**
@@ -47,9 +52,18 @@ namespace game::network::handlers
             /**
              * @brief Destroy the Client object
              */
-            ~ClientHandler();
+            ~ClientHandler() override;
 
+            /**
+             * @brief Get the Server Endpoint object
+             * @return const Endpoint& The server endpoint
+             */
             auto getServerEndpoint(void) const -> const Endpoint &;
+
+            /**
+             * @brief Get the Client Endpoint object
+             * @return const Endpoint& The client endpoint
+             */
             auto getClientEndpoint(void) const -> const Endpoint &;
 
             /**
@@ -59,31 +73,29 @@ namespace game::network::handlers
             auto sendTo(const Packet &packet, const Endpoint &e = Endpoint(), const std::function<void()> &onSent = nullptr) -> void;
 
             /**
+             * @brief Send a packet to a specific endpoint (Override for ANetworkHandler)
+             * @param packet Packet to send
+             * @param endpoint Endpoint to send the packet to
+             */
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void override;
+
+            /**
              * @brief Send network data to the server
              * @param data Network data to send
              */
             auto sendTo(const NetworkData &data, const std::function<void()> &onSent = nullptr) -> void;
+
+            /**
+             * @brief Get the last packet sent time
+             * @return std::chrono::steady_clock::time_point The last packet sent time
+             */
+            auto getLastPacketSentTime(void) const -> std::chrono::steady_clock::time_point;
 
         private:
             /**
              * @brief Asynchronous receive loop
              */
             auto _startReceive(void) -> void;
-
-            /**
-             * @brief Process ACK from server
-             */
-            auto _processAck(const Packet &packet) -> void;
-
-            /**
-             * @brief Check if packet is a duplicate and update sequence
-             */
-            auto _handleSequence(const Packet &packet) -> bool;
-
-            /**
-             * @brief Periodically resend pending reliable packets
-             */
-            auto _resendPackets(void) -> void;
 
             /**
              * @brief Endpoint of the server
@@ -96,28 +108,8 @@ namespace game::network::handlers
             Endpoint _serverEndpoint;
 
             /**
-             * @brief Current sequence ID to send
+             * @brief Last packet sent time
              */
-            uint32_t _currentSequenceId{0};
-
-            /**
-             * @brief Last sequence ID received from server
-             */
-            uint32_t _lastReceivedSequenceId{0};
-
-            /**
-             * @brief Bitfield of received packets from server
-             */
-            uint32_t _receivedBitfield{0};
-
-            /**
-             * @brief List of pending reliable packets
-             */
-            std::vector<PendingPacket> _pendingPackets;
-
-            /**
-             * @brief Timer for packet retransmission
-             */
-            asio::steady_timer _resendTimer;
+            std::chrono::steady_clock::time_point _lastPacketSentTime;
     };
 }

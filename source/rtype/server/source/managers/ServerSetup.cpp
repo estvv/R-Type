@@ -21,6 +21,8 @@ namespace server::managers
     {
         auto receiveSystem = ServerReceiveSystem(handler);
 
+        receiveSystem.setAckOpCode(rtype::protocol::OpCode::NETWORK_ALIVE);
+
         receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_CONNECT, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::NetworkConnectEvent>(rtype::network::unpackNetworkConnectEvent(data));
         });
@@ -35,6 +37,10 @@ namespace server::managers
 
         receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_PONG, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::NetworkPongEvent>(rtype::network::unpackNetworkPongEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_ALIVE, [](game::network::NetworkData &) -> void {
+            // Keep-alive packet, no action needed
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_FETCH, [engine](game::network::NetworkData &data) -> void {
