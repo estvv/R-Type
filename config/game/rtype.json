@@ -169,6 +169,45 @@
             "scale": { "factor": 4 },
             "damage": { "factor": 25 }
         },
+        "BIT_UNIT": {
+            "type": { "ref": 24 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 16, "h": 16 },
+            "speed": { "speed": 0 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 2, "right": 0, "bottom": 2, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "life": { "health": 1000, "maxHealth": 1000 },
+            "damage": { "factor": 10000 },
+            "scale": { "factor": 3 }
+        },
+        "ZIPP": {
+            "type": { "ref": 25 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 16, "h": 16 },
+            "speed": { "speed": 100 },
+            "range": { "range": 1300 },
+            "rate": { "rate": 0.15 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 4, "right": 0, "bottom": 3, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "life": { "health": 10, "maxHealth": 10 },
+            "scale": { "factor": 3 }
+        },
         "WALL": {
             "type": { "ref": 30 },
             "network": { "id": -1 },

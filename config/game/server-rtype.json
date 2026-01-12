@@ -24,6 +24,11 @@
             "patterns": [
                 "tracker"
             ]
+        },
+        "ZIPP": {
+            "patterns": [
+                "tracker"
+            ]
         }
     }
 }

@@ -94,6 +94,18 @@
                 "rect": { "x": 0, "y": 64, "w": 16, "h": 16 }
             }
         },
+        "BIT_UNIT": {
+            "render": {
+                "key": "BIT_UNIT",
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+            }
+        },
+        "ZIPP": {
+            "render": {
+                "key": "ZIPPER",
+                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+            }
+        },
         "WALL": {
             "render": {
                 "key": "WALL",

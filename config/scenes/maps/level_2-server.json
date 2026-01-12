@@ -27,8 +27,9 @@
     ],
     "level_data": [
         {
-            "ref": 22,
-            "position": { "x": 300, "y": 500 }
+            "ref": 25,
+            "position": { "x": 1100, "y": 500 },
+            "velocity": { "x": 10, "y": 0 }
         }
     ]
 }
