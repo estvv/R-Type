@@ -23,6 +23,31 @@ namespace game::network
     constexpr uint8_t BATCH_RESEND_OPCODE = 254;
 
     /**
+     * @brief Maximum size of the batch buffer in bytes
+     */
+    constexpr std::size_t BATCH_MAX_SIZE = 1000;
+
+    /**
+     * @brief Size of the batch header (count field) in bytes
+     */
+    constexpr std::size_t BATCH_HEADER_SIZE = 2;
+
+    /**
+     * @brief Multiplier for RTT to calculate timeout
+     */
+    constexpr double RTT_MULTIPLIER = 1.5;
+
+    /**
+     * @brief Minimum timeout in milliseconds
+     */
+    constexpr double MIN_TIMEOUT_MS = 50.0;
+
+    /**
+     * @brief Initial RTT value
+     */
+    constexpr double INITIAL_RTT = 100.0;
+
+    /**
      * @brief Information about a sent packet for retransmission
      */
     struct SentPacketInfo
@@ -44,7 +69,7 @@ namespace game::network
             uint32_t _localSequenceId = 0;
             uint32_t _remoteSequenceId = 0;
             uint32_t _ackBitfield = 0;
-            double _rtt = 100.0;
+            double _rtt = INITIAL_RTT;
             std::vector<SentPacketInfo> _pendingPackets;
             bool _initialized = false;
     };
