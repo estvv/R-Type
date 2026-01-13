@@ -63,12 +63,12 @@ namespace client::core
             /**
              * @brief Type aliases for network components
              */
-            using ClientDriver = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
             /**
              * @brief Type alias for the client receive system
              */
-            using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::PACKET_MAX_SIZE>;
 
             /**
              * @brief Construct a new ClientApplication object

@@ -32,14 +32,9 @@ namespace game::network::handlers
     constexpr uint16_t KEEP_ALIVE_TIMEOUT_MS = 200;
 
     /**
-     * @brief Size of the client recv buffer
-     */
-    constexpr uint16_t CLIENT_RECV_BUFFER_SIZE = 1024;
-
-    /**
      * @brief UDP Client for R-Type
      */
-    class ClientHandler final : public ANetworkHandler<CLIENT_RECV_BUFFER_SIZE>
+    class ClientHandler final : public ANetworkHandler<PACKET_MAX_SIZE>
     {
         public:
             /**

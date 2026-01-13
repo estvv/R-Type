@@ -45,9 +45,9 @@
 namespace server::core
 {
     /**
-     * @brief Type aliases for better readability
+     * @brief Network Driver specialized for the server
      */
-    using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+    using ServerDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
     /**
      * @brief ServerApplication class

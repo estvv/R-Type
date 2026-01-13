@@ -31,14 +31,14 @@
 namespace server::managers
 {
     /**
-     * @brief Type alias for the server receive system
+     * @brief Network Receive System specialized for the server
      */
-    using ServerReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+    using ServerReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::PACKET_MAX_SIZE>;
 
     /**
-     * @brief Type aliases for better readability
+     * @brief Network Driver specialized for the server
      */
-    using ServerDriver = game::components::NetworkDriver<game::network::handlers::SERVER_RECV_BUFFER_SIZE>;
+    using ServerDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
     /**
      * @brief Setup all server-related components

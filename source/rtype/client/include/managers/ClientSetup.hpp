@@ -27,14 +27,14 @@
 namespace client::managers
 {
     /**
-     * @brief Type aliases for network components
+     * @brief Network Driver specialized for the client
      */
-    using ClientDriver = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+    using ClientDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
     /**
-     * @brief Type alias for the client receive system
+     * @brief Network Receive System specialized for the client
      */
-    using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+    using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::PACKET_MAX_SIZE>;
 
     /**
      * @brief Setup all client-related components and systems
