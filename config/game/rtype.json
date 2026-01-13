@@ -134,7 +134,7 @@
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 0 },
+            "speed": { "speed": 50 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 1, "bottom": 1, "left": 0 },
@@ -206,6 +206,25 @@
                 ]
             },
             "life": { "health": 10, "maxHealth": 10 },
+            "scale": { "factor": 3 }
+        },
+        "MANX": {
+            "type": { "ref": 26 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "speed": { "speed": 125 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 4, "right": 5, "bottom": 4, "left": 5 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "life": { "health": 10, "maxHealth": 10 },
+            "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
         "WALL": {

@@ -21,7 +21,8 @@ namespace server::components
         NONE = 0,
         VERTICAL = 1 << 0,
         SHOOT_ON_SIGHT = 1 << 1,
-        TRACKER = 1 << 2
+        TRACKER = 1 << 2,
+        PATROL_ATTACK = 1 << 3
     };
 
     inline auto operator|(AIPatternType a, AIPatternType b) -> AIPatternType

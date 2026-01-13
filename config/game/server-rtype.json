@@ -29,6 +29,11 @@
             "patterns": [
                 "tracker"
             ]
+        },
+        "MANX": {
+            "patterns": [
+                "patrol_attack"
+            ]
         }
     }
 }

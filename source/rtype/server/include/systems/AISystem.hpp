@@ -25,6 +25,7 @@
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
+#include "components/Rectangle.hpp"
 
 #include "managers/EventManager.hpp"
 
@@ -108,6 +109,18 @@ namespace server::systems
              * @param speed The speed of the entity
              */
             auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt) -> void;
+
+            /**
+             * @brief Update patrol attack pattern
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param vel The velocity component
+             * @param ai The AI pattern component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             */
+            auto _updatePatrolAttackPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void;
 
             /**
              * @brief Handle tracker timer

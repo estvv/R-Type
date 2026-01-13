@@ -6,7 +6,6 @@
 */
 
 #include "systems/AISystem.hpp"
-#include <iostream>
 
 namespace server::systems
 {
@@ -43,6 +42,10 @@ namespace server::systems
 
             if (ai.getType() & AIPatternType::TRACKER && r.entityHasComponent<Range>(ranges, i) && r.entityHasComponent<Rate>(rates, i)) {
                 this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt);
+            }
+
+            if (ai.getType() & AIPatternType::PATROL_ATTACK) {
+                this->_updatePatrolAttackPattern(r, pos, vel, ai, i, speed);
             }
         }
     }
@@ -210,6 +213,82 @@ namespace server::systems
             this->_applyTracker(r, pos, vel, rate, ai, entityId, speed, dt, target.value());
         } else {
             ai.resetTrackingTime();
+        }
+    }
+
+    auto AISystem::_updatePatrolAttackPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void
+    {
+        auto &netIds = r.getComponents<game::components::NetworkID>();
+        auto &rectangles = r.getComponents<engine::components::Rectangle>();
+        auto &positions = r.getComponents<engine::components::Position>();
+        auto &types = r.getComponents<rtype::components::Type>();
+
+        bool playerInSight = false;
+        float myY = static_cast<float>(pos.getY());
+        float myHeight = 32.0F;
+
+        if (entityId < rectangles.size() && rectangles[entityId]) {
+            myHeight = rectangles[entityId]->getHeight();
+        }
+
+        for (auto &&[j, targetPos, type] : engine::ecs::Zipper(positions, types)) {
+            if (type.getType() == static_cast<int>(rtype::enums::EntityType::PLAYER)) {
+                float pY = static_cast<float>(targetPos.getY());
+                float pH = 32.0f;
+
+                if (j < rectangles.size() && rectangles[j]) {
+                    pH = rectangles[j]->getHeight();
+                }
+
+                if (myY < pY + pH && myY + myHeight > pY) {
+                    playerInSight = true;
+                    break;
+                }
+            }
+        }
+
+        float startX = ai.getStartX();
+        float startY = ai.getStartY();
+        float currentX = static_cast<float>(pos.getX());
+        float currentY = static_cast<float>(pos.getY());
+
+        int16_t targetVx = 0;
+        int16_t targetVy = vel.getVy();
+
+        if (playerInSight) {
+            targetVx = static_cast<int16_t>(-speed);
+            targetVy = 0;
+        }
+        else {
+            if (currentX < startX - 5.0f) {
+                targetVx = static_cast<int16_t>(speed);
+                targetVy = 0;
+            }
+            else {
+                targetVx = 0;
+
+                float amplitude = 100.0F;
+
+                if (targetVy == 0) {
+                    targetVy = static_cast<int16_t>(speed);
+                }
+
+                if (currentY <= startY - amplitude && targetVy < 0) {
+                    targetVy = static_cast<int16_t>(speed);
+                } else if (currentY >= startY + amplitude && targetVy > 0) {
+                    targetVy = static_cast<int16_t>(-speed);
+                }
+            }
+        }
+
+        // 3. Application si changement
+        if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
+            vel.setVx(targetVx);
+            vel.setVy(targetVy);
+
+            if (entityId < netIds.size() && netIds[entityId]) {
+                this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+            }
         }
     }
 }

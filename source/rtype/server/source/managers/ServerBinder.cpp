@@ -34,6 +34,8 @@ namespace server::managers
                             type |= server::components::AIPatternType::SHOOT_ON_SIGHT;
                         } else if (static_cast<std::string>(p) == "tracker") {
                             type |= server::components::AIPatternType::TRACKER;
+                        } else if (static_cast<std::string>(p) == "patrol_attack") {
+                            type |= server::components::AIPatternType::PATROL_ATTACK;
                         }
                     } catch (const engine::errors::BadTypeError &) {
                         if (p.hasKey("type")) {
