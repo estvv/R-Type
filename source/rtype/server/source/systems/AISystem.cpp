@@ -156,7 +156,7 @@ namespace server::systems
 
                 if (distSq < (range.getMax() * range.getMax()) && distSq < minDistSq) {
                     minDistSq = distSq;
-                    nearestTarget = engine::math::Point2D<int16_t>(static_cast<int16_t>(targetPos.getX()), static_cast<int16_t>(targetPos.getY()));
+                    nearestTarget = engine::math::Point2D<int16_t>(targetPos.getX(), targetPos.getY());
                     found = true;
                 }
             }
@@ -172,7 +172,7 @@ namespace server::systems
     auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate, server::components::AIPattern &ai,
                                  std::size_t entityId, float speed, double dt, const engine::math::Point2D<int16_t> &target) -> void
     {
-        ai.addTrackerTime(dt);
+        ai.addTrackerTime(static_cast<float>(dt));
 
         float targetDirX = static_cast<float>(target.getX()) - static_cast<float>(pos.getX());
         float targetDirY = static_cast<float>(target.getY()) - static_cast<float>(pos.getY());
