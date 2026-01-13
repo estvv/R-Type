@@ -23,7 +23,7 @@ namespace game::network
     auto Packet::serialize(void) const -> std::vector<uint8_t>
     {
         std::vector<uint8_t> buffer;
-        // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + AckBitfield (4) + Reliable (1) + Payload Size (2) + Original Size (2) = 22 bytes
+        // Header: Magic (4) + Opcode (1) + Seq (4) + Ack (4) + AckBitfield (4) + Reliable (1) + Payload Size (2) + Original Size (2) = PACKET_HEADER_SIZE bytes
         buffer.reserve(sizeof(this->_magic) + sizeof(this->_opcode) + sizeof(this->_sequenceId) + sizeof(this->_ackId) + sizeof(this->_ackBitfield) + sizeof(this->_isReliable) +
                        sizeof(this->_payloadSize) + sizeof(this->_originalPayloadSize) + this->_payload.size());
 
@@ -83,7 +83,7 @@ namespace game::network
 
     auto Packet::deserialize(const std::vector<uint8_t> &data) -> Packet
     {
-        if (data.size() < 22) {
+        if (data.size() < PACKET_HEADER_SIZE) {
             throw engine::errors::PacketError("Packet too small to contain header.");
         }
 
@@ -99,10 +99,10 @@ namespace game::network
         uint32_t ackBitfield = data[13] | (static_cast<uint32_t>(data[14]) << 8) | (static_cast<uint32_t>(data[15]) << 16) | (static_cast<uint32_t>(data[16]) << 24);
         bool isReliable = data[17] != 0;
 
-        uint16_t size = data[18] | (static_cast<uint16_t>(data[19]) << 8);
-        uint16_t originalSize = data[20] | (static_cast<uint16_t>(data[21]) << 8);
+        uint16_t size = data[PACKET_PAYLOAD_SIZE_OFFSET] | (static_cast<uint16_t>(data[PACKET_PAYLOAD_SIZE_OFFSET + 1]) << 8);
+        uint16_t originalSize = data[PACKET_ORIGINAL_SIZE_OFFSET] | (static_cast<uint16_t>(data[PACKET_ORIGINAL_SIZE_OFFSET + 1]) << 8);
 
-        if (data.size() - 22 != size) {
+        if (data.size() - PACKET_HEADER_SIZE != size) {
             throw engine::errors::PacketError("Payload size mismatch.");
         }
 
@@ -120,7 +120,7 @@ namespace game::network
         if (size < originalSize) {
             std::vector<uint8_t> decompressed_payload;
             decompressed_payload.resize(originalSize);
-            const void *source_ptr = &data[22];
+            const void *source_ptr = &data[PACKET_HEADER_SIZE];
             void *dest_ptr = decompressed_payload.data();
             int decompressed_size = LZ4_decompress_safe(static_cast<const char *>(source_ptr), static_cast<char *>(dest_ptr), static_cast<int>(size), static_cast<int>(originalSize));
             if (decompressed_size < 0) {
@@ -132,7 +132,7 @@ namespace game::network
             packet._payload.assign(decompressed_payload.begin(), decompressed_payload.end());
             packet._payloadSize = originalSize;
         } else {
-            packet._payload.assign(data.begin() + 22, data.end());
+            packet._payload.assign(data.begin() + PACKET_HEADER_SIZE, data.end());
         }
 
         return packet;
