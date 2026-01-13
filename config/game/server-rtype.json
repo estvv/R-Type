@@ -40,7 +40,7 @@
                 "patrol_attack"
             ]
         },
-        "BOSS": {
+        "HEAD_BOSS": {
             "patterns": [
                 {
                     "type": "boss",

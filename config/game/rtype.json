@@ -228,7 +228,7 @@
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
-        "BOSS": {
+        "BIG_BOSS": {
             "type": { "ref": 27 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
@@ -243,17 +243,36 @@
                     "ally_bullet"
                 ]
             },
-            "weapon": {
-                "projectile_ref": 28,
-                "fire_rate": 0.8,
-                "velocity": { "x": -200, "y": 0 }
-            },
-            "life": { "health": 10, "maxHealth": 10 },
+            "life": { "health": 1000, "maxHealth": 1000 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
-        "BOSS_MISSILE": {
+        "HEAD_BOSS": {
             "type": { "ref": 28 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "speed": { "speed": 0 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "weapon": {
+                "projectile_ref": 29,
+                "fire_rate": 0.8,
+                "velocity": { "x": -200, "y": 0 }
+            },
+            "life": { "health": 100, "maxHealth": 100 },
+            "damage": { "factor": 10000 },
+            "scale": { "factor": 3.2 }
+        },
+        "BOSS_MISSILE": {
+            "type": { "ref": 29 },
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },

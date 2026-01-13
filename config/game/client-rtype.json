@@ -113,10 +113,16 @@
                 "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
             }
         },
-        "BOSS": {
+        "BIG_BOSS": {
             "render": {
                 "key": "BOSS",
                 "rect": { "x": 0, "y": 0, "w": 160, "h": 216 }
+            }
+        },
+        "HEAD_BOSS": {
+            "render": {
+                "key": "BOSS",
+                "rect": { "x": 0, "y": 216, "w": 32, "h": 32 }
             }
         },
         "BOSS_MISSILE": {
