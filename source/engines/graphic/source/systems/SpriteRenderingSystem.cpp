@@ -48,8 +48,8 @@ namespace graphic::systems
             if (tileW <= 0 || tileH <= 0)
                 continue;
 
-            for (int currentY = 0; currentY < destH; currentY += tileH) {
-                for (int currentX = 0; currentX < destW; currentX += tileW) {
+            for (int currentY = 0; currentY < static_cast<int>(destH); currentY += static_cast<int>(tileH)) {
+                for (int currentX = 0; currentX < static_cast<int>(destW); currentX += static_cast<int>(tileW)) {
                     float renderW = std::min(tileW, destW - static_cast<float>(currentX));
                     float renderH = std::min(tileH, destH - static_cast<float>(currentY));
 
@@ -57,7 +57,8 @@ namespace graphic::systems
                     float renderSrcH = renderH / scaleFactor;
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
-                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW), static_cast<int>(renderH));
+                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
+                                                 static_cast<int>(renderH));
                 }
             }
         }

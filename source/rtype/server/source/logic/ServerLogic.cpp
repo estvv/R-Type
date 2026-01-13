@@ -617,9 +617,9 @@ namespace server::logic
                     }
                 } else if (pu->getType() == rtype::components::PowerUpType::HEAL) {
                     if (lives[playerEnt]) {
-                        uint8_t currentHealth = static_cast<uint8_t>(lives[playerEnt]->getHealth());
-                        uint8_t maxHealth = static_cast<uint8_t>(lives[playerEnt]->getMaxHealth());
-                        uint8_t newHealth = currentHealth + static_cast<uint8_t>(pu->getValue());
+                        int8_t currentHealth = static_cast<int8_t>(lives[playerEnt]->getHealth());
+                        int8_t maxHealth = static_cast<int8_t>(lives[playerEnt]->getMaxHealth());
+                        int8_t newHealth = currentHealth + static_cast<int8_t>(pu->getValue());
 
                         if (newHealth > maxHealth)
                             newHealth = maxHealth;
