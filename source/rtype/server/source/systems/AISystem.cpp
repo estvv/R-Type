@@ -242,7 +242,7 @@ namespace server::systems
         for (auto &&[j, targetPos, type] : engine::ecs::Zipper(positions, types)) {
             if (type.getType() == static_cast<int>(rtype::enums::EntityType::PLAYER)) {
                 float pY = static_cast<float>(targetPos.getY());
-                float pH = 32.0f;
+                float pH = 32.0F;
 
                 if (j < rectangles.size() && rectangles[j]) {
                     pH = rectangles[j]->getHeight();
@@ -267,7 +267,7 @@ namespace server::systems
             targetVx = static_cast<int16_t>(-speed);
             targetVy = 0;
         } else {
-            if (currentX < startX - 5.0f) {
+            if (currentX < startX - 5.0F) {
                 targetVx = static_cast<int16_t>(speed);
                 targetVy = 0;
             } else {
@@ -314,7 +314,7 @@ namespace server::systems
                 float pY = static_cast<float>(targetPos.getY());
 
                 if (pX < myX && (myX - pX) <= shootRange) {
-                    if (std::abs(pY - myY) < 300.0f) {
+                    if (std::abs(pY - myY) < 300.0F) {
                         playerInRange = true;
                         break;
                     }

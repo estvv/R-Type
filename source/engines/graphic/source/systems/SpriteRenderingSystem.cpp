@@ -42,26 +42,22 @@ namespace graphic::systems
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            // Tiling Logic
             float tileW = srcW * scaleFactor;
             float tileH = srcH * scaleFactor;
 
-            // Avoid infinite loops if texture has 0 dimensions
             if (tileW <= 0 || tileH <= 0)
                 continue;
 
-            for (float currentY = 0; currentY < destH; currentY += tileH) {
-                for (float currentX = 0; currentX < destW; currentX += tileW) {
-                    // Calculate render size for this tile (clip if it exceeds destination)
-                    float renderW = std::min(tileW, destW - currentX);
-                    float renderH = std::min(tileH, destH - currentY);
+            for (int currentY = 0; currentY < destH; currentY += tileH) {
+                for (int currentX = 0; currentX < destW; currentX += tileW) {
+                    float renderW = std::min(tileW, destW - static_cast<float>(currentX));
+                    float renderH = std::min(tileH, destH - static_cast<float>(currentY));
 
-                    // Adjust source size to match the clipped render size (avoids stretching/squashing)
                     float renderSrcW = renderW / scaleFactor;
                     float renderSrcH = renderH / scaleFactor;
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
-                                                 static_cast<int>(destX + currentX), static_cast<int>(destY + currentY), static_cast<int>(renderW), static_cast<int>(renderH));
+                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW), static_cast<int>(renderH));
                 }
             }
         }

@@ -617,20 +617,17 @@ namespace server::logic
                     }
                 } else if (pu->getType() == rtype::components::PowerUpType::HEAL) {
                     if (lives[playerEnt]) {
-                        int currentHealth = static_cast<int>(lives[playerEnt]->getHealth());
-                        int maxHealth = static_cast<int>(lives[playerEnt]->getMaxHealth());
-                        int newHealth = currentHealth + static_cast<int>(pu->getValue());
+                        uint8_t currentHealth = static_cast<uint8_t>(lives[playerEnt]->getHealth());
+                        uint8_t maxHealth = static_cast<uint8_t>(lives[playerEnt]->getMaxHealth());
+                        uint8_t newHealth = currentHealth + static_cast<uint8_t>(pu->getValue());
 
                         if (newHealth > maxHealth)
                             newHealth = maxHealth;
 
-                        lives[playerEnt]->setHealth(static_cast<int8_t>(newHealth));
+                        lives[playerEnt]->setHealth(newHealth);
                         consumed = true;
                     }
-                } else if (pu->getType() == rtype::components::PowerUpType::BIG_WEAPON) {
-                    weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
-                    consumed = true;
-                } else if (pu->getType() == rtype::components::PowerUpType::AI_TRACKING) {
+                } else {
                     weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
                     consumed = true;
                 }

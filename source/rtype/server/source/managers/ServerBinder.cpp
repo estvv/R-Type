@@ -63,7 +63,8 @@ namespace server::managers
                                     try {
                                         float val = static_cast<float>(p[key]);
                                         params[currentType][key] = val;
-                                    } catch (...) {
+                                    } catch (const std::exception &) {
+                                        engine::logger::Logger::warn("Invalid parameter value for AI Pattern '" + typeStr + "' param '" + key + "'");
                                     }
                                 }
                             }
