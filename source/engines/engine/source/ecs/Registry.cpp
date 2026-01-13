@@ -56,11 +56,13 @@ namespace engine::ecs
 
     auto Registry::runSystems(void) -> void
     {
-        for (auto &s : this->_globalSystems) {
+        auto globalSystemsCopy = this->_globalSystems;
+        for (auto &s : globalSystemsCopy) {
             s();
         }
 
-        for (auto &s : this->_systems) {
+        auto systemsCopy = this->_systems;
+        for (auto &s : systemsCopy) {
             s();
         }
     }
