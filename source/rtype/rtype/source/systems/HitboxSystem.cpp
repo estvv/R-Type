@@ -37,7 +37,7 @@ namespace rtype::systems
 
                 if (this->_isColliding(posA, hitboxA, rectA, scaleA, posB, hitboxB, rectB, scaleB)) {
                     if (hitboxA.collidesWith(hitboxB.getType()) && hitboxB.collidesWith(hitboxA.getType())) {
-                        detectedCollisions.emplace_back(rtype::events::EntityCollisionEvent(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), netIds[j]->getID()));
+                        detectedCollisions.emplace_back(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), netIds[j]->getID());
                     }
                 }
             }
