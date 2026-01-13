@@ -125,6 +125,15 @@ namespace server::protocol
         server->broadcast(data.getPacket());
     }
 
+    auto handleSendGameUpdateScroll(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateScrollEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_UPDATE_SCROLL");
+
+        game::network::NetworkData data = rtype::network::packGameUpdateScrollEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
     auto handleSendGameFinished(const std::shared_ptr<Handler> &server, const rtype::events::GameFinishedEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_FINISHED");
@@ -175,6 +184,15 @@ namespace server::protocol
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_VELOCITY");
 
         game::network::NetworkData data = rtype::network::packEntityUpdateVelocityEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityUpdateRectangle(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_RECTANGLE");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdateRectangleEvent(event);
 
         server->broadcast(data.getPacket());
     }

@@ -102,21 +102,21 @@ namespace rtype::components
              *
              * @param projectile_ref The new template id of the projectile
              */
-            auto setProjectileRef(uint8_t projectile_ref) -> void = delete;
+            auto setProjectileRef(uint8_t projectile_ref) -> void;
 
             /**
              * @brief Set the Fire Rate
              *
              * @param fire_rate The new fire rate
              */
-            auto setFireRate(float fire_rate) -> void = delete;
+            auto setFireRate(float fire_rate) -> void;
 
             /**
              * @brief Set the Velocity object
              *
              * @param velocity The new velocity of the projectile
              */
-            auto setVelocity(const engine::math::Vector2D<int16_t> &velocity) -> void = delete;
+            auto setVelocity(const engine::math::Vector2D<int16_t> &velocity) -> void;
 
             /**
              * @brief Set the Cooldown time

@@ -167,6 +167,14 @@ namespace rtype::network
     auto packGameUpdateMetadataEvent(const events::GameUpdateMetadataEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a GameUpdateScrollEvent into NetworkData
+     *
+     * @param event The GameUpdateScrollEvent to pack
+     * @return The packed network data
+     */
+    auto packGameUpdateScrollEvent(const events::GameUpdateScrollEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a GameClientActionEvent into NetworkData
      *
      * @param event The GameClientActionEvent to pack
@@ -221,6 +229,14 @@ namespace rtype::network
      * @return The packed network data
      */
     auto packEntityUpdateVelocityEvent(const events::EntityUpdateVelocityEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a EntityUpdateRectangleEvent into NetworkData
+     *
+     * @param event The EntityUpdateRectangleEvent to pack
+     * @return The packed network data
+     */
+    auto packEntityUpdateRectangleEvent(const events::EntityUpdateRectangleEvent &event) -> game::network::NetworkData;
 
     /**
      * @brief Pack a DevDirectConnectEvent into NetworkData

@@ -173,7 +173,15 @@ namespace client::logic
      * @param handler The client handler
      * @param event The GameUpdateMetadataEvent
      */
-    auto onGameUpdateMetadata(const std::shared_ptr<Handler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void;
+    auto onGameUpdateMetadata(const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param event The GameUpdateScrollEvent
+     */
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateScrollEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_CLIENT_ACTION event
@@ -231,6 +239,14 @@ namespace client::logic
      * @param event The EntityUpdateVelocityEvent
      */
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_RECTANGLE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateRectangleEvent
+     */
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 
     /**
      * @brief Handle a UI_ACTION event

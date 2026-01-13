@@ -165,6 +165,10 @@ namespace server::managers
             server::logic::onGameUpdateMetadata(engine, handler, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine, handler](const rtype::events::GameUpdateScrollEvent &event) -> void {
+            server::logic::onGameUpdateScroll(engine, handler, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine](const rtype::events::GameClientActionEvent &event) -> void {
             server::logic::onGameClientAction(engine, event);
         });
@@ -175,6 +179,10 @@ namespace server::managers
 
         engine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([engine, handler](const rtype::events::EntitySpawnEvent &event) -> void {
             server::logic::onEntitySpawn(engine, handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {
+            server::logic::onEntityCollision(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine, handler](const rtype::events::EntityKillEvent &event) -> void {
@@ -189,8 +197,8 @@ namespace server::managers
             server::logic::onEntityUpdateVelocity(engine, handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine, handler](const rtype::events::EntityCollisionEvent &event) -> void {
-            server::logic::onEntityCollision(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateRectangleEvent>([engine, handler](const rtype::events::EntityUpdateRectangleEvent &event) -> void {
+            server::logic::onEntityUpdateRectangle(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler, sceneManager](const rtype::events::DevDirectConnectEvent &event) -> void {

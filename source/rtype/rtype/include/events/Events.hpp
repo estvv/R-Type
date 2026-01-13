@@ -34,12 +34,14 @@
 #include "events/game/GameSoundEvent.hpp"
 #include "events/game/GameStartEvent.hpp"
 #include "events/game/GameUpdateMetadataEvent.hpp"
+#include "events/game/GameUpdateScrollEvent.hpp"
 
 // Entity Events
 #include "events/entity/EntityCollisionEvent.hpp"
 #include "events/entity/EntityKillEvent.hpp"
 #include "events/entity/EntitySpawnEvent.hpp"
 #include "events/entity/EntityUpdatePositionEvent.hpp"
+#include "events/entity/EntityUpdateRectangleEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 
 // UI Events

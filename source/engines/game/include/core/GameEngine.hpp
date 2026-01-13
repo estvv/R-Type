@@ -93,7 +93,7 @@ namespace game::core
              *
              * @param config Configuration JSON object
              */
-            auto fetchComponents(const engine::config::JsonObject &config) -> void;
+            auto fetchComponents(const engine::config::JsonObject &config, const std::string &key = "entities") -> void;
 
             /**
              * @brief Add entity templates to the engine

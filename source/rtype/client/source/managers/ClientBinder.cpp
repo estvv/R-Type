@@ -27,7 +27,7 @@ namespace client::managers
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Client", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             client::systems::GameInteractionSystem gameInteractionSystem(input, e);
 
             for (const auto &actionStr : clientConfig["keybinds"].getKeys()) {
@@ -49,14 +49,11 @@ namespace client::managers
             r.addSystem<rtype::components::Controllable, game::components::NetworkID>(gameInteractionSystem);
         });
 
-        factory.bindSystem("MenuInteractionSystem", [input](const auto &e, engine::ecs::Registry &r) -> void {
-            r.registerComponent<engine::components::Rectangle>();
-            r.registerComponent<graphic::components::Clickable>();
-
+        factory.bindSystem("MenuInteractionSystem", [input](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, graphic::components::Clickable, engine::components::Rectangle>(client::systems::MenuInteractionSystem(input, e));
         });
 
-        factory.bindSystem("HitboxRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("HitboxRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Hitbox, engine::components::Scale>(client::systems::HitboxRenderingSystem(graphics));
         });
     }

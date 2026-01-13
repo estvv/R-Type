@@ -59,7 +59,7 @@ namespace rtype::logic
                             targetVx = static_cast<int16_t>(speed);
                             break;
                         case rtype::enums::GameAction::IDLE:
-                            targetVx = 0;
+                            targetVx = static_cast<int16_t>(speed / 4);
                             targetVy = 0;
                             break;
                         default:
@@ -170,15 +170,13 @@ namespace rtype::logic
                         positions[toPush]->setY(static_cast<int16_t>(positions[toPush]->getY() + static_cast<int16_t>(overlapBottom)));
                 }
 
-                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId, rtype::components::HitboxType type) -> void {
-                    if (type != rtype::components::HitboxType::WALL && ent < velocities.size() && velocities[ent]) {
-                        velocities[ent]->setVx(0);
-                        velocities[ent]->setVy(0);
-                        engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netId, 0, 0));
-                    }
+                auto stopEntity = [&](engine::ecs::Entity ent, uint32_t netId) -> void {
+                    velocities[ent]->setVx(0);
+                    velocities[ent]->setVy(0);
+                    engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netId, 0, 0));
                 };
-                stopEntity(entA, event.getNetworkIdA(), typeA);
-                stopEntity(entB, event.getNetworkIdB(), typeB);
+                stopEntity(entA, event.getNetworkIdA());
+                stopEntity(entB, event.getNetworkIdB());
 
                 return true;
             }
@@ -208,15 +206,11 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
-
             auto entity = findEntityByNetworkID(registry, event.getNetworkId());
-
             auto &positions = registry.getComponents<engine::components::Position>();
 
-            if (entity < positions.size() && positions[entity]) {
-                positions[entity]->setX(event.getPosition().getX());
-                positions[entity]->setY(event.getPosition().getY());
-            }
+            positions[entity]->setX(event.getPosition().getX());
+            positions[entity]->setY(event.getPosition().getY());
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Logic: Failed to update position: " + std::string(e.what()));
         }
@@ -226,17 +220,27 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
-
             auto entity = findEntityByNetworkID(registry, event.getNetworkId());
-
             auto &velocities = registry.getComponents<game::components::Velocity>();
 
-            if (entity < velocities.size() && velocities[entity]) {
-                velocities[entity]->setVx(event.getVelocity().getX());
-                velocities[entity]->setVy(event.getVelocity().getY());
-            }
+            velocities[entity]->setVx(event.getVelocity().getX());
+            velocities[entity]->setVy(event.getVelocity().getY());
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Logic: Failed to update velocity: " + std::string(e.what()));
+        }
+    }
+
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+            auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+
+            rectangles[entity]->setWidth(static_cast<float>(event.getSize().getX()));
+            rectangles[entity]->setHeight(static_cast<float>(event.getSize().getY()));
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Logic: Failed to update rectangle: " + std::string(e.what()));
         }
     }
 }

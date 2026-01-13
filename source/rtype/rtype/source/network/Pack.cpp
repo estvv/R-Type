@@ -204,6 +204,16 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
     }
 
+    auto packGameUpdateScrollEvent(const events::GameUpdateScrollEvent &event) -> game::network::NetworkData
+    {
+        GameUpdateScrollPacket packet = empty<GameUpdateScrollPacket>();
+
+        packet.speed = event.getSpeed();
+        packet.offset = event.getOffset();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_SCROLL), packet, true}};
+    }
+
     auto packGameClientActionEvent(const events::GameClientActionEvent &event) -> game::network::NetworkData
     {
         GameClientActionPacket packet = empty<GameClientActionPacket>();
@@ -270,6 +280,17 @@ namespace rtype::network
         packet.vy = event.getVelocity().getY();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY), packet}};
+    }
+
+    auto packEntityUpdateRectangleEvent(const events::EntityUpdateRectangleEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateRectanglePacket packet = empty<EntityUpdateRectanglePacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.w = event.getSize().getX();
+        packet.h = event.getSize().getY();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE), packet}};
     }
 
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData

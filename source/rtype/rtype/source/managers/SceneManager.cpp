@@ -49,8 +49,8 @@ namespace rtype::managers
         engine::logger::Logger::info("Changing to scene: " + std::to_string(sceneId));
         engine::logger::Logger::info("Loading scene from: " + path);
 
-        this->_engine->fetchComponents(sceneConfig);
-        this->_engine->addTemplates(engine::config::Parser::loadTemplates(sceneConfig));
+        this->_engine->fetchComponents(sceneConfig, "startup");
+        this->_engine->addTemplates(engine::config::Parser::loadTemplates(sceneConfig, "startup"));
 
         this->_engine->registerSystemsFromConfig(sceneConfig);
         if (isClient) {

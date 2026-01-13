@@ -9,6 +9,9 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
+#include <string>
+#include <unordered_map>
 #include "Timer.hpp"
 
 namespace server::components
@@ -18,7 +21,10 @@ namespace server::components
         NONE = 0,
         VERTICAL = 1 << 0,
         SHOOT_ON_SIGHT = 1 << 1,
-        TRACKER = 1 << 2
+        TRACKER = 1 << 2,
+        PATROL_ATTACK = 1 << 3,
+        GUARD = 1 << 4,
+        BOSS = 1 << 5
     };
 
     inline auto operator|(AIPatternType a, AIPatternType b) -> AIPatternType
@@ -46,6 +52,14 @@ namespace server::components
              * @param type pattern type
              */
             AIPattern(AIPatternType type);
+
+            /**
+             * @brief Construct a new AIPattern object
+             *
+             * @param type pattern type
+             * @param params pattern parameters
+             */
+            AIPattern(AIPatternType type, const std::map<AIPatternType, std::unordered_map<std::string, float>> &params);
 
             /**
              * @brief Copy constructor
@@ -142,23 +156,23 @@ namespace server::components
             auto setStartY(float y) -> void;
 
             /**
-             * @brief Get the Tracking Time object
+             * @brief Get the Param object
              *
-             * @return double
+             * @param type pattern type
+             * @param key parameter key
+             * @param defaultValue default value if key not found
+             * @return float
              */
-            auto getTrackingTime(void) const -> double;
+            auto getParam(AIPatternType type, const std::string &key, float defaultValue = 0.0F) const -> float;
 
             /**
-             * @brief Add time to the tracking timer
+             * @brief Set the Param object
              *
-             * @param time
+             * @param type pattern type
+             * @param key parameter key
+             * @param value parameter value
              */
-            auto addTrackerTime(double time) -> void;
-
-            /**
-             * @brief Reset the tracking timer
-             */
-            auto resetTrackingTime(void) -> void;
+            auto setParam(AIPatternType type, const std::string &key, float value) -> void;
 
         private:
             /**
@@ -177,8 +191,8 @@ namespace server::components
             float _startY;
 
             /**
-             * @brief tracking time for tracker pattern
+             * @brief pattern parameters
              */
-            double _trackerTime;
+            std::map<AIPatternType, std::unordered_map<std::string, float>> _params;
     };
 }

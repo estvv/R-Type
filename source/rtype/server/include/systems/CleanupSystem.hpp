@@ -8,6 +8,7 @@
 #pragma once
 
 #include "components/Controllable.hpp"
+#include "components/Hitbox.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Scroll.hpp"

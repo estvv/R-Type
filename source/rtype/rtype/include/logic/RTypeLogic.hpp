@@ -91,6 +91,14 @@ namespace rtype::logic
      * @param event The entity update velocity event
      */
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
+
+    /**
+     * @brief Update an entity's rectangle based on a EntityUpdateRectangleEvent
+     *
+     * @param engine The game engine
+     * @param event The entity update rectangle event
+     */
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

@@ -79,10 +79,10 @@ namespace game::core
         this->_engine->update();
     }
 
-    auto GameEngine::fetchComponents(const engine::config::JsonObject &config) -> void
+    auto GameEngine::fetchComponents(const engine::config::JsonObject &config, const std::string &key) -> void
     {
         try {
-            auto requirements = engine::config::Parser::fetchComponents(config);
+            auto requirements = engine::config::Parser::fetchComponents(config, key);
 
             this->_componentFactory->registerFromConfig(this->_engine->getRegistry(), requirements);
 
@@ -145,6 +145,8 @@ namespace game::core
                 continue;
             }
 
+            engine::logger::Logger::info("Spawning entity from template ref: " + std::to_string(static_cast<int>(spawnData["ref"])));
+
             auto entity = this->spawnEntity(this->getTemplateName(static_cast<int>(spawnData["ref"])));
             engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
@@ -161,13 +163,14 @@ namespace game::core
     auto GameEngine::registerSystemsFromConfig(const engine::config::JsonObject &config) -> void
     {
         auto gameConfigPath = (std::string)(config["game"]);
+        engine::config::JsonObject gameConfig(gameConfigPath);
         auto gameSystems = engine::config::Parser::fetchSystems(gameConfigPath);
 
-        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), gameSystems);
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), gameSystems, gameConfig);
 
         auto systems = engine::config::Parser::fetchSystems(config);
 
-        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), systems);
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), systems, config);
     }
 
     auto GameEngine::_applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "components/Background.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"

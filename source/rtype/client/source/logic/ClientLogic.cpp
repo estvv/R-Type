@@ -155,6 +155,18 @@ namespace client::logic
         rtype::logic::displayEvent(event);
     }
 
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateScrollEvent &event) -> void
+    {
+        auto &scrolls = engine->getEngine()->getRegistry().getComponents<engine::components::Scroll>();
+
+        for (auto &scroll : scrolls) {
+            if (scroll) {
+                scroll->setSpeed(event.getSpeed());
+                scroll->setOffset(event.getOffset());
+            }
+        }
+    }
+
     auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -310,6 +322,13 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityUpdateVelocity(engine, event);
+    }
+
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        rtype::logic::onEntityUpdateRectangle(engine, event);
     }
 
     auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void

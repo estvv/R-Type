@@ -88,7 +88,7 @@ namespace engine::managers
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Engine", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("ScrollSystem", [](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("ScrollSystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Scroll>(engine::systems::ScrollSystem());
         });
     }

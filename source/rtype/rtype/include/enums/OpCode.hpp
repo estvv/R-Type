@@ -40,12 +40,14 @@ namespace rtype::protocol
         GAME_UPDATE_METADATA = 0x31,
         GAME_CLIENT_ACTION = 0x32,
         GAME_FINISHED = 0x33,
+        GAME_UPDATE_SCROLL = 0x34,
 
         ENTITY_SPAWN = 0x40,
         ENTITY_COLLISION = 0x41,
         ENTITY_KILL = 0x42,
         ENTITY_UPDATE_POSITION = 0x43,
         ENTITY_UPDATE_VELOCITY = 0x44,
+        ENTITY_UPDATE_RECTANGLE = 0x45,
 
         DEV_DIRECT_CONNECT = 0x90,
         DEV_GOD_MODE = 0x91,

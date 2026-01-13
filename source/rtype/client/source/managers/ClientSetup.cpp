@@ -68,6 +68,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::GameUpdateMetadataEvent>(rtype::network::unpackGameUpdateMetadataEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::GAME_UPDATE_SCROLL, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::GameUpdateScrollEvent>(rtype::network::unpackGameUpdateScrollEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::GAME_FINISHED, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::GameFinishedEvent>(rtype::network::unpackGameFinishedEvent(data));
         });
@@ -86,6 +90,10 @@ namespace client::managers
 
         receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_POSITION, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(rtype::network::unpackEntityUpdatePositionEvent(data));
+        });
+
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdateRectangleEvent>(rtype::network::unpackEntityUpdateRectangleEvent(data));
         });
 
         receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_VELOCITY, [engine](game::network::NetworkData &data) -> void {
@@ -166,6 +174,10 @@ namespace client::managers
             client::logic::onGameUpdateMetadata(handler, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {
+            client::logic::onGameUpdateScroll(engine, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine, handler](const rtype::events::GameClientActionEvent &event) -> void {
             client::logic::onGameClientAction(engine, handler, event);
         });
@@ -188,6 +200,10 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([engine](const rtype::events::EntityCollisionEvent &event) -> void {
             client::logic::onEntityCollision(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateRectangleEvent>([engine](const rtype::events::EntityUpdateRectangleEvent &event) -> void {
+            client::logic::onEntityUpdateRectangle(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {

@@ -179,6 +179,16 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, pkt.score, pkt.latency};
     }
 
+    auto unpackGameUpdateScrollEvent(const game::network::NetworkData &data) -> events::GameUpdateScrollEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        GameUpdateScrollPacket pkt = {};
+
+        packet >> pkt;
+
+        return {enums::EventOrigin::NETWORK, pkt.speed, pkt.offset};
+    }
+
     auto unpackGameClientActionEvent(const game::network::NetworkData &data) -> events::GameClientActionEvent
     {
         game::network::Packet packet = data.getPacket();
@@ -247,6 +257,16 @@ namespace rtype::network
         packet >> pkt;
 
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.vx, pkt.vy};
+    }
+
+    auto unpackEntityUpdateRectangleEvent(const game::network::NetworkData &data) -> events::EntityUpdateRectangleEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        EntityUpdateRectanglePacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.w, pkt.h};
     }
 
     auto unpackDevDirectConnectEvent(const game::network::NetworkData &data) -> events::DevDirectConnectEvent

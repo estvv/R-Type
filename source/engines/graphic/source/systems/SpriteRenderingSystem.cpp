@@ -6,7 +6,7 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
-#include <iostream>
+#include <algorithm>
 
 namespace graphic::systems
 {
@@ -19,6 +19,8 @@ namespace graphic::systems
                                            engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                            engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
+        auto backgrounds = registry.getComponents<graphic::components::Background>();
+
         for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
             float scaleFactor = 1.0F;
 
@@ -26,18 +28,39 @@ namespace graphic::systems
                 scaleFactor = scales[i]->getFactor();
             }
 
+            if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
+                continue;
+            }
+
             auto srcX = spr.getX();
             auto srcY = spr.getY();
-            auto width = spr.getWidth();
-            auto height = spr.getHeight();
+            auto srcW = spr.getWidth();
+            auto srcH = spr.getHeight();
 
             auto destW = rect.getWidth() * scaleFactor;
             auto destH = rect.getHeight() * scaleFactor;
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(width), static_cast<int>(height), static_cast<int>(destX),
-                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH));
+            float tileW = srcW * scaleFactor;
+            float tileH = srcH * scaleFactor;
+
+            if (tileW <= 0 || tileH <= 0)
+                continue;
+
+            for (int currentY = 0; currentY < static_cast<int>(destH); currentY += static_cast<int>(tileH)) {
+                for (int currentX = 0; currentX < static_cast<int>(destW); currentX += static_cast<int>(tileW)) {
+                    float renderW = std::min(tileW, destW - static_cast<float>(currentX));
+                    float renderH = std::min(tileH, destH - static_cast<float>(currentY));
+
+                    float renderSrcW = renderW / scaleFactor;
+                    float renderSrcH = renderH / scaleFactor;
+
+                    this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
+                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
+                                                 static_cast<int>(renderH));
+                }
+            }
         }
     }
 }

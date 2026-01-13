@@ -9,12 +9,12 @@
 
 namespace engine::config
 {
-    auto Parser::fetchComponents(const JsonObject &config) -> std::vector<std::string>
+    auto Parser::fetchComponents(const JsonObject &config, const std::string &key) -> std::vector<std::string>
     {
         std::set<std::string> requirements;
 
         try {
-            auto entities = config["entities"];
+            auto entities = config[key];
             auto entityNames = entities.getKeys();
 
             for (const auto &name : entityNames) {
@@ -48,12 +48,12 @@ namespace engine::config
         return requirements;
     }
 
-    auto Parser::loadTemplates(const JsonObject &config) -> std::unordered_map<std::string, EntityTemplate>
+    auto Parser::loadTemplates(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, EntityTemplate>
     {
         std::unordered_map<std::string, EntityTemplate> templates;
 
         try {
-            auto entitiesMap = config["entities"];
+            auto entitiesMap = config[key];
             auto templateNames = entitiesMap.getKeys();
 
             for (const auto &templateName : templateNames) {

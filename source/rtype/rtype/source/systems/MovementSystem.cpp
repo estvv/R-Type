@@ -50,8 +50,10 @@ namespace rtype::systems
 
             if (worldFound && registry.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
                 float scale = 1.0F;
-                if (registry.entityHasComponent<engine::components::Scale>(scales, i))
+
+                if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
                     scale = scales[i]->getFactor();
+                }
 
                 if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, i) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, i)) {
                     float leftMargin = hitboxes[i]->getLeftMargin() * scale;

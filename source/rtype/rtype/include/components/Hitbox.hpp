@@ -21,7 +21,8 @@ namespace rtype::components
         ALLY_BULLET = 1 << 2,
         ALLY_POWERUP = 1 << 3,
         ENEMY = 1 << 4,
-        ENEMY_BULLET = 1 << 5
+        ENEMY_BULLET = 1 << 5,
+        PICKUP = 1 << 6
     };
 
     inline auto operator|(HitboxType a, HitboxType b) -> HitboxType
