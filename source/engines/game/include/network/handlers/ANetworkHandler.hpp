@@ -100,6 +100,8 @@ namespace game::network::handlers
 
             /**
              * @brief ASIO IO context
+             */
+            Context _ioContext;
 
             /**
              * @brief UDP Socket for network communication

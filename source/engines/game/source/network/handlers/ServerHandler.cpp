@@ -19,7 +19,7 @@ namespace game::network::handlers
     }
 
     ServerHandler::ServerHandler(Context &context) :
-        ANetworkHandler(context), _resendTimer(context.getInstance())
+        ANetworkHandler(context)
     {
     }
 

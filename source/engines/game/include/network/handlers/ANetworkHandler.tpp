@@ -29,8 +29,9 @@ namespace game::network::handlers
 
     template <uint16_t BufferSize>
     ANetworkHandler<BufferSize>::ANetworkHandler(Context &context) :
-        _socket(context), _recvBuffer{}
+        _socket(context), _reliabilityLayer(this->_socket), _reliabilityTimer(context.getInstance()), _recvBuffer{}
     {
+        this->_startReliabilityLoop();
     }
 
     template <uint16_t BufferSize>

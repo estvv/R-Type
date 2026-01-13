@@ -131,17 +131,17 @@ namespace game::network::handlers
              */
             virtual auto getClientUsername(uint32_t id) -> std::string;
 
+            /**
+             * @brief Check for inactive clients and remove them
+             */
+            auto checkTimeouts(void) -> void;
+
         protected:
             /**
              * @brief Construct a new Server object with a reference to a context
              * @param context The context to use
              */
             ServerHandler(Context &context);
-
-            /**
-             * @brief Check for inactive clients and remove them
-             */
-            auto checkTimeouts(void) -> void;
 
         private:
             /**

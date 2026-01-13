@@ -50,7 +50,7 @@ namespace server::managers
             if (it->second.endpoint == endpoint) {
                 it = this->_lobbyClients.erase(it);
             } else {
-                ++it;
+                it++;
             }
         }
     }
