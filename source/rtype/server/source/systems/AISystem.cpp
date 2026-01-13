@@ -21,6 +21,8 @@ namespace server::systems
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
 
+        std::vector<VelocityUpdate> updates;
+
         for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
             float speed = 100.0F;
             if (r.entityHasComponent<Speed>(speeds, i)) {
@@ -33,7 +35,7 @@ namespace server::systems
             }
 
             if (ai.getType() & AIPatternType::VERTICAL) {
-                this->_updateVerticalPattern(r, pos, vel, ai, i, speed);
+                this->_updateVerticalPattern(r, pos, vel, ai, i, speed, updates);
             }
 
             if (ai.getType() & server::components::AIPatternType::SHOOT_ON_SIGHT && r.entityHasComponent<rtype::components::Weapon>(weapons, i)) {
@@ -41,7 +43,7 @@ namespace server::systems
             }
 
             if (ai.getType() & AIPatternType::TRACKER && r.entityHasComponent<Range>(ranges, i) && r.entityHasComponent<Rate>(rates, i)) {
-                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt);
+                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt, updates);
             }
 
             if (ai.getType() & AIPatternType::PATROL_ATTACK) {
@@ -56,9 +58,13 @@ namespace server::systems
                 this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed, scrolls);
             }
         }
+
+        for (const auto &u : updates) {
+            this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, u.networkId, u.vx, u.vy));
+        }
     }
 
-    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void
+    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed, std::vector<VelocityUpdate> &updates) -> void
     {
         auto &netIds = r.getComponents<NetworkID>();
         float amplitude = 100.0F;
@@ -80,8 +86,8 @@ namespace server::systems
             velocityChanged = true;
         }
 
-        if (velocityChanged) {
-            this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+        if (velocityChanged && entityId < netIds.size() && netIds[entityId]) {
+            updates.push_back({netIds[entityId]->getID(), vel.getVx(), vel.getVy()});
         }
     }
 
@@ -152,7 +158,7 @@ namespace server::systems
     }
 
     auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate, std::size_t entityId, float speed,
-                                 const engine::math::Point2D<int16_t> &target) -> void
+                                 const engine::math::Point2D<int16_t> &target, std::vector<VelocityUpdate> &updates) -> void
     {
         float targetDirX = static_cast<float>(target.getX()) - static_cast<float>(pos.getX());
         float targetDirY = static_cast<float>(target.getY()) - static_cast<float>(pos.getY());
@@ -183,13 +189,14 @@ namespace server::systems
                 auto &netIds = r.getComponents<game::components::NetworkID>();
 
                 if (entityId < netIds.size() && netIds[entityId]) {
-                    this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+                    updates.push_back({netIds[entityId]->getID(), vel.getVx(), vel.getVy()});
                 }
             }
         }
     }
 
-    auto AISystem::_updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt) -> void
+    auto AISystem::_updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
+                                         std::vector<VelocityUpdate> &updates) -> void
     {
         float currentTime = ai.getParam(AIPatternType::TRACKER, "current_time");
 
@@ -204,7 +211,7 @@ namespace server::systems
         auto target = this->_findNearestTarget(r, pos, hitbox, range, entityId);
 
         if (target.has_value()) {
-            this->_applyTracker(r, pos, vel, rate, entityId, speed, target.value());
+            this->_applyTracker(r, pos, vel, rate, entityId, speed, target.value(), updates);
         }
     }
 

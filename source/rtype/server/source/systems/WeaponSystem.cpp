@@ -23,6 +23,17 @@ namespace server::systems
 
         this->_timer.restart();
 
+        struct SpawnRequest
+        {
+                uint32_t networkId;
+                uint8_t projectileRef;
+                float x;
+                float y;
+                float velX;
+                float velY;
+        };
+        std::vector<SpawnRequest> spawnList;
+
         for (auto &&[i, pos, weapon] : engine::ecs::Zipper(positions, weapons)) {
             weapon.decreaseCooldown(dt);
 
@@ -54,10 +65,17 @@ namespace server::systems
                     }
                     spawnY = hitboxStartY + (hitboxHeight / 2.0F) - (2.0F * scale);
                 }
-                this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getProjectileRef()});
-                this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<int16_t>(spawnX), static_cast<int16_t>(spawnY)});
-                this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, networkId, weapon.getVelocity().getX(), weapon.getVelocity().getY()});
+
+                spawnList.push_back({networkId, weapon.getProjectileRef(), spawnX, spawnY, static_cast<float>(weapon.getVelocity().getX()), static_cast<float>(weapon.getVelocity().getY())});
             }
+        }
+
+        for (const auto &req : spawnList) {
+            this->_eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, req.networkId, req.projectileRef});
+
+            this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, req.networkId, static_cast<int16_t>(req.x), static_cast<int16_t>(req.y)});
+
+            this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, req.networkId, static_cast<int16_t>(req.velX), static_cast<int16_t>(req.velY)});
         }
     }
 }

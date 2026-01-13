@@ -43,6 +43,7 @@ namespace server::systems
             return;
 
         float margin = 200.0F;
+        std::vector<uint32_t> entitiesToKill;
 
         for (auto &&[i, pos] : engine::ecs::Zipper(positions)) {
             if (!r.entityHasComponent<game::components::NetworkID>(netIds, i)) {
@@ -61,8 +62,12 @@ namespace server::systems
             float y = static_cast<float>(pos.getY());
 
             if (x < minX - margin || x > maxX + margin || y < minY - margin || y > maxY + margin) {
-                this->_eventManager->publish<rtype::events::EntityKillEvent>({rtype::enums::EventOrigin::LOCAL, netIds[i]->getID()});
+                entitiesToKill.push_back(netIds[i]->getID());
             }
+        }
+
+        for (uint32_t id : entitiesToKill) {
+            this->_eventManager->publish<rtype::events::EntityKillEvent>({rtype::enums::EventOrigin::LOCAL, id});
         }
     }
 }

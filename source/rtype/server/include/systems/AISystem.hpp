@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cmath>
+#include <vector>
 
 #include "Timer.hpp"
 #include "ecs/Registry.hpp"
@@ -36,6 +37,13 @@
 
 namespace server::systems
 {
+    struct VelocityUpdate
+    {
+            uint32_t networkId;
+            int16_t vx;
+            int16_t vy;
+    };
+
     class AISystem
     {
         public:
@@ -92,8 +100,9 @@ namespace server::systems
              * @param ai The AI pattern component
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
+             * @param updates Vector to store velocity updates
              */
-            auto _updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void;
+            auto _updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed, std::vector<VelocityUpdate> &updates) -> void;
 
             /**
              * @brief Update shoot-on-sight pattern
@@ -114,8 +123,11 @@ namespace server::systems
              * @param ai The AI pattern component
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
+             * @param dt The delta time since last update
+             * @param updates Vector to store velocity updates
              */
-            auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt) -> void;
+            auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
+                                       std::vector<VelocityUpdate> &updates) -> void;
 
             /**
              * @brief Update patrol attack pattern
@@ -178,8 +190,10 @@ namespace server::systems
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
              * @param target The target position
+             * @param updates Vector to store velocity updates
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target) -> void;
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target,
+                               std::vector<VelocityUpdate> &updates) -> void;
 
             /**
              * @brief Shared pointer to the EventManager
