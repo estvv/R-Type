@@ -19,7 +19,7 @@ namespace rtype::systems
     {
         auto &netIds = registry.getComponents<game::components::NetworkID>();
         auto &rectangles = registry.getComponents<engine::components::Rectangle>();
-        std::vector<rtype::events::EntityCollisionEvent> detectedCollisions;
+        std::vector<std::pair<uint32_t, uint32_t>> collisions;
 
         for (auto &&[i, posA, hitboxA, rectA] : engine::ecs::Zipper(positions, hitboxes, rectangles)) {
             for (auto &&[j, posB, hitboxB, rectB] : engine::ecs::Zipper(positions, hitboxes, rectangles)) {
@@ -37,14 +37,14 @@ namespace rtype::systems
 
                 if (this->_isColliding(posA, hitboxA, rectA, scaleA, posB, hitboxB, rectB, scaleB)) {
                     if (hitboxA.collidesWith(hitboxB.getType()) && hitboxB.collidesWith(hitboxA.getType())) {
-                        detectedCollisions.emplace_back(rtype::enums::EventOrigin::LOCAL, netIds[i]->getID(), netIds[j]->getID());
+                        collisions.emplace_back(netIds[i]->getID(), netIds[j]->getID());
                     }
                 }
             }
         }
 
-        for (const auto &event : detectedCollisions) {
-            this->_eventManager->publish<rtype::events::EntityCollisionEvent>(event);
+        for (const auto &[id1, id2] : collisions) {
+            this->_eventManager->publish<rtype::events::EntityCollisionEvent>({rtype::enums::EventOrigin::LOCAL, id1, id2});
         }
     }
 
