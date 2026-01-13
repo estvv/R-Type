@@ -151,8 +151,8 @@ namespace server::systems
         return std::nullopt;
     }
 
-    auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate,
-                                 std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target) -> void
+    auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate, std::size_t entityId, float speed,
+                                 const engine::math::Point2D<int16_t> &target) -> void
     {
         float targetDirX = static_cast<float>(target.getX()) - static_cast<float>(pos.getX());
         float targetDirY = static_cast<float>(target.getY()) - static_cast<float>(pos.getY());

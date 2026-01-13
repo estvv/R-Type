@@ -33,7 +33,6 @@
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/game/GameUpdateScrollEvent.hpp"
-#include "events/entity/EntityKillEvent.hpp"
 
 namespace server::systems
 {
@@ -180,8 +179,7 @@ namespace server::systems
              * @param speed The speed of the entity
              * @param target The target position
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target)
-                -> void;
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target) -> void;
 
             /**
              * @brief Shared pointer to the EventManager
