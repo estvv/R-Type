@@ -10,7 +10,7 @@
 namespace server::components
 {
     AIPattern::AIPattern(AIPatternType type) :
-        _type(type), _startX(-1.0F), _startY(-1.0F), _trackerTime(0.0)
+        _type(type), _startX(-1.0F), _startY(-1.0F), _trackerTime(0.0F)
     {
     }
 
@@ -25,7 +25,7 @@ namespace server::components
         other._type = AIPatternType::NONE;
         other._startX = -1.0F;
         other._startY = -1.0F;
-        other._trackerTime = 0.0;
+        other._trackerTime = 0.0F;
     }
 
     auto AIPattern::operator=(const AIPattern &other) -> AIPattern &
@@ -49,7 +49,7 @@ namespace server::components
             this->_trackerTime = other._trackerTime;
 
             other._startY = -1.0F;
-            other._trackerTime = 0.0;
+            other._trackerTime = 0.0F;
         }
         return *this;
     }
@@ -95,12 +95,12 @@ namespace server::components
         this->_startY = y;
     }
 
-    auto AIPattern::getTrackingTime(void) const -> double
+    auto AIPattern::getTrackingTime(void) const -> float
     {
         return this->_trackerTime;
     }
 
-    auto AIPattern::addTrackerTime(double time) -> void
+    auto AIPattern::addTrackerTime(float time) -> void
     {
         this->_trackerTime += time;
     }

@@ -75,7 +75,7 @@
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
-            "range": { "range": 100 },
+            "range": { "range": 800 },
             "rate": { "rate": 0.15 },
             "hitbox": {
                 "type": "ally_bullet",

@@ -158,16 +158,16 @@ namespace server::components
             /**
              * @brief Get the Tracking Time object
              *
-             * @return double
+             * @return float
              */
-            auto getTrackingTime(void) const -> double;
+            auto getTrackingTime(void) const -> float;
 
             /**
              * @brief Add time to the tracking timer
              *
              * @param time
              */
-            auto addTrackerTime(double time) -> void;
+            auto addTrackerTime(float time) -> void;
 
             /**
              * @brief Reset the tracking timer
@@ -212,7 +212,7 @@ namespace server::components
             /**
              * @brief tracking time for tracker pattern
              */
-            double _trackerTime;
+            float _trackerTime;
 
             /**
              * @brief pattern parameters

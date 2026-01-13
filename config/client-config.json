@@ -50,7 +50,7 @@
             "path": "./config/scenes/maps/tests/power_up-client.json"
         }
     },
-    "firstScene": 21,
+    "firstScene": 25,
     "keybinds": {
         "MOVE_UP": "KEY_Z",
         "MOVE_LEFT": "KEY_Q",

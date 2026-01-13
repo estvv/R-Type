@@ -178,7 +178,7 @@ namespace server::systems
              * @param entityId The ID of the entity
              * @return Optional point of the nearest target
              */
-            auto _findNearestTarget(Registry &r, Position &pos, Hitbox &hitbox, Range &range, std::size_t entityId) -> std::optional<engine::math::Point2D<uint16_t>>;
+            auto _findNearestTarget(Registry &r, Position &pos, Hitbox &hitbox, Range &range, std::size_t entityId) -> std::optional<engine::math::Point2D<int16_t>>;
 
             /**
              * @brief Apply tracker movement towards target
@@ -193,7 +193,7 @@ namespace server::systems
              * @param dt Delta time since last update
              * @param target The target position
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target)
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<int16_t> &target)
                 -> void;
 
             /**
