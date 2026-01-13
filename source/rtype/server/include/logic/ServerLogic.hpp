@@ -230,7 +230,7 @@ namespace server::logic
      * @param server The server network handler
      * @param event The event
      */
-    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &server,
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
                             const rtype::events::GameUpdateScrollEvent &event) -> void;
 
     /**
