@@ -126,9 +126,9 @@ if(MINGW)
         OUTPUT_VARIABLE MINGW_LIBSTDCPP_PATH
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
-    get_filename_component(MINGW_LIB_DIR "${MINGW_LIBSTDCPP_PATH}" DIRECTORY)
-    get_filename_component(MINGW_ARCH_ROOT "${MINGW_LIB_DIR}/../../.." ABSOLUTE)
-    set(MINGW_BIN_SEARCH_PATH "${MINGW_ARCH_ROOT}/bin")
+    get_filename_component(MINGW_GCC_LIB_DIR "${MINGW_LIBSTDCPP_PATH}" DIRECTORY)
+
+    set(MINGW_SYS_ROOT "/usr/x86_64-w64-mingw32")
 
     set(REQUIRED_MINGW_DLLS
         "libgcc_s_seh-1.dll"
@@ -142,16 +142,22 @@ if(MINGW)
         find_file(PATH_${DLL_NAME}
             NAMES ${DLL_NAME}
             HINTS
-                "${MINGW_LIB_DIR}"
-                "${MINGW_BIN_SEARCH_PATH}"
-                "/usr/x86_64-w64-mingw32/bin"
+                "${MINGW_GCC_LIB_DIR}"
+
+                "${MINGW_SYS_ROOT}/lib"
+                "${MINGW_SYS_ROOT}/bin"
+
+                "/usr/lib"
+                "/usr/bin"
             NO_DEFAULT_PATH
         )
+
         if (PATH_${DLL_NAME})
+            message(STATUS "Found MinGW DLL: ${PATH_${DLL_NAME}}")
             list(APPEND FOUND_DEPENDENCY_DLLS "${PATH_${DLL_NAME}}")
-        else()
-            message(WARNING "MinGW DLL not found: ${DLL_NAME}")
         endif()
+
+        unset(PATH_${DLL_NAME} CACHE)
     endforeach()
 
     if(NOT DEFINED VCPKG_TARGET_TRIPLET)
