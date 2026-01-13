@@ -68,6 +68,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::GameUpdateMetadataEvent>(rtype::network::unpackGameUpdateMetadataEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::GAME_UPDATE_SCROLL, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::GameUpdateScrollEvent>(rtype::network::unpackGameUpdateScrollEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::GAME_FINISHED, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::GameFinishedEvent>(rtype::network::unpackGameFinishedEvent(data));
         });
@@ -168,6 +172,10 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine, handler](const rtype::events::GameUpdateMetadataEvent &event) -> void {
             client::logic::onGameUpdateMetadata(handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {
+            client::logic::onGameUpdateScroll(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine, handler](const rtype::events::GameClientActionEvent &event) -> void {

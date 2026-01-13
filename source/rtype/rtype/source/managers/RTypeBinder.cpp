@@ -6,8 +6,8 @@
 */
 
 #include "managers/RTypeBinder.hpp"
-#include "components/Speed.hpp"
 #include "components/PowerUp.hpp"
+#include "components/Speed.hpp"
 
 namespace rtype::managers
 {

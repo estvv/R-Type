@@ -9,10 +9,10 @@
 #pragma once
 
 #include <cstdint>
-#include "Timer.hpp"
 #include <map>
 #include <string>
 #include <unordered_map>
+#include "Timer.hpp"
 
 namespace server::components
 {
@@ -22,7 +22,9 @@ namespace server::components
         VERTICAL = 1 << 0,
         SHOOT_ON_SIGHT = 1 << 1,
         TRACKER = 1 << 2,
-        PATROL_ATTACK = 1 << 3
+        PATROL_ATTACK = 1 << 3,
+        GUARD = 1 << 4,
+        BOSS = 1 << 5
     };
 
     inline auto operator|(AIPatternType a, AIPatternType b) -> AIPatternType

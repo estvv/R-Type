@@ -165,6 +165,10 @@ namespace server::managers
             server::logic::onGameUpdateMetadata(engine, handler, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine, handler](const rtype::events::GameUpdateScrollEvent &event) -> void {
+            server::logic::onGameUpdateScroll(engine, handler, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine](const rtype::events::GameClientActionEvent &event) -> void {
             server::logic::onGameClientAction(engine, event);
         });

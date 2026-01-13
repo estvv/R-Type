@@ -128,6 +128,14 @@ namespace server::protocol
     auto handleSendGameUpdateMetadata(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateMetadataEvent &event) -> void;
 
     /**
+     * @brief Send a GAME_UPDATE_SCROLL command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendGameUpdateScroll(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateScrollEvent &event) -> void;
+
+    /**
      * @brief Send a GAME_FINISHED command
      *
      * @param server The server network handler

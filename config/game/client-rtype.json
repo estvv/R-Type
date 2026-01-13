@@ -10,6 +10,7 @@
         "ZIPPER": "assets/sprites/zipp.png",
         "MANX": "assets/sprites/manx.png",
         "BIT_UNIT": "assets/sprites/bit_unit.png",
+        "BOSS": "assets/sprites/boss.png",
         "WALL": "assets/sprites/wall.png"
     },
     "sounds": {
@@ -110,6 +111,18 @@
             "render": {
                 "key": "MANX",
                 "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+            }
+        },
+        "BOSS": {
+            "render": {
+                "key": "BOSS",
+                "rect": { "x": 0, "y": 0, "w": 160, "h": 216 }
+            }
+        },
+        "BOSS_MISSILE": {
+            "render": {
+                "key": "BOSS",
+                "rect": { "x": 0, "y": 248, "w": 16, "h": 16 }
             }
         },
         "WALL": {

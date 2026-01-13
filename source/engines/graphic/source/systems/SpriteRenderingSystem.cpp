@@ -47,7 +47,8 @@ namespace graphic::systems
             float tileH = srcH * scaleFactor;
 
             // Avoid infinite loops if texture has 0 dimensions
-            if (tileW <= 0 || tileH <= 0) continue;
+            if (tileW <= 0 || tileH <= 0)
+                continue;
 
             for (float currentY = 0; currentY < destH; currentY += tileH) {
                 for (float currentX = 0; currentX < destW; currentX += tileW) {
@@ -59,13 +60,8 @@ namespace graphic::systems
                     float renderSrcW = renderW / scaleFactor;
                     float renderSrcH = renderH / scaleFactor;
 
-                    this->_graphics->drawTexture(
-                        spr.getKey(),
-                        static_cast<int>(srcX), static_cast<int>(srcY),
-                        static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
-                        static_cast<int>(destX + currentX), static_cast<int>(destY + currentY),
-                        static_cast<int>(renderW), static_cast<int>(renderH)
-                    );
+                    this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
+                                                 static_cast<int>(destX + currentX), static_cast<int>(destY + currentY), static_cast<int>(renderW), static_cast<int>(renderH));
                 }
             }
         }

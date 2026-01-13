@@ -33,14 +33,15 @@
 #include "network/packets/game/GameFinishedPacket.hpp"
 #include "network/packets/game/GameStartPacket.hpp"
 #include "network/packets/game/GameUpdateMetadataPacket.hpp"
+#include "network/packets/game/GameUpdateScrollPacket.hpp"
 
 // Entity Packets
 #include "network/packets/entity/EntityCollisionPacket.hpp"
 #include "network/packets/entity/EntityKillPacket.hpp"
 #include "network/packets/entity/EntitySpawnPacket.hpp"
 #include "network/packets/entity/EntityUpdatePositionPacket.hpp"
-#include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
 #include "network/packets/entity/EntityUpdateRectanglePacket.hpp"
+#include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
 
 // Dev Packets
 #include "network/packets/dev/DevDirectConnectPacket.hpp"

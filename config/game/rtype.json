@@ -135,6 +135,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 50 },
+            "range": { "range": 500 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 1, "bottom": 1, "left": 0 },
@@ -156,7 +157,7 @@
             "network": { "id": -1 },
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
-            "rectangle": { "w": 8, "h": 8 },
+            "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
             "hitbox": {
@@ -227,6 +228,48 @@
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
+        "BOSS": {
+            "type": { "ref": 27 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 160, "h": 216 },
+            "speed": { "speed": 125 },
+            "hitbox": {
+                "type": "enemy",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally",
+                    "ally_bullet"
+                ]
+            },
+            "weapon": {
+                "projectile_ref": 28,
+                "fire_rate": 0.8,
+                "velocity": { "x": -200, "y": 0 }
+            },
+            "life": { "health": 10, "maxHealth": 10 },
+            "damage": { "factor": 10000 },
+            "scale": { "factor": 3 }
+        },
+        "BOSS_MISSILE": {
+            "type": { "ref": 28 },
+            "network": { "id": -1 },
+            "position": { "x": 0, "y": 0 },
+            "velocity": { "x": 0, "y": 0 },
+            "rectangle": { "w": 16, "h": 16 },
+            "range": { "range": 300 },
+            "rate": { "rate": 0.15 },
+            "hitbox": {
+                "type": "enemy_bullet",
+                "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "scale": { "factor": 4 },
+            "damage": { "factor": 25 }
+        },
         "WALL": {
             "type": { "ref": 30 },
             "network": { "id": -1 },
@@ -257,7 +300,7 @@
                     "ally"
                 ]
             },
-            "scale": { "factor": 1 },
+            "scale": { "factor": 3 },
             "powerup": {
                 "type": "heal",
                 "value": 20
@@ -275,10 +318,10 @@
                     "ally"
                 ]
             },
-            "scale": { "factor": 1 },
+            "scale": { "factor": 3 },
             "powerup": {
                 "type": "big_weapon",
-                "value": 3
+                "value": 12
             }
         },
         "TRACKING_WEAPON_UP": {
@@ -293,10 +336,10 @@
                     "ally"
                 ]
             },
-            "scale": { "factor": 1 },
+            "scale": { "factor": 3 },
             "powerup": {
                 "type": "ai_tracking",
-                "value": 4
+                "value": 13
             }
         }
     }

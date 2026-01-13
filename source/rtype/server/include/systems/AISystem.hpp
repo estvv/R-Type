@@ -21,16 +21,18 @@
 #include "components/Position.hpp"
 #include "components/Range.hpp"
 #include "components/Rate.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scroll.hpp"
 #include "components/Speed.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
-#include "components/Rectangle.hpp"
 
 #include "managers/EventManager.hpp"
 
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
+#include "events/game/GameUpdateScrollEvent.hpp"
 
 namespace server::systems
 {
@@ -46,6 +48,7 @@ namespace server::systems
             using Range = rtype::components::Range;
             using Rate = rtype::components::Rate;
             using Hitbox = rtype::components::Hitbox;
+            using Scroll = engine::components::Scroll;
             using NetworkID = game::components::NetworkID;
             using AIPatternType = server::components::AIPatternType;
 
@@ -70,10 +73,14 @@ namespace server::systems
              * @param ais Sparse array of AI patterns
              * @param weapons Sparse array of weapons
              * @param speeds Sparse array of speeds
+             * @param ranges Sparse array of ranges
+             * @param rates Sparse array of rates
+             * @param hitboxes Sparse array of hitboxes
+             * @param scrolls Sparse array of scrolls
              */
             void operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, ::engine::ecs::SparseArray<AIPattern> &ais,
                             engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                            engine::ecs::SparseArray<Hitbox> &hitboxes);
+                            engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Scroll> &scrolls);
 
         private:
             /**
@@ -123,6 +130,33 @@ namespace server::systems
             auto _updatePatrolAttackPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void;
 
             /**
+             * @brief Update guard pattern
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param vel The velocity component
+             * @param ai The AI pattern component
+             * @param weapon The weapon component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             */
+            auto _updateGuardPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, double dt) -> void;
+
+            /**
+             * @brief Update boss pattern
+             *
+             * @param r The ECS registry
+             * @param pos The position component
+             * @param vel The velocity component
+             * @param ai The AI pattern component
+             * @param weapon The weapon component
+             * @param entityId The ID of the entity
+             * @param speed The speed of the entity
+             * @param scrolls Sparse array of scrolls
+             */
+            auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, engine::ecs::SparseArray<Scroll> &scrolls) -> void;
+
+            /**
              * @brief Handle tracker timer
              *
              * @param r The ECS registry
@@ -159,7 +193,8 @@ namespace server::systems
              * @param dt Delta time since last update
              * @param target The target position
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target) -> void;
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<uint16_t> &target)
+                -> void;
 
             /**
              * @brief Shared pointer to the EventManager

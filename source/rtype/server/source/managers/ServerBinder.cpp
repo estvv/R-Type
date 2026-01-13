@@ -36,6 +36,10 @@ namespace server::managers
                             type |= server::components::AIPatternType::TRACKER;
                         } else if (static_cast<std::string>(p) == "patrol_attack") {
                             type |= server::components::AIPatternType::PATROL_ATTACK;
+                        } else if (static_cast<std::string>(p) == "guard") {
+                            type |= server::components::AIPatternType::GUARD;
+                        } else if (static_cast<std::string>(p) == "boss") {
+                            type |= server::components::AIPatternType::BOSS;
                         }
                     } catch (const engine::errors::BadTypeError &) {
                         if (p.hasKey("type")) {
@@ -46,6 +50,8 @@ namespace server::managers
                                 currentType = server::components::AIPatternType::VERTICAL;
                             } else if (typeStr == "shoot_on_sight") {
                                 currentType = server::components::AIPatternType::SHOOT_ON_SIGHT;
+                            } else if (typeStr == "boss") {
+                                currentType = server::components::AIPatternType::BOSS;
                             }
 
                             if (currentType != server::components::AIPatternType::NONE) {
@@ -90,7 +96,7 @@ namespace server::managers
 
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed, rtype::components::Range,
-                        rtype::components::Rate, rtype::components::Hitbox>(server::systems::AISystem(e));
+                        rtype::components::Rate, rtype::components::Hitbox, engine::components::Scroll>(server::systems::AISystem(e));
         });
     }
 }

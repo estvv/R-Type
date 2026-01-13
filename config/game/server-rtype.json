@@ -15,12 +15,17 @@
                 }
             ]
         },
-        "ROCKER_MISSILE": {
+        "PLAYER_TRACKING_MISSILE": {
             "patterns": [
                 "tracker"
             ]
         },
-        "PLAYER_TRACKING_MISSILE": {
+        "ROCKER": {
+            "patterns": [
+                "guard"
+            ]
+        },
+        "ROCKER_MISSILE": {
             "patterns": [
                 "tracker"
             ]
@@ -33,6 +38,14 @@
         "MANX": {
             "patterns": [
                 "patrol_attack"
+            ]
+        },
+        "BOSS": {
+            "patterns": [
+                {
+                    "type": "boss",
+                    "stop_x": 1500
+                }
             ]
         }
     }

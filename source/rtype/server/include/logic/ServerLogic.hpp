@@ -13,14 +13,14 @@
 
 #include "logger/Logger.hpp"
 
+#include "components/AIPattern.hpp"
 #include "components/Damage.hpp"
 #include "components/Life.hpp"
 #include "components/PowerUp.hpp"
-#include "components/Speed.hpp"
-#include "components/Weapon.hpp"
-#include "components/AIPattern.hpp"
 #include "components/Range.hpp"
 #include "components/Rate.hpp"
+#include "components/Speed.hpp"
+#include "components/Weapon.hpp"
 
 #include "core/GameEngine.hpp"
 #include "network/handlers/ServerHandler.hpp"
@@ -222,6 +222,16 @@ namespace server::logic
      * @param event The InputEvent
      */
     auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void;
+
+    /**
+     * @brief Handle the GameUpdateScrollEvent
+     *
+     * @param engine The game engine
+     * @param server The server network handler
+     * @param event The event
+     */
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &server,
+                            const rtype::events::GameUpdateScrollEvent &event) -> void;
 
     /**
      * @brief Handle a CLIENT_ACTION event for Shooting

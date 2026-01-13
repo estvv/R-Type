@@ -7,11 +7,11 @@
 
 #pragma once
 
+#include "components/Background.hpp"
 #include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
-#include "components/Background.hpp"
 
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"

@@ -502,6 +502,13 @@ namespace server::logic
         }
     }
 
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameUpdateScrollEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        server::protocol::handleSendGameUpdateScroll(handler, event);
+    }
+
     auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameClientActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -557,8 +564,8 @@ namespace server::logic
         }
     }
 
-    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA,
-                       uint32_t networkIdB, engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
+    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
+                       engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
                        engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes) -> void
     {
         if (damages[attacker]) {
@@ -575,8 +582,7 @@ namespace server::logic
                 }
             }
 
-            if (hitboxes[attacker] &&
-                (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
+            if (hitboxes[attacker] && (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
                 uint32_t attackerNetId = (attacker == entA) ? networkIdA : networkIdB;
                 engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
             }
@@ -604,7 +610,8 @@ namespace server::logic
                     if (weapons[playerEnt]) {
                         float currentRate = weapons[playerEnt]->getFireRate();
                         float newRate = currentRate - pu->getValue();
-                        if (newRate < 0.1F) newRate = 0.1F;
+                        if (newRate < 0.1F)
+                            newRate = 0.1F;
                         weapons[playerEnt]->setFireRate(newRate);
                         consumed = true;
                     }

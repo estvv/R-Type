@@ -15,8 +15,8 @@ namespace graphic::systems
     }
 
     auto BackgroundRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
-                                           engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<graphic::components::Background> &backgrounds,
-                                           engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
+                                               engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                                               engine::ecs::SparseArray<graphic::components::Background> &backgrounds, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         for (auto &&[i, pos, spr, rect, _] : engine::ecs::Zipper(positions, sprites, rectangles, backgrounds)) {
             float scaleFactor = 1.0F;

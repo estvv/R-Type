@@ -14,6 +14,7 @@
 #include "components/Drawable.hpp"
 #include "components/Text.hpp"
 
+#include "systems/BackgroundRenderingSystem.hpp"
 #include "systems/CameraEndSystem.hpp"
 #include "systems/CameraStartSystem.hpp"
 #include "systems/ClearScreenSystem.hpp"
@@ -22,7 +23,6 @@
 #include "systems/RectRenderingSystem.hpp"
 #include "systems/SpriteRenderingSystem.hpp"
 #include "systems/TextRenderingSystem.hpp"
-#include "systems/BackgroundRenderingSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"

@@ -11,7 +11,8 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const EntityUpdateRectangleEvent &event) -> std::ostream &
     {
-        return os << "EntityUpdateRectangleEvent { " << "networkId: " << event.getNetworkId() << ", size: (" << event.getSize().getX() << ", " << event.getSize().getY() << ")" << " }";;
+        return os << "EntityUpdateRectangleEvent { " << "networkId: " << event.getNetworkId() << ", size: (" << event.getSize().getX() << ", " << event.getSize().getY() << ")" << " }";
+        ;
     }
 
     EntityUpdateRectangleEvent::EntityUpdateRectangleEvent(enums::EventOrigin origin, uint32_t networkId, int16_t w, int16_t h) :

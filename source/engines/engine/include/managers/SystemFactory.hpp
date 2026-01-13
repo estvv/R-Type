@@ -12,11 +12,10 @@
 #include <unordered_map>
 #include <vector>
 
+#include "config/JsonObject.hpp"
 #include "ecs/Registry.hpp"
 #include "logger/Logger.hpp"
 #include "managers/EventManager.hpp"
-#include "config/JsonObject.hpp"
-
 
 namespace engine::managers
 {
@@ -57,7 +56,8 @@ namespace engine::managers
              * @param systemList List of system names to add
              * @param config The configuration object
              */
-            auto addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList, const engine::config::JsonObject &config) -> void;
+            auto addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList,
+                                      const engine::config::JsonObject &config) -> void;
 
             /**
              * @brief Add a single system to the registry based on its name
@@ -67,7 +67,8 @@ namespace engine::managers
              * @param system Name of the system to add
              * @param config The configuration object
              */
-            auto addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system, const engine::config::JsonObject &config) -> void;
+            auto addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system, const engine::config::JsonObject &config)
+                -> void;
 
         private:
             /**

@@ -14,7 +14,8 @@ namespace engine::managers
         this->_creators[name] = std::move(creator);
     }
 
-    auto SystemFactory::addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList, const engine::config::JsonObject &config) -> void
+    auto SystemFactory::addSystemsFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::vector<std::string> &systemList,
+                                             const engine::config::JsonObject &config) -> void
     {
         for (const auto &name : systemList) {
             if (this->_creators.count(name) != 0) {
@@ -26,7 +27,8 @@ namespace engine::managers
         }
     }
 
-    auto SystemFactory::addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system, const engine::config::JsonObject &config) -> void
+    auto SystemFactory::addSystemFromConfig(const std::shared_ptr<managers::EventManager> &eventManager, engine::ecs::Registry &r, const std::string &system, const engine::config::JsonObject &config)
+        -> void
     {
         if (this->_creators.count(system) != 0) {
             this->_creators[system](eventManager, r, config);

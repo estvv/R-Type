@@ -204,6 +204,16 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
     }
 
+    auto packGameUpdateScrollEvent(const events::GameUpdateScrollEvent &event) -> game::network::NetworkData
+    {
+        GameUpdateScrollPacket packet = empty<GameUpdateScrollPacket>();
+
+        packet.speed = event.getSpeed();
+        packet.offset = event.getOffset();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_SCROLL), packet, true}};
+    }
+
     auto packGameClientActionEvent(const events::GameClientActionEvent &event) -> game::network::NetworkData
     {
         GameClientActionPacket packet = empty<GameClientActionPacket>();

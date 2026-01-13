@@ -167,6 +167,14 @@ namespace rtype::network
     auto packGameUpdateMetadataEvent(const events::GameUpdateMetadataEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a GameUpdateScrollEvent into NetworkData
+     *
+     * @param event The GameUpdateScrollEvent to pack
+     * @return The packed network data
+     */
+    auto packGameUpdateScrollEvent(const events::GameUpdateScrollEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a GameClientActionEvent into NetworkData
      *
      * @param event The GameClientActionEvent to pack

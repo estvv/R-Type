@@ -16,7 +16,7 @@ namespace server::systems
 
     auto AISystem::operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, engine::ecs::SparseArray<AIPattern> &ais,
                               engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                              engine::ecs::SparseArray<Hitbox> &hitboxes) -> void
+                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Scroll> &scrolls) -> void
     {
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
@@ -46,6 +46,14 @@ namespace server::systems
 
             if (ai.getType() & AIPatternType::PATROL_ATTACK) {
                 this->_updatePatrolAttackPattern(r, pos, vel, ai, i, speed);
+            }
+
+            if (ai.getType() & AIPatternType::GUARD && r.entityHasComponent<Weapon>(weapons, i)) {
+                this->_updateGuardPattern(r, pos, vel, ai, *weapons[i], i, speed, dt);
+            }
+
+            if (ai.getType() & AIPatternType::BOSS && r.entityHasComponent<Weapon>(weapons, i)) {
+                this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed, scrolls);
             }
         }
     }
@@ -258,13 +266,11 @@ namespace server::systems
         if (playerInSight) {
             targetVx = static_cast<int16_t>(-speed);
             targetVy = 0;
-        }
-        else {
+        } else {
             if (currentX < startX - 5.0f) {
                 targetVx = static_cast<int16_t>(speed);
                 targetVy = 0;
-            }
-            else {
+            } else {
                 targetVx = 0;
 
                 float amplitude = 100.0F;
@@ -281,7 +287,6 @@ namespace server::systems
             }
         }
 
-        // 3. Application si changement
         if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
             vel.setVx(targetVx);
             vel.setVy(targetVy);
@@ -289,6 +294,103 @@ namespace server::systems
             if (entityId < netIds.size() && netIds[entityId]) {
                 this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
             }
+        }
+    }
+
+    auto AISystem::_updateGuardPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, double dt) -> void
+    {
+        auto &netIds = r.getComponents<NetworkID>();
+        auto &positions = r.getComponents<engine::components::Position>();
+        auto &types = r.getComponents<rtype::components::Type>();
+        float shootRange = ai.getParam(AIPatternType::GUARD, "range", 500.0F);
+        float shootTimer = ai.getParam(AIPatternType::GUARD, "shoot_timer", 0.0F);
+        bool playerInRange = false;
+        float myX = static_cast<float>(pos.getX());
+        float myY = static_cast<float>(pos.getY());
+
+        for (auto &&[j, targetPos, type] : engine::ecs::Zipper(positions, types)) {
+            if (type.getType() == static_cast<int>(rtype::enums::EntityType::PLAYER)) {
+                float pX = static_cast<float>(targetPos.getX());
+                float pY = static_cast<float>(targetPos.getY());
+
+                if (pX < myX && (myX - pX) <= shootRange) {
+                    if (std::abs(pY - myY) < 300.0f) {
+                        playerInRange = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (playerInRange) {
+            shootTimer = 2.0F;
+        } else if (shootTimer > 0) {
+            shootTimer -= static_cast<float>(dt);
+        }
+
+        ai.setParam(AIPatternType::GUARD, "shoot_timer", shootTimer);
+
+        if (shootTimer > 0) {
+            auto &hitboxes = r.getComponents<Hitbox>();
+            auto &ranges = r.getComponents<Range>();
+
+            if (entityId < hitboxes.size() && hitboxes[entityId] && entityId < ranges.size() && ranges[entityId]) {
+                if (this->_findNearestTarget(r, pos, *hitboxes[entityId], *ranges[entityId], entityId) && weapon.getCooldown() <= 0) {
+                    weapon.setShootingRequest(true);
+                }
+            }
+        }
+
+        int16_t targetVy = 0;
+        int16_t targetVx = static_cast<int16_t>(-speed);
+
+        if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
+            vel.setVx(targetVx);
+            vel.setVy(targetVy);
+
+            if (entityId < netIds.size() && netIds[entityId]) {
+                this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+            }
+        }
+    }
+
+    auto AISystem::_updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, engine::ecs::SparseArray<Scroll> &scrolls) -> void
+    {
+        float targetX = ai.getParam(AIPatternType::BOSS, "stop_x", 1500.0F);
+        float currentX = static_cast<float>(pos.getX());
+        float dx = targetX - currentX;
+        float distance = std::sqrt(dx * dx);
+
+        auto &netIds = r.getComponents<NetworkID>();
+
+        if (distance > 10.0F) {
+            float vx = (dx / distance) * speed;
+
+            if (vel.getVx() != static_cast<int16_t>(vx)) {
+                vel.setVx(static_cast<int16_t>(vx));
+
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), 0));
+                }
+            }
+        } else {
+            if (vel.getVx() != 0 || vel.getVy() != 0) {
+                vel.setVx(0);
+                vel.setVy(0);
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), 0, 0));
+                }
+            }
+
+            for (auto &&[j, scroll] : engine::ecs::Zipper(scrolls)) {
+                if (scroll.getSpeed() != 0) {
+                    scroll.setSpeed(0);
+                    this->_event->publish(rtype::events::GameUpdateScrollEvent(rtype::enums::EventOrigin::LOCAL, 0, scroll.getOffset()));
+                }
+            }
+        }
+        if (weapon.getCooldown() <= 0) {
+            weapon.setShootingRequest(true);
         }
     }
 }
