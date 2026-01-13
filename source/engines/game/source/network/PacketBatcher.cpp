@@ -8,6 +8,7 @@
 #include "network/PacketBatcher.hpp"
 #include <iostream>
 #include "network/Packet.hpp"
+#include "logger/Logger.hpp"
 
 namespace game::network
 {
@@ -23,29 +24,25 @@ namespace game::network
 
         std::vector<uint8_t> data = packet.serialize();
 
-        // Check if adding this packet would exceed the max size
-        if (!batch.empty && batch.buffer.size() + data.size() > _maxSize) {
+        if (!batch.empty && batch.buffer.size() + data.size() > BATCH_MAX_SIZE) {
             this->_flush(batch, endpoint, reliable);
         }
 
         if (batch.empty) {
             batch.firstPacketTime = std::chrono::steady_clock::now();
             batch.empty = false;
-            // Reserve space for the count (uint16_t)
-            uint16_t initialCount = 0;
-            batch.buffer.push_back(static_cast<uint8_t>(initialCount & 0xFF));
-            batch.buffer.push_back(static_cast<uint8_t>((initialCount >> 8) & 0xFF));
+            
+            batch.buffer.push_back(0);
+            batch.buffer.push_back(0);
         }
 
         batch.buffer.insert(batch.buffer.end(), data.begin(), data.end());
         batch.count++;
 
-        // Update the count at the beginning of the buffer
         batch.buffer[0] = static_cast<uint8_t>(batch.count & 0xFF);
         batch.buffer[1] = static_cast<uint8_t>((batch.count >> 8) & 0xFF);
 
-        // If the batch is now full enough, flush it
-        if (batch.buffer.size() >= _maxSize) {
+        if (batch.buffer.size() >= BATCH_MAX_SIZE) {
             this->_flush(batch, endpoint, reliable);
         }
     }
@@ -57,7 +54,7 @@ namespace game::network
         for (auto &[endpoint, batch] : this->_reliableBatches) {
             if (!batch.empty) {
                 auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - batch.firstPacketTime);
-                if (elapsed >= _maxDelay) {
+                if (elapsed.count() >= BATCH_MAX_DELAY_MS) {
                     this->_flush(batch, endpoint, true);
                 }
             }
@@ -66,7 +63,7 @@ namespace game::network
         for (auto &[endpoint, batch] : this->_unreliableBatches) {
             if (!batch.empty) {
                 auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - batch.firstPacketTime);
-                if (elapsed >= _maxDelay) {
+                if (elapsed.count() >= BATCH_MAX_DELAY_MS) {
                     this->_flush(batch, endpoint, false);
                 }
             }
@@ -100,47 +97,36 @@ namespace game::network
         std::vector<Packet> packets;
         const std::vector<uint8_t> &payload = batchPacket.getPayload();
 
-        if (payload.size() < 2) {
+        if (payload.size() < BATCH_HEADER_SIZE) {
             return packets;
         }
 
         uint16_t count = payload[0] | (static_cast<uint16_t>(payload[1]) << 8);
-        std::size_t offset = 2;
+        std::size_t offset = BATCH_HEADER_SIZE;
 
         for (uint16_t i = 0; i < count; ++i) {
             if (offset >= payload.size()) {
                 break;
             }
 
-            // We need to find the size of the next packet.
-            // Serialized packet: [Magic(4)][Opcode(1)][Seq(4)][Ack(4)][AckBitfield(4)][Reliable(1)][Size(2)]...
-            // Size is at offset 18 (from start of packet).
-            
-            if (payload.size() - offset < 22) {
-                // Not enough data for header
+            if (payload.size() - offset < PACKET_HEADER_SIZE) {
                 break;
             }
 
-            // Read size from the header within the payload
-            // Header starts at `payload[offset]`
-            // Size is at `payload[offset + 18]`
-            
-            uint16_t pSize = payload[offset + 18] | (static_cast<uint16_t>(payload[offset + 19]) << 8);
-            std::size_t totalPacketSize = 22 + pSize;
+            uint16_t pSize = payload[offset + PACKET_PAYLOAD_SIZE_OFFSET] | (static_cast<uint16_t>(payload[offset + PACKET_PAYLOAD_SIZE_OFFSET + 1]) << 8);
+            std::size_t totalPacketSize = PACKET_HEADER_SIZE + pSize;
 
             if (offset + totalPacketSize > payload.size()) {
-                // Incomplete packet
                 break;
             }
 
-            // Extract packet data
             std::vector<uint8_t> packetData(payload.begin() + static_cast<std::ptrdiff_t>(offset), payload.begin() + static_cast<std::ptrdiff_t>(offset + totalPacketSize));
             
             try {
                 Packet p = Packet::deserialize(packetData);
                 packets.push_back(p);
             } catch (const std::exception &e) {
-                std::cerr << "Failed to deserialize packet in batch: " << e.what() << '\n';
+                engine::logger::Logger::debug("Failed to deserialize packet in batch: " + std::string(e.what()));
             }
 
             offset += totalPacketSize;

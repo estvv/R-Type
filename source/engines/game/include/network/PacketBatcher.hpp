@@ -22,6 +22,11 @@ namespace game::network
     constexpr uint8_t BATCH_PACKET_OPCODE = 255;
 
     /**
+     * @brief Maximum delay for a batch in milliseconds
+     */
+    constexpr uint32_t BATCH_MAX_DELAY_MS = 2;
+
+    /**
      * @brief Class handling packet aggregation (batching) to optimize throughput
      */
     class PacketBatcher
@@ -81,16 +86,6 @@ namespace game::network
              * @brief Reference to the reliability layer
              */
             ReliabilityLayer *_reliabilityLayer;
-
-            /**
-             * @brief Maximum size of a batch payload in bytes
-             */
-            static constexpr std::size_t _maxSize = 1000;
-
-            /**
-             * @brief Maximum delay for a batch in milliseconds
-             */
-            static constexpr std::chrono::milliseconds _maxDelay{2};
 
             /**
              * @brief Batches for reliable packets, indexed by endpoint
