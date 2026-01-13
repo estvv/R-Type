@@ -15,17 +15,13 @@
 #include "network/Endpoint.hpp"
 #include "network/NetworkData.hpp"
 #include "network/Packet.hpp"
+#include "network/PacketBatcher.hpp"
 #include "network/ReliabilityLayer.hpp"
 #include "network/Resolver.hpp"
 #include "network/UDPSocket.hpp"
 
 namespace game::network::handlers
 {
-    /**
-     * @brief Timeout for packet retransmission in milliseconds
-     */
-    constexpr uint64_t PACKET_RETRY_TIMEOUT_MS = 200;
-
     /**
      * @brief Abstract Network Handler class
      *

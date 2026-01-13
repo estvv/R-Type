@@ -121,8 +121,18 @@ namespace game::network::handlers
         }
 
         if (this->_reliabilityLayer.onPacketReceived(packet, this->_remoteEndpoint)) {
-            std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
-            this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
+            if (packet.getOpcode() == game::network::BATCH_RESEND_OPCODE) {
+                auto packets = ReliabilityLayer::unpackBatch(packet);
+                for (auto &p : packets) {
+                    if (this->_reliabilityLayer.onPacketReceived(p, this->_remoteEndpoint)) {
+                        std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                        this->_incomingPackets.emplace_back(p, this->_remoteEndpoint);
+                    }
+                }
+            } else {
+                std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                this->_incomingPackets.emplace_back(packet, this->_remoteEndpoint);
+            }
         } else {
             engine::logger::Logger::debug("Server ignored duplicate packet");
         }

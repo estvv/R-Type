@@ -34,11 +34,6 @@ namespace game::network::handlers
     constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
 
     /**
-     * @brief Size of the server recv buffer
-     */
-    constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
-
-    /**
      * @brief Structure representing a connected client
      */
     struct Client
@@ -52,7 +47,7 @@ namespace game::network::handlers
     /**
      * @brief UDP Server for R-Type
      */
-    class ServerHandler : public ANetworkHandler<SERVER_RECV_BUFFER_SIZE>
+    class ServerHandler : public ANetworkHandler<PACKET_MAX_SIZE>
     {
         public:
             /**
