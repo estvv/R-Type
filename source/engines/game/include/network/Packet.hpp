@@ -28,19 +28,24 @@ namespace game::network
     constexpr uint16_t PACKET_MAX_SIZE = 1024;
 
     /**
-     * @brief Size of the packet header in bytes
-     */
-    constexpr std::size_t PACKET_HEADER_SIZE = 22;
-
-    /**
      * @brief Offset to the payload size field in the packet header
      */
-    constexpr std::size_t PACKET_PAYLOAD_SIZE_OFFSET = 18;
+    constexpr std::size_t PACKET_PAYLOAD_SIZE_OFFSET = sizeof(uint32_t) + // Magic
+                                                       sizeof(uint8_t) +  // Opcode
+                                                       sizeof(uint32_t) + // SequenceId
+                                                       sizeof(uint32_t) + // AckId
+                                                       sizeof(uint32_t) + // AckBitfield
+                                                       sizeof(uint8_t);   // Reliable (bool on wire is 1 byte)
 
     /**
      * @brief Offset to the original payload size field in the packet header
      */
-    constexpr std::size_t PACKET_ORIGINAL_SIZE_OFFSET = 20;
+    constexpr std::size_t PACKET_ORIGINAL_SIZE_OFFSET = PACKET_PAYLOAD_SIZE_OFFSET + sizeof(uint16_t); // PayloadSize
+
+    /**
+     * @brief Size of the packet header in bytes
+     */
+    constexpr std::size_t PACKET_HEADER_SIZE = PACKET_ORIGINAL_SIZE_OFFSET + sizeof(uint16_t); // OriginalPayloadSize
 
     /**
      * @brief Strict Network Packet structure implementation
