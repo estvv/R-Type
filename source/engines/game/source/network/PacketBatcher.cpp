@@ -76,17 +76,13 @@ namespace game::network
             return;
         }
 
-        // Create the Batch Packet
         Packet batchPacket(BATCH_PACKET_OPCODE, reliable);
 
-        // Append the buffer (which already contains [Count][Packet1][Packet2]...)
         batchPacket.appendPayload(batch.buffer);
 
-        // Send the batch packet
         this->_reliabilityLayer->sendReliablePacket(batchPacket, endpoint, [](const std::error_code &, std::size_t) -> void {
         });
 
-        // Reset the batch
         batch.buffer.clear();
         batch.count = 0;
         batch.empty = true;
