@@ -10,9 +10,9 @@
 #include <chrono>
 #include <map>
 #include <vector>
+#include "network/Endpoint.hpp"
 #include "network/Packet.hpp"
 #include "network/ReliabilityLayer.hpp"
-#include "network/Endpoint.hpp"
 
 namespace game::network
 {
@@ -66,11 +66,13 @@ namespace game::network
             /**
              * @brief Structure representing a batch of packets
              */
-            struct Batch {
-                std::vector<uint8_t> buffer;
-                uint16_t count = 0;
-                std::chrono::steady_clock::time_point firstPacketTime;
-                bool empty = true;
+            struct Batch
+            {
+                public:
+                    std::vector<uint8_t> buffer;
+                    uint16_t count = 0;
+                    std::chrono::steady_clock::time_point firstPacketTime;
+                    bool empty = true;
             };
 
             /**

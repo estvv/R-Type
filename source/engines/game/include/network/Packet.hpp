@@ -35,7 +35,7 @@ namespace game::network
                                                        sizeof(uint32_t) + // SequenceId
                                                        sizeof(uint32_t) + // AckId
                                                        sizeof(uint32_t) + // AckBitfield
-                                                       sizeof(uint8_t);   // Reliable (bool on wire is 1 byte)
+                                                       sizeof(uint8_t);   // Reliable
 
     /**
      * @brief Offset to the original payload size field in the packet header

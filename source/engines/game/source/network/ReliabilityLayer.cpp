@@ -162,19 +162,20 @@ namespace game::network
 
         std::vector<uint8_t> buffer;
         uint16_t count = 0;
-        
+
         buffer.push_back(0);
         buffer.push_back(0);
 
         for (const auto &packetRef : packets) {
             std::vector<uint8_t> data = packetRef.get().serialize();
-            
+
             if (buffer.size() + data.size() > BATCH_MAX_SIZE) {
                 buffer[0] = static_cast<uint8_t>(count & 0xFF);
                 buffer[1] = static_cast<uint8_t>((count >> 8) & 0xFF);
-                
+
                 batch.appendPayload(buffer);
-                this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {});
+                this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {
+                });
 
                 buffer.clear();
                 count = 0;
@@ -185,7 +186,7 @@ namespace game::network
                 batch.setAckId(state._remoteSequenceId);
                 batch.setAckBitfield(state._ackBitfield);
             }
-            
+
             buffer.insert(buffer.end(), data.begin(), data.end());
             count++;
         }
@@ -194,7 +195,8 @@ namespace game::network
             buffer[0] = static_cast<uint8_t>(count & 0xFF);
             buffer[1] = static_cast<uint8_t>((count >> 8) & 0xFF);
             batch.appendPayload(buffer);
-            this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {});
+            this->_socket->asyncSendTo(batch, endpoint, [](const std::error_code &, std::size_t) -> void {
+            });
         }
     }
 

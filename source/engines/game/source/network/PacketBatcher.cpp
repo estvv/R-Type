@@ -7,8 +7,8 @@
 
 #include "network/PacketBatcher.hpp"
 #include <iostream>
-#include "network/Packet.hpp"
 #include "logger/Logger.hpp"
+#include "network/Packet.hpp"
 
 namespace game::network
 {
@@ -31,7 +31,7 @@ namespace game::network
         if (batch.empty) {
             batch.firstPacketTime = std::chrono::steady_clock::now();
             batch.empty = false;
-            
+
             batch.buffer.push_back(0);
             batch.buffer.push_back(0);
         }
@@ -121,7 +121,7 @@ namespace game::network
             }
 
             std::vector<uint8_t> packetData(payload.begin() + static_cast<std::ptrdiff_t>(offset), payload.begin() + static_cast<std::ptrdiff_t>(offset + totalPacketSize));
-            
+
             try {
                 Packet p = Packet::deserialize(packetData);
                 packets.push_back(p);
