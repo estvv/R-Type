@@ -33,6 +33,7 @@
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/game/GameUpdateScrollEvent.hpp"
+#include "events/entity/EntityKillEvent.hpp"
 
 namespace server::systems
 {
@@ -157,18 +158,6 @@ namespace server::systems
             auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, engine::ecs::SparseArray<Scroll> &scrolls) -> void;
 
             /**
-             * @brief Handle tracker timer
-             *
-             * @param r The ECS registry
-             * @param vel The velocity component
-             * @param hitbox The hitbox component
-             * @param ai The AI pattern component
-             * @param entityId The ID of the entity
-             * @param speed The speed of the entity
-             */
-            auto _handleTrackerTimer(Velocity &vel, Hitbox &hitbox, AIPattern &ai, float speed) -> bool;
-
-            /**
              * @brief Find the nearest target within range
              *
              * @param r The ECS registry
@@ -187,13 +176,11 @@ namespace server::systems
              * @param pos The position component
              * @param vel The velocity component
              * @param rate The rate component
-             * @param ai The AI pattern component
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
-             * @param dt Delta time since last update
              * @param target The target position
              */
-            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, AIPattern &ai, std::size_t entityId, float speed, double dt, const engine::math::Point2D<int16_t> &target)
+            auto _applyTracker(Registry &r, Position &pos, Velocity &vel, Rate &rate, std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target)
                 -> void;
 
             /**

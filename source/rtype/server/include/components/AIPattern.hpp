@@ -156,25 +156,6 @@ namespace server::components
             auto setStartY(float y) -> void;
 
             /**
-             * @brief Get the Tracking Time object
-             *
-             * @return float
-             */
-            auto getTrackingTime(void) const -> float;
-
-            /**
-             * @brief Add time to the tracking timer
-             *
-             * @param time
-             */
-            auto addTrackerTime(float time) -> void;
-
-            /**
-             * @brief Reset the tracking timer
-             */
-            auto resetTrackingTime(void) -> void;
-
-            /**
              * @brief Get the Param object
              *
              * @param type pattern type
@@ -208,11 +189,6 @@ namespace server::components
              * @brief start y position
              */
             float _startY;
-
-            /**
-             * @brief tracking time for tracker pattern
-             */
-            float _trackerTime;
 
             /**
              * @brief pattern parameters

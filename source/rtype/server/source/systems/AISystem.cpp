@@ -115,24 +115,6 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_handleTrackerTimer(Velocity &vel, Hitbox &hitbox, AIPattern &ai, float speed) -> bool
-    {
-        if (ai.getTrackingTime() <= 2.0) {
-            return false;
-        }
-        vel.setVy(0);
-
-        bool isPlayerMissile = (static_cast<int>(hitbox.getMask()) & static_cast<int>(rtype::components::HitboxType::ENEMY));
-
-        if (isPlayerMissile) {
-            vel.setVx(static_cast<int16_t>(speed));
-        } else {
-            vel.setVx(static_cast<int16_t>(-speed));
-        }
-
-        return true;
-    }
-
     auto AISystem::_findNearestTarget(Registry &r, Position &pos, Hitbox &hitbox, Range &range, std::size_t entityId) -> std::optional<engine::math::Point2D<int16_t>>
     {
         auto &positions = r.getComponents<engine::components::Position>();
@@ -169,11 +151,9 @@ namespace server::systems
         return std::nullopt;
     }
 
-    auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate, server::components::AIPattern &ai,
-                                 std::size_t entityId, float speed, double dt, const engine::math::Point2D<int16_t> &target) -> void
+    auto AISystem::_applyTracker(engine::ecs::Registry &r, engine::components::Position &pos, game::components::Velocity &vel, rtype::components::Rate &rate,
+                                 std::size_t entityId, float speed, const engine::math::Point2D<int16_t> &target) -> void
     {
-        ai.addTrackerTime(static_cast<float>(dt));
-
         float targetDirX = static_cast<float>(target.getX()) - static_cast<float>(pos.getX());
         float targetDirY = static_cast<float>(target.getY()) - static_cast<float>(pos.getY());
         float length = std::sqrt((targetDirX * targetDirX) + (targetDirY * targetDirY));
@@ -211,16 +191,20 @@ namespace server::systems
 
     auto AISystem::_updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt) -> void
     {
-        if (this->_handleTrackerTimer(vel, hitbox, ai, speed)) {
+        float currentTime = ai.getParam(AIPatternType::TRACKER, "current_time");
+
+        currentTime += static_cast<float>(dt);
+        ai.setParam(AIPatternType::TRACKER, "current_time", currentTime);
+
+        if (currentTime >= ai.getParam(AIPatternType::TRACKER, "tracking_delay", 2.0F)) {
+            // CHANGEMENT STATES  ICI POUR PAASSER AU STATE DIE
             return;
         }
 
         auto target = this->_findNearestTarget(r, pos, hitbox, range, entityId);
 
         if (target.has_value()) {
-            this->_applyTracker(r, pos, vel, rate, ai, entityId, speed, dt, target.value());
-        } else {
-            ai.resetTrackingTime();
+            this->_applyTracker(r, pos, vel, rate, entityId, speed, target.value());
         }
     }
 

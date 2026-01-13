@@ -195,18 +195,18 @@
             "position": { "x": 0, "y": 0 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
-            "speed": { "speed": 100 },
+            "speed": { "speed": 250 },
             "range": { "range": 1300 },
             "rate": { "rate": 0.15 },
             "hitbox": {
-                "type": "enemy",
+                "type": "enemy_bullet",
                 "margins": { "top": 4, "right": 0, "bottom": 3, "left": 0 },
                 "mask": [
                     "ally",
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 10, "maxHealth": 10 },
+            "damage": { "factor": 10 },
             "scale": { "factor": 3 }
         },
         "MANX": {

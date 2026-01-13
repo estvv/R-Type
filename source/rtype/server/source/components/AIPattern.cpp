@@ -10,7 +10,7 @@
 namespace server::components
 {
     AIPattern::AIPattern(AIPatternType type) :
-        _type(type), _startX(-1.0F), _startY(-1.0F), _trackerTime(0.0F)
+        _type(type), _startX(-1.0F), _startY(-1.0F)
     {
     }
 
@@ -20,12 +20,11 @@ namespace server::components
     }
 
     AIPattern::AIPattern(AIPattern &&other) noexcept :
-        _type(other._type), _startX(other._startX), _startY(other._startY), _trackerTime(other._trackerTime), _params(std::move(other._params))
+        _type(other._type), _startX(other._startX), _startY(other._startY), _params(std::move(other._params))
     {
         other._type = AIPatternType::NONE;
         other._startX = -1.0F;
         other._startY = -1.0F;
-        other._trackerTime = 0.0F;
     }
 
     auto AIPattern::operator=(const AIPattern &other) -> AIPattern &
@@ -34,7 +33,6 @@ namespace server::components
             this->_type = other._type;
             this->_startX = other._startX;
             this->_startY = other._startY;
-            this->_trackerTime = other._trackerTime;
             this->_params = other._params;
         }
         return *this;
@@ -46,10 +44,10 @@ namespace server::components
             this->_type = other._type;
             this->_startX = other._startX;
             this->_startY = other._startY;
-            this->_trackerTime = other._trackerTime;
 
             other._startY = -1.0F;
-            other._trackerTime = 0.0F;
+            other._startX = -1.0F;
+            other._type = AIPatternType::NONE;
         }
         return *this;
     }
@@ -93,21 +91,6 @@ namespace server::components
     auto AIPattern::setStartY(float y) -> void
     {
         this->_startY = y;
-    }
-
-    auto AIPattern::getTrackingTime(void) const -> float
-    {
-        return this->_trackerTime;
-    }
-
-    auto AIPattern::addTrackerTime(float time) -> void
-    {
-        this->_trackerTime += time;
-    }
-
-    auto AIPattern::resetTrackingTime(void) -> void
-    {
-        this->_trackerTime = 0.0;
     }
 
     auto AIPattern::getParam(AIPatternType type, const std::string &key, float defaultValue) const -> float

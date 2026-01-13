@@ -17,7 +17,10 @@
         },
         "PLAYER_TRACKING_MISSILE": {
             "patterns": [
-                "tracker"
+                {
+                    "type": "tracker",
+                    "tracking_delay": 2.0
+                }
             ]
         },
         "ROCKER": {
@@ -27,12 +30,18 @@
         },
         "ROCKER_MISSILE": {
             "patterns": [
-                "tracker"
+                {
+                    "type": "tracker",
+                    "tracking_delay": 3.0
+                }
             ]
         },
         "ZIPP": {
             "patterns": [
-                "tracker"
+                {
+                    "type": "tracker",
+                    "tracking_delay": 5.0
+                }
             ]
         },
         "MANX": {

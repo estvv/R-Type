@@ -52,6 +52,12 @@ namespace server::managers
                                 currentType = server::components::AIPatternType::SHOOT_ON_SIGHT;
                             } else if (typeStr == "boss") {
                                 currentType = server::components::AIPatternType::BOSS;
+                            } else if (typeStr == "tracker") {
+                                currentType = server::components::AIPatternType::TRACKER;
+                            } else if (typeStr == "patrol_attack") {
+                                currentType = server::components::AIPatternType::PATROL_ATTACK;
+                            } else if (typeStr == "guard") {
+                                currentType = server::components::AIPatternType::GUARD;
                             }
 
                             if (currentType != server::components::AIPatternType::NONE) {
