@@ -80,3 +80,25 @@ target_link_libraries(all_tests
 )
 
 add_test(NAME AllTests COMMAND all_tests)
+
+find_package(SQLite3 REQUIRED)
+
+include_directories(
+    ${CMAKE_SOURCE_DIR}/source/rtype/server/include
+)
+
+add_executable(server_tests
+    server/ServerDatabaseTest.cpp
+    ${CMAKE_SOURCE_DIR}/source/rtype/server/source/managers/ServerDatabase.cpp
+    ${CMAKE_SOURCE_DIR}/source/rtype/server/source/managers/ADatabase.cpp
+)
+
+target_link_libraries(server_tests
+    PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    SQLite::SQLite3
+    engine
+)
+
+add_test(NAME ServerTests COMMAND server_tests)
