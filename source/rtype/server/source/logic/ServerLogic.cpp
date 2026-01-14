@@ -108,7 +108,15 @@ namespace server::logic
 
         auto &pending = getPendingUsernames();
         const game::network::Endpoint &endpoint = event.getIssuer();
-        const uint32_t networkId = handler->getClientNetworkID(endpoint);
+
+        uint32_t networkId = 0;
+        try {
+            networkId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("NetworkDisconnect: Unknown client attempted to disconnect.");
+            return;
+        }
+
         if (pending.find(networkId) != pending.end()) {
             pending.erase(networkId);
         }
@@ -228,7 +236,14 @@ namespace server::logic
         }
 
         const game::network::Endpoint &issuerEndpoint = event.getIssuer();
-        const uint32_t ownerNetworkId = handler->getClientNetworkID(issuerEndpoint);
+
+        uint32_t ownerNetworkId = 0;
+        try {
+            ownerNetworkId = handler->getClientNetworkID(issuerEndpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("NetworkDisconnect: Unknown client attempted to disconnect.");
+            return;
+        }
         auto lobby = lobbyManager->getLobbyByPlayer(issuerEndpoint);
         const std::string issuerEndpointString(issuerEndpoint.getAddress() + ":" + std::to_string(issuerEndpoint.getPort()));
 
@@ -391,7 +406,14 @@ namespace server::logic
         }
 
         const game::network::Endpoint &ownerEndpoint = event.getIssuer();
-        uint32_t ownerNetworkId = handler->getClientNetworkID(ownerEndpoint);
+
+        uint32_t ownerNetworkId = 0;
+        try {
+            ownerNetworkId = handler->getClientNetworkID(ownerEndpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LobbyKick: Unknown client attempted to kick.");
+            return;
+        }
 
         auto lobby = lobbyManager->getLobbyByPlayer(ownerEndpoint);
         if (!lobby) {
