@@ -52,8 +52,10 @@ namespace server::managers
      *
      * @param engine The game engine
      * @param handler The server network handler
+     * @param lobbyManager The lobby manager
      */
-    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void;
+    auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager = nullptr) -> void;
 
     /**
      * @brief Subscribe to all server-related events

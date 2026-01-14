@@ -457,6 +457,8 @@ namespace server::logic
             if (lobby->getPlayerCount() > 0 && lobby->areAllPlayersReady()) {
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
 
+                lobby->startGame(handler);
+
                 for (const auto &[id, info] : lobby->getPlayers()) {
                     engine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, 1, id});
                 }

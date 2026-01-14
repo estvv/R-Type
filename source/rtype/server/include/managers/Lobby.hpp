@@ -7,12 +7,18 @@
 
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <map>
+#include <memory>
 #include <string>
+#include <thread>
 
 #include "network/Endpoint.hpp"
 
+#include "core/GameEngine.hpp"
+#include "managers/LobbyNetworkHandler.hpp"
+#include "managers/SceneManager.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
 namespace server::managers
@@ -45,7 +51,7 @@ namespace server::managers
             /**
              * @brief Destroy the Lobby object
              */
-            ~Lobby() = default;
+            ~Lobby();
 
             /**
              * @brief Broadcast a packet to all players in the lobby
@@ -113,7 +119,7 @@ namespace server::managers
             /**
              * @brief Get current number of players
              *
-             * @return The current number of players
+             * @return current number of players
              */
             auto getPlayerCount(void) const -> uint8_t;
 
@@ -187,6 +193,31 @@ namespace server::managers
              */
             auto isFull(void) const -> bool;
 
+            /**
+             * @brief Start the game in the lobby
+             *
+             * @param mainServer The main server handler
+             */
+            auto startGame(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) -> void;
+
+            /**
+             * @brief Stop the game in the lobby             */
+            auto stopGame(void) -> void;
+
+            /**
+             * @brief Get the lobby network handler
+             *
+             * @return Shared pointer to the lobby network handler
+             */
+            auto getNetworkHandler(void) const -> std::shared_ptr<LobbyNetworkHandler>;
+
+            /**
+             * @brief Check if the game is running
+             *
+             * @return true if running, false otherwise
+             */
+            auto isGameRunning(void) const -> bool;
+
         private:
             /**
              * @brief Unique identifier for the lobby
@@ -217,5 +248,25 @@ namespace server::managers
              * @brief Map of NetworkID -> PlayerInfo
              */
             std::map<uint32_t, PlayerInfo> _players;
+
+            /**
+             * @brief The game engine for the lobby
+             */
+            std::shared_ptr<game::core::GameEngine> _gameEngine;
+
+            /**
+             * @brief The network handler for the lobby
+             */
+            std::shared_ptr<LobbyNetworkHandler> _networkHandler;
+
+            /**
+             * @brief The thread running the game loop
+             */
+            std::thread _gameThread;
+
+            /**
+             * @brief Flag indicating if the game is running
+             */
+            std::atomic<bool> _isRunning;
     };
 }

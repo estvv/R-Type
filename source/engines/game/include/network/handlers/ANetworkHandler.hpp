@@ -92,6 +92,13 @@ namespace game::network::handlers
             auto _startReliabilityLoop(void) -> void;
 
             /**
+             * @brief Construct a new ANetworkHandler object with a reference to a context
+             *
+             * @param context The context to use
+             */
+            ANetworkHandler(Context &context);
+
+            /**
              * @brief ASIO IO context
              */
             Context _ioContext;

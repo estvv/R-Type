@@ -18,6 +18,11 @@ namespace game::network::handlers
         });
     }
 
+    ServerHandler::ServerHandler(Context &context) :
+        ANetworkHandler(context)
+    {
+    }
+
     ServerHandler::~ServerHandler()
     {
         this->_socket.close();
