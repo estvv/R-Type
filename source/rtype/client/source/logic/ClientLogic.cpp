@@ -445,7 +445,7 @@ namespace client::logic
             return;
         }
 
-        if (action == "GOTO_LOBBY_BROWSER" || action == "REFRESH_LOBBY_LIST") {
+        if (action == "GOTO_LOBBY_BROWSER" || action == "GOTO_LOBBY_BROWSER_ONLY" || action == "REFRESH_LOBBY_LIST") {
             engine::logger::Logger::info("Action: Open Lobby Browser");
 
             if (action == "GOTO_LOBBY_BROWSER") {
@@ -461,7 +461,9 @@ namespace client::logic
                 }
 
                 engine->getEngine()->publish<rtype::events::NetworkConnectEvent>({rtype::enums::EventOrigin::LOCAL, username});
+            }
 
+            if (action == "GOTO_LOBBY_BROWSER" || action == "GOTO_LOBBY_BROWSER_ONLY") {
                 sceneManager->changeScene(11, true);
             }
 
