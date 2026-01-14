@@ -57,7 +57,7 @@ namespace graphic::managers
                 std::string text = static_cast<std::string>(config["value"]);
                 float fontSize = config.hasKey("size") ? static_cast<float>(config["size"]) : 20.0F;
 
-                builder.with<graphic::components::Text>(text, fontSize, engine::math::DEFAULT_BLACK, engine::math::DEFAULT_TRANSPARENT);
+                builder.with<graphic::components::Text>(text, fontSize, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
             });
 
         factory.bindComponent(
