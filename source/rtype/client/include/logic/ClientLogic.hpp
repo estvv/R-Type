@@ -16,11 +16,14 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
+#include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
 #include "components/Hitbox.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Scroll.hpp"
+#include "components/Text.hpp"
+#include "components/TextInput.hpp"
 #include "components/Viewport.hpp"
 #include "ecs/Zipper.hpp"
 
@@ -84,7 +87,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The LobbyDataEvent
      */
-    auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
+    auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event
@@ -140,7 +143,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The LobbyPlayerEvent
      */
-    auto onLobbyPlayer(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyPlayerEvent &event) -> void;
+    auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyPlayerEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_READY event
@@ -148,7 +151,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The LobbyReadyEvent
      */
-    auto onLobbyReady(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_READY event
