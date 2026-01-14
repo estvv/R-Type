@@ -21,19 +21,23 @@ namespace server::managers
                           "name TEXT PRIMARY KEY, "
                           "games_played INTEGER DEFAULT 0, "
                           "games_won INTEGER DEFAULT 0, "
-                          "games_lost INTEGER DEFAULT 0"
+                          "games_lost INTEGER DEFAULT 0, "
+                          "power_ups_taken INTEGER DEFAULT 0, "
+                          "bullets_fired INTEGER DEFAULT 0, "
+                          "bullets_hit INTEGER DEFAULT 0"
                           ");";
         this->_execute(sql);
     }
 
-    auto ServerDatabase::registerGameResult(const std::string &playerName, bool isWin) -> void
+    auto ServerDatabase::registerGameResult(const std::string &playerName, const MatchStats &stats) -> void
     {
-        int winIncrement = isWin ? 1 : 0;
-        int lostIncrement = isWin ? 0 : 1;
+        int winIncrement = stats.isWin ? 1 : 0;
+        int lostIncrement = stats.isWin ? 0 : 1;
 
-        std::string sql = "INSERT INTO player_stats (name, games_played, games_won, games_lost) "
+        std::string sql = "INSERT INTO player_stats (name, games_played, games_won, games_lost, power_ups_taken, bullets_fired, bullets_hit) "
                           "VALUES ('" +
-                          playerName + "', 1, " + std::to_string(winIncrement) + ", " + std::to_string(lostIncrement) +
+                          playerName + "', 1, " + std::to_string(winIncrement) + ", " + std::to_string(lostIncrement) + ", " + std::to_string(stats.powerUpsTaken) + ", " +
+                          std::to_string(stats.bulletsFired) + ", " + std::to_string(stats.bulletsHit) +
                           ") "
                           "ON CONFLICT(name) DO UPDATE SET "
                           "games_played = games_played + 1, "
@@ -41,20 +45,32 @@ namespace server::managers
                           std::to_string(winIncrement) +
                           ", "
                           "games_lost = games_lost + " +
-                          std::to_string(lostIncrement) + ";";
+                          std::to_string(lostIncrement) +
+                          ", "
+                          "power_ups_taken = power_ups_taken + " +
+                          std::to_string(stats.powerUpsTaken) +
+                          ", "
+                          "bullets_fired = bullets_fired + " +
+                          std::to_string(stats.bulletsFired) +
+                          ", "
+                          "bullets_hit = bullets_hit + " +
+                          std::to_string(stats.bulletsHit) + ";";
 
         this->_execute(sql);
     }
 
     auto ServerDatabase::getPlayerStats(const std::string &playerName) -> PlayerStats
     {
-        PlayerStats stats{playerName, 0, 0, 0};
-        std::string sql = "SELECT games_played, games_won, games_lost FROM player_stats WHERE name = '" + playerName + "';";
+        PlayerStats stats{.name = playerName, .gamesPlayed = 0, .gamesWon = 0, .gamesLost = 0, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
+        std::string sql = "SELECT games_played, games_won, games_lost, power_ups_taken, bullets_fired, bullets_hit FROM player_stats WHERE name = '" + playerName + "';";
 
-        this->_query(sql, [&](sqlite3_stmt *stmt) {
+        this->_query(sql, [&](sqlite3_stmt *stmt) -> void {
             stats.gamesPlayed = sqlite3_column_int(stmt, 0);
             stats.gamesWon = sqlite3_column_int(stmt, 1);
             stats.gamesLost = sqlite3_column_int(stmt, 2);
+            stats.powerUpsTaken = sqlite3_column_int(stmt, 3);
+            stats.bulletsFired = sqlite3_column_int(stmt, 4);
+            stats.bulletsHit = sqlite3_column_int(stmt, 5);
         });
 
         return stats;

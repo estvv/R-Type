@@ -11,6 +11,15 @@
 
 namespace server::managers
 {
+    struct MatchStats
+    {
+        public:
+            bool isWin;
+            int powerUpsTaken;
+            int bulletsFired;
+            int bulletsHit;
+    };
+
     struct PlayerStats
     {
         public:
@@ -18,6 +27,17 @@ namespace server::managers
             int gamesPlayed;
             int gamesWon;
             int gamesLost;
+            int powerUpsTaken;
+            int bulletsFired;
+            int bulletsHit;
+
+            [[nodiscard]] auto getAccuracy() const -> float
+            {
+                if (bulletsFired == 0) {
+                    return 0.0F;
+                }
+                return (static_cast<float>(bulletsHit) / static_cast<float>(bulletsFired)) * 100.0F;
+            }
     };
 
     class ServerDatabase : public ADatabase
@@ -32,9 +52,9 @@ namespace server::managers
             /**
              * @brief Register a game result for a player
              * @param playerName The name of the player
-             * @param isWin True if the player won, false otherwise
+             * @param stats The statistics for the match
              */
-            auto registerGameResult(const std::string &playerName, bool isWin) -> void;
+            auto registerGameResult(const std::string &playerName, const MatchStats &stats) -> void;
 
             /**
              * @brief Get stats for a specific player
