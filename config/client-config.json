@@ -19,7 +19,11 @@
         },
         "lobby_create": {
             "id": 12,
-            "path": "./config/scenes/menus/game_lobby.json"
+            "path": "./config/scenes/menus/lobby_create.json"
+        },
+        "lobby_room": {
+            "id": 13,
+            "path": "./config/scenes/menus/lobby_room.json"
         },
         "tests_bit_unit": {
             "id": 20,
@@ -48,14 +52,9 @@
         "tests_powerups": {
             "id": 26,
             "path": "./config/scenes/maps/tests/power_up-client.json"
-            "path": "./config/scenes/menus/lobby_create.json"
-        },
-        "lobby_room": {
-            "id": 13,
-            "path": "./config/scenes/menus/lobby_room.json"
         }
     },
-    "firstScene": 25,
+    "firstScene": 10,
     "keybinds": {
         "MOVE_UP": "KEY_Z",
         "MOVE_LEFT": "KEY_Q",
