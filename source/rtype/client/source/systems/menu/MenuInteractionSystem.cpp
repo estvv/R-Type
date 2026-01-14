@@ -21,7 +21,8 @@ namespace client::systems
         auto &hovers = r.getComponents<graphic::components::Hoverable>();
 
         for (auto &&[i, pos, click, rect] : engine::ecs::Zipper(positions, clickables, rectangles)) {
-            bool isHovered = (mousePos.getX() >= pos.getX() && mousePos.getX() <= pos.getX() + rect.getWidth() && mousePos.getY() >= pos.getY() && mousePos.getY() <= pos.getY() + rect.getHeight());
+            bool isHovered = (mousePos.getX() >= (float)pos.getX() && mousePos.getX() <= (float)pos.getX() + rect.getWidth() && mousePos.getY() >= (float)pos.getY() &&
+                              mousePos.getY() <= (float)pos.getY() + rect.getHeight());
 
             if (hovers[i]) {
                 hovers[i]->setHovered(isHovered);

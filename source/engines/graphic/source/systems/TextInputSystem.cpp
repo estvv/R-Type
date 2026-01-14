@@ -23,7 +23,8 @@ namespace graphic::systems
         bool isShiftDown = this->_input->isKeyDown(engine::enums::Key::LEFT_SHIFT) || this->_input->isKeyDown(engine::enums::Key::RIGHT_SHIFT);
 
         for (auto &&[i, input, text, pos, rect] : engine::ecs::Zipper(inputs, texts, positions, rectangles)) {
-            bool isHovered = (mousePos.getX() >= pos.getX() && mousePos.getX() <= pos.getX() + rect.getWidth() && mousePos.getY() >= pos.getY() && mousePos.getY() <= pos.getY() + rect.getHeight());
+            bool isHovered = (mousePos.getX() >= (float)pos.getX() && mousePos.getX() <= (float)pos.getX() + rect.getWidth() && mousePos.getY() >= (float)pos.getY() &&
+                              mousePos.getY() <= (float)pos.getY() + rect.getHeight());
 
             if (hovers[i]) {
                 hovers[i]->setHovered(isHovered);

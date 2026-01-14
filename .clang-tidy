@@ -49,7 +49,8 @@ Checks: >
   -modernize-use-integer-sign-comparison,
   -readability-use-std-min-max,
   -readability-function-cognitive-complexity,
-  -clang-analyzer-optin.core.EnumCastOutOfRange
+  -clang-analyzer-optin.core.EnumCastOutOfRange,
+  -cppcoreguidelines-avoid-non-const-global-variables
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

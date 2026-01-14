@@ -102,8 +102,8 @@ namespace client::logic
             auto &positions = registry.getComponents<engine::components::Position>();
 
             if (slotEntity < positions.size() && positions[slotEntity]) {
-                positions[slotEntity]->setX(static_cast<int16_t>(100.0f + (slotCount % 3) * 585.0f));
-                positions[slotEntity]->setY(static_cast<int16_t>(250.0f + (slotCount / 3) * 150.0f));
+                positions[slotEntity]->setX(static_cast<int16_t>(100 + ((slotCount % 3) * 585)));
+                positions[slotEntity]->setY(static_cast<int16_t>(250 + ((slotCount / 3) * 150)));
             }
         }
 
@@ -492,7 +492,7 @@ namespace client::logic
             auto &types = registry.getComponents<rtype::components::Type>();
 
             std::string lobbyName = "New Lobby";
-            std::string password = "";
+            std::string password;
 
             for (auto &&[_, input, type] : engine::ecs::Zipper(inputs, types)) {
                 if (type.getType() == 20) {
@@ -511,7 +511,7 @@ namespace client::logic
             return;
         }
 
-        if (action.rfind("JOIN_LOBBY ", 0) == 0) {
+        if (action.starts_with("JOIN_LOBBY ")) {
             uint32_t id = std::stoul(action.substr(11));
 
             engine::logger::Logger::info("Action: Joining Lobby " + action.substr(11));
