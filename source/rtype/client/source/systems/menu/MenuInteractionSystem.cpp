@@ -14,18 +14,21 @@ namespace client::systems
     {
     }
 
-    auto MenuInteractionSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<engine::components::Position> &positions,
+    auto MenuInteractionSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions,
                                            engine::ecs::SparseArray<graphic::components::Clickable> &clickables, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles) -> void
     {
         auto mousePos = this->_input->getMousePosition();
+        auto &hovers = r.getComponents<graphic::components::Hoverable>();
 
         for (auto &&[i, pos, click, rect] : engine::ecs::Zipper(positions, clickables, rectangles)) {
-            float x = static_cast<float>(pos.getX());
-            float y = static_cast<float>(pos.getY());
-            float w = rect.getWidth();
-            float h = rect.getHeight();
+            bool isHovered = (mousePos.getX() >= (float)pos.getX() && mousePos.getX() <= (float)pos.getX() + rect.getWidth() && mousePos.getY() >= (float)pos.getY() &&
+                              mousePos.getY() <= (float)pos.getY() + rect.getHeight());
 
-            if ((mousePos.getX() >= x && mousePos.getX() <= x + w && mousePos.getY() >= y && mousePos.getY() <= y + h) && this->_input->isMouseButtonPressed(0)) {
+            if (hovers[i]) {
+                hovers[i]->setHovered(isHovered);
+            }
+
+            if (isHovered && this->_input->isMouseButtonPressed(0)) {
                 this->_eventManager->publish<rtype::events::UIActionEvent>(rtype::events::UIActionEvent(rtype::enums::EventOrigin::LOCAL, click.getCallback()));
             }
         }

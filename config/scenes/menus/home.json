@@ -6,6 +6,8 @@
         "DrawingStartSystem",
         "RectRenderingSystem",
         "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
         "DrawingEndSystem"
     ],
     "sprites": {
@@ -38,7 +40,30 @@
             "position": {
                 "x": 0,
                 "y": 0
-            }
+            },
+            "highlight": true,
+            "hoverable": {}
+        },
+        "INPUT": {
+            "type": {
+                "ref": 10
+            },
+            "text": {
+                "value": "",
+                "size": 30
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            },
+            "rectangle": {
+                "w": 0,
+                "h": 0
+            },
+            "highlight": true,
+            "hoverable": {},
+            "focusable": {},
+            "text_input": {}
         }
     },
     "startup": [
@@ -49,21 +74,22 @@
                 "size": 80
             },
             "position": {
-                "x": 770,
+                "x": 820,
                 "y": 100
             }
         },
         {
             "ref": 7,
             "text": {
-                "value": "PLAY"
+                "value": "Play",
+                "size": 35
             },
             "position": {
-                "x": 800,
-                "y": 400
+                "x": 850,
+                "y": 300
             },
             "rectangle": {
-                "w": 200,
+                "w": 230,
                 "h": 100
             },
             "callback": {
@@ -73,14 +99,15 @@
         {
             "ref": 7,
             "text": {
-                "value": "SETTINGS"
+                "value": "Settings",
+                "size": 35
             },
             "position": {
-                "x": 800,
-                "y": 550
+                "x": 850,
+                "y": 450
             },
             "rectangle": {
-                "w": 200,
+                "w": 230,
                 "h": 100
             },
             "callback": {
@@ -90,18 +117,40 @@
         {
             "ref": 7,
             "text": {
-                "value": "EXIT"
+                "value": "Exit",
+                "size": 35
             },
             "position": {
-                "x": 800,
-                "y": 700
+                "x": 850,
+                "y": 600
             },
             "rectangle": {
-                "w": 200,
+                "w": 230,
                 "h": 100
             },
             "callback": {
                 "action": "EXIT_GAME"
+            }
+        },
+        {
+            "ref": 10,
+            "position": {
+                "x": 50,
+                "y": 990
+            },
+            "rectangle": {
+                "w": 400,
+                "h": 50
+            },
+            "text_input": {
+                "maxLen": 32,
+                "defaults": [
+                    "Chichi",
+                    "Mimi",
+                    "Gogo",
+                    "Tonio",
+                    "Steve"
+                ]
             }
         }
     ]

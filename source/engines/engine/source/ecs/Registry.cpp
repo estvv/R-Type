@@ -30,6 +30,10 @@ namespace engine::ecs
 
     auto Registry::killEntities(void) -> void
     {
+        for (std::size_t i = 1; i < this->_nextId; i++) {
+            this->killEntity(Entity(i));
+        }
+
         this->_freeIds.clear();
         this->_nextId = 0;
     }
@@ -56,11 +60,13 @@ namespace engine::ecs
 
     auto Registry::runSystems(void) -> void
     {
-        for (auto &s : this->_globalSystems) {
+        auto globalSystemsCopy = this->_globalSystems;
+        for (auto &s : globalSystemsCopy) {
             s();
         }
 
-        for (auto &s : this->_systems) {
+        auto systemsCopy = this->_systems;
+        for (auto &s : systemsCopy) {
             s();
         }
     }

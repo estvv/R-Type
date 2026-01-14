@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "components/Clickable.hpp"
+#include "components/Hoverable.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "ecs/Registry.hpp"

@@ -92,6 +92,13 @@ namespace graphic::raylib
         DrawRectangle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), raylibColor);
     }
 
+    auto RaylibRender::drawRectangleLines(float x, float y, float w, float h, float thickness, engine::math::ColorRGBA color) -> void
+    {
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        DrawRectangleLinesEx({x, y, w, h}, thickness, raylibColor);
+    }
+
     auto RaylibRender::getTextSize(const std::string &text, float fontSize) -> engine::math::Vector2D<float>
     {
         Vector2 size = MeasureTextEx(GetFontDefault(), text.c_str(), fontSize, 2.0F);

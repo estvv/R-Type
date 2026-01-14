@@ -198,6 +198,10 @@ namespace server::logic
 
         if (lobby) {
             lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
+
+            auto newPlayerPacket =
+                rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, networkId, rtype::enums::LobbyPlayerStatus::NOT_READY, handler->getClientUsername(networkId)}).getPacket();
+            lobby->broadcast(handler, newPlayerPacket, 0);
         }
 
         uint8_t status = 0; // Success
@@ -298,7 +302,7 @@ namespace server::logic
 
         auto newPlayerPacket =
             rtype::network::packLobbyPlayerEvent({rtype::enums::EventOrigin::LOCAL, networkId, rtype::enums::LobbyPlayerStatus::NOT_READY, handler->getClientUsername(networkId)}).getPacket();
-        lobby->broadcast(handler, newPlayerPacket, networkId);
+        lobby->broadcast(handler, newPlayerPacket, 0);
 
         for (const auto &[id, info] : lobby->getPlayers()) {
             if (id == networkId) {

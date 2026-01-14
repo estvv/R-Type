@@ -7,12 +7,17 @@
 
 #pragma once
 
+#include <random>
+
 #include "logger/Logger.hpp"
+
+#include "library/IInput.hpp"
 
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
 #include "components/Drawable.hpp"
 #include "components/Text.hpp"
+#include "components/TextInput.hpp"
 
 #include "systems/BackgroundRenderingSystem.hpp"
 #include "systems/CameraEndSystem.hpp"
@@ -20,8 +25,10 @@
 #include "systems/ClearScreenSystem.hpp"
 #include "systems/DrawingEndSystem.hpp"
 #include "systems/DrawingStartSystem.hpp"
+#include "systems/HighlightRenderingSystem.hpp"
 #include "systems/RectRenderingSystem.hpp"
 #include "systems/SpriteRenderingSystem.hpp"
+#include "systems/TextInputSystem.hpp"
 #include "systems/TextRenderingSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
@@ -42,5 +49,5 @@ namespace graphic::managers
      * @param factory The system factory
      * @param graphics The graphics rendering interface
      */
-    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics) -> void;
+    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void;
 }

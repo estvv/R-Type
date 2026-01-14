@@ -15,9 +15,16 @@ namespace engine::config
 
         try {
             auto entities = config[key];
-            auto entityNames = entities.getKeys();
 
-            for (const auto &name : entityNames) {
+            for (const auto &entityData : entities.getArray()) {
+                auto componentKeys = entityData.getKeys();
+
+                for (const auto &compKey : componentKeys) {
+                    requirements.insert(compKey);
+                }
+            }
+
+            for (const auto &name : entities.getKeys()) {
                 auto entityData = entities[name];
                 auto componentKeys = entityData.getKeys();
 
