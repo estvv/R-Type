@@ -1,6 +1,100 @@
 {
-    "sprites": {
+    "game": "config/game/rtype.json",
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "entities": {
+        "TITLE": {
+            "type": {
+                "ref": 5
+            },
+            "text": {
+                "value": ""
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        },
+        "PLAYER_SLOT": {
+            "type": {
+                "ref": 30
+            },
+            "network": {
+                "id": 0
+            },
+            "text": {
+                "value": "",
+                "size": 30
+            },
+            "rectangle": {
+                "w": 600,
+                "h": 60
+            },
+            "position": {
+                "x": 660,
+                "y": 0
+            },
+            "highlight": true
+        },
+        "BUTTON": {
+            "type": {
+                "ref": 7
+            },
+            "rectangle": {
+                "w": 280,
+                "h": 60
+            },
+            "highlight": true,
+            "hoverable": {}
+        }
     },
     "startup": [
+        {
+            "ref": 5,
+            "text": {
+                "value": "WAITING ROOM",
+                "size": 80
+            },
+            "position": {
+                "x": 650,
+                "y": 50
+            }
+        },
+        {
+            "ref": 7,
+            "text": {
+                "value": "Ready",
+                "size": 30
+            },
+            "position": {
+                "x": 830,
+                "y": 800
+            },
+            "callback": {
+                "action": "TOGGLE_READY"
+            }
+        },
+        {
+            "ref": 7,
+            "text": {
+                "value": "Leave",
+                "size": 30
+            },
+            "position": {
+                "x": 100,
+                "y": 900
+            },
+            "callback": {
+                "action": "LEAVE_LOBBY"
+            }
+        }
     ]
 }
