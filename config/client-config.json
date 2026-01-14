@@ -17,7 +17,7 @@
             "id": 11,
             "path": "./config/scenes/menus/lobby_browser.json"
         },
-        "game_lobby": {
+        "lobby_create": {
             "id": 12,
             "path": "./config/scenes/menus/game_lobby.json"
         },
@@ -48,6 +48,11 @@
         "tests_powerups": {
             "id": 26,
             "path": "./config/scenes/maps/tests/power_up-client.json"
+            "path": "./config/scenes/menus/lobby_create.json"
+        },
+        "lobby_room": {
+            "id": 13,
+            "path": "./config/scenes/menus/lobby_room.json"
         }
     },
     "firstScene": 25,
