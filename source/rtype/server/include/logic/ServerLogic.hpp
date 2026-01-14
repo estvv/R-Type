@@ -30,6 +30,7 @@
 
 #include "events/Events.hpp"
 
+#include "managers/Lobby.hpp"
 #include "managers/LobbyManager.hpp"
 #include "managers/SceneManager.hpp"
 

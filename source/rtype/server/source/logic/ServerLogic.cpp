@@ -6,7 +6,6 @@
 */
 
 #include "logic/ServerLogic.hpp"
-#include "managers/Lobby.hpp"
 
 namespace server::logic
 {
@@ -433,7 +432,6 @@ namespace server::logic
     auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
-        (void)engine;
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
