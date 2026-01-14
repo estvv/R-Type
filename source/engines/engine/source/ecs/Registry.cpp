@@ -30,6 +30,10 @@ namespace engine::ecs
 
     auto Registry::killEntities(void) -> void
     {
+        for (std::size_t i = 1; i < this->_nextId; i++) {
+            this->killEntity(Entity(i));
+        }
+
         this->_freeIds.clear();
         this->_nextId = 0;
     }
