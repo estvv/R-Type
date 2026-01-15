@@ -544,7 +544,6 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             if (event.getAction() != rtype::enums::GameAction::SHOOT) {
                 rtype::logic::onMoveClientAction(engine, event);
-                // Position update is now handled by ServerReconciliationSystem
             } else {
                 server::logic::onShootClientAction(engine, event);
             }
