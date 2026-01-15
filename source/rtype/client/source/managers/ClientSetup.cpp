@@ -72,6 +72,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::LobbyMessageEvent>(rtype::network::unpackLobbyMessageEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::GAME_ASSIGN_ID, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::GameAssignIdEvent>(rtype::network::unpackGameAssignIdEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::GAME_START, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::GameStartEvent>(rtype::network::unpackGameStartEvent(data));
         });
@@ -180,12 +184,16 @@ namespace client::managers
             client::logic::onLobbyMessage(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler, sceneManager](const rtype::events::GameStartEvent &event) -> void {
-            client::logic::onGameStart(handler, event, sceneManager);
+        engine->getEngine()->subscribe<rtype::events::GameAssignIdEvent>([](const rtype::events::GameAssignIdEvent &event) -> void {
+            client::logic::onGameAssignId(event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine, handler](const rtype::events::GameUpdateMetadataEvent &event) -> void {
-            client::logic::onGameUpdateMetadata(handler, event);
+        engine->getEngine()->subscribe<rtype::events::GameStartEvent>([sceneManager](const rtype::events::GameStartEvent &event) -> void {
+            client::logic::onGameStart(event, sceneManager);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([](const rtype::events::GameUpdateMetadataEvent &event) -> void {
+            client::logic::onGameUpdateMetadata(event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {

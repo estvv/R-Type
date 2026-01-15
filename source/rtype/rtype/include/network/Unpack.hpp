@@ -160,6 +160,14 @@ namespace rtype::network
     auto unpackGameStartEvent(const game::network::NetworkData &data) -> events::GameStartEvent;
 
     /**
+     * @brief Unpack NetworkData into a GameAssignIdEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked GameAssignIdEvent
+     */
+    auto unpackGameAssignIdEvent(const game::network::NetworkData &data) -> events::GameAssignIdEvent;
+
+    /**
      * @brief Unpack NetworkData into a GameUpdateMetadataEvent
      *
      * @param data The network data to unpack

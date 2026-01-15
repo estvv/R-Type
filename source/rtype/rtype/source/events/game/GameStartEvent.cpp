@@ -11,11 +11,11 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const GameStartEvent &event) -> std::ostream &
     {
-        return os << "GameStartEvent { mapId: " << static_cast<int>(event.getMapId()) << ", controllablePlayerNetworkId: " << event.getControllablePlayerNetworkId() << " }";
+        return os << "GameStartEvent { mapId: " << static_cast<int>(event.getMapId()) << " }";
     }
 
-    GameStartEvent::GameStartEvent(enums::EventOrigin origin, uint8_t mapId, uint32_t controllablePlayerNetworkId) :
-        Event(origin), _mapId(mapId), _controllablePlayerNetworkId(controllablePlayerNetworkId)
+    GameStartEvent::GameStartEvent(enums::EventOrigin origin, uint8_t mapId, const game::network::Endpoint &endpoint) :
+        Event(origin), _mapId(mapId), _endpoint(endpoint)
     {
     }
 
@@ -24,8 +24,8 @@ namespace rtype::events
         return _mapId;
     }
 
-    auto GameStartEvent::getControllablePlayerNetworkId(void) const -> uint32_t
+    auto GameStartEvent::getEndpoint(void) const -> const game::network::Endpoint &
     {
-        return _controllablePlayerNetworkId;
+        return _endpoint;
     }
 }

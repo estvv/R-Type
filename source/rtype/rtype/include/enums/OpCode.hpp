@@ -41,6 +41,7 @@ namespace rtype::protocol
         GAME_CLIENT_ACTION = 0x32,
         GAME_FINISHED = 0x33,
         GAME_UPDATE_SCROLL = 0x34,
+        GAME_ASSIGN_ID = 0x35,
 
         ENTITY_SPAWN = 0x40,
         ENTITY_COLLISION = 0x41,

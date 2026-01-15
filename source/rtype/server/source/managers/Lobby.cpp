@@ -161,13 +161,10 @@ namespace server::managers
 
         auto driverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
-        this->_gameEngine->getEngine()->getRegistry().addComponent(
-            driverEntity,
-            server::managers::ServerDriver{this->_networkHandler}
-        );
+        this->_gameEngine->getEngine()->getRegistry().addComponent(driverEntity, server::managers::ServerDriver{this->_networkHandler});
 
         try {
-            int mapId = 2; //!todo get from rdm
+            int mapId = 2; //! todo get from rdm
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
             sceneManager->init(serverConfig);
@@ -180,11 +177,13 @@ namespace server::managers
 
             auto spawnPoints = mapConfig["spawn_points"].getArray();
 
-            for (std::size_t i = 0; i < this->_players.size(); i++) {
-                uint32_t id = server::logic::getNextNetworkId();
+            this->_gameEngine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(mapId)});
 
-                ids.push_back(id);
-                this->_gameEngine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(mapId), id});
+            for (auto &[networkId, _] : this->_players) {
+                uint32_t playerId = server::logic::getNextNetworkId();
+
+                ids.push_back(playerId);
+                this->_gameEngine->getEngine()->publish<rtype::events::GameAssignIdEvent>({rtype::enums::EventOrigin::LOCAL, networkId, playerId});
             }
 
             for (std::size_t i = 0; i < ids.size(); i++) {

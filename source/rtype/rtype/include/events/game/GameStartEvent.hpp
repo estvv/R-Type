@@ -9,6 +9,7 @@
 
 #include "events/Event.hpp"
 #include "math/Point2D.hpp"
+#include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
@@ -20,9 +21,9 @@ namespace rtype::events
              *
              * @param origin The origin of the event
              * @param mapId The ID of the map to start
-             * @param controllablePlayerNetworkId The network ID of the controllable player
+             * @param endpoint The network endpoint of the issuer (optional)
              */
-            GameStartEvent(enums::EventOrigin origin, uint8_t mapId, uint32_t controllablePlayerNetworkId);
+            GameStartEvent(enums::EventOrigin origin, uint8_t mapId, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Game Start Event object
@@ -37,11 +38,11 @@ namespace rtype::events
             auto getMapId(void) const -> uint8_t;
 
             /**
-             * @brief Get the Controllable Player Network Id object
+             * @brief Get the Endpoint object
              *
-             * @return The controllable player network ID
+             * @return The network endpoint of the issuer
              */
-            auto getControllablePlayerNetworkId(void) const -> uint32_t;
+            auto getEndpoint(void) const -> const game::network::Endpoint &;
 
             /**
              * @brief Set the Map ID object
@@ -51,11 +52,11 @@ namespace rtype::events
             auto setMapId(uint8_t mapId) -> void = delete;
 
             /**
-             * @brief Set the Controllable Player Network Id object
+             * @brief Set the Endpoint object
              *
-             * @param controllablePlayerNetworkId The controllable player network ID to set
+             * @param endpoint The network endpoint of the issuer to set
              */
-            auto setControllablePlayerNetworkId(uint32_t controllablePlayerNetworkId) -> void = delete;
+            auto setEndpoint(const game::network::Endpoint &endpoint) -> void = delete;
 
         private:
             /**
@@ -64,9 +65,9 @@ namespace rtype::events
             uint8_t _mapId;
 
             /**
-             * @brief The network ID of the controllable player
+             * @brief The network endpoint of the issuer
              */
-            uint32_t _controllablePlayerNetworkId;
+            game::network::Endpoint _endpoint;
     };
 
     /**

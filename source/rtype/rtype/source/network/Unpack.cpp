@@ -166,7 +166,17 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId, pkt.playerControllableNetworkId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.mapId, data.getEndpoint()};
+    }
+
+    auto unpackGameAssignIdEvent(const game::network::NetworkData &data) -> events::GameAssignIdEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        GameAssignIdPacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.playerNetworkId};
     }
 
     auto unpackGameUpdateMetadataEvent(const game::network::NetworkData &data) -> events::GameUpdateMetadataEvent

@@ -162,6 +162,8 @@ namespace client::logic
      */
     auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
 
+    auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void;
+
     /**
      * @brief Handle a GAME_START event
      *
@@ -169,7 +171,7 @@ namespace client::logic
      * @param event The GameStartEvent
      * @param sceneManager The scene manager
      */
-    auto onGameStart(const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+    auto onGameStart(const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_METADATA event
@@ -177,7 +179,7 @@ namespace client::logic
      * @param handler The client handler
      * @param event The GameUpdateMetadataEvent
      */
-    auto onGameUpdateMetadata(const std::shared_ptr<game::network::handlers::ClientHandler> &handler, const rtype::events::GameUpdateMetadataEvent &event) -> void;
+    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_SCROLL event

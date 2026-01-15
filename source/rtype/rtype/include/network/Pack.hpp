@@ -159,6 +159,14 @@ namespace rtype::network
     auto packGameStartEvent(const events::GameStartEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a GameAssignIdEvent into NetworkData
+     *
+     * @param event The GameAssignIdEvent to pack
+     * @return The packed network data
+     */
+    auto packGameAssignIdEvent(const events::GameAssignIdEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a GameUpdateMetadataEvent into NetworkData
      *
      * @param event The GameUpdateMetadataEvent to pack

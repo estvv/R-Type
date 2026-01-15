@@ -36,7 +36,8 @@ namespace server::systems
             float spawnLine = currentX + viewWidth;
 
             for (std::size_t i = 0; i < this->_spawned.size(); i++) {
-                if (this->_spawned[i]) continue;
+                if (this->_spawned[i])
+                    continue;
 
                 const auto &spawnEntry = levelDataArray[i];
                 uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);

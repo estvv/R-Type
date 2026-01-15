@@ -96,7 +96,7 @@ namespace client::logic
                 }
             }
 
-            slotEntity = engine->spawnEntity("LOBBY_SLOT");
+            slotEntity = engine->spawnEntity("LOBBY_PLAYER_SLOT");
             netIds[slotEntity]->setID(event.getLobbyId());
 
             registry.addComponent(slotEntity, graphic::components::Clickable("JOIN_LOBBY " + std::to_string(event.getLobbyId())));
@@ -235,19 +235,25 @@ namespace client::logic
         // update UI with the new message
     }
 
-    auto onGameStart(const std::shared_ptr<Handler> &, const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine::logger::Logger::info("Game Start received. Loading Map ID: " + std::to_string(event.getMapId()));
+            g_myPlayerNetworkId = event.getPlayerNetworkId();
+        }
+    }
 
-            g_myPlayerNetworkId = event.getControllablePlayerNetworkId();
+    auto onGameStart(const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    {
+        rtype::logic::displayEvent(event);
 
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             sceneManager->changeScene(event.getMapId(), true);
         }
     }
 
-    auto onGameUpdateMetadata(const std::shared_ptr<Handler> &, const rtype::events::GameUpdateMetadataEvent &event) -> void
+    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
     }
@@ -313,7 +319,7 @@ namespace client::logic
 
         rtype::logic::onEntityKill(engine, event);
 
-        engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
+        // engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
     auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void

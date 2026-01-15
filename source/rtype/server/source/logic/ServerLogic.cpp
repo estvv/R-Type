@@ -506,6 +506,15 @@ namespace server::logic
         engine::logger::Logger::info("Client " + std::to_string(event.getSenderNetworkId()) + " says: " + event.getMessage());
     }
 
+    auto onGameAssignId(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameAssignIdEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendGameAssignIdEvent(handler, event);
+        }
+    }
+
     auto onGameStart(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameStartEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -539,6 +548,10 @@ namespace server::logic
             float dt = event.getDt();
             if (dt > MAX_DT_THRESHOLD) {
                 dt = MAX_DT_THRESHOLD;
+            }
+
+            if (engine->getEngine()->getRegistry().isValidEntity(event.getNetworkId())) {
+                return;
             }
 
             rtype::events::GameClientActionEvent sanitizedEvent(event.getOrigin(), event.getNetworkId(), event.getAction(), event.getSequenceId(), dt);

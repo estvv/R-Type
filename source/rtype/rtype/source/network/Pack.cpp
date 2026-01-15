@@ -188,9 +188,17 @@ namespace rtype::network
         GameStartPacket packet = empty<GameStartPacket>();
 
         packet.mapId = event.getMapId();
-        packet.playerControllableNetworkId = event.getControllablePlayerNetworkId();
 
-        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_START), packet, true}};
+        return {event.getEndpoint(), {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_START), packet, true}};
+    }
+
+    auto packGameAssignIdEvent(const events::GameAssignIdEvent &event) -> game::network::NetworkData
+    {
+        GameAssignIdPacket packet = empty<GameAssignIdPacket>();
+
+        packet.playerNetworkId = event.getPlayerNetworkId();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_ASSIGN_ID), packet, true}};
     }
 
     auto packGameUpdateMetadataEvent(const events::GameUpdateMetadataEvent &event) -> game::network::NetworkData

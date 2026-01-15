@@ -111,6 +111,8 @@ namespace server::protocol
      */
     auto handleSendLobbyMessage(const std::shared_ptr<Handler> &server, const rtype::events::LobbyMessageEvent &event) -> void;
 
+    auto handleSendGameAssignIdEvent(const std::shared_ptr<Handler> &server, const rtype::events::GameAssignIdEvent &event) -> void;
+
     /**
      * @brief Send a GAME_START command
      *
