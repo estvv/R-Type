@@ -31,6 +31,7 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
+        engine::logger::Logger::setFile("logs/client.log");
         bool isDevMode = true;
 
         if (std::any_cast<std::string>(parser.getArgumentValue("-d")) != "true") {

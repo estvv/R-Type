@@ -61,13 +61,15 @@ namespace engine::logger
             _ofs.close();
         }
 
-        std::ios_base::openmode mode = std::ios::trunc;
+        std::string targetFile = filename.empty() ? "logs/default.log" : filename;
+        std::filesystem::path path(targetFile);
 
-        if (filename.empty()) {
-            _ofs.open(filename, mode);
-        } else {
-            _ofs.open("./logs/default.log", mode);
+        if (path.has_parent_path()) {
+            std::filesystem::create_directories(path.parent_path());
         }
+
+        std::ios_base::openmode mode = std::ios::trunc;
+        _ofs.open(targetFile, mode);
     }
 
     auto Logger::_writeLog(const std::string &level, const char *color, const std::string &msg) -> void

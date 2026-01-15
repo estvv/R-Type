@@ -30,6 +30,7 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
+        engine::logger::Logger::setFile("logs/server.log");
         core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")));
 
         app.init(std::any_cast<std::string>(parser.getArgumentValue("-c")));
