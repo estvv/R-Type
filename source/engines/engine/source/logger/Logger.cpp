@@ -6,8 +6,6 @@
 */
 
 #include "logger/Logger.hpp"
-#include <filesystem>
-#include <regex>
 
 namespace engine::logger
 {

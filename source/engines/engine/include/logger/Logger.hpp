@@ -13,6 +13,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <regex>
 
 #define MY_RESET "\033[0m"
 #define MY_RED "\033[31m"
