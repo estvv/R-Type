@@ -18,6 +18,8 @@
 #include "components/Controllable.hpp"
 #include "components/NetworkID.hpp"
 
+#include "Timer.hpp"
+
 namespace client::systems
 {
     /**
@@ -40,12 +42,19 @@ namespace client::systems
             ~GameInteractionSystem() = default;
 
             /**
-             * @brief Bind a key to an action name
+             * @brief Bind a key to an action
+             *
+             * @param key The key to bind
+             * @param action The action ID to trigger
+             * @param triggerOnPress If true, the action is triggered on key press, otherwise on key down
              */
             auto bindKey(engine::enums::Key key, uint8_t action, bool triggerOnPress = false) -> void;
 
             /**
-             * @brief Bind an action name to a callback
+             * @brief Bind an action ID to a callback
+             *
+             * @param action The action ID
+             * @param callback The callback to execute
              */
             auto bindAction(unsigned int action, std::function<void()> callback) -> void;
 
@@ -54,7 +63,7 @@ namespace client::systems
              *
              * @param r The ECS registry
              * @param ctrls Sparse array of Controllable components
-             * @param vels Sparse array of Velocity components
+             * @param netIds Sparse array of NetworkID components
              */
             auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<rtype::components::Controllable> &ctrls, engine::ecs::SparseArray<game::components::NetworkID> &netIds) -> void;
 
@@ -78,5 +87,15 @@ namespace client::systems
              * @brief Map of action ("move_up" -> function)
              */
             std::unordered_map<unsigned int, std::function<void()>> _callbacks;
+
+            /**
+             * @brief The sequence ID counter for actions
+             */
+            uint32_t _sequenceId = 0;
+
+            /**
+             * @brief Timer to calculate delta time
+             */
+            engine::Timer _timer;
     };
 }
