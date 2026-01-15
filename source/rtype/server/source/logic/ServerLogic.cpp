@@ -544,14 +544,7 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             if (event.getAction() != rtype::enums::GameAction::SHOOT) {
                 rtype::logic::onMoveClientAction(engine, event);
-                auto &registry = engine->getEngine()->getRegistry();
-                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
-                auto &positions = registry.getComponents<engine::components::Position>();
-
-                if (entity < positions.size() && positions[entity]) {
-                    engine->getEngine()->publish<rtype::events::EntityUpdatePositionEvent>(
-                        {rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), positions[entity]->getX(), positions[entity]->getY()});
-                }
+                // Position update is now handled by ServerReconciliationSystem
             } else {
                 server::logic::onShootClientAction(engine, event);
             }

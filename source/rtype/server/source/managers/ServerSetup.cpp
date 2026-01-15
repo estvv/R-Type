@@ -7,6 +7,9 @@
 
 #include "managers/ServerSetup.hpp"
 
+#include "systems/ServerReconciliationSystem.hpp"
+#include "systems/WeaponSystem.hpp"
+
 namespace server::managers
 {
     auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void
@@ -96,6 +99,18 @@ namespace server::managers
         });
 
         engine->getEngine()->addSystem<ServerDriver>(receiveSystem, true);
+
+        auto reconciliationSystem = std::make_shared<server::systems::ServerReconciliationSystem>(engine->getEngine()->getEventManager());
+
+        engine->getEngine()->addSystem<game::components::NetworkID, engine::components::Position>(
+            [reconciliationSystem](engine::ecs::Registry &r, engine::ecs::SparseArray<game::components::NetworkID> &netIds, engine::ecs::SparseArray<engine::components::Position> &positions) -> void {
+                (*reconciliationSystem)(r, netIds, positions);
+            },
+            true);
+
+        engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([reconciliationSystem](const rtype::events::GameClientActionEvent &event) -> void {
+            reconciliationSystem->onGameClientAction(event);
+        });
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
