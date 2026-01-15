@@ -13,6 +13,10 @@
         {
             "ref": 10,
             "position": { "x": 300, "y": 100 }
+        },
+        {
+            "ref": 10,
+            "position": { "x": 300, "y": 300 }
         }
     ],
     "setup_entities": [
