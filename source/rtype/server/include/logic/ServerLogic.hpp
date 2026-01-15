@@ -38,6 +38,9 @@ namespace server::logic
 {
     using Handler = game::network::handlers::ServerHandler;
 
+    /**
+     * @brief The maximum delta time allowed for a single client input packet to prevent speed hacking
+     */
     constexpr float MAX_DT_THRESHOLD = 0.1F;
 
     /**

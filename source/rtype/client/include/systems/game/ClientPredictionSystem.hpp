@@ -40,7 +40,14 @@ namespace client::systems
     class ClientPredictionSystem
     {
         public:
+            /**
+             * @brief The factor used for smooth linear interpolation of position corrections
+             */
             static constexpr float SMOOTH_FACTOR = 0.5F;
+
+            /**
+             * @brief The squared distance threshold above which the client will snap to the server position instead of interpolating
+             */
             static constexpr float SNAP_THRESHOLD_SQ = 2500.0F;
 
             /**
