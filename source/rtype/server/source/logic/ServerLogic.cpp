@@ -542,10 +542,17 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            float dt = event.getDt();
+            if (dt > MAX_DT_THRESHOLD) {
+                dt = MAX_DT_THRESHOLD;
+            }
+
+            rtype::events::GameClientActionEvent sanitizedEvent(event.getOrigin(), event.getNetworkId(), event.getAction(), event.getSequenceId(), dt);
+
             if (event.getAction() != rtype::enums::GameAction::SHOOT) {
-                rtype::logic::onMoveClientAction(engine, event);
+                rtype::logic::onMoveClientAction(engine, sanitizedEvent);
             } else {
-                server::logic::onShootClientAction(engine, event);
+                server::logic::onShootClientAction(engine, sanitizedEvent);
             }
         }
     }

@@ -38,6 +38,8 @@ namespace server::logic
 {
     using Handler = game::network::handlers::ServerHandler;
 
+    constexpr float MAX_DT_THRESHOLD = 0.1F;
+
     /**
      * @brief Return next network id
      *
