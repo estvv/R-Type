@@ -32,27 +32,28 @@ namespace server::systems
         }
 
         for (auto &&[i, pos, ctrl] : engine::ecs::Zipper(positions, controllables)) {
-            float w = 0, h = 0;
+            float w = 0.0F;
+            float h = 0.0F;
 
             if (i < rects.size() && rects[i]) {
                 w = static_cast<float>(rects[i]->getWidth());
                 h = static_cast<float>(rects[i]->getHeight());
             }
 
-            if (pos.getX() < minX) {
-                pos.setX(minX);
+            if (pos.getX() < static_cast<uint16_t>(minX)) {
+                pos.setX(static_cast<uint16_t>(minX));
             }
 
-            if (pos.getX() + w > maxX) {
-                pos.setX(maxX - w);
+            if (pos.getX() > static_cast<uint16_t>(maxX - w)) {
+                pos.setX(static_cast<uint16_t>(maxX - w));
             }
 
-            if (pos.getY() < minY) {
-                pos.setY(minY);
+            if (pos.getY() < static_cast<uint16_t>(minY)) {
+                pos.setY(static_cast<uint16_t>(minY));
             }
 
-            if (pos.getY() + h > maxY) {
-                pos.setY(maxY - h);
+            if (pos.getY() > static_cast<uint16_t>(maxY - h)) {
+                pos.setY(static_cast<uint16_t>(maxY - h));
             }
         }
     }

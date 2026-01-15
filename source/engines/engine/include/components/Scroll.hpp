@@ -22,7 +22,7 @@ namespace engine::components
              * @param offset Scrolling offset
              * @param stopX Scrolling stop position
              */
-            Scroll(float speed, float offset, float stopX = -1.0f);
+            Scroll(float speed, float offset, float stopX = -1.0F);
 
             /**
              * @brief Copy constructor
