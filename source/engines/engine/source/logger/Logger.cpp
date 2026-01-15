@@ -58,7 +58,7 @@ namespace engine::logger
         std::string output = _getTimestamp() + "[ERROR]\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
-            _ofs << output << "\n";
+            _ofs << output << std::endl; // NOLINT(performance-avoid-endl)
         }
         std::cerr << coloring(_getTimestamp(), MY_GRAY) << coloring("[ERROR]", MY_RED) << "\t" << msg << "\n";
     }
@@ -85,7 +85,7 @@ namespace engine::logger
         std::string output = _getTimestamp() + level + "\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
-            _ofs << output << "\n";
+            _ofs << output << std::endl; // NOLINT(performance-avoid-endl)
         }
         std::cout << coloring(_getTimestamp(), MY_GRAY) << coloring(level, color) << "\t" << msg << "\n";
     }
