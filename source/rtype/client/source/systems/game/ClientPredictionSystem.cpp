@@ -76,13 +76,12 @@ namespace client::systems
 
                 float distSq = ((targetX - currentX) * (targetX - currentX)) + ((targetY - currentY) * (targetY - currentY));
 
-                if (distSq > 2500.0F) {
+                if (distSq > SNAP_THRESHOLD_SQ) {
                     positions[entity]->setX(static_cast<int16_t>(std::round(targetX)));
                     positions[entity]->setY(static_cast<int16_t>(std::round(targetY)));
                 } else {
-                    float smoothFactor = 0.5F;
-                    float newX = currentX + ((targetX - currentX) * smoothFactor);
-                    float newY = currentY + ((targetY - currentY) * smoothFactor);
+                    float newX = currentX + ((targetX - currentX) * SMOOTH_FACTOR);
+                    float newY = currentY + ((targetY - currentY) * SMOOTH_FACTOR);
 
                     positions[entity]->setX(static_cast<int16_t>(std::round(newX)));
                     positions[entity]->setY(static_cast<int16_t>(std::round(newY)));

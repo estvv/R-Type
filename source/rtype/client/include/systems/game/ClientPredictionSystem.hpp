@@ -40,6 +40,9 @@ namespace client::systems
     class ClientPredictionSystem
     {
         public:
+            static constexpr float SMOOTH_FACTOR = 0.5F;
+            static constexpr float SNAP_THRESHOLD_SQ = 2500.0F;
+
             /**
              * @brief Construct a new Client Prediction System object
              *
