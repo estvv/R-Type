@@ -550,7 +550,7 @@ namespace server::logic
                 dt = MAX_DT_THRESHOLD;
             }
 
-            if (engine->getEngine()->getRegistry().isValidEntity(event.getNetworkId())) {
+            if (!engine->getEngine()->getRegistry().isValidEntity(event.getNetworkId())) {
                 return;
             }
 

@@ -11,7 +11,6 @@ namespace client::logic
 {
     static uint32_t g_myNetworkId = 0;
     static uint32_t g_myPlayerNetworkId = 0;
-
     static bool g_isReady = false;
 
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void
@@ -281,9 +280,13 @@ namespace client::logic
         }
     }
 
-    auto onGameFinished(const std::shared_ptr<Handler> &, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            sceneManager->changeScene(event.getSceneId(), true);
+        }
     }
 
     auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void
@@ -297,7 +300,7 @@ namespace client::logic
             auto &netIds = registry.getComponents<game::components::NetworkID>();
 
             for (std::size_t i = 0; i < netIds.size(); i++) {
-                if (netIds[i] && netIds[i]->getID() == g_myPlayerNetworkId) {
+                if (netIds[i] && netIds[i]->getID() != g_myPlayerNetworkId) {
                     engine::logger::Logger::info("Removing controllable component from entity with Network ID: " + std::to_string(g_myPlayerNetworkId));
                     registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
                     break;

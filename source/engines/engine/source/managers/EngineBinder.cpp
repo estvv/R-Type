@@ -67,8 +67,9 @@ namespace engine::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 float speed = static_cast<float>(config["speed"]);
                 float offset = static_cast<float>(config["offset"]);
+                float stopX = static_cast<float>(config["stop_x"]);
 
-                builder.with<engine::components::Scroll>(speed, offset);
+                builder.with<engine::components::Scroll>(speed, offset, stopX);
             });
 
         factory.bindComponent(

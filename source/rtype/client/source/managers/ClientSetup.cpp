@@ -205,8 +205,8 @@ namespace client::managers
             predictionSystem->onGameClientAction(event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, handler](const rtype::events::GameFinishedEvent &event) -> void {
-            client::logic::onGameFinished(handler, event);
+        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+            client::logic::onGameFinished(sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine](const rtype::events::EntityKillEvent &event) -> void {

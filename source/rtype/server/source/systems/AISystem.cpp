@@ -23,8 +23,6 @@ namespace server::systems
 
         std::vector<VelocityUpdate> updates;
 
-        auto &scrolls = r.getComponents<engine::components::Scroll>();
-
         for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
             float speed = 100.0F;
             if (r.entityHasComponent<Speed>(speeds, i)) {
@@ -57,7 +55,7 @@ namespace server::systems
             }
 
             if (ai.getType() & AIPatternType::BOSS && r.entityHasComponent<Weapon>(weapons, i)) {
-                this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed, scrolls);
+                this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed);
             }
         }
 
@@ -347,43 +345,8 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, engine::ecs::SparseArray<Scroll> &scrolls) -> void
+    auto AISystem::_updateBossPattern(Registry &, Position &, Velocity &, AIPattern &, Weapon &weapon, std::size_t, float) -> void
     {
-        float targetX = ai.getParam(AIPatternType::BOSS, "stop_x", 1500.0F);
-        float currentX = static_cast<float>(pos.getX());
-        float dx = targetX - currentX;
-        float distance = std::sqrt(dx * dx);
-
-        auto &netIds = r.getComponents<NetworkID>();
-
-        if (distance > 10.0F) {
-            float vx = (dx / distance) * speed;
-
-            if (vel.getVx() != static_cast<int16_t>(vx)) {
-                vel.setVx(static_cast<int16_t>(vx));
-
-                if (entityId < netIds.size() && netIds[entityId]) {
-                    this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), 0));
-                }
-            }
-        } else {
-            if (vel.getVx() != 0 || vel.getVy() != 0) {
-                vel.setVx(0);
-                vel.setVy(0);
-                if (entityId < netIds.size() && netIds[entityId]) {
-                    this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), 0, 0));
-                }
-            }
-
-            for (auto &&[j, scroll] : engine::ecs::Zipper(scrolls)) {
-                if (scroll.getSpeed() != 0) {
-                    scroll.setSpeed(0);
-                    this->_event->publish(rtype::events::GameUpdateScrollEvent(rtype::enums::EventOrigin::LOCAL, 0, scroll.getOffset()));
-                }
-            }
-        }
-        if (weapon.getCooldown() <= 0) {
-            weapon.setShootingRequest(true);
-        }
+        weapon.setShootingRequest(true);
     }
 }

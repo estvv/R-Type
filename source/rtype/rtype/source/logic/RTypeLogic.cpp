@@ -58,6 +58,10 @@ namespace rtype::logic
                         case rtype::enums::GameAction::MOVE_RIGHT:
                             targetVx = speed;
                             break;
+                        case rtype::enums::GameAction::IDLE:
+                            targetVx = 0;
+                            targetVy = 0;
+                            break;
                         default:
                             break;
                     }

@@ -166,7 +166,7 @@ namespace server::systems
              * @param speed The speed of the entity
              * @param scrolls Sparse array of scrolls
              */
-            auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, engine::ecs::SparseArray<Scroll> &scrolls) -> void;
+            auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed) -> void;
 
             /**
              * @brief Find the nearest target within range

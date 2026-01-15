@@ -18,6 +18,7 @@
 #include "systems/CleanupSystem.hpp"
 #include "systems/WaveSystem.hpp"
 #include "systems/WeaponSystem.hpp"
+#include "systems/PlayerBoundarySystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
 #include "managers/SystemFactory.hpp"
