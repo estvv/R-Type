@@ -25,6 +25,7 @@
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 #include "components/Viewport.hpp"
+#include "components/MenuID.hpp"
 #include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"

@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/scenes/menus/menu.json",
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -12,63 +12,10 @@
     ],
     "sprites": {
     },
-    "entities": {
-        "TITLE": {
-            "type": {
-                "ref": 5
-            },
-            "text": {
-                "value": ""
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        },
-        "BUTTON": {
-            "type": {
-                "ref": 7
-            },
-            "text": {
-                "value": "",
-                "size": 40
-            },
-            "rectangle": {
-                "w": 0,
-                "h": 0
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            },
-            "highlight": true,
-            "hoverable": {}
-        },
-        "INPUT": {
-            "type": {
-                "ref": 10
-            },
-            "text": {
-                "value": "",
-                "size": 30
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            },
-            "rectangle": {
-                "w": 0,
-                "h": 0
-            },
-            "highlight": true,
-            "hoverable": {},
-            "focusable": {},
-            "text_input": {}
-        }
-    },
     "startup": [
         {
-            "ref": 5,
+            "ref": 100,
+            "id": 0,
             "text": {
                 "value": "R-TYPE",
                 "size": 80
@@ -79,7 +26,8 @@
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 1,
             "text": {
                 "value": "Play",
                 "size": 35
@@ -97,7 +45,8 @@
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 2,
             "text": {
                 "value": "Settings",
                 "size": 35
@@ -115,7 +64,8 @@
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 3,
             "text": {
                 "value": "Exit",
                 "size": 35
@@ -133,7 +83,8 @@
             }
         },
         {
-            "ref": 10,
+            "ref": 102,
+            "id": 4,
             "position": {
                 "x": 50,
                 "y": 990

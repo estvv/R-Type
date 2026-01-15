@@ -1,0 +1,61 @@
+{
+    "entities": {
+        "TITLE_TEXT": {
+            "id": -1,
+            "type": { "ref": 100 },
+            "text": { "value": "TITLE", "size": 80 },
+            "position": { "x": 0, "y": 0 }
+        },
+        "BUTTON_STANDARD": {
+            "id": -1,
+            "type": { "ref": 101 },
+            "text": { "value": "Button", "size": 35 },
+            "rectangle": { "w": 230, "h": 100 },
+            "position": { "x": 0, "y": 0 },
+            "highlight": true,
+            "hoverable": {}
+        },
+        "INPUT_PLAYER_NAME": {
+            "id": -1,
+            "type": { "ref": 102 },
+            "text": { "value": "", "size": 30 },
+            "text_input": { "maxLen": 32 },
+            "rectangle": { "w": 400, "h": 50 },
+            "position": { "x": 0, "y": 0 },
+            "highlight": true,
+            "focusable": {},
+            "hoverable": {}
+        },
+        "INPUT_LOBBY_NAME": {
+            "id": -1,
+            "type": { "ref": 103 },
+            "text": { "value": "", "size": 30 },
+            "text_input": { "maxLen": 15 },
+            "rectangle": { "w": 500, "h": 60 },
+            "position": { "x": 0, "y": 0 },
+            "highlight": true,
+            "focusable": {},
+            "hoverable": {}
+        },
+        "INPUT_LOBBY_PASSWORD": {
+            "id": -1,
+            "type": { "ref": 104 },
+            "text": { "value": "", "size": 30 },
+            "text_input": { "maxLen": 15 },
+            "rectangle": { "w": 500, "h": 60 },
+            "position": { "x": 0, "y": 0 },
+            "highlight": true,
+            "focusable": {},
+            "hoverable": {}
+        },
+        "LOBBY_PLAYER_SLOT": {
+            "id": -1,
+            "type": { "ref": 105 },
+            "network": { "id": 0 },
+            "text": { "value": "Waiting...", "size": 30 },
+            "rectangle": { "w": 600, "h": 60 },
+            "position": { "x": 0, "y": 0 },
+            "highlight": true
+        }
+    }
+}
