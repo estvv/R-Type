@@ -20,7 +20,8 @@ auto main(int ac, char **av) -> int
 
         try {
             parser.parseArguments(ac, av);
-        } catch (engine::errors::MissingArgumentError &) {
+        } catch (engine::errors::MissingArgumentError &e) {
+            engine::logger::Logger::error("Error: " + engine::logger::Logger::coloring(e.what(), MY_RED));
             parser.printHelp();
             return 84;
         }
