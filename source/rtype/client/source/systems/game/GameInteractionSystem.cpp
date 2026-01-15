@@ -43,8 +43,7 @@ namespace client::systems
 
                 if (triggered) {
                     this->_sequenceId++;
-                    eventsToPublish.emplace_back(
-                        rtype::enums::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action), this->_sequenceId, dt);
+                    eventsToPublish.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), static_cast<rtype::enums::GameAction>(action), this->_sequenceId, dt);
                 }
             }
         }
