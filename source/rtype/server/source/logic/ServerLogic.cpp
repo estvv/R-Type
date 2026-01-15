@@ -31,9 +31,7 @@ namespace server::logic
 
         auto setupEntitiesArray = spawnsConfig["setup_entities"].getArray();
 
-        for (auto it = setupEntitiesArray.begin(); it != setupEntitiesArray.end(); it++) {
-            const auto &spawnEntry = *it;
-
+        for (auto &spawnEntry : setupEntitiesArray) {
             spawnNetworkEntity(eventManager, spawnEntry, getNextNetworkId());
         }
     }

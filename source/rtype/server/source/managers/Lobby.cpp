@@ -187,7 +187,7 @@ namespace server::managers
             }
 
             for (std::size_t i = 0; i < ids.size(); i++) {
-                auto spawnEntry = spawnPoints[i % spawnPoints.size()];
+                const auto &spawnEntry = spawnPoints[i % spawnPoints.size()];
 
                 server::logic::spawnNetworkEntity(this->_gameEngine->getEngine()->getEventManager(), spawnEntry, ids[i]);
             }
