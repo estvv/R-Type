@@ -133,6 +133,10 @@ namespace engine::arguments
             }
         }
 
+        if (this->_help) {
+            return;
+        }
+
         for (auto &arg : this->_arguments) {
             if (!arg.isFill()) {
                 if (!arg.getValue().has_value()) {
