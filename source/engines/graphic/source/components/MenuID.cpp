@@ -14,7 +14,7 @@ namespace graphic::components
     {
     }
 
-    MenuID::MenuID(MenuID &&other)
+    MenuID::MenuID(MenuID &&other) noexcept
     {
         if (this != &other) {
             this->_id = other._id;
@@ -23,7 +23,7 @@ namespace graphic::components
         }
     }
 
-    auto MenuID::operator=(MenuID &&other) -> MenuID &
+    auto MenuID::operator=(MenuID &&other) noexcept -> MenuID &
     {
         if (this != &other) {
             this->_id = other._id;
@@ -33,7 +33,7 @@ namespace graphic::components
         return *this;
     }
 
-    auto MenuID::getID(void) -> uint32_t
+    auto MenuID::getID(void) const -> uint32_t
     {
         return this->_id;
     }

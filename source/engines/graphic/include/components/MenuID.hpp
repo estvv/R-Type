@@ -27,7 +27,7 @@ namespace graphic::components
             /**
              * @brief Construct a new MenuID object by moving another MenuID
              */
-            MenuID(MenuID &&other);
+            MenuID(MenuID &&other) noexcept;
 
             /**
              * @brief Destroy the MenuID object
@@ -42,14 +42,14 @@ namespace graphic::components
             /**
              * @brief Move assignment operator
              */
-            auto operator=(MenuID &&other) -> MenuID &;
+            auto operator=(MenuID &&other) noexcept -> MenuID &;
 
             /**
              * @brief Get the ID of the menu
              *
              * @return The ID of the menu
              */
-            auto getID(void) -> uint32_t;
+            auto getID(void) const -> uint32_t;
 
             /**
              * @brief Set the ID of the menu
