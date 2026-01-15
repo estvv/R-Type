@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include <ostream>
 #include <cstdint>
+#include <ostream>
 #include "events/Event.hpp"
 
 namespace rtype::events

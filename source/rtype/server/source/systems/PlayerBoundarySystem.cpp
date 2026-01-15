@@ -9,7 +9,8 @@
 
 namespace server::systems
 {
-    void PlayerBoundarySystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rects, engine::ecs::SparseArray<rtype::components::Controllable> &controllables)
+    void PlayerBoundarySystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rects,
+                                          engine::ecs::SparseArray<rtype::components::Controllable> &controllables)
     {
         float minX = 0;
         float maxX = 1920;
