@@ -11,6 +11,7 @@
 #include <vector>
 #include "arguments/Argument.hpp"
 #include "errors/Errors.hpp"
+#include "logger/Logger.hpp"
 
 namespace engine::arguments
 {

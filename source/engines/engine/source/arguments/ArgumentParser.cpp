@@ -114,6 +114,13 @@ namespace engine::arguments
             }
 
             if (ArgumentParser::isFlag(av[i])) {
+                try {
+                    this->getArgument(std::string(av[i]));
+                } catch (const engine::errors::UnknownArgument &) {
+                    engine::logger::Logger::warn("Unknown argument ignored: " + std::string(av[i]));
+                    continue;
+                }
+
                 if (i + 1 >= ac) {
                     throw engine::errors::MissingArgumentValueError(av[i]);
                 }
