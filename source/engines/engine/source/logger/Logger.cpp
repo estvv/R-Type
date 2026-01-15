@@ -6,6 +6,8 @@
 */
 
 #include "logger/Logger.hpp"
+#include <filesystem>
+#include <regex>
 
 namespace engine::logger
 {
@@ -14,6 +16,12 @@ namespace engine::logger
     auto Logger::coloring(const std::string &msg, const char *COLOR) -> std::string
     {
         return std::string(COLOR) + msg + MY_RESET;
+    }
+
+    static auto stripColor(const std::string &msg) -> std::string
+    {
+        std::regex color_regex("\033\[[0-9;]*m");
+        return std::regex_replace(msg, color_regex, "");
     }
 
     auto Logger::_getTimestamp(void) -> std::string
@@ -47,7 +55,7 @@ namespace engine::logger
 
     auto Logger::error(const std::string &msg) -> void
     {
-        std::string output = _getTimestamp() + "[ERROR]\t" + msg;
+        std::string output = _getTimestamp() + "[ERROR]\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
             _ofs << output << "\n";
@@ -74,7 +82,7 @@ namespace engine::logger
 
     auto Logger::_writeLog(const std::string &level, const char *color, const std::string &msg) -> void
     {
-        std::string output = _getTimestamp() + level + "\t" + msg;
+        std::string output = _getTimestamp() + level + "\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
             _ofs << output << "\n";
