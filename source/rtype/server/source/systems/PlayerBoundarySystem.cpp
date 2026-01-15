@@ -36,24 +36,24 @@ namespace server::systems
             float h = 0.0F;
 
             if (i < rects.size() && rects[i]) {
-                w = static_cast<float>(rects[i]->getWidth());
-                h = static_cast<float>(rects[i]->getHeight());
+                w = rects[i]->getWidth();
+                h = rects[i]->getHeight();
             }
 
-            if (pos.getX() < static_cast<uint16_t>(minX)) {
-                pos.setX(static_cast<uint16_t>(minX));
+            if (pos.getX() < static_cast<int16_t>(minX)) {
+                pos.setX(static_cast<int16_t>(minX));
             }
 
-            if (pos.getX() > static_cast<uint16_t>(maxX - w)) {
-                pos.setX(static_cast<uint16_t>(maxX - w));
+            if (pos.getX() > static_cast<int16_t>(maxX - w)) {
+                pos.setX(static_cast<int16_t>(maxX - w));
             }
 
-            if (pos.getY() < static_cast<uint16_t>(minY)) {
-                pos.setY(static_cast<uint16_t>(minY));
+            if (pos.getY() < static_cast<int16_t>(minY)) {
+                pos.setY(static_cast<int16_t>(minY));
             }
 
-            if (pos.getY() > static_cast<uint16_t>(maxY - h)) {
-                pos.setY(static_cast<uint16_t>(maxY - h));
+            if (pos.getY() > static_cast<int16_t>(maxY - h)) {
+                pos.setY(static_cast<int16_t>(maxY - h));
             }
         }
     }
