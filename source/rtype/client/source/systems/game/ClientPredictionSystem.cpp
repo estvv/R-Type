@@ -6,7 +6,6 @@
 */
 
 #include "systems/game/ClientPredictionSystem.hpp"
-#include "logic/RTypeLogic.hpp"
 
 namespace client::systems
 {

@@ -17,6 +17,8 @@
 #include "components/Position.hpp"
 #include "components/Velocity.hpp"
 
+#include "logic/RTypeLogic.hpp"
+
 #include <deque>
 
 namespace client::systems
@@ -26,6 +28,7 @@ namespace client::systems
      */
     struct InputState
     {
+        public:
             uint32_t sequenceId;
             rtype::enums::GameAction action;
             float dt;
@@ -90,7 +93,7 @@ namespace client::systems
              * @brief Event manager for publishing and subscribing to events
              */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
-            
+
             /**
              * @brief Queue of pending inputs for client-side prediction
              */

@@ -6,7 +6,6 @@
 */
 
 #include "systems/ServerReconciliationSystem.hpp"
-#include "ecs/Zipper.hpp"
 
 namespace server::systems
 {

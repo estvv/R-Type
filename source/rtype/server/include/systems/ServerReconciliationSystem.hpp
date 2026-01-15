@@ -8,6 +8,8 @@
 #pragma once
 
 #include "ecs/Registry.hpp"
+#include "ecs/Zipper.hpp"
+
 #include "events/Events.hpp"
 #include "managers/EventManager.hpp"
 
@@ -58,17 +60,17 @@ namespace server::systems
              * @brief The event manager
              */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
-            
+
             /**
              * @brief Map of pending sequence IDs per network ID
              */
             std::unordered_map<uint32_t, uint32_t> _pendingSequenceIds;
-            
+
             /**
              * @brief Map of committed sequence IDs per network ID
              */
             std::unordered_map<uint32_t, uint32_t> _committedSequenceIds;
-            
+
             /**
              * @brief Map to track dirty state per network ID
              */
