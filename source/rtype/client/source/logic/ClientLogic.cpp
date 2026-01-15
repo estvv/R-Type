@@ -292,6 +292,7 @@ namespace client::logic
 
             for (std::size_t i = 0; i < netIds.size(); i++) {
                 if (netIds[i] && netIds[i]->getID() == g_myPlayerNetworkId) {
+                    engine::logger::Logger::info("Removing controllable component from entity with Network ID: " + std::to_string(g_myPlayerNetworkId));
                     registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
                     break;
                 }

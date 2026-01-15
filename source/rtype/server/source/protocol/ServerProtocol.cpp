@@ -113,7 +113,7 @@ namespace server::protocol
 
         game::network::NetworkData data = rtype::network::packGameStartEvent(event);
 
-        server->broadcast(data.getPacket());
+        server->sendTo(data);
     }
 
     auto handleSendGameUpdateMetadata(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateMetadataEvent &event) -> void
