@@ -220,6 +220,8 @@ namespace rtype::network
 
         packet.networkId = event.getNetworkId();
         packet.gameAction = static_cast<uint8_t>(event.getAction());
+        packet.sequenceId = event.getSequenceId();
+        packet.dt = event.getDt();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_CLIENT_ACTION), packet, true}};
     }
@@ -267,6 +269,7 @@ namespace rtype::network
         packet.networkId = event.getNetworkId();
         packet.x = static_cast<int16_t>(std::round(event.getPosition().getX()));
         packet.y = static_cast<int16_t>(std::round(event.getPosition().getY()));
+        packet.lastProcessedInputId = event.getLastProcessedInputId();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_POSITION), packet}};
     }

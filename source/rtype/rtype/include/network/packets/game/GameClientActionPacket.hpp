@@ -16,5 +16,7 @@ namespace rtype::network
         public:
             uint32_t networkId;
             uint8_t gameAction;
+            uint32_t sequenceId;
+            float dt;
     };
 }

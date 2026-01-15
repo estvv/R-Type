@@ -23,7 +23,9 @@
 #include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
+#include "systems/ServerReconciliationSystem.hpp"
 #include "systems/WaveSystem.hpp"
+#include "systems/WeaponSystem.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"

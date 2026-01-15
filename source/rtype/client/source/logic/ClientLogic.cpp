@@ -268,11 +268,6 @@ namespace client::logic
 
         if (event.getAction() != rtype::enums::GameAction::SHOOT) {
             rtype::logic::onMoveClientAction(engine, event);
-        } else {
-            //! là il faut juste play le son du shoot
-            //! pr le son faudrait avoir 1 état = 1 son
-            //! faudrait vrm le gérer de façon modulaire pour pouvoir
-            //! play des sons dans les menus ou autre facilement
         }
     }
 
@@ -327,81 +322,13 @@ namespace client::logic
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
             if (entity < positions.size() && positions[entity]) {
+                if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
+                    return;
+                }
+
                 int16_t newX = static_cast<int16_t>(event.getPosition().getX());
                 int16_t newY = static_cast<int16_t>(event.getPosition().getY());
 
-                if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
-                    auto &scrolls = registry.getComponents<engine::components::Scroll>();
-                    auto &viewports = registry.getComponents<engine::components::Viewport>();
-                    auto &rectangles = registry.getComponents<engine::components::Rectangle>();
-                    auto &scales = registry.getComponents<engine::components::Scale>();
-                    auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
-
-                    float minX = 0;
-                    float maxX = 0;
-                    float minY = 0;
-                    float maxY = 0;
-                    bool worldFound = false;
-
-                    auto zipper = engine::ecs::Zipper(scrolls, viewports);
-                    auto it = zipper.begin();
-                    if (it != zipper.end()) {
-                        auto &&[_, scroll, viewport] = *it;
-                        minX = scroll.getOffset();
-                        maxX = minX + viewport.getWidth();
-                        minY = 0;
-                        maxY = viewport.getHeight();
-                        worldFound = true;
-                    }
-
-                    if (worldFound) {
-                        float scale = 1.0F;
-                        if (registry.entityHasComponent<engine::components::Scale>(scales, entity))
-                            scale = scales[entity]->getFactor();
-
-                        if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, entity) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
-                            float leftMargin = hitboxes[entity]->getLeftMargin() * scale;
-                            float rightMargin = hitboxes[entity]->getRightMargin() * scale;
-                            float topMargin = hitboxes[entity]->getTopMargin() * scale;
-                            float bottomMargin = hitboxes[entity]->getBottomMargin() * scale;
-                            float rectWidth = rectangles[entity]->getWidth() * scale;
-                            float rectHeight = rectangles[entity]->getHeight() * scale;
-
-                            float fNewX = static_cast<float>(newX);
-                            float fNewY = static_cast<float>(newY);
-
-                            if (fNewX + leftMargin < minX)
-                                fNewX = minX - leftMargin;
-                            if (fNewX + rectWidth - rightMargin > maxX)
-                                fNewX = maxX - (rectWidth - rightMargin);
-                            if (fNewY + topMargin < minY)
-                                fNewY = minY - topMargin;
-                            if (fNewY + rectHeight - bottomMargin > maxY)
-                                fNewY = maxY - (rectHeight - bottomMargin);
-
-                            newX = static_cast<int16_t>(std::round(fNewX));
-                            newY = static_cast<int16_t>(std::round(fNewY));
-                        } else if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, entity)) {
-                            float width = rectangles[entity]->getWidth() * scale;
-                            float height = rectangles[entity]->getHeight() * scale;
-
-                            float fNewX = static_cast<float>(newX);
-                            float fNewY = static_cast<float>(newY);
-
-                            if (fNewX < minX)
-                                fNewX = minX;
-                            if (fNewX + width > maxX)
-                                fNewX = maxX - width;
-                            if (fNewY < minY)
-                                fNewY = minY;
-                            if (fNewY + height > maxY)
-                                fNewY = maxY - height;
-
-                            newX = static_cast<int16_t>(std::round(fNewX));
-                            newY = static_cast<int16_t>(std::round(fNewY));
-                        }
-                    }
-                }
                 positions[entity]->setX(newX);
                 positions[entity]->setY(newY);
             }

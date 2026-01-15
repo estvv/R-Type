@@ -23,8 +23,9 @@ namespace rtype::events
              * @param networkId The network ID of the entity
              * @param x The x position
              * @param y The y position
+             * @param lastProcessedInputId The last processed input ID (optional, default 0)
              */
-            EntityUpdatePositionEvent(enums::EventOrigin origin, uint32_t networkId, int16_t x, int16_t y);
+            EntityUpdatePositionEvent(enums::EventOrigin origin, uint32_t networkId, int16_t x, int16_t y, uint32_t lastProcessedInputId = 0);
 
             /**
              * @brief Destroy the EntityUpdatePositionEvent Event object
@@ -46,6 +47,13 @@ namespace rtype::events
             auto getPosition(void) const -> engine::math::Point2D<int16_t>;
 
             /**
+             * @brief Get the Last Processed Input ID
+             *
+             * @return The last processed input ID
+             */
+            auto getLastProcessedInputId(void) const -> uint32_t;
+
+            /**
              * @brief Set the Network ID object
              *
              * @param networkId The new network ID
@@ -59,6 +67,13 @@ namespace rtype::events
              */
             auto setPosition(engine::math::Point2D<int16_t> position) const -> void = delete;
 
+            /**
+             * @brief Set the Last Processed Input ID
+             *
+             * @param lastProcessedInputId The new last processed input ID
+             */
+            auto setLastProcessedInputId(uint32_t lastProcessedInputId) -> void = delete;
+
         private:
             /**
              * @brief The network ID of the entity
@@ -69,6 +84,11 @@ namespace rtype::events
              * @brief The position of the entity
              */
             engine::math::Point2D<int16_t> _position;
+
+            /**
+             * @brief The last processed input ID
+             */
+            uint32_t _lastProcessedInputId;
     };
 
     /**

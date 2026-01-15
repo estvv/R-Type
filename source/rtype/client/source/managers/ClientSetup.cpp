@@ -118,6 +118,8 @@ namespace client::managers
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
                           const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
+        static auto predictionSystem = std::make_shared<client::systems::ClientPredictionSystem>(engine->getEngine()->getEventManager());
+
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine, handler](const rtype::events::NetworkConnectEvent &event) -> void {
             client::logic::onNetworkConnect(handler, event);
         });
@@ -192,6 +194,7 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::GameClientActionEvent>([engine, handler](const rtype::events::GameClientActionEvent &event) -> void {
             client::logic::onGameClientAction(engine, handler, event);
+            predictionSystem->onGameClientAction(event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, handler](const rtype::events::GameFinishedEvent &event) -> void {
@@ -204,6 +207,7 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::EntityUpdatePositionEvent>([engine](const rtype::events::EntityUpdatePositionEvent &event) -> void {
             client::logic::onEntityUpdatePosition(engine, event);
+            predictionSystem->onEntityUpdatePosition(event, engine);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityUpdateVelocityEvent>([engine](const rtype::events::EntityUpdateVelocityEvent &event) -> void {

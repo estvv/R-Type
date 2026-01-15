@@ -29,12 +29,12 @@ namespace rtype::logic
     {
         try {
             auto &registry = engine->getEngine()->getRegistry();
-            auto &velocities = registry.getComponents<game::components::Velocity>();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
             auto &speeds = registry.getComponents<rtype::components::Speed>();
+            auto &positions = registry.getComponents<engine::components::Position>();
 
-            for (auto &&[i, vel, netId, ctrl] : engine::ecs::Zipper(velocities, netIds, controllables)) {
+            for (auto &&[i, netId, ctrl, pos] : engine::ecs::Zipper(netIds, controllables, positions)) {
                 if (netId.getID() == event.getNetworkId()) {
 
                     float speed = 0.0F;
@@ -42,32 +42,32 @@ namespace rtype::logic
                         speed = speeds[i]->getSpeed();
                     }
 
-                    int16_t targetVx = vel.getVx();
-                    int16_t targetVy = vel.getVy();
+                    float targetVx = 0;
+                    float targetVy = 0;
 
                     switch (event.getAction()) {
                         case rtype::enums::GameAction::MOVE_UP:
-                            targetVy = static_cast<int16_t>(-speed);
+                            targetVy = -speed;
                             break;
                         case rtype::enums::GameAction::MOVE_DOWN:
-                            targetVy = static_cast<int16_t>(speed);
+                            targetVy = speed;
                             break;
                         case rtype::enums::GameAction::MOVE_LEFT:
-                            targetVx = static_cast<int16_t>(-speed);
+                            targetVx = -speed;
                             break;
                         case rtype::enums::GameAction::MOVE_RIGHT:
-                            targetVx = static_cast<int16_t>(speed);
-                            break;
-                        case rtype::enums::GameAction::IDLE:
-                            targetVx = static_cast<int16_t>(speed / 4);
-                            targetVy = 0;
+                            targetVx = speed;
                             break;
                         default:
                             break;
                     }
 
-                    if (targetVx != vel.getVx() || targetVy != vel.getVy()) {
-                        engine->getEngine()->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, event.getNetworkId(), targetVx, targetVy));
+                    if (targetVx != 0 || targetVy != 0) {
+                        float dx = targetVx * event.getDt();
+                        float dy = targetVy * event.getDt();
+
+                        pos.setX(static_cast<int16_t>(static_cast<float>(pos.getX()) + dx));
+                        pos.setY(static_cast<int16_t>(static_cast<float>(pos.getY()) + dy));
                     }
                     break;
                 }

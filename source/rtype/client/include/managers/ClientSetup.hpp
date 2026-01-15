@@ -20,6 +20,7 @@
 #include "components/NetworkDriver.hpp"
 
 #include "systems/NetworkReceiveSystem.hpp"
+#include "systems/game/ClientPredictionSystem.hpp"
 
 #include "network/Pack.hpp"
 #include "network/Unpack.hpp"
