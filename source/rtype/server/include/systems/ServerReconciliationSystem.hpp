@@ -54,9 +54,24 @@ namespace server::systems
             auto onGameClientAction(const rtype::events::GameClientActionEvent &event) -> void;
 
         private:
+            /**
+             * @brief The event manager
+             */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
+            
+            /**
+             * @brief Map of pending sequence IDs per network ID
+             */
             std::unordered_map<uint32_t, uint32_t> _pendingSequenceIds;
+            
+            /**
+             * @brief Map of committed sequence IDs per network ID
+             */
             std::unordered_map<uint32_t, uint32_t> _committedSequenceIds;
+            
+            /**
+             * @brief Map to track dirty state per network ID
+             */
             std::unordered_map<uint32_t, bool> _dirty;
     };
 }

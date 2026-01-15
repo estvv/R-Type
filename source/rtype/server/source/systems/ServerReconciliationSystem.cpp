@@ -45,7 +45,6 @@ namespace server::systems
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             this->_pendingSequenceIds[event.getNetworkId()] = event.getSequenceId();
 
-            // Initialize committed if not present
             if (this->_committedSequenceIds.find(event.getNetworkId()) == this->_committedSequenceIds.end()) {
                 this->_committedSequenceIds[event.getNetworkId()] = event.getSequenceId();
             }

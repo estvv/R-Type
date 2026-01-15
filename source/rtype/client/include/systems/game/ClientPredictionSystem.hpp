@@ -86,7 +86,14 @@ namespace client::systems
             auto addInput(uint32_t sequenceId, rtype::enums::GameAction action, float dt) -> void;
 
         private:
+            /**
+             * @brief Event manager for publishing and subscribing to events
+             */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
+            
+            /**
+             * @brief Queue of pending inputs for client-side prediction
+             */
             std::deque<InputState> _pendingInputs;
     };
 }
