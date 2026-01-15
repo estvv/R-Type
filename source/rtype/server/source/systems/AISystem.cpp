@@ -16,12 +16,14 @@ namespace server::systems
 
     auto AISystem::operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, engine::ecs::SparseArray<AIPattern> &ais,
                               engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Scroll> &scrolls) -> void
+                              engine::ecs::SparseArray<Hitbox> &hitboxes) -> void
     {
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
 
         std::vector<VelocityUpdate> updates;
+
+        auto &scrolls = r.getComponents<engine::components::Scroll>();
 
         for (auto &&[i, pos, vel, ai] : engine::ecs::Zipper(positions, velocities, ais)) {
             float speed = 100.0F;

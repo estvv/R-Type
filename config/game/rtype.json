@@ -1,6 +1,8 @@
 {
+    "systems": [],
     "entities": {
         "WORLD": {
+            "network": { "id": -1 },
             "type": { "ref": 0 },
             "viewport": { "w": 1920, "h": 1080 },
             "scroll": { "speed": 125, "offset": 0 },
@@ -28,7 +30,7 @@
             "life": { "health": 50, "maxHealth": 50 },
             "weapon": {
                 "projectile_ref": 11,
-                "fire_rate": 0.5,
+                "fire_rate": 0.1,
                 "velocity": { "x": 500, "y": 0 }
             }
         },
@@ -239,8 +241,7 @@
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
                 "mask": [
-                    "ally",
-                    "ally_bullet"
+                    "ally"
                 ]
             },
             "life": { "health": 1000, "maxHealth": 1000 },
@@ -267,8 +268,8 @@
                 "fire_rate": 0.8,
                 "velocity": { "x": -200, "y": 0 }
             },
-            "life": { "health": 100, "maxHealth": 100 },
-            "damage": { "factor": 10000 },
+            "life": { "health": 10, "maxHealth": 10 },
+            "damage": { "factor": 0 },
             "scale": { "factor": 3.2 }
         },
         "BOSS_MISSILE": {

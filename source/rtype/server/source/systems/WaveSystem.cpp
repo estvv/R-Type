@@ -14,7 +14,8 @@ namespace server::systems
     {
         std::size_t count = 0;
 
-        auto levelDataArray = this->_spawnsConfig["level_data"].getArray();
+        auto levelDataArray = this->_spawnsConfig["entities"].getArray();
+
         for (auto it = levelDataArray.begin(); it != levelDataArray.end(); it++) {
             count++;
         }
@@ -25,6 +26,7 @@ namespace server::systems
     {
         auto &scrolls = r.getComponents<engine::components::Scroll>();
         auto &viewports = r.getComponents<engine::components::Viewport>();
+        auto levelDataArray = this->_spawnsConfig["entities"].getArray();
 
         std::vector<std::size_t> spawnsToProcess;
 
@@ -32,31 +34,23 @@ namespace server::systems
             float currentX = scroll.getOffset();
             float viewWidth = viewport.getWidth();
             float spawnLine = currentX + viewWidth;
-            auto levelDataArray = this->_spawnsConfig["level_data"].getArray();
-            std::size_t dataSize = levelDataArray.size();
 
-            if (this->_spawned.size() < dataSize) {
-                this->_spawned.resize(dataSize, false);
-            }
-
-            for (std::size_t i = 0; i < dataSize; i++) {
-                if (this->_spawned[i]) {
-                    continue;
-                }
+            for (std::size_t i = 0; i < this->_spawned.size(); i++) {
+                if (this->_spawned[i]) continue;
 
                 const auto &spawnEntry = levelDataArray[i];
                 uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
 
-                if (static_cast<float>(spawnX) <= spawnLine && static_cast<float>(spawnX) >= currentX) {
+                engine::logger::Logger::debug("WaveSystem: Checking spawn " + std::to_string(i) + " at x=" + std::to_string(spawnX) + " against spawn line " + std::to_string(spawnLine));
+                if (static_cast<float>(spawnX) <= spawnLine) {
                     this->_spawned[i] = true;
                     spawnsToProcess.push_back(i);
                 }
             }
         }
 
-        auto levelDataArray = this->_spawnsConfig["level_data"].getArray();
         for (std::size_t i : spawnsToProcess) {
-            server::logic::spawnNetworkEntity(this->_eventManager, levelDataArray[i]);
+            server::logic::spawnNetworkEntity(this->_eventManager, levelDataArray[i], server::logic::getNextNetworkId());
         }
     }
 }

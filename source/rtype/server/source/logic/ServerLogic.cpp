@@ -23,10 +23,23 @@ namespace server::logic
         return nextNetworkId++;
     }
 
-    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry) -> void
+    auto spawnSetupEntities(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnsConfig) -> void
     {
-        uint32_t networkId = server::logic::getNextNetworkId();
+        if (!spawnsConfig.hasKey("setup_entities")) {
+            return;
+        }
 
+        auto setupEntitiesArray = spawnsConfig["setup_entities"].getArray();
+
+        for (auto it = setupEntitiesArray.begin(); it != setupEntitiesArray.end(); it++) {
+            const auto &spawnEntry = *it;
+
+            spawnNetworkEntity(eventManager, spawnEntry, getNextNetworkId());
+        }
+    }
+
+    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry, uint32_t networkId) -> void
+    {
         eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
 
         if (spawnEntry.hasKey("position")) {
@@ -48,23 +61,6 @@ namespace server::logic
             int16_t rectH = static_cast<int16_t>(spawnEntry["rectangle"]["h"]);
 
             eventManager->publish<rtype::events::EntityUpdateRectangleEvent>({rtype::enums::EventOrigin::LOCAL, networkId, rectW, rectH});
-        }
-    }
-
-    static void spawnSceneStartupEntities(const std::shared_ptr<game::core::GameEngine> &engine, int mapId, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager)
-    {
-        auto [mapName, mapPath] = sceneManager->getScenePath(mapId);
-
-        if (mapPath.empty()) {
-            return;
-        }
-
-        engine::config::JsonObject mapConfig(mapPath);
-
-        if (mapConfig.hasKey("startup")) {
-            for (const auto &spawnEntry : mapConfig["startup"].getArray()) {
-                server::logic::spawnNetworkEntity(engine->getEngine()->getEventManager(), spawnEntry);
-            }
         }
     }
 
@@ -451,7 +447,7 @@ namespace server::logic
         }
     }
 
-    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event,
                       const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
@@ -461,6 +457,7 @@ namespace server::logic
         }
 
         game::network::Endpoint endpoint;
+
         try {
             endpoint = handler->getClientEndpoint(event.getNetworkId());
         } catch (...) {
@@ -469,6 +466,7 @@ namespace server::logic
         }
 
         auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+
         if (lobby) {
             lobby->setPlayerReady(event.getNetworkId(), event.getIsReady());
 
@@ -480,10 +478,6 @@ namespace server::logic
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + " is ready to start!");
 
                 lobby->startGame(handler);
-
-                for (const auto &[id, info] : lobby->getPlayers()) {
-                    engine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, 1, id});
-                }
             }
         }
     }
@@ -760,13 +754,13 @@ namespace server::logic
                 return;
             }
 
-            spawnSceneStartupEntities(engine, event.getMapId(), sceneManager);
-
             sceneManager->changeScene(event.getMapId());
+
+            spawnSetupEntities(engine->getEngine()->getEventManager(), mapPath);
 
             engine::config::JsonObject mapConfig(mapPath);
 
-            spawnNetworkEntity(engine->getEngine()->getEventManager(), mapConfig["spawn_points"].getArray()[0]);
+            spawnNetworkEntity(engine->getEngine()->getEventManager(), mapConfig["spawn_points"].getArray()[0], getNextNetworkId());
         }
     }
 }

@@ -1,10 +1,6 @@
 {
     "game": "./config/game/client-rtype.json",
     "scenes": {
-        "level_1": {
-            "id": 1,
-            "path": "./config/scenes/maps/level_1-client.json"
-        },
         "level_2": {
             "id": 2,
             "path": "./config/scenes/maps/level_2-client.json"
@@ -54,7 +50,7 @@
             "path": "./config/scenes/maps/tests/power_up-client.json"
         }
     },
-    "firstScene": 21,
+    "firstScene": 24,
     "keybinds": {
         "MOVE_UP": "KEY_Z",
         "MOVE_LEFT": "KEY_Q",

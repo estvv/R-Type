@@ -51,12 +51,21 @@ namespace server::logic
     auto getNextNetworkId(void) -> uint32_t;
 
     /**
+     * @brief Spawn setup entities from configuration
+     *
+     * @param eventManager The event manager
+     * @param spawnsConfig The spawns configuration
+     */
+    auto spawnSetupEntities(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnsConfig) -> void;
+
+    /**
      * @brief Spawn a network entity based on spawn entry configuration
      *
      * @param eventManager The event manager
      * @param spawnEntry The spawn entry configuration
+     * @param networkId The network ID to assign to the spawned entity
      */
-    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry) -> void;
+    auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry, uint32_t networkId) -> void;
 
     /**
      * @brief Handle a NETWORK_CONNECT event

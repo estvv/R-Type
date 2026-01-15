@@ -50,7 +50,7 @@ namespace server::systems
                 continue;
             }
 
-            if (r.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
+            if (r.entityHasComponent<rtype::components::Controllable>(controllables, i) || r.entityHasComponent<engine::components::Scroll>(scrolls, i)) {
                 continue;
             }
 

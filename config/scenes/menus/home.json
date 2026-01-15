@@ -12,7 +12,7 @@
     ],
     "sprites": {
     },
-    "startup": [
+    "entities": [
         {
             "ref": 100,
             "id": 0,

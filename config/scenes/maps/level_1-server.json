@@ -11,16 +11,15 @@
     ],
     "spawn_points": [
         {
-            "ref": 1,
+            "ref": 10,
             "position": { "x": 300, "y": 100 }
         }
     ],
-    "startup": [
+    "entities": [
         {
-            "ref": 0
-        }
-    ],
-    "level_data": [
+            "ref": 0,
+            "position": { "x": 0, "y": 0 }
+        },
         {
             "ref": 3,
             "position": { "x": 500, "y": 200 },

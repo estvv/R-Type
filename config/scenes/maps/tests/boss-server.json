@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/game/server-rtype.json",
     "systems": [
         "ScrollSystem",
         "WaveSystem",
@@ -15,17 +15,13 @@
             "position": { "x": 300, "y": 100 }
         }
     ],
-    "startup": [
+    "setup_entities": [
         {
-            "ref": 0
-        },
-        {
-            "ref": 30,
-            "rectangle": { "w": 1500, "h": 300 },
-            "position": { "x": 0, "y": 900 }
+            "ref": 0,
+            "position": { "x": 0, "y": 0 }
         }
     ],
-    "level_data": [
+    "entities": [
         {
             "ref": 27,
             "position": { "x": 1800, "y": 200 }
@@ -33,6 +29,11 @@
         {
             "ref": 28,
             "position": { "x": 2025, "y": 504 }
+        },
+        {
+            "ref": 30,
+            "rectangle": { "w": 1500, "h": 300 },
+            "position": { "x": 0, "y": 900 }
         }
     ]
 }

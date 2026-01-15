@@ -1,10 +1,6 @@
 {
     "game": "./config/game/server-rtype.json",
     "scenes": {
-        "level_1": {
-            "id": 1,
-            "path": "./config/scenes/maps/level_1-server.json"
-        },
         "level_2": {
             "id": 2,
             "path": "./config/scenes/maps/level_2-server.json"

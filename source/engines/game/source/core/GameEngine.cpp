@@ -133,14 +133,14 @@ namespace game::core
         this->_engine->getRegistry().killEntity(entity);
     }
 
-    auto GameEngine::spawnStartupEntitiesFromConfig(const engine::config::JsonObject &config) -> void
+    auto GameEngine::spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void
     {
-        if (!config.hasKey("startup")) {
-            engine::logger::Logger::warn("No 'startup' section found in config.");
+        if (!config.hasKey("entities")) {
+            engine::logger::Logger::warn("No 'entities' section found in config.");
             return;
         }
 
-        for (auto &spawnData : config["startup"].getArray()) {
+        for (auto &spawnData : config["entities"].getArray()) {
             if (!spawnData.hasKey("ref")) {
                 continue;
             }
