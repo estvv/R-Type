@@ -19,6 +19,7 @@
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
 #include "components/Hitbox.hpp"
+#include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Scroll.hpp"

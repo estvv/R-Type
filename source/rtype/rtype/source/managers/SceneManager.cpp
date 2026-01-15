@@ -47,12 +47,18 @@ namespace rtype::managers
         engine::config::JsonObject sceneConfig(path);
 
         engine::logger::Logger::info("Changing to scene: " + std::to_string(sceneId));
+
+        std::string gameConfigPath = static_cast<std::string>(sceneConfig["game"]);
+        engine::logger::Logger::info("Loading scene from: " + gameConfigPath);
+
+        engine::config::JsonObject gameConfig(gameConfigPath);
+
+        this->_engine->fetchComponents(gameConfig, "entities");
+        this->_engine->addTemplates(engine::config::Parser::loadTemplates(gameConfig));
+
         engine::logger::Logger::info("Loading scene from: " + path);
 
-        this->_engine->fetchComponents(sceneConfig, "entities");
         this->_engine->fetchComponents(sceneConfig, "startup");
-
-        this->_engine->addTemplates(engine::config::Parser::loadTemplates(sceneConfig, "entities"));
 
         this->_engine->registerSystemsFromConfig(sceneConfig);
         if (isClient) {

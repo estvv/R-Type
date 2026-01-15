@@ -16,6 +16,7 @@
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
 #include "components/Drawable.hpp"
+#include "components/MenuID.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 

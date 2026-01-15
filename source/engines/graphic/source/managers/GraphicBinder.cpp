@@ -129,6 +129,17 @@ namespace graphic::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
                 builder.with<graphic::components::Background>();
             });
+
+        factory.bindComponent(
+            "id",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::MenuID>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                int id = static_cast<int>(config);
+
+                builder.with<graphic::components::MenuID>(id);
+            });
     }
 
     auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void

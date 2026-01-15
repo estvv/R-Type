@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/scenes/menus/menu.json",
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -10,55 +10,12 @@
         "HighlightRenderingSystem",
         "DrawingEndSystem"
     ],
-    "entities": {
-        "TITLE": {
-            "type": {
-                "ref": 5
-            },
-            "text": {
-                "value": ""
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        },
-        "LOBBY_SLOT": {
-            "type": {
-                "ref": 8
-            },
-            "network": {
-                "id": 0
-            },
-            "text": {
-                "value": "",
-                "size": 30
-            },
-            "rectangle": {
-                "w": 300,
-                "h": 120
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            },
-            "highlight": true
-        },
-        "BUTTON": {
-            "type": {
-                "ref": 7
-            },
-            "rectangle": {
-                "w": 200,
-                "h": 75
-            },
-            "highlight": true,
-            "hoverable": {}
-        }
+    "sprites": {
     },
     "startup": [
         {
-            "ref": 5,
+            "ref": 100,
+            "id": 1,
             "text": {
                 "value": "LOBBY BROWSER",
                 "size": 80
@@ -69,7 +26,8 @@
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 2,
             "text": {
                 "value": "Back",
                 "size": 30
@@ -78,12 +36,17 @@
                 "x": 50,
                 "y": 50
             },
+            "rectangle": {
+                "w": 200,
+                "h": 75
+            },
             "callback": {
                 "action": "GOTO_HOME"
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 3,
             "text": {
                 "value": "Reload",
                 "size": 30
@@ -92,12 +55,17 @@
                 "x": 1670,
                 "y": 150
             },
+            "rectangle": {
+                "w": 200,
+                "h": 75
+            },
             "callback": {
                 "action": "REFRESH_LOBBY_LIST"
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 4,
             "text": {
                 "value": "Create",
                 "size": 30
@@ -105,6 +73,10 @@
             "position": {
                 "x": 1670,
                 "y": 50
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75
             },
             "callback": {
                 "action": "CREATE_LOBBY_REQUEST"

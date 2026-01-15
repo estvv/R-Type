@@ -192,7 +192,7 @@ namespace client::logic
                 }
             }
 
-            slotEntity = engine->spawnEntity("PLAYER_SLOT");
+            slotEntity = engine->spawnEntity("LOBBY_PLAYER_SLOT");
             netIds[slotEntity]->setID(event.getNetworkId());
 
             auto &positions = registry.getComponents<engine::components::Position>();
@@ -489,17 +489,17 @@ namespace client::logic
         //- LOBBY
         if (action == "CONFIRM_CREATE_LOBBY") {
             auto &inputs = registry.getComponents<graphic::components::TextInput>();
-            auto &types = registry.getComponents<rtype::components::Type>();
+            auto &ids = registry.getComponents<graphic::components::MenuID>();
 
             std::string lobbyName = "New Lobby";
             std::string password;
 
-            for (auto &&[_, input, type] : engine::ecs::Zipper(inputs, types)) {
-                if (type.getType() == 20) {
+            for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
+                if (id.getID() == 2) {
                     lobbyName = input.getValue();
                 }
 
-                if (type.getType() == 21) {
+                if (id.getID() == 3) {
                     password = input.getValue();
                 }
             }

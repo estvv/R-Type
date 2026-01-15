@@ -65,7 +65,7 @@ namespace game::core
 
             if (components.find("type") != components.end()) {
                 try {
-                    return (uint8_t)components.at("type")["ref"];
+                    return static_cast<uint8_t>(components.at("type")["ref"]);
                 } catch (const std::exception &e) {
                     engine::logger::Logger::warn("Template " + name + " has invalid type id format: " + e.what());
                 }

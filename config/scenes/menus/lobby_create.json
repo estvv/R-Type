@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/scenes/menus/menu.json",
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -10,73 +10,10 @@
         "HighlightRenderingSystem",
         "DrawingEndSystem"
     ],
-    "entities": {
-        "LABEL": {
-            "type": {
-                "ref": 5
-            },
-            "text": {
-                "value": "",
-                "size": 30
-            },
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        },
-        "BUTTON": {
-            "type": {
-                "ref": 7
-            },
-            "rectangle": {
-                "w": 300,
-                "h": 80
-            },
-            "highlight": true,
-            "hoverable": {}
-        },
-        "INPUT": {
-            "type": {
-                "ref": 20
-            },
-            "text_input": {
-                "maxLen": 15
-            },
-            "text": {
-                "value": "",
-                "size": 30
-            },
-            "rectangle": {
-                "w": 500,
-                "h": 60
-            },
-            "focusable": {},
-            "hoverable": {},
-            "highlight": true
-        },
-        "INPUT_PASSWORD": {
-            "type": {
-                "ref": 21
-            },
-            "text_input": {
-                "maxLen": 15
-            },
-            "text": {
-                "value": "",
-                "size": 30
-            },
-            "rectangle": {
-                "w": 500,
-                "h": 60
-            },
-            "focusable": {},
-            "hoverable": {},
-            "highlight": true
-        }
-    },
     "startup": [
         {
-            "ref": 5,
+            "ref": 100,
+            "id": 1,
             "text": {
                 "value": "CREATE NEW LOBBY",
                 "size": 80
@@ -87,7 +24,8 @@
             }
         },
         {
-            "ref": 5,
+            "ref": 103,
+            "id": 2,
             "text": {
                 "value": "NAME",
                 "size": 30
@@ -95,17 +33,14 @@
             "position": {
                 "x": 710,
                 "y": 300
+            },
+            "text_input": {
+                "maxLen": 15
             }
         },
         {
-            "ref": 20,
-            "position": {
-                "x": 710,
-                "y": 345
-            }
-        },
-        {
-            "ref": 5,
+            "ref": 104,
+            "id": 3,
             "text": {
                 "value": "PASSWORD (OPTIONAL)",
                 "size": 30
@@ -116,14 +51,8 @@
             }
         },
         {
-            "ref": 21,
-            "position": {
-                "x": 710,
-                "y": 495
-            }
-        },
-        {
-            "ref": 7,
+            "ref": 101,
+            "id": 4,
             "text": {
                 "value": "Cancel",
                 "size": 35
@@ -137,7 +66,8 @@
             }
         },
         {
-            "ref": 7,
+            "ref": 101,
+            "id": 5,
             "text": {
                 "value": "Create",
                 "size": 35
