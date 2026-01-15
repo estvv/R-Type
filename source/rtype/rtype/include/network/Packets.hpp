@@ -29,6 +29,7 @@
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
 
 // Game Packets
+#include "network/packets/game/GameAssignIdPacket.hpp"
 #include "network/packets/game/GameClientActionPacket.hpp"
 #include "network/packets/game/GameFinishedPacket.hpp"
 #include "network/packets/game/GameStartPacket.hpp"

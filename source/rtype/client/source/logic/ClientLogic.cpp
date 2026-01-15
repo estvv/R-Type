@@ -10,6 +10,7 @@
 namespace client::logic
 {
     static uint32_t g_myNetworkId = 0;
+    static uint32_t g_myPlayerNetworkId = 0;
     static bool g_isReady = false;
 
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void
@@ -94,7 +95,7 @@ namespace client::logic
                 }
             }
 
-            slotEntity = engine->spawnEntity("LOBBY_SLOT");
+            slotEntity = engine->spawnEntity("LOBBY_PLAYER_SLOT");
             netIds[slotEntity]->setID(event.getLobbyId());
 
             registry.addComponent(slotEntity, graphic::components::Clickable("JOIN_LOBBY " + std::to_string(event.getLobbyId())));
@@ -233,17 +234,25 @@ namespace client::logic
         // update UI with the new message
     }
 
-    auto onGameStart(const std::shared_ptr<Handler> &, const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
-        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            engine::logger::Logger::info("Game Start received. Loading Map ID: " + std::to_string(event.getMapId()));
 
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
+            g_myPlayerNetworkId = event.getPlayerNetworkId();
+        }
+    }
+
+    auto onGameStart(const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             sceneManager->changeScene(event.getMapId(), true);
         }
     }
 
-    auto onGameUpdateMetadata(const std::shared_ptr<Handler> &, const rtype::events::GameUpdateMetadataEvent &event) -> void
+    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
     }
@@ -271,9 +280,13 @@ namespace client::logic
         }
     }
 
-    auto onGameFinished(const std::shared_ptr<Handler> &, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            sceneManager->changeScene(event.getSceneId(), true);
+        }
     }
 
     auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void
@@ -282,17 +295,18 @@ namespace client::logic
 
         rtype::logic::onEntitySpawn(engine, event);
 
-        // if (event.getNetworkId() != g_myPlayerNetworkId) {
-        //     auto &registry = engine->getEngine()->getRegistry();
-        //     auto &netIds = registry.getComponents<game::components::NetworkID>();
+        if (event.getNetworkId() != g_myPlayerNetworkId) {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
 
-        //     for (std::size_t i = 0; i < netIds.size(); i++) {
-        //         if (netIds[i] && netIds[i]->getID() == g_myPlayerNetworkId) {
-        //             registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
-        //             break;
-        //         }
-        //     }
-        // }
+            for (std::size_t i = 0; i < netIds.size(); i++) {
+                if (netIds[i] && netIds[i]->getID() != g_myPlayerNetworkId) {
+                    engine::logger::Logger::info("Removing controllable component from entity with Network ID: " + std::to_string(g_myPlayerNetworkId));
+                    registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
+                    break;
+                }
+            }
+        }
     }
 
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
@@ -308,7 +322,7 @@ namespace client::logic
 
         rtype::logic::onEntityKill(engine, event);
 
-        engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
+        // engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
     auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void

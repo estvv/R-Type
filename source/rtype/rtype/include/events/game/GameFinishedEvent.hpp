@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <ostream>
 #include "events/Event.hpp"
 
@@ -18,12 +19,25 @@ namespace rtype::events
             /**
              * @brief Construct a new Game Finished Event object
              */
-            GameFinishedEvent(enums::EventOrigin origin);
+            GameFinishedEvent(enums::EventOrigin origin, uint8_t sceneId);
 
             /**
              * @brief Destroy the Game Finished Event object
              */
             ~GameFinishedEvent() = default;
+
+            /**
+             * @brief Get the Scene Id
+             *
+             * @return The scene id
+             */
+            auto getSceneId(void) const -> uint8_t;
+
+        private:
+            /**
+             * @brief The scene id to switch to after the game ends
+             */
+            uint8_t _sceneId;
     };
 
     /**

@@ -9,6 +9,7 @@
 
 #include <any>
 #include <cstddef>
+#include <cstdint>
 #include <exception>
 #include <functional>
 #include <typeindex>
@@ -136,6 +137,22 @@ namespace engine::ecs
              * @return true if the entity is valid, false otherwise
              */
             auto isValidEntity(const Entity &e) const -> bool;
+
+            /**
+             * @brief Check if an entity is valid (exists and not killed)
+             *
+             * @param id entity ID to check
+             * @return true if the entity is valid, false otherwise
+             */
+            auto isValidEntity(std::size_t id) const -> bool;
+
+            /**
+             * @brief Check if an entity is valid (exists and not killed)
+             *
+             * @param id entity ID to check
+             * @return true if the entity is valid, false otherwise
+             */
+            auto isValidEntity(uint32_t id) const -> bool;
 
             /**
              * @brief Check if an entity has a specific component

@@ -58,11 +58,12 @@ namespace rtype::managers
 
         engine::logger::Logger::info("Loading scene from: " + path);
 
-        this->_engine->fetchComponents(sceneConfig, "startup");
+        this->_engine->fetchComponents(sceneConfig, "entities");
 
         this->_engine->registerSystemsFromConfig(sceneConfig);
+
         if (isClient) {
-            this->_engine->spawnStartupEntitiesFromConfig(sceneConfig);
+            this->_engine->spawnEntitiesFromConfig(sceneConfig);
         }
     }
 }

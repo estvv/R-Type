@@ -17,7 +17,7 @@
     ],
     "sprites": {
     },
-    "startup": [
+    "entities": [
         {
             "ref": 1
         }

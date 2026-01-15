@@ -141,57 +141,72 @@ namespace server::managers
     }
 
     auto Lobby::startGame(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) -> void
-
     {
-
-        if (this->_isRunning)
+        if (this->_isRunning) {
             return;
+        }
 
         this->_networkHandler = std::make_shared<LobbyNetworkHandler>(mainServer);
 
         for (const auto &[id, info] : this->_players) {
-
             this->_networkHandler->addClient(id, info.endpoint, info.username);
         }
 
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
-
         auto sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
 
         server::managers::setup(this->_gameEngine);
-
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
-
-        // We pass nullptr for LobbyManager to prevent lobby operations from within the game
-
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr);
 
-        try {
+        auto driverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
+        this->_gameEngine->getEngine()->getRegistry().addComponent(driverEntity, server::managers::ServerDriver{this->_networkHandler});
+
+        try {
+            int mapId = 2; //! todo get from rdm
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
             sceneManager->init(serverConfig);
+            sceneManager->changeScene(mapId);
 
-            sceneManager->changeScene(2); // Start the game scene
+            auto [_, mapPath] = sceneManager->getScenePath(mapId);
+            engine::config::JsonObject mapConfig(mapPath);
 
+            auto ids = std::vector<uint32_t>{};
+
+            auto spawnPoints = mapConfig["spawn_points"].getArray();
+
+            this->_gameEngine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(mapId)});
+
+            for (auto &[networkId, _] : this->_players) {
+                uint32_t playerId = server::logic::getNextNetworkId();
+
+                ids.push_back(playerId);
+                this->_gameEngine->getEngine()->publish<rtype::events::GameAssignIdEvent>({rtype::enums::EventOrigin::LOCAL, networkId, playerId});
+            }
+
+            for (std::size_t i = 0; i < ids.size(); i++) {
+                const auto &spawnEntry = spawnPoints[i % spawnPoints.size()];
+
+                server::logic::spawnNetworkEntity(this->_gameEngine->getEngine()->getEventManager(), spawnEntry, ids[i]);
+            }
+
+            this->_gameEngine->update();
+
+            server::logic::spawnSetupEntities(this->_gameEngine->getEngine()->getEventManager(), mapConfig);
         } catch (const std::exception &e) {
-
             engine::logger::Logger::error("Failed to start lobby game: " + std::string(e.what()));
         }
 
         this->_isRunning = true;
-
         this->_gameThread = std::thread([this]() -> void {
             const auto TICK_DURATION = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<double>(1.0 / 64.0));
-
             auto nextTickTime = std::chrono::high_resolution_clock::now();
 
             while (this->_isRunning) {
-
                 this->_gameEngine->update();
-
                 nextTickTime += TICK_DURATION;
-
                 std::this_thread::sleep_until(nextTickTime);
             }
         });

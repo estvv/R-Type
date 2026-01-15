@@ -20,8 +20,9 @@ namespace engine::components
              *
              * @param speed Scrolling speed
              * @param offset Scrolling offset
+             * @param stopX Scrolling stop position
              */
-            Scroll(float speed, float offset);
+            Scroll(float speed, float offset, float stopX = -1.0F);
 
             /**
              * @brief Copy constructor
@@ -73,6 +74,13 @@ namespace engine::components
             auto getOffset(void) const -> float;
 
             /**
+             * @brief Get the scrolling stop position
+             *
+             * @return The scrolling stop position
+             */
+            auto getStopX(void) const -> float;
+
+            /**
              * @brief Set the scrolling speed
              *
              * @param speed The new scrolling speed
@@ -85,6 +93,13 @@ namespace engine::components
              * @param offset The new scrolling offset
              */
             auto setOffset(float offset) -> void;
+
+            /**
+             * @brief Set the scrolling stop position
+             *
+             * @param stopX The new scrolling stop position
+             */
+            auto setStopX(float stopX) -> void;
 
             /**
              * @brief Update the scrolling offset based on speed and delta time
@@ -103,5 +118,10 @@ namespace engine::components
              * @brief Scrolling offset
              */
             float _offset;
+
+            /**
+             * @brief Scrolling stop position
+             */
+            float _stopX;
     };
 }

@@ -1,15 +1,17 @@
 {
+    "systems": [],
     "entities": {
         "WORLD": {
+            "network": { "id": -1 },
             "type": { "ref": 0 },
             "viewport": { "w": 1920, "h": 1080 },
-            "scroll": { "speed": 125, "offset": 0 },
-            "position": { "x": 0, "y": 0 }
+            "scroll": { "speed": 125, "offset": 0, "stop_x": 500 },
+            "position": { "x": -50, "y": -50 }
         },
         "PLAYER": {
             "type": { "ref": 10 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
@@ -28,14 +30,14 @@
             "life": { "health": 50, "maxHealth": 50 },
             "weapon": {
                 "projectile_ref": 11,
-                "fire_rate": 0.5,
+                "fire_rate": 0.1,
                 "velocity": { "x": 500, "y": 0 }
             }
         },
         "PLAYER_MISSILE": {
             "type": { "ref": 11 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
@@ -54,7 +56,7 @@
         "PLAYER_BIG_MISSILE": {
             "type": { "ref": 12 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 48, "h": 16 },
             "range": { "range": 1000 },
@@ -72,7 +74,7 @@
         "PLAYER_TRACKING_MISSILE": {
             "type": { "ref": 13 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 800 },
@@ -90,7 +92,7 @@
         "SUOTRON": {
             "type": { "ref": 20 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 5 },
@@ -113,7 +115,7 @@
         "SUOTRON_MISSILE": {
             "type": { "ref": 21 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 8, "h": 8 },
             "range": { "range": 300 },
@@ -131,7 +133,7 @@
         "ROCKER": {
             "type": { "ref": 22 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 50 },
@@ -155,7 +157,7 @@
         "ROCKER_MISSILE": {
             "type": { "ref": 23 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
@@ -173,7 +175,7 @@
         "BIT_UNIT": {
             "type": { "ref": 24 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "speed": { "speed": 0 },
@@ -192,7 +194,7 @@
         "ZIPP": {
             "type": { "ref": 25 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "speed": { "speed": 250 },
@@ -212,7 +214,7 @@
         "MANX": {
             "type": { "ref": 26 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 125 },
@@ -231,7 +233,7 @@
         "BIG_BOSS": {
             "type": { "ref": 27 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 160, "h": 216 },
             "speed": { "speed": 125 },
@@ -239,8 +241,7 @@
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
                 "mask": [
-                    "ally",
-                    "ally_bullet"
+                    "ally"
                 ]
             },
             "life": { "health": 1000, "maxHealth": 1000 },
@@ -250,7 +251,7 @@
         "HEAD_BOSS": {
             "type": { "ref": 28 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 0 },
@@ -267,14 +268,14 @@
                 "fire_rate": 0.8,
                 "velocity": { "x": -200, "y": 0 }
             },
-            "life": { "health": 100, "maxHealth": 100 },
-            "damage": { "factor": 10000 },
+            "life": { "health": 10, "maxHealth": 10 },
+            "damage": { "factor": 0 },
             "scale": { "factor": 3.2 }
         },
         "BOSS_MISSILE": {
             "type": { "ref": 29 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
@@ -292,7 +293,7 @@
         "WALL": {
             "type": { "ref": 30 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
@@ -310,7 +311,7 @@
         "HEAL_UP": {
             "type": { "ref": 90 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
                 "type": "pickup",
@@ -328,7 +329,7 @@
         "BIG_WEAPON_UP": {
             "type": { "ref": 91 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
                 "type": "pickup",
@@ -346,7 +347,7 @@
         "TRACKING_WEAPON_UP": {
             "type": { "ref": 92 },
             "network": { "id": -1 },
-            "position": { "x": 0, "y": 0 },
+            "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
             "hitbox": {
                 "type": "pickup",

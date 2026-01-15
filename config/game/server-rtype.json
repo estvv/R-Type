@@ -52,8 +52,7 @@
         "HEAD_BOSS": {
             "patterns": [
                 {
-                    "type": "boss",
-                    "stop_x": 1500
+                    "type": "boss"
                 }
             ]
         }

@@ -107,6 +107,15 @@ namespace server::protocol
         server->broadcast(data.getPacket());
     }
 
+    auto handleSendGameAssignIdEvent(const std::shared_ptr<Handler> &server, const rtype::events::GameAssignIdEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_ASSIGN_PLAYER");
+
+        game::network::NetworkData data = rtype::network::packGameAssignIdEvent(event);
+
+        server->sendTo(data.getPacket(), event.getClientNetworkId());
+    }
+
     auto handleSendGameStart(const std::shared_ptr<Handler> &server, const rtype::events::GameStartEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_START");

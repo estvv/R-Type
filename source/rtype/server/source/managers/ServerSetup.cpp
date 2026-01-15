@@ -177,6 +177,10 @@ namespace server::managers
             server::logic::onLobbyMessage(engine, handler, event, lobbyManager);
         });
 
+        engine->getEngine()->subscribe<rtype::events::GameAssignIdEvent>([engine, handler](const rtype::events::GameAssignIdEvent &event) -> void {
+            server::logic::onGameAssignId(engine, handler, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([engine, handler](const rtype::events::GameStartEvent &event) -> void {
             server::logic::onGameStart(engine, handler, event);
         });

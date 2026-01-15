@@ -9,13 +9,18 @@
 
 namespace rtype::events
 {
-    auto operator<<(std::ostream &os, const GameFinishedEvent &) -> std::ostream &
+    auto operator<<(std::ostream &os, const GameFinishedEvent &event) -> std::ostream &
     {
-        return os << "GameFinishedEvent {}";
+        return os << "GameFinishedEvent { sceneId: " << static_cast<unsigned int>(event.getSceneId()) << " }";
     }
 
-    GameFinishedEvent::GameFinishedEvent(enums::EventOrigin origin) :
-        Event(origin)
+    GameFinishedEvent::GameFinishedEvent(enums::EventOrigin origin, uint8_t sceneId) :
+        Event(origin), _sceneId(sceneId)
     {
+    }
+
+    auto GameFinishedEvent::getSceneId(void) const -> uint8_t
+    {
+        return this->_sceneId;
     }
 }

@@ -53,6 +53,32 @@ namespace engine::ecs
         return true;
     }
 
+    auto Registry::isValidEntity(std::size_t id) const -> bool
+    {
+        if (id >= this->_nextId) {
+            return false;
+        }
+        for (const auto &freeId : this->_freeIds) {
+            if (freeId == id) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    auto Registry::isValidEntity(uint32_t id) const -> bool
+    {
+        if (id >= this->_nextId) {
+            return false;
+        }
+        for (const auto &freeId : this->_freeIds) {
+            if (freeId == id) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     auto Registry::removeSystems(void) -> void
     {
         this->_systems.clear();

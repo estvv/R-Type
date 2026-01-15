@@ -14,6 +14,6 @@ namespace rtype::network
     struct GameFinishedPacket
     {
         public:
-            uint8_t dummy; //! TODO : Temporaire pour compile
+            uint8_t sceneId;
     };
 }
