@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-set(RTYPE_VERSION "0.1")
+set(RTYPE_VERSION "0.2")
 project(RTypeProject VERSION ${RTYPE_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
