@@ -58,6 +58,12 @@ namespace game::network::handlers
     }
 
     template <uint16_t BufferSize>
+    auto ANetworkHandler<BufferSize>::getContext(void) -> Context &
+    {
+        return this->_ioContext;
+    }
+
+    template <uint16_t BufferSize>
     auto ANetworkHandler<BufferSize>::_startReliabilityLoop(void) -> void
     {
         this->_reliabilityTimer.expires_after(std::chrono::milliseconds(BATCH_MAX_DELAY_MS));
