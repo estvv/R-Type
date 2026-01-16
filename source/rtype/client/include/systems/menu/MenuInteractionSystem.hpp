@@ -8,6 +8,7 @@
 #pragma once
 
 #include <memory>
+#include <queue>
 
 #include "components/Clickable.hpp"
 #include "components/Hoverable.hpp"

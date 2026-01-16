@@ -66,8 +66,8 @@ namespace engine::config
             for (const auto &templateName : templateNames) {
                 EntityTemplate tpl;
 
-                for (const auto &key : entitiesMap[templateName].getKeys()) {
-                    tpl.addComponentData(key, entitiesMap[templateName][key]);
+                for (const auto &componentKey : entitiesMap[templateName].getKeys()) {
+                    tpl.addComponentData(componentKey, entitiesMap[templateName][componentKey]);
                 }
 
                 templates[templateName] = tpl;

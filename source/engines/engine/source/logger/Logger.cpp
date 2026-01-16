@@ -18,7 +18,7 @@ namespace engine::logger
 
     static auto stripColor(const std::string &msg) -> std::string
     {
-        std::regex color_regex("\033\[[0-9;]*m");
+        std::regex color_regex("\033\\[[0-9;]*m");
         return std::regex_replace(msg, color_regex, "");
     }
 

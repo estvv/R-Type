@@ -20,17 +20,24 @@ namespace client::systems
         auto mousePos = this->_input->getMousePosition();
         auto &hovers = r.getComponents<graphic::components::Hoverable>();
 
+        std::queue<rtype::events::UIActionEvent> eventsToPublish;
+
         for (auto &&[i, pos, click, rect] : engine::ecs::Zipper(positions, clickables, rectangles)) {
             bool isHovered = (mousePos.getX() >= (float)pos.getX() && mousePos.getX() <= (float)pos.getX() + rect.getWidth() && mousePos.getY() >= (float)pos.getY() &&
-                              mousePos.getY() <= (float)pos.getY() + rect.getHeight());
+                                mousePos.getY() <= (float)pos.getY() + rect.getHeight());
 
             if (hovers[i]) {
                 hovers[i]->setHovered(isHovered);
             }
 
             if (isHovered && this->_input->isMouseButtonPressed(0)) {
-                this->_eventManager->publish<rtype::events::UIActionEvent>(rtype::events::UIActionEvent(rtype::enums::EventOrigin::LOCAL, click.getCallback()));
+                eventsToPublish.push(rtype::events::UIActionEvent(rtype::enums::EventOrigin::LOCAL, click.getCallback()));
             }
+        }
+
+        while (!eventsToPublish.empty()) {
+            this->_eventManager->publish<rtype::events::UIActionEvent>(eventsToPublish.front());
+            eventsToPublish.pop();
         }
     }
 }
