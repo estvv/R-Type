@@ -24,14 +24,14 @@ namespace client::systems
 
         for (auto &&[i, pos, click, rect] : engine::ecs::Zipper(positions, clickables, rectangles)) {
             bool isHovered = (mousePos.getX() >= (float)pos.getX() && mousePos.getX() <= (float)pos.getX() + rect.getWidth() && mousePos.getY() >= (float)pos.getY() &&
-                                mousePos.getY() <= (float)pos.getY() + rect.getHeight());
+                              mousePos.getY() <= (float)pos.getY() + rect.getHeight());
 
             if (hovers[i]) {
                 hovers[i]->setHovered(isHovered);
             }
 
             if (isHovered && this->_input->isMouseButtonPressed(0)) {
-                eventsToPublish.push(rtype::events::UIActionEvent(rtype::enums::EventOrigin::LOCAL, click.getCallback()));
+                eventsToPublish.emplace(rtype::enums::EventOrigin::LOCAL, click.getCallback());
             }
         }
 
