@@ -18,25 +18,15 @@
 
 #include "raylib/RaylibWrapper.hpp"
 
+#include "managers/ClientSetup.hpp"
 #include "managers/ComponentFactory.hpp"
 #include "managers/EventManager.hpp"
 
 #include "logger/Logger.hpp"
 
-#include "network/Packet.hpp"
-#include "network/handlers/ClientHandler.hpp"
-
 #include "protocol/ClientProtocol.hpp"
 
 #include "logic/RTypeLogic.hpp"
-
-#include "systems/CollisionSystem.hpp"
-#include "systems/HitboxRenderingSystem.hpp"
-#include "systems/InputSystem.hpp"
-#include "systems/MovementSystem.hpp"
-#include "systems/NetworkReceiveSystem.hpp"
-#include "systems/ParallaxSystem.hpp"
-#include "systems/RenderingSystem.hpp"
 
 #include "enums/GameAction.hpp"
 
@@ -44,14 +34,7 @@
 #include "components/NetworkID.hpp"
 #include "components/Scale.hpp"
 
-#include "events/InputEvent.hpp"
-#include "events/MoveEntityEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-
-#include "events/Pack.hpp"
-#include "events/Unpack.hpp"
+#include "events/Events.hpp"
 
 #include "logic/ClientLogic.hpp"
 
@@ -59,9 +42,17 @@
 
 #include "managers/AssetLoader.hpp"
 #include "managers/ClientBinder.hpp"
+#include "managers/SceneManager.hpp"
 
-#define W_WIDTH 768
-#define W_HEIGHT 512
+#include "systems/NetworkReceiveSystem.hpp"
+
+#include "network/Pack.hpp"
+#include "network/Unpack.hpp"
+
+#include "utils/Keybinds.hpp"
+
+#define W_WIDTH 1920
+#define W_HEIGHT 1080
 #define MAX_FPS 60
 
 namespace client::core
@@ -72,20 +63,21 @@ namespace client::core
             /**
              * @brief Type aliases for network components
              */
-            using ClientDriver = game::components::NetworkDriver<game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
             /**
              * @brief Type alias for the client receive system
              */
-            using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::handlers::CLIENT_RECV_BUFFER_SIZE>;
+            using ClientReceiveSystem = game::systems::NetworkReceiveSystem<rtype::protocol::OpCode, game::network::PACKET_MAX_SIZE>;
 
             /**
              * @brief Construct a new ClientApplication object
              *
-             * @param ac Argument count
-             * @param av Argument vector
+             * @param host Host address
+             * @param port Port number
+             * @param isDevMode Flag to indicate if developer mode is enabled
              */
-            ClientApplication(const std::string &host, const std::string &port);
+            ClientApplication(const std::string &host, const std::string &port, bool isDevMode = false);
 
             /**
              * @brief Run the ClientApplication
@@ -94,36 +86,18 @@ namespace client::core
 
             /**
              * @brief Initialize the ClientApplication
+             *
+             * @param configPath Path to the configuration file
              */
             auto init(const std::string &configPath) -> void override;
 
         private:
-            /**
-             * @brief Bind all client components to the factory
-             */
-            auto _bindComponents(void) -> void override;
-
             /**
              * @brief Initialize configuration from JSON object
              *
              * @param clientConfig Configuration JSON object
              */
             auto _initConfig(const engine::config::JsonObject &clientConfig) -> void override;
-
-            /**
-             * @brief Register the systems of ECS
-             */
-            auto _setupSystems(void) -> void override;
-
-            /**
-             * @brief Setup the subscriber for network events
-             */
-            auto _setupSubscribers(void) -> void override;
-
-            /**
-             * @brief Setup the keybinds for inputs events
-             */
-            auto _setupKeybinds(const std::shared_ptr<engine::managers::EventManager> &eventManager) -> client::systems::InputSystem;
 
             /**
              * @brief Load assets from configuration
@@ -133,21 +107,14 @@ namespace client::core
             auto _loadAssets(const engine::config::JsonObject &clientConfig) -> void;
 
             /**
-             * @brief Spawn entities from configuration
-             *
-             * @param clientConfig Configuration JSON object
+             * @brief Network ID of the client
              */
-            auto _spawnEntities(const engine::config::JsonObject &clientConfig) -> void override;
-
-            /**
-             * @brief Send a connect packet to the server
-             */
-            auto _sendConnectPacket(void) -> void;
+            uint32_t _myNetworkID;
 
             /**
              * @brief Flag to indicate if the application is running
              */
-            std::atomic<bool> _isRunning;
+            bool _isRunning;
 
             /**
              * @brief Game is disconnecting flag
@@ -155,14 +122,9 @@ namespace client::core
             bool _isDisconnecting;
 
             /**
-             * @brief Network ID of the client
+             * @brief Shared pointer to the network client
              */
-            int _myNetworkID;
-
-            /**
-             * @brief Game engine instance
-             */
-            std::unique_ptr<game::core::GameEngine> _gameEngine;
+            std::shared_ptr<::game::network::handlers::ClientHandler> _client;
 
             /**
              * @brief Shared pointer to the graphic wrapper
@@ -170,13 +132,18 @@ namespace client::core
             std::shared_ptr<graphic::raylib::RaylibWrapper> _wrapper;
 
             /**
-             * @brief Shared pointer to the network client
+             * @brief Game engine instance
              */
-            std::shared_ptr<::game::network::handlers::ClientHandler> _client;
+            std::shared_ptr<game::core::GameEngine> _gameEngine;
 
             /**
-             * @brief Packet used for pinging the server
+             * @brief The scene manager
              */
-            game::network::Packet _pingPacket;
+            std::shared_ptr<rtype::managers::SceneManager> _sceneManager;
+
+            /**
+             * @brief Developer mode flag
+             */
+            bool _isDevMode;
     };
 }

@@ -56,7 +56,18 @@ namespace engine::core
              * @param function The system function
              */
             template <class... Components, typename Function>
-            auto addSystem(Function &&function) -> void;
+            auto addSystem(Function &&function, bool isGlobal = false) -> void;
+
+            /**
+             * @brief Add a system to the registry
+             *
+             * @tparam Components Component types
+             * @tparam Function Function type
+             * @param function The system function
+             * @param isGlobal Whether the system is global
+             */
+            template <class... Components, typename Function>
+            auto addSystem(const Function &function, bool isGlobal = false) -> void;
 
             /**
              * @brief Publish an event

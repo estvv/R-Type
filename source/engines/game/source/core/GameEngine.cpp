@@ -10,8 +10,15 @@
 namespace game::core
 {
     GameEngine::GameEngine(std::shared_ptr<engine::core::Engine> engine) :
-        _engine(std::move(engine)), _factory(std::make_unique<engine::managers::ComponentFactory>())
+        _engine(std::move(engine)), _componentFactory(std::make_unique<engine::managers::ComponentFactory>()), _systemFactory(std::make_unique<engine::managers::SystemFactory>())
     {
+        this->_componentFactory->bindComponent(
+            "ref",
+            [](engine::ecs::Registry &) -> void {
+            },
+            [this](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                this->_applyTemplate(builder, this->getTemplateName(static_cast<int>(config)));
+            });
     }
 
     auto GameEngine::getEngine(void) -> std::shared_ptr<engine::core::Engine>
@@ -19,9 +26,14 @@ namespace game::core
         return this->_engine;
     }
 
-    auto GameEngine::getFactory(void) -> engine::managers::ComponentFactory &
+    auto GameEngine::getComponentFactory(void) -> engine::managers::ComponentFactory &
     {
-        return *(this->_factory);
+        return *(this->_componentFactory);
+    }
+
+    auto GameEngine::getSystemFactory(void) -> engine::managers::SystemFactory &
+    {
+        return *(this->_systemFactory);
     }
 
     auto GameEngine::getTemplateName(int id) const -> std::string
@@ -46,14 +58,14 @@ namespace game::core
         throw std::runtime_error("No template found for Entity ID: " + std::to_string(id));
     }
 
-    auto GameEngine::getTemplateId(const std::string &name) const -> int
+    auto GameEngine::getTemplateId(const std::string &name) const -> uint8_t
     {
         if (this->_templates.find(name) != this->_templates.end()) {
             const auto &components = this->_templates.at(name).getComponentsData();
 
             if (components.find("type") != components.end()) {
                 try {
-                    return (int)components.at("type")["ref"];
+                    return static_cast<uint8_t>(components.at("type")["ref"]);
                 } catch (const std::exception &e) {
                     engine::logger::Logger::warn("Template " + name + " has invalid type id format: " + e.what());
                 }
@@ -67,12 +79,12 @@ namespace game::core
         this->_engine->update();
     }
 
-    auto GameEngine::fetchComponents(const engine::config::JsonObject &config) -> void
+    auto GameEngine::fetchComponents(const engine::config::JsonObject &config, const std::string &key) -> void
     {
         try {
-            auto requirements = engine::config::Parser::fetchRequirements(config);
+            auto requirements = engine::config::Parser::fetchComponents(config, key);
 
-            this->_factory->registerFromConfig(this->_engine->getRegistry(), requirements);
+            this->_componentFactory->registerFromConfig(this->_engine->getRegistry(), requirements);
 
         } catch (const std::exception &e) {
             engine::logger::Logger::error("GameEngine Config Error: " + std::string(e.what()));
@@ -110,7 +122,7 @@ namespace game::core
         const auto &tpl = this->_templates.at(templateName);
 
         for (const auto &[compName, compData] : tpl.getComponentsData()) {
-            this->_factory->attachComponent(builder, compName, compData);
+            this->_componentFactory->attachComponent(builder, compName, compData);
         }
 
         return entity;
@@ -123,31 +135,55 @@ namespace game::core
 
     auto GameEngine::spawnEntitiesFromConfig(const engine::config::JsonObject &config) -> void
     {
-        auto spawnObjects = engine::config::Parser::parseSpawns(config);
+        if (!config.hasKey("entities")) {
+            engine::logger::Logger::warn("No 'entities' section found in config.");
+            return;
+        }
 
-        for (const auto &spawnData : spawnObjects) {
-            try {
-                std::string templateName = static_cast<std::string>(spawnData["entity"]);
+        for (auto &spawnData : config["entities"].getArray()) {
+            if (!spawnData.hasKey("ref")) {
+                continue;
+            }
 
-                auto entity = this->spawnEntity(templateName);
-                engine::logger::Logger::debug("Spawned entity: " + templateName);
+            engine::logger::Logger::info("Spawning entity from template ref: " + std::to_string(static_cast<int>(spawnData["ref"])));
 
-                engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
+            auto entity = this->spawnEntity(this->getTemplateName(static_cast<int>(spawnData["ref"])));
+            engine::managers::EntityBuilder builder(this->_engine->getRegistry(), entity);
 
-                auto keys = spawnData.getKeys();
-                for (const auto &key : keys) {
-                    if (key == "entity") {
-                        continue;
-                    }
-
-                    this->_factory->attachComponent(builder, key, spawnData[key]);
-
-                    engine::logger::Logger::debug("  -> Overriding component: " + key);
+            for (const auto &compName : spawnData.getKeys()) {
+                if (compName == "ref" || compName == "type") {
+                    continue;
                 }
 
-            } catch (const std::exception &e) {
-                engine::logger::Logger::warn("Failed to spawn entity: " + std::string(e.what()));
+                this->_componentFactory->attachComponent(builder, compName, spawnData[compName]);
             }
+        }
+    }
+
+    auto GameEngine::registerSystemsFromConfig(const engine::config::JsonObject &config) -> void
+    {
+        auto gameConfigPath = (std::string)(config["game"]);
+        engine::config::JsonObject gameConfig(gameConfigPath);
+        auto gameSystems = engine::config::Parser::fetchSystems(gameConfigPath);
+
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), gameSystems, gameConfig);
+
+        auto systems = engine::config::Parser::fetchSystems(config);
+
+        this->_systemFactory->addSystemsFromConfig(this->_engine->getEventManager(), this->_engine->getRegistry(), systems, config);
+    }
+
+    auto GameEngine::_applyTemplate(engine::managers::EntityBuilder &builder, const std::string &templateName) -> void
+    {
+        if (this->_templates.find(templateName) == this->_templates.end()) {
+            engine::logger::Logger::warn("Unknown template: " + templateName);
+            return;
+        }
+
+        const auto &tpl = this->_templates.at(templateName);
+
+        for (const auto &[compName, compConfig] : tpl.getComponentsData()) {
+            this->_componentFactory->attachComponent(builder, compName, compConfig);
         }
     }
 }

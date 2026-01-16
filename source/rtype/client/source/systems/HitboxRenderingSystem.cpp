@@ -1,27 +1,36 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** HitboxRenderingSystem
 */
 
 #include "systems/HitboxRenderingSystem.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
-    HitboxRenderingSystem::HitboxRenderingSystem(std::shared_ptr<graphic::library::IRender> graphics) :
-        _graphics(std::move(graphics))
+    HitboxRenderingSystem::HitboxRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
+        _graphics(graphics)
     {
     }
 
-    auto HitboxRenderingSystem::operator()([[maybe_unused]] Registry &r, SparseArray<Position> &positions, SparseArray<Collider> &colliders) -> void
+    auto HitboxRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                           engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes,
+                                           engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
-        engine::math::ColorRGBA debugColor(1.0F, 0.0F, 0.0F, 0.4F);
+        for (auto &&[i, pos, rect, hitbox] : engine::ecs::Zipper(positions, rectangles, hitboxes)) {
+            float scale = 1.0F;
 
-        for (auto &&[i, pos, hit] : engine::ecs::Zipper(positions, colliders)) {
-            auto rect = this->_graphics->createRectangle(pos.getX() + colliders[i]->getXOffset(), pos.getY() + colliders[i]->getYOffset(), hit.getWidth(), hit.getHeight());
+            if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
+                scale = scales[i]->getFactor();
+            }
 
-            rect->draw(debugColor);
+            float x = static_cast<float>(pos.getX()) + (hitbox.getLeftMargin() * scale);
+            float y = static_cast<float>(pos.getY()) + (hitbox.getTopMargin() * scale);
+            float w = (rect.getWidth() - hitbox.getRightMargin() - hitbox.getLeftMargin()) * scale;
+            float h = (rect.getHeight() - hitbox.getBottomMargin() - hitbox.getTopMargin()) * scale;
+
+            this->_graphics->drawRectangle(x, y, w, h, engine::math::ColorRGBA(0, 0, 255, 100));
         }
     }
 }

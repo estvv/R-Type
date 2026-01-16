@@ -68,19 +68,42 @@ namespace graphic::raylib
         }
     }
 
-    auto RaylibRender::drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void
+    auto RaylibRender::drawText(const std::string &text, int x, int y, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void
     {
         Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+        Vector2 pos = {static_cast<float>(x), static_cast<float>(y)};
 
         if (bgColor.getA() > 0) {
             Color raylibBgColor = {static_cast<unsigned char>(bgColor.getR()), static_cast<unsigned char>(bgColor.getG()), static_cast<unsigned char>(bgColor.getB()),
                                    static_cast<unsigned char>(bgColor.getA())};
-            Vector2 textSize = MeasureTextEx(GetFontDefault(), text.c_str(), (float)fontSize, 1.0F);
+            Vector2 textSize = MeasureTextEx(GetFontDefault(), text.c_str(), fontSize, 1.0F);
             int padding = 4;
 
             DrawRectangle(x - padding, y - padding, (int)textSize.x + (padding * 2), (int)textSize.y + (padding * 2), raylibBgColor);
         }
-        DrawText(text.c_str(), x, y, fontSize, raylibColor);
+
+        DrawTextEx(GetFontDefault(), text.c_str(), pos, fontSize, 2.0F, raylibColor);
+    }
+
+    auto RaylibRender::drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void
+    {
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        DrawRectangle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(w), static_cast<int>(h), raylibColor);
+    }
+
+    auto RaylibRender::drawRectangleLines(float x, float y, float w, float h, float thickness, engine::math::ColorRGBA color) -> void
+    {
+        Color raylibColor = {static_cast<unsigned char>(color.getR()), static_cast<unsigned char>(color.getG()), static_cast<unsigned char>(color.getB()), static_cast<unsigned char>(color.getA())};
+
+        DrawRectangleLinesEx({x, y, w, h}, thickness, raylibColor);
+    }
+
+    auto RaylibRender::getTextSize(const std::string &text, float fontSize) -> engine::math::Vector2D<float>
+    {
+        Vector2 size = MeasureTextEx(GetFontDefault(), text.c_str(), fontSize, 2.0F);
+
+        return {size.x, size.y};
     }
 
     auto RaylibRender::clearBackground(engine::math::ColorRGBA color) -> void
@@ -100,7 +123,7 @@ namespace graphic::raylib
         EndDrawing();
     }
 
-    auto RaylibRender::beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void
+    auto RaylibRender::beginMode2D(const engine::math::Point2D<float> &target, const engine::math::Vector2D<float> &offset, float rotation, float zoom) -> void
     {
         Camera2D camera = {
             .offset = Vector2{offset.getX(), offset.getY()},

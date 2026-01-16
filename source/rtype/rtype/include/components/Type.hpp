@@ -1,11 +1,13 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Type
 */
 
 #pragma once
+
+#include <cstdint>
 
 namespace rtype::components
 {
@@ -15,9 +17,8 @@ namespace rtype::components
             /**
              * @brief Construct a new Type component
              *
-             * @param id The type ID
              */
-            Type(int id);
+            Type(uint8_t id);
 
             /**
              * @brief Copy constructor
@@ -31,7 +32,7 @@ namespace rtype::components
              *
              * @param other The other Type component to move
              */
-            Type(Type &&other) noexcept = default;
+            Type(Type &&other) noexcept;
 
             /**
              * @brief Destroy the Type component
@@ -57,21 +58,21 @@ namespace rtype::components
             /**
              * @brief Get the Type ID
              *
-             * @return int The type ID
+             * @return The type ID
              */
-            auto getType(void) const -> int;
+            auto getType(void) const -> uint8_t;
 
             /**
              * @brief Set the Type ID
              *
              * @param id The new type ID
              */
-            auto setType(int id) -> void;
+            auto setType(uint8_t id) -> void;
 
         private:
             /**
              * @brief The type ID
              */
-            int _id;
+            uint8_t _id;
     };
 }

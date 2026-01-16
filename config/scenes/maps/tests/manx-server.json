@@ -1,0 +1,35 @@
+{
+    "game": "config/game/rtype.json",
+    "systems": [
+        "ScrollSystem",
+        "WaveSystem",
+        "AISystem",
+        "MovementSystem",
+        "HitboxSystem",
+        "WeaponSystem",
+        "CleanupSystem"
+    ],
+    "spawn_points": [
+        {
+            "ref": 10,
+            "position": { "x": 300, "y": 100 }
+        }
+    ],
+    "setup_entities": [
+        {
+            "ref": 0,
+            "position": { "x": 0, "y": 0 }
+        }
+    ],
+    "entities": [
+        {
+            "ref": 30,
+            "rectangle": { "w": 1500, "h": 300 },
+            "position": { "x": 0, "y": 900 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 1800, "y": 200 }
+        }
+    ]
+}

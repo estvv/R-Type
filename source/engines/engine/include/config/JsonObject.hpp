@@ -129,6 +129,26 @@ namespace engine::config
             explicit operator uint8_t(void) const;
 
             /**
+             * @brief Construct a new operator int8_t object
+             */
+            explicit operator int8_t(void) const;
+
+            /**
+             * @brief Construct a new operator uint16_t object
+             */
+            explicit operator uint16_t(void) const;
+
+            /**
+             * @brief Construct a new operator int16_t object
+             */
+            explicit operator int16_t(void) const;
+
+            /**
+             * @brief Construct a new operator uint32_t object
+             */
+            explicit operator uint32_t(void) const;
+
+            /**
              * @brief Construct a new operator float object
              */
             explicit operator float(void) const;
@@ -143,12 +163,42 @@ namespace engine::config
              */
             explicit operator bool(void) const;
 
+            /**
+             * @brief Get iterator to the beginning
+             *
+             * @return The first iterator
+             */
             auto begin(void) const -> JsonObjectIterator;
+
+            /**
+             * @brief Get iterator to the end
+             *
+             * @return The end iterator
+             */
             auto end(void) const -> JsonObjectIterator;
 
+            /**
+             * @brief Get all keys in the JSON object
+             *
+             * @return Vector of keys
+             */
             auto getKeys(void) const -> std::vector<std::string>;
 
+            /**
+             * @brief Get the array of JsonObjects
+             *
+             * @return Vector of JsonObjects
+             */
             auto getArray(void) const -> std::vector<JsonObject>;
+
+            /**
+             * @brief Check if the JSON object has a specific key
+             *
+             * @param key Key to check
+             * @return true if key exists
+             * @return false otherwise
+             */
+            auto hasKey(const std::string &key) const -> bool;
 
         private:
             /**
@@ -156,6 +206,9 @@ namespace engine::config
              */
             nlohmann::json _json;
 
+            /**
+             * @brief Context string for error reporting
+             */
             std::string _context;
     };
 }

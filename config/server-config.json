@@ -1,0 +1,42 @@
+{
+    "game": "./config/game/server-rtype.json",
+    "scenes": {
+        "level_2": {
+            "id": 2,
+            "path": "./config/scenes/maps/level_2-server.json"
+        },
+        "tests_bit_unit": {
+            "id": 20,
+            "path": "./config/scenes/maps/tests/bit_unit-server.json"
+        },
+        "tests_boss": {
+            "id": 21,
+            "path": "./config/scenes/maps/tests/boss-server.json"
+        },
+        "tests_manx": {
+            "id": 22,
+            "path": "./config/scenes/maps/tests/manx-server.json"
+        },
+        "tests_rocker": {
+            "id": 23,
+            "path": "./config/scenes/maps/tests/rocker-server.json"
+        },
+        "tests_suotron": {
+            "id": 24,
+            "path": "./config/scenes/maps/tests/suotron-server.json"
+        },
+        "tests_zipp": {
+            "id": 25,
+            "path": "./config/scenes/maps/tests/zipp-server.json"
+        },
+        "tests_powerups": {
+            "id": 26,
+            "path": "./config/scenes/maps/tests/power_up-server.json"
+        }
+    },
+    "network": {
+        "host": "127.0.0.1",
+        "port": 4242,
+        "ticks": 64
+    }
+}

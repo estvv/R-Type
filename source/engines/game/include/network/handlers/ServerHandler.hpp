@@ -9,10 +9,12 @@
 
 #include <array>
 #include <asio.hpp>
+#include <chrono>
 #include <cstdint>
 #include <deque>
 #include <iostream>
-#include <set>
+#include <string>
+#include <unordered_map>
 
 #include "logger/Logger.hpp"
 #include "network/Context.hpp"
@@ -27,14 +29,25 @@
 namespace game::network::handlers
 {
     /**
-     * @brief Size of the server recv buffer
+     * @brief Timeout in seconds before a client is considered disconnected
      */
-    constexpr uint16_t SERVER_RECV_BUFFER_SIZE = 1024;
+    constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
+
+    /**
+     * @brief Structure representing a connected client
+     */
+    struct Client
+    {
+        public:
+            Endpoint endpoint;
+            std::string username;
+            std::chrono::steady_clock::time_point lastActivity;
+    };
 
     /**
      * @brief UDP Server for R-Type
      */
-    class ServerHandler : public ANetworkHandler<SERVER_RECV_BUFFER_SIZE>
+    class ServerHandler : public ANetworkHandler<PACKET_MAX_SIZE>
     {
         public:
             /**
@@ -46,7 +59,7 @@ namespace game::network::handlers
             /**
              * @brief Destroy the Server object
              */
-            ~ServerHandler();
+            ~ServerHandler() override;
 
             ServerHandler(const ServerHandler &) = delete;
             ServerHandler(ServerHandler &&) = delete;
@@ -56,25 +69,79 @@ namespace game::network::handlers
              * @param packet Packet to send
              * @param endpoint Target client
              */
-            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void;
+            auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void override;
+
+            /**
+             * @brief Send a packet to a specific client by ID
+             * @param packet Packet to send
+             * @param id Target client ID
+             */
+            virtual auto sendTo(const Packet &packet, uint32_t id) -> void;
 
             /**
              * @brief Send a packet to a specific client
              * @param data Network data containing packet and endpoint
              */
-            auto sendTo(const NetworkData &data) -> void;
+            virtual auto sendTo(const NetworkData &data) -> void;
 
             /**
              * @brief Broadcast a packet to all known clients
              * @param packet Packet to broadcast
              */
-            auto broadcast(const Packet &packet) -> void;
+            virtual auto broadcast(const Packet &packet) -> void;
 
             /**
              * @brief Remove a client from the known clients list
              * @param endpoint Endpoint of the client to remove
              */
-            auto removeClient(const Endpoint &endpoint) -> void;
+            virtual auto removeClient(const Endpoint &endpoint) -> void;
+
+            /**
+             * @brief Remove a client from the known clients list by ID
+             * @param id ID of the client to remove
+             */
+            virtual auto removeClient(uint32_t id) -> void;
+
+            /**
+             * @brief Add a client to the registry with an ID and username
+             * @param id The client's Network ID
+             * @param endpoint The client's endpoint
+             * @param username The client's username
+             */
+            virtual auto addClient(uint32_t id, const Endpoint &endpoint, const std::string &username) -> void;
+
+            /**
+             * @brief Get the client endpoint from its ID
+             * @param id The client's Network ID
+             * @return The client's endpoint
+             */
+            virtual auto getClientEndpoint(uint32_t id) -> Endpoint;
+
+            /**
+             * @brief Get the client ID from its endpoint
+             * @param endpoint The client's endpoint
+             * @return The client's Network ID
+             */
+            virtual auto getClientNetworkID(const Endpoint &endpoint) -> uint32_t;
+
+            /**
+             * @brief Get the client username from its ID
+             * @param id The client's Network ID
+             * @return The client's username
+             */
+            virtual auto getClientUsername(uint32_t id) -> std::string;
+
+            /**
+             * @brief Check for inactive clients and remove them
+             */
+            auto checkTimeouts(void) -> void;
+
+        protected:
+            /**
+             * @brief Construct a new Server object with a reference to a context
+             * @param context The context to use
+             */
+            ServerHandler(Context &context);
 
         private:
             /**
@@ -83,13 +150,18 @@ namespace game::network::handlers
             auto _startReceive(void) -> void;
 
             /**
+             * @brief Handle a received packet
+             */
+            auto _handlePacket(const Packet &packet) -> void;
+
+            /**
              * @brief Endpoint of the remote client
              */
             Endpoint _remoteEndpoint;
 
             /**
-             * @brief Set of known clients
+             * @brief Map of known clients (ID -> Client Info)
              */
-            std::set<Endpoint> _clients;
+            std::unordered_map<uint32_t, Client> _clients;
     };
 }

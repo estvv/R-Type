@@ -2,24 +2,32 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** Binder
+** RTypeBinder
 */
 
 #pragma once
 
-#include "components/Collider.hpp"
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
-#include "components/EntityAI.hpp"
+#include "components/Rectangle.hpp"
+#include "managers/GameBinder.hpp"
+// #include "components/AIPattern.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/Range.hpp"
+#include "components/Rate.hpp"
 #include "components/Scale.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
+
+#include "systems/HitboxSystem.hpp"
+#include "systems/MovementSystem.hpp"
+
 #include "config/JsonObjectIterator.hpp"
 #include "managers/ComponentFactory.hpp"
+#include "managers/SystemFactory.hpp"
 
 namespace rtype::managers
 {
@@ -29,4 +37,11 @@ namespace rtype::managers
      * @param factory The component factory
      */
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void;
+
+    /**
+     * @brief Bind RType systems to the factory
+     *
+     * @param factory The system factory
+     */
+    auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void;
 }

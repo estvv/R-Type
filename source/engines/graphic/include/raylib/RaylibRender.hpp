@@ -124,7 +124,39 @@ namespace graphic::raylib
              * @param fontSize Font size
              * @param color Color to use
              */
-            auto drawText(const std::string &text, int x, int y, int fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void override;
+            auto drawText(const std::string &text, int x, int y, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) -> void override;
+
+            /**
+             * @brief Draw a rectangle on the window
+             *
+             * @param x x position of the rectangle
+             * @param y y position of the rectangle
+             * @param w width of the rectangle
+             * @param h height of the rectangle
+             * @param color Color to use
+             */
+            auto drawRectangle(float x, float y, float w, float h, engine::math::ColorRGBA color) -> void override;
+
+            /**
+             * @brief Draw a rectangle line on the window
+             *
+             * @param x x position of the rectangle
+             * @param y y position of the rectangle
+             * @param w width of the rectangle
+             * @param h height of the rectangle
+             * @param thickness thickness of the lines
+             * @param color Color to use
+             */
+            auto drawRectangleLines(float x, float y, float w, float h, float thickness, engine::math::ColorRGBA color) -> void override;
+
+            /**
+             * @brief Get the size of a text
+             *
+             * @param text text to get size
+             * @param fontSize font size of text
+             * @return Vector2D with text size
+             */
+            auto getTextSize(const std::string &text, float fontSize) -> engine::math::Vector2D<float> override;
 
             /**
              * @brief Clear the window background with a color
@@ -151,7 +183,7 @@ namespace graphic::raylib
              * @param rotation Rotation of the camera
              * @param zoom Zoom of the camera
              */
-            auto beginMode2D(const engine::math::Point2D &target, const engine::math::Vector2D &offset, float rotation, float zoom) -> void override;
+            auto beginMode2D(const engine::math::Point2D<float> &target, const engine::math::Vector2D<float> &offset, float rotation, float zoom) -> void override;
 
             /**
              * @brief End 2D mode

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Text
 */
@@ -8,6 +8,7 @@
 #pragma once
 
 #include <string>
+
 #include "math/ColorRGBA.hpp"
 
 namespace graphic::components
@@ -23,12 +24,7 @@ namespace graphic::components
              * @param color the text color
              * @param bgColor the background color
              */
-            Text(const std::string &text, int fontSize = 10, engine::math::ColorRGBA color = engine::math::DEFAULT_BLACK, engine::math::ColorRGBA bgColor = engine::math::DEFAULT_TRANSPARENT);
-
-            /**
-             * @brief Destroy the Text object
-             */
-            ~Text() = default;
+            Text(const std::string &text, float fontSize = 10.0F, engine::math::ColorRGBA color = engine::math::DEFAULT_BLACK, engine::math::ColorRGBA bgColor = engine::math::DEFAULT_TRANSPARENT);
 
             /**
              * @brief Copy constructor
@@ -42,7 +38,12 @@ namespace graphic::components
              *
              * @param other other Text
              */
-            Text(Text &&other) noexcept = default;
+            Text(Text &&other) noexcept;
+
+            /**
+             * @brief Destroy the Text object
+             */
+            ~Text() = default;
 
             /**
              * @brief Operator overloads
@@ -50,7 +51,7 @@ namespace graphic::components
              * @param other other Text
              * @return reference to this Text
              */
-            auto operator=(const Text &other) -> Text & = default;
+            auto operator=(const Text &other) -> Text &;
 
             /**
              * @brief Operator overloads
@@ -58,7 +59,7 @@ namespace graphic::components
              * @param other other Text
              * @return reference to this Text
              */
-            auto operator=(Text &&other) noexcept -> Text & = default;
+            auto operator=(Text &&other) noexcept -> Text &;
 
             /**
              * @brief Get the Text string
@@ -72,7 +73,7 @@ namespace graphic::components
              *
              * @return the font size
              */
-            auto getFontSize(void) const -> int;
+            auto getFontSize(void) const -> float;
 
             /**
              * @brief Get the Color
@@ -100,7 +101,7 @@ namespace graphic::components
              *
              * @param fontSize the font size
              */
-            auto setFontSize(int fontSize) -> void;
+            auto setFontSize(float fontSize) -> void;
 
             /**
              * @brief Set the Color
@@ -125,7 +126,7 @@ namespace graphic::components
             /**
              * @brief The font size
              */
-            int _fontSize;
+            float _fontSize;
 
             /**
              * @brief The text color

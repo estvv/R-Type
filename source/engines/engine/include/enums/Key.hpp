@@ -11,7 +11,7 @@
 
 namespace engine::enums
 {
-    enum class Key : std::uint16_t
+    enum class Key : uint16_t
     {
         A = 65,
         B = 66,
@@ -45,6 +45,10 @@ namespace engine::enums
         RIGHT = 262,
         SPACE = 32,
         ENTER = 257,
-        ESCAPE = 256
+        ESCAPE = 256,
+        BACKSPACE = 259,
+        SEMICOLON = 59,
+        LEFT_SHIFT = 340,
+        RIGHT_SHIFT = 344
     };
 }

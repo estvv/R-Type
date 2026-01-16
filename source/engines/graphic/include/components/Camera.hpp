@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** mirror
+** R-Type
 ** File description:
 ** Camera
 */
@@ -22,7 +22,7 @@ namespace graphic::components
              * @param offsetY The y offset (usually screenHeight / 2)
              * @param rotation The rotation in degrees
              */
-            Camera(float zoom, const engine::math::Vector2D &offset, float rotation = 0.0F);
+            Camera(float zoom, const engine::math::Vector2D<float> &offset, float rotation = 0.0F);
 
             /**
              * @brief Construct a new Camera object
@@ -35,39 +35,39 @@ namespace graphic::components
             Camera(float zoom, float offsetX, float offsetY, float rotation = 0.0F);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other the Camera to copy
+             */
+            Camera(const Camera &camera) = default;
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other the Camera to move
+             */
+            Camera(Camera &&camera) noexcept;
+
+            /**
              * @brief Destroy the Camera object
              */
             ~Camera() = default;
 
             /**
-             * @brief Construct a new Camera object
+             * @brief Copy assignment operator
              *
-             * @param other The Camera to copy
+             * @param camera the Camera to copy
+             * @return Reference to the assigned Camera object
              */
-            Camera(const Camera &other) = default;
+            auto operator=(const Camera &camera) -> Camera &;
 
             /**
-             * @brief Construct a new Camera object
+             * @brief Move assignment operator
              *
-             * @param other The Camera to move
+             * @param camera the Camera to move
+             * @return Reference to the assigned Camera object
              */
-            Camera(Camera &&other) noexcept = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to copy
-             * @return The updated Camera
-             */
-            auto operator=(const Camera &other) -> Camera & = default;
-
-            /**
-             * @brief Assignment operator
-             *
-             * @param other The Camera to move
-             * @return The updated Camera
-             */
-            auto operator=(Camera &&other) noexcept -> Camera & = default;
+            auto operator=(Camera &&camera) noexcept -> Camera &;
 
             /**
              * @brief Get the Zoom object
@@ -81,7 +81,7 @@ namespace graphic::components
              *
              * @return offset vector
              */
-            auto getOffset(void) const -> engine::math::Vector2D;
+            auto getOffset(void) const -> engine::math::Vector2D<float>;
 
             /**
              * @brief Get the Rotation object
@@ -102,7 +102,7 @@ namespace graphic::components
              *
              * @param offset new offset vector
              */
-            auto setOffset(const engine::math::Vector2D &offset) -> void;
+            auto setOffset(const engine::math::Vector2D<float> &offset) -> void;
 
             /**
              * @brief Set the Rotation object
@@ -120,7 +120,7 @@ namespace graphic::components
             /**
              * @brief The offset vector
              */
-            engine::math::Vector2D _offset;
+            engine::math::Vector2D<float> _offset;
 
             /**
              * @brief The rotation in degrees

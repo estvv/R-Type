@@ -5,6 +5,8 @@
 ** Engine
 */
 
+#pragma once
+
 #include "core/Engine.hpp"
 
 namespace engine::core
@@ -16,9 +18,15 @@ namespace engine::core
     }
 
     template <class... Components, typename Function>
-    auto Engine::addSystem(Function &&function) -> void
+    auto Engine::addSystem(Function &&function, bool isGlobal) -> void
     {
-        this->_registry->addSystem<Components...>(std::forward<Function>(function));
+        this->_registry->addSystem<Components...>(std::forward<Function>(function), isGlobal);
+    }
+
+    template <typename... Components, typename Function>
+    auto Engine::addSystem(const Function &function, bool isGlobal) -> void
+    {
+        this->_registry->addSystem<Components...>(function, isGlobal);
     }
 
     template <typename T>

@@ -1,36 +1,37 @@
 /*
 ** EPITECH PROJECT, 2025
-** r-type
+** R-Type
 ** File description:
 ** HitboxRenderingSystem
 */
 
 #pragma once
 
-#include "components/Collider.hpp"
+#include "components/Hitbox.hpp"
 #include "components/Position.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
+
 #include "library/IRender.hpp"
 
-namespace graphic::systems
+namespace client::systems
 {
+    /**
+     * @brief System to handle rendering of hitboxes
+     */
     class HitboxRenderingSystem
     {
         public:
-            using Registry = engine::ecs::Registry;
-            using Position = rtype::components::Position;
-            using Collider = rtype::components::Collider;
-            template <typename T>
-            using SparseArray = engine::ecs::SparseArray<T>;
-
             /**
              * @brief Construct a new Hitbox Rendering System object
              *
-             * @param graphics The graphics library wrapper
+             * @param graphics Shared pointer to the IRender interface
              */
-            HitboxRenderingSystem(std::shared_ptr<graphic::library::IRender> graphics);
+            HitboxRenderingSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
 
             /**
              * @brief Destroy the Hitbox Rendering System object
@@ -38,17 +39,20 @@ namespace graphic::systems
             ~HitboxRenderingSystem() = default;
 
             /**
-             * @brief Render hitboxes for entities with Position and Collider components
+             * @brief Operator to render hitboxes
              *
-             * @param r The ECS registry
-             * @param positions SparseArray of Position components
-             * @param colliders SparseArray of Collider components
+             * @param registry The ECS registry
+             * @param positions Sparse array of Position components
+             * @param rectangles Sparse array of Rectangle components
+             * @param hitboxes Sparse array of Hitbox components
+             * @param scales Sparse array of Scale components
              */
-            auto operator()(Registry &r, SparseArray<Position> &positions, SparseArray<Collider> &colliders) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                            engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void;
 
         private:
             /**
-             * @brief The graphics library wrapper
+             * @brief Shared pointer to the IRender interface
              */
             std::shared_ptr<graphic::library::IRender> _graphics;
     };

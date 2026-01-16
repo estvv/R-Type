@@ -8,6 +8,7 @@
 #pragma once
 
 #include <map>
+#include <optional>
 
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
@@ -35,7 +36,7 @@ namespace game::systems
             /**
              * @brief Type definition for packet handler functions
              */
-            using PacketHandler = std::function<void(engine::ecs::Registry &, const std::shared_ptr<game::network::handlers::ANetworkHandler<BufferSize>> &, game::network::NetworkData &)>;
+            using PacketHandler = std::function<void(game::network::NetworkData &)>;
 
             /**
              * @brief Construct a new Network Receive System object
@@ -65,6 +66,13 @@ namespace game::systems
              */
             auto setHandler(OpCodeType op, PacketHandler handler) -> void;
 
+            /**
+             * @brief Set the Ack OpCode object
+             *
+             * @param op The OpCode to use for ACKs
+             */
+            auto setAckOpCode(OpCodeType op) -> void;
+
         private:
             /**
              * @brief The network handler instance
@@ -75,6 +83,11 @@ namespace game::systems
              * @brief Map of OpCodes to their corresponding packet handlers
              */
             std::map<OpCodeType, PacketHandler> _handlers;
+
+            /**
+             * @brief The OpCode to use for ACKs
+             */
+            std::optional<OpCodeType> _ackOpCode;
     };
 }
 

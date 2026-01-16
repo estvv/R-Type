@@ -6,19 +6,25 @@
 */
 
 #include "config/Parser.hpp"
-#include <set>
 
 namespace engine::config
 {
-    auto Parser::fetchRequirements(const JsonObject &config) -> std::vector<std::string>
+    auto Parser::fetchComponents(const JsonObject &config, const std::string &key) -> std::vector<std::string>
     {
         std::set<std::string> requirements;
 
         try {
-            auto entities = config["entities"];
-            auto entityNames = entities.getKeys();
+            auto entities = config[key];
 
-            for (const auto &name : entityNames) {
+            for (const auto &entityData : entities.getArray()) {
+                auto componentKeys = entityData.getKeys();
+
+                for (const auto &compKey : componentKeys) {
+                    requirements.insert(compKey);
+                }
+            }
+
+            for (const auto &name : entities.getKeys()) {
                 auto entityData = entities[name];
                 auto componentKeys = entityData.getKeys();
 
@@ -33,19 +39,35 @@ namespace engine::config
         return {requirements.begin(), requirements.end()};
     }
 
-    auto Parser::loadTemplates(const JsonObject &config) -> std::unordered_map<std::string, EntityTemplate>
+    auto Parser::fetchSystems(const JsonObject &config) -> std::vector<std::string>
+    {
+        std::vector<std::string> requirements;
+
+        try {
+            auto systemsArray = config["systems"].getArray();
+
+            for (const auto &sys : systemsArray) {
+                requirements.push_back(static_cast<std::string>(sys));
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Could not fetch systems: " + std::string(e.what()));
+        }
+        return requirements;
+    }
+
+    auto Parser::loadTemplates(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, EntityTemplate>
     {
         std::unordered_map<std::string, EntityTemplate> templates;
 
         try {
-            auto entitiesMap = config["entities"];
+            auto entitiesMap = config[key];
             auto templateNames = entitiesMap.getKeys();
 
             for (const auto &templateName : templateNames) {
                 EntityTemplate tpl;
 
-                for (const auto &key : entitiesMap[templateName].getKeys()) {
-                    tpl.addComponentData(key, entitiesMap[templateName][key]);
+                for (const auto &componentKey : entitiesMap[templateName].getKeys()) {
+                    tpl.addComponentData(componentKey, entitiesMap[templateName][componentKey]);
                 }
 
                 templates[templateName] = tpl;
@@ -61,12 +83,30 @@ namespace engine::config
     auto Parser::parseSpawns(const JsonObject &config) -> std::vector<JsonObject>
     {
         try {
-            auto spawnList = config["spawns"];
+            auto spawnList = config["local-spawns"];
 
             return spawnList.getArray();
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Could not parse spawns: " + std::string(e.what()));
             return {};
         }
+    }
+
+    auto Parser::parseMap(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, std::string>
+    {
+        std::unordered_map<std::string, std::string> result;
+
+        try {
+            auto object = config[key];
+            auto keys = object.getKeys();
+
+            for (const auto &k : keys) {
+                result[k] = static_cast<std::string>(object[k]["path"]);
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Parser map error: " + std::string(e.what()));
+        }
+
+        return result;
     }
 }

@@ -1,0 +1,57 @@
+{
+    "game": "config/game/rtype.json",
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "entities": [
+        {
+            "ref": 100,
+            "id": 0,
+            "text": {
+                "value": "WAITING ROOM",
+                "size": 80
+            },
+            "position": {
+                "x": 650,
+                "y": 50
+            }
+        },
+        {
+            "ref": 101,
+            "id": 1,
+            "text": {
+                "value": "Ready",
+                "size": 30
+            },
+            "position": {
+                "x": 830,
+                "y": 800
+            },
+            "callback": {
+                "action": "TOGGLE_READY"
+            }
+        },
+        {
+            "ref": 101,
+            "id": 2,
+            "text": {
+                "value": "Leave",
+                "size": 30
+            },
+            "position": {
+                "x": 100,
+                "y": 900
+            },
+            "callback": {
+                "action": "LEAVE_LOBBY"
+            }
+        }
+    ]
+}

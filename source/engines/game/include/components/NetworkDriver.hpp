@@ -24,9 +24,39 @@ namespace game::components
             NetworkDriver(std::shared_ptr<game::network::handlers::ANetworkHandler<BufferSize>> instance);
 
             /**
+             * @brief Copy constructor
+             *
+             * @param other The other NetworkDriver to copy from
+             */
+            NetworkDriver(const NetworkDriver &other);
+
+            /**
+             * @brief Move constructor
+             *
+             * @param other The other NetworkDriver to move from
+             */
+            NetworkDriver(NetworkDriver &&other) noexcept;
+
+            /**
              * @brief Destroy the Network Driver object
              */
             ~NetworkDriver() = default;
+
+            /**
+             * @brief Copy assignment operator
+             *
+             * @param other The other NetworkDriver to copy from
+             * @return Reference to this NetworkDriver
+             */
+            auto operator=(const NetworkDriver &other) -> NetworkDriver &;
+
+            /**
+             * @brief Move assignment operator
+             *
+             * @param other The other NetworkDriver to move from
+             * @return Reference to this NetworkDriver
+             */
+            auto operator=(NetworkDriver &&other) noexcept -> NetworkDriver &;
 
             /**
              * @brief Get the Network Instance object

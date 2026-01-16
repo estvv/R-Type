@@ -8,6 +8,7 @@
 #pragma once
 
 #include <functional>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include "config/EntityTemplate.hpp"
@@ -32,7 +33,15 @@ namespace engine::config
              * @param config Configuration JSON object
              * @return List of required component names
              */
-            static auto fetchRequirements(const JsonObject &config) -> std::vector<std::string>;
+            static auto fetchComponents(const JsonObject &config, const std::string &key = "entities") -> std::vector<std::string>;
+
+            /**
+             * @brief Fetch the list of required systems from the configuration
+             *
+             * @param config Configuration JSON object
+             * @return List of required system names
+             */
+            static auto fetchSystems(const JsonObject &config) -> std::vector<std::string>;
 
             /**
              * @brief Load entity templates from the configuration
@@ -40,7 +49,7 @@ namespace engine::config
              * @param config Configuration JSON object
              * @return Map of template names to EntityTemplate objects
              */
-            static auto loadTemplates(const JsonObject &config) -> std::unordered_map<std::string, EntityTemplate>;
+            static auto loadTemplates(const JsonObject &config, const std::string &key = "entities") -> std::unordered_map<std::string, EntityTemplate>;
 
             /**
              * @brief Parse spawn configurations from the JSON object
@@ -49,5 +58,14 @@ namespace engine::config
              * @return Vector of JsonObject representing spawn configurations
              */
             static auto parseSpawns(const JsonObject &config) -> std::vector<JsonObject>;
+
+            /**
+             * @brief Parse a map of string key-value pairs from the JSON object
+             *
+             * @param config Configuration JSON object
+             * @param key Key in the JSON object to parse the map from
+             * @return Unordered map of string key-value pairs
+             */
+            static auto parseMap(const JsonObject &config, const std::string &key) -> std::unordered_map<std::string, std::string>;
     };
 }

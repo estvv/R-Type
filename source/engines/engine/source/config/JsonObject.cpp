@@ -117,6 +117,42 @@ namespace engine::config
         }
     }
 
+    JsonObject::operator int8_t(void) const
+    {
+        try {
+            return this->_json.get<int8_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "int8_t");
+        }
+    }
+
+    JsonObject::operator uint16_t(void) const
+    {
+        try {
+            return this->_json.get<uint16_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "uint16_t");
+        }
+    }
+
+    JsonObject::operator int16_t(void) const
+    {
+        try {
+            return this->_json.get<int16_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "int16_t");
+        }
+    }
+
+    JsonObject::operator uint32_t(void) const
+    {
+        try {
+            return this->_json.get<uint32_t>();
+        } catch (const std::exception &) {
+            throw errors::BadTypeError(this->_context, "uint32_t");
+        }
+    }
+
     JsonObject::operator float(void) const
     {
         try {
@@ -181,5 +217,10 @@ namespace engine::config
             }
         }
         return result;
+    }
+
+    auto JsonObject::hasKey(const std::string &key) const -> bool
+    {
+        return this->_json.contains(key);
     }
 }

@@ -7,7 +7,8 @@
 
 #pragma once
 
-#include "events/EventOrigin.hpp"
+#include "enums/EventOrigin.hpp"
+#include "network/Endpoint.hpp"
 
 namespace rtype::events
 {
@@ -18,8 +19,9 @@ namespace rtype::events
              * @brief Construct a new Event object
              *
              * @param origin The origin of the event
+             * @param issuer The network endpoint of the issuer (optional)
              */
-            Event(EventOrigin origin);
+            Event(enums::EventOrigin origin, const game::network::Endpoint &issuer = game::network::Endpoint());
 
             /**
              * @brief Destroy the Event object
@@ -31,19 +33,31 @@ namespace rtype::events
              *
              * @return EventOrigin
              */
-            auto getOrigin(void) const -> EventOrigin;
+            auto getOrigin(void) const -> enums::EventOrigin;
+
+            /**
+             * @brief Get the issuer endpoint of the event
+             *
+             * @return The network endpoint of the issuer
+             */
+            auto getIssuer(void) const -> const game::network::Endpoint &;
 
             /**
              * @brief Set the origin of the event
              *
              * @param origin EventOrigin
              */
-            auto setOrigin(EventOrigin origin) -> void = delete;
+            auto setOrigin(enums::EventOrigin origin) -> void = delete;
 
         protected:
             /**
              * @brief The origin of the event
              */
-            EventOrigin _origin;
+            enums::EventOrigin _origin;
+
+            /**
+             * @brief The network endpoint of the issuer
+             */
+            game::network::Endpoint _issuer;
     };
 }

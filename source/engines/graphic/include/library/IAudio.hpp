@@ -6,6 +6,7 @@
 */
 
 #pragma once
+#include <string>
 
 namespace graphic::library
 {
@@ -26,5 +27,20 @@ namespace graphic::library
              * @brief Close the audio device
              */
             virtual auto closeAudioDevice(void) -> void = 0;
+
+            /**
+             * @brief Load a sound from a file
+             *
+             * @param id The ID to associate with the loaded sound
+             * @param filePath The path to the sound file
+             */
+            virtual auto loadSound(const std::string &id, const std::string &filePath) -> void = 0;
+
+            /**
+             * @brief Play a sound
+             *
+             * @param id The ID of the sound to play
+             */
+            virtual auto playSound(const std::string &id) -> void = 0;
     };
 }

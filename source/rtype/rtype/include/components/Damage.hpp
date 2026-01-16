@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace rtype::components
 {
     class Damage
@@ -17,7 +19,7 @@ namespace rtype::components
              *
              * @param damageAmount The amount of damage
              */
-            Damage(int damageAmount);
+            Damage(uint8_t damageAmount);
 
             /**
              * @brief Copy constructor
@@ -31,7 +33,7 @@ namespace rtype::components
              *
              * @param other The Damage to move
              */
-            Damage(Damage &&other) noexcept = default;
+            Damage(Damage &&other) noexcept;
 
             /**
              * @brief Get the Damage Amount
@@ -57,39 +59,23 @@ namespace rtype::components
             auto operator=(Damage &&other) noexcept -> Damage &;
 
             /**
-             * @brief Equality operator
-             *
-             * @param other The Damage to compare
-             * @return true if equal, false otherwise
-             */
-            auto operator==(const Damage &other) const noexcept -> bool;
-
-            /**
-             * @brief Inequality operator
-             *
-             * @param other The Damage to compare
-             * @return true if not equal, false otherwise
-             */
-            auto operator!=(const Damage &other) const noexcept -> bool;
-
-            /**
              * @brief Get the Damage Amount object
              *
-             * @return int
+             * @return The damage amount
              */
-            auto getDamageAmount(void) const -> int;
+            auto getDamageAmount(void) const -> uint8_t;
 
             /**
              * @brief Set the Damage Amount object
              *
-             * @param damageAmount int
+             * @param damageAmount The new damage amount
              */
-            auto setDamageAmount(int damageAmount) -> void;
+            auto setDamageAmount(uint8_t damageAmount) -> void;
 
         private:
             /**
              * @brief The amount of damage
              */
-            int _damageAmount;
+            uint8_t _damageAmount;
     };
 }

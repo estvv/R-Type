@@ -5,15 +5,12 @@
 ** Pack/Unpack Tests
 */
 
-#include <gtest/gtest.h>
+#include "network/Pack.hpp"
 #include <asio.hpp>
+#include <gtest/gtest.h>
+#include "enums/EventOrigin.hpp"
 #include "network/Endpoint.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
-#include "events/EventOrigin.hpp"
-#include "events/Pack.hpp"
-#include "events/Unpack.hpp"
+#include "network/Unpack.hpp"
 
 using namespace rtype::events;
 using namespace game::network;
@@ -24,13 +21,13 @@ TEST(PackUnpackTest, PingEventRoundTrip)
     asio::io_context io;
     asio::ip::udp::endpoint asioEndpoint(asio::ip::address::from_string("127.0.0.1"), 8080);
     Endpoint endpoint(asioEndpoint);
-    PingEvent originalEvent(EventOrigin::LOCAL, endpoint, 123);
+    NetworkPingEvent originalEvent(rtype::enums::EventOrigin::LOCAL, endpoint, 123);
 
-    NetworkData networkData = packPingEvent(originalEvent);
+    NetworkData networkData = rtype::network::packNetworkPingEvent(originalEvent);
 
-    PingEvent unpackedEvent = unpackPingEvent(networkData);
+    NetworkPingEvent unpackedEvent = rtype::network::unpackNetworkPingEvent(networkData);
 
-    EXPECT_EQ(unpackedEvent.getMS(), originalEvent.getMS());
+    EXPECT_EQ(unpackedEvent.getValue(), originalEvent.getValue());
 }
 
 // Test: Pack and unpack PongEvent
@@ -39,26 +36,24 @@ TEST(PackUnpackTest, PongEventRoundTrip)
     asio::io_context io;
     asio::ip::udp::endpoint asioEndpoint(asio::ip::address::from_string("127.0.0.1"), 8080);
     Endpoint endpoint(asioEndpoint);
-    PongEvent originalEvent(EventOrigin::NETWORK, endpoint, 456);
+    NetworkPongEvent originalEvent(rtype::enums::EventOrigin::NETWORK, endpoint, 123);
 
-    NetworkData networkData = packPongEvent(originalEvent);
+    NetworkData networkData = rtype::network::packNetworkPongEvent(originalEvent);
 
-    PongEvent unpackedEvent = unpackPongEvent(networkData);
+    NetworkPongEvent unpackedEvent = rtype::network::unpackNetworkPongEvent(networkData);
 
-    EXPECT_EQ(unpackedEvent.getMS(), originalEvent.getMS());
+    EXPECT_EQ(unpackedEvent.getValue(), originalEvent.getValue());
 }
 
 // Test: Pack and unpack SpawnEvent
 TEST(PackUnpackTest, SpawnEventRoundTrip)
 {
-    SpawnEvent originalEvent(EventOrigin::NETWORK, 42, 2, 100.5F, 200.5F);
+    EntitySpawnEvent originalEvent(rtype::enums::EventOrigin::NETWORK, 42, 2);
 
-    NetworkData networkData = packSpawnEvent(originalEvent);
+    NetworkData networkData = rtype::network::packEntitySpawnEvent(originalEvent);
 
-    SpawnEvent unpackedEvent = unpackSpawnEvent(networkData);
+    EntitySpawnEvent unpackedEvent = rtype::network::unpackEntitySpawnEvent(networkData);
 
     EXPECT_EQ(unpackedEvent.getNetworkId(), originalEvent.getNetworkId());
-    EXPECT_EQ(unpackedEvent.getID(), originalEvent.getID());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getX(), originalEvent.getPosition().getX());
-    EXPECT_FLOAT_EQ(unpackedEvent.getPosition().getY(), originalEvent.getPosition().getY());
+    EXPECT_EQ(unpackedEvent.getRef(), originalEvent.getRef());
 }

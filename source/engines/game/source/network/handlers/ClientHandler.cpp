@@ -10,7 +10,7 @@
 namespace game::network::handlers
 {
     ClientHandler::ClientHandler(const std::string &host, const std::string &port) :
-        ANetworkHandler(host, port)
+        ANetworkHandler(host, port), _lastPacketSentTime(std::chrono::steady_clock::now())
     {
         Resolver resolver(_ioContext);
 
@@ -43,7 +43,9 @@ namespace game::network::handlers
 
     auto ClientHandler::sendTo(const Packet &packet, const Endpoint &, const std::function<void()> &onSent) -> void
     {
-        this->_socket.asyncSendTo(packet, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t /*bytes_transferred*/) -> void {
+        this->_lastPacketSentTime = std::chrono::steady_clock::now();
+        Packet p = packet;
+        this->_reliabilityLayer.sendReliablePacket(p, this->_serverEndpoint, [onSent](const std::error_code &error, std::size_t) -> void {
             if (error) {
                 engine::logger::Logger::error("Client send error: " + engine::logger::Logger::coloring(error.message(), MY_RED));
             }
@@ -53,9 +55,19 @@ namespace game::network::handlers
         });
     }
 
+    auto ClientHandler::sendTo(const Packet &packet, const Endpoint &) -> void
+    {
+        this->sendTo(packet, Endpoint(), nullptr);
+    }
+
     auto ClientHandler::sendTo(const NetworkData &data, const std::function<void()> &onSent) -> void
     {
         this->sendTo(data.getPacket(), data.getEndpoint(), onSent);
+    }
+
+    auto ClientHandler::getLastPacketSentTime(void) const -> std::chrono::steady_clock::time_point
+    {
+        return this->_lastPacketSentTime;
     }
 
     auto ClientHandler::_startReceive(void) -> void
@@ -67,9 +79,23 @@ namespace game::network::handlers
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
                     Packet packet = Packet::deserialize(data);
 
-                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                    if (this->_reliabilityLayer.onPacketReceived(packet, this->_senderEndpoint)) {
+                        if (packet.getOpcode() == game::network::BATCH_RESEND_OPCODE) {
+                            auto packets = ReliabilityLayer::unpackBatch(packet);
+                            for (auto &p : packets) {
+                                if (this->_reliabilityLayer.onPacketReceived(p, this->_senderEndpoint)) {
+                                    std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                                    this->_incomingPackets.emplace_back(p, this->_senderEndpoint);
+                                }
+                            }
+                        } else {
+                            std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+                            this->_incomingPackets.emplace_back(packet, this->_senderEndpoint);
+                        }
+                    } else {
+                        engine::logger::Logger::debug("Client ignored duplicate packet");
+                    }
 
-                    this->_incomingPackets.emplace_back(packet, this->_senderEndpoint);
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Client receive invalid packet: " + engine::logger::Logger::coloring(e.what(), MY_RED));
                 }

@@ -61,7 +61,7 @@ jobs:
           style: "file"
           tidy-checks: ""
           database: "build"
-          extensions: "cpp,hpp"
+          extensions: "cpp,hpp,tpp"
           verbosity: "debug"
           extra-args: "-std=c++20 -Wall -Wextra -Werror"
           ignore: "tests|build|vcpkg"
@@ -75,6 +75,49 @@ jobs:
         run: |
           echo "::error::Some quality checks failed. See the annotations in the 'Files Changed' tab."
           exit 1
+
+  tests-checks:
+    name: "Project Tests Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -y
+          apt-get install -y \
+            build-essential \
+            cmake \
+            git \
+            curl \
+            zip \
+            pkg-config \
+            libx11-dev \
+            libxcursor-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxi-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev
+
+      - name: Bootstrap vcpkg
+        run: ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Setup CMake
+        run: |
+          cmake --preset default -B build -DBUILD_TESTS=on -DBUILD_CLIENT=off -DBUILD_SERVER=off
+
+      - name: Build Project Tests
+        run: cmake --build build --parallel
+
+      - name: Run Tests
+        run: ./build/tests/all_tests
 
   build-checks:
     name: "Project Build Checks (Linux and Windows)"
@@ -110,21 +153,22 @@ jobs:
       - name: Bootstrap vcpkg
         run: ./vcpkg/bootstrap-vcpkg.sh
 
-      - name: Configure Linux Build
-        run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake
-
       - name: Build Linux Project
-        run: cmake --build build -j$(nproc --all)
-
-      - name: Setup Windows Build
-        run: |
-          cmake -B build_windows -S . \
-           	-DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake \
-           	-DVCPKG_TARGET_TRIPLET=x64-mingw-static \
-           	-DCMAKE_SYSTEM_NAME=Windows \
-           	-DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc \
-           	-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ \
-           	-DVCPKG_APPLOCAL_DEPS=OFF
+        run: ./scripts/build_release.sh --linux
 
       - name: Build Windows Project
-        run: cmake --build build_windows -j$(nproc --all)
+        run: ./scripts/build_release.sh --windows
+
+  docker-build-checks:
+    name: "Docker Build Checks"
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Docker Image
+        run: |
+          docker build -t rtype-test-image .

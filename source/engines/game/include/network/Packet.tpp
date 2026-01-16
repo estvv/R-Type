@@ -5,19 +5,30 @@
 ** Packet
 */
 
+#pragma once
+
 #include "network/Packet.hpp"
 
 namespace game::network
 {
+    template <typename T>
+    Packet::Packet(uint8_t op, const T &packetData, bool isReliable) :
+        Packet(op, isReliable)
+    {
+        *this << packetData;
+    }
+
     template <typename T>
     auto Packet::operator<<(const T &data) -> Packet &
     {
         if (this->_payload.size() + sizeof(T) > PACKET_MAX_SIZE) {
             throw engine::errors::PacketError("Payload size limit exceeded (max 255 bytes).");
         }
-        const auto *bytes = reinterpret_cast<const uint8_t *>(&data);
-        this->_payload.insert(this->_payload.end(), bytes, std::next(bytes, sizeof(T)));
+        auto currentSize = this->_payload.size();
+        this->_payload.resize(currentSize + sizeof(T));
+        std::memcpy(&this->_payload[currentSize], &data, sizeof(T));
         this->_payloadSize = static_cast<uint16_t>(this->_payload.size());
+        this->_originalPayloadSize = static_cast<uint16_t>(this->_payload.size());
         return *this;
     }
 

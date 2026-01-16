@@ -6,28 +6,96 @@
 */
 
 #include "systems/MovementSystem.hpp"
+#include "components/Controllable.hpp"
+#include "components/Hitbox.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
+#include "components/Viewport.hpp"
 
 namespace rtype::systems
 {
-    auto MovementSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Velocity> &velocities,
-                                    engine::ecs::SparseArray<rtype::components::Type> &types) -> void
+    auto MovementSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void
     {
-        for (auto &&[i, pos, vel] : engine::ecs::Zipper(positions, velocities)) {
-            float dx = vel.getVx();
-            float dy = vel.getVy();
+        float dt = static_cast<float>(this->_timer.getSeconds());
+        this->_timer.restart();
 
-            vel.setDx(dx);
-            vel.setDy(dy);
+        float minX = 0;
+        float maxX = 0;
+        float minY = 0;
+        float maxY = 0;
+        bool worldFound = false;
 
-            pos.setX(pos.getX() + dx);
-            pos.setY(pos.getY() + dy);
+        auto &scrolls = registry.getComponents<engine::components::Scroll>();
+        auto &viewports = registry.getComponents<engine::components::Viewport>();
+        auto &controllables = registry.getComponents<rtype::components::Controllable>();
+        auto &rectangles = registry.getComponents<engine::components::Rectangle>();
+        auto &scales = registry.getComponents<engine::components::Scale>();
+        auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+
+        auto zipper = engine::ecs::Zipper(scrolls, viewports);
+        auto it = zipper.begin();
+        if (it != zipper.end()) {
+            auto &&[_, scroll, viewport] = *it;
+            minX = scroll.getOffset();
+            maxX = minX + viewport.getWidth();
+            minY = 0;
+            maxY = viewport.getHeight();
+            worldFound = true;
         }
 
-        for (auto &&[_, vel, type] : engine::ecs::Zipper(velocities, types)) {
-            if (type.getType() == static_cast<int>(rtype::enums::EntityType::PLAYER)) {
-                vel.setVx(0);
-                vel.setVy(0);
+        for (auto &&[i, p, v] : engine::ecs::Zipper(pos, vel)) {
+            float newX = static_cast<float>(p.getX()) + (static_cast<float>(v.getVx()) * dt);
+            float newY = static_cast<float>(p.getY()) + (static_cast<float>(v.getVy()) * dt);
+
+            if (worldFound && registry.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
+                float scale = 1.0F;
+
+                if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
+                    scale = scales[i]->getFactor();
+                }
+
+                if (registry.entityHasComponent<rtype::components::Hitbox>(hitboxes, i) && registry.entityHasComponent<engine::components::Rectangle>(rectangles, i)) {
+                    float leftMargin = hitboxes[i]->getLeftMargin() * scale;
+                    float rightMargin = hitboxes[i]->getRightMargin() * scale;
+                    float topMargin = hitboxes[i]->getTopMargin() * scale;
+                    float bottomMargin = hitboxes[i]->getBottomMargin() * scale;
+                    float rectWidth = rectangles[i]->getWidth() * scale;
+                    float rectHeight = rectangles[i]->getHeight() * scale;
+
+                    if (newX + leftMargin < minX) {
+                        newX = minX - leftMargin;
+                    }
+                    if (newX + rectWidth - rightMargin > maxX) {
+                        newX = maxX - (rectWidth - rightMargin);
+                    }
+                    if (newY + topMargin < minY) {
+                        newY = minY - topMargin;
+                    }
+                    if (newY + rectHeight - bottomMargin > maxY) {
+                        newY = maxY - (rectHeight - bottomMargin);
+                    }
+                } else if (registry.entityHasComponent<engine::components::Rectangle>(rectangles, i)) {
+                    float width = rectangles[i]->getWidth() * scale;
+                    float height = rectangles[i]->getHeight() * scale;
+
+                    if (newX < minX) {
+                        newX = minX;
+                    }
+                    if (newX + width > maxX) {
+                        newX = maxX - width;
+                    }
+                    if (newY < minY) {
+                        newY = minY;
+                    }
+                    if (newY + height > maxY) {
+                        newY = maxY - height;
+                    }
+                }
             }
+
+            p.setX(static_cast<int16_t>(std::round(newX)));
+            p.setY(static_cast<int16_t>(std::round(newY)));
         }
     }
 }

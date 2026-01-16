@@ -6,78 +6,202 @@
 */
 
 #include "protocol/ServerProtocol.hpp"
-#include "events/ConnectEvent.hpp"
 
 namespace server::protocol
 {
-    auto handleSendPong(const std::shared_ptr<Handler> &server, const rtype::events::PongEvent &event) -> void
+    auto handleSendNetworkConnectAck(const std::shared_ptr<Handler> &server, const rtype::events::NetworkConnectAckEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PONG");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " NETWORK_CONNECT_ACK");
 
-        game::network::NetworkData data = rtype::events::packPongEvent(event);
+        game::network::NetworkData data = rtype::network::packNetworkConnectAckEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleSendPing(const std::shared_ptr<Handler> &server, const rtype::events::PingEvent &event) -> void
+    auto handleSendNetworkDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::NetworkDisconnectEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " NETWORK_DISCONNECT");
+
+        game::network::NetworkData data = rtype::network::packNetworkDisconnectEvent(event);
+
+        server->sendTo(data);
+    }
+
+    auto handleSendNetworkPing(const std::shared_ptr<Handler> &server, const rtype::events::NetworkPingEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " PING");
 
-        game::network::NetworkData data = rtype::events::packPingEvent(event);
+        game::network::NetworkData data = rtype::network::packNetworkPingEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleSendAckConnect(const std::shared_ptr<Handler> &server, const rtype::events::AckConnectEvent &event) -> void
+    auto handleSendNetworkPong(const std::shared_ptr<Handler> &server, const rtype::events::NetworkPongEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ACK_CONNECT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " NETWORK_PONG");
 
-        game::network::NetworkData data = rtype::events::packAckConnectEvent(event);
+        game::network::NetworkData data = rtype::network::packNetworkPongEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleSendDisconnect(const std::shared_ptr<Handler> &server, const rtype::events::DisconnectEvent &event) -> void
+    auto handleSendLobbyData(const std::shared_ptr<Handler> &server, const rtype::events::LobbyDataEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " DISCONNECT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_DATA");
 
-        game::network::NetworkData data = rtype::events::packDisconnectEvent(event);
+        auto data = rtype::network::packLobbyDataEvent(event);
+
+        server->sendTo(data.getPacket(), event.getTargetNetworkId());
+    }
+
+    auto handleSendLobbyCreateAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyCreateAckEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_CREATE_ACK");
+        auto data = rtype::network::packLobbyCreateAckEvent(event);
+
+        server->sendTo(data.getPacket(), event.getIssuer());
+    }
+
+    auto handleSendLobbyJoinAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyJoinAckEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_JOIN_ACK");
+
+        auto data = rtype::network::packLobbyJoinAckEvent(event);
+
+        server->sendTo(data.getPacket(), event.getNetworkId());
+    }
+
+    auto handleSendLobbyLeave(const std::shared_ptr<Handler> &server, const rtype::events::LobbyLeaveEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_LEAVE");
+
+        game::network::NetworkData data = rtype::network::packLobbyLeaveEvent(event);
 
         server->sendTo(data);
     }
 
-    auto handleSendSpawnEntity(const std::shared_ptr<Handler> &server, const rtype::events::SpawnEvent &event) -> void
+    auto handleSendLobbyPlayer(const std::shared_ptr<Handler> &server, const rtype::events::LobbyPlayerEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " SPAWN_ENTITY");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_PLAYER");
 
-        game::network::NetworkData data = rtype::events::packSpawnEvent(event);
+        game::network::NetworkData data = rtype::network::packLobbyPlayerEvent(event);
 
         server->broadcast(data.getPacket());
     }
 
-    auto handleSendKillEntity(const std::shared_ptr<Handler> &server, const rtype::events::KillEntityEvent &event) -> void
+    auto handleSendLobbyReady(const std::shared_ptr<Handler> &server, const rtype::events::LobbyReadyEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " KILL_ENTITY");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_READY");
 
-        game::network::NetworkData data = rtype::events::packKillEntityEvent(event);
+        game::network::NetworkData data = rtype::network::packLobbyReadyEvent(event);
 
         server->broadcast(data.getPacket());
     }
 
-    auto handleSendMoveEntity(const std::shared_ptr<Handler> &server, const rtype::events::MoveEntityEvent &event) -> void
+    auto handleSendLobbyMessage(const std::shared_ptr<Handler> &server, const rtype::events::LobbyMessageEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " MOVE_ENTITY");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_MESSAGE");
 
-        game::network::NetworkData data = rtype::events::packMoveEntityEvent(event);
+        game::network::NetworkData data = rtype::network::packLobbyMessageEvent(event);
 
         server->broadcast(data.getPacket());
     }
 
-    auto handleSendCollision(const std::shared_ptr<Handler> &server, const rtype::events::CollisionEvent &event) -> void
+    auto handleSendGameAssignIdEvent(const std::shared_ptr<Handler> &server, const rtype::events::GameAssignIdEvent &event) -> void
     {
-        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " COLLISION_EVENT");
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_ASSIGN_PLAYER");
 
-        game::network::NetworkData data = rtype::events::packCollisionEvent(event);
+        game::network::NetworkData data = rtype::network::packGameAssignIdEvent(event);
+
+        server->sendTo(data.getPacket(), event.getClientNetworkId());
+    }
+
+    auto handleSendGameStart(const std::shared_ptr<Handler> &server, const rtype::events::GameStartEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_START");
+
+        game::network::NetworkData data = rtype::network::packGameStartEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendGameUpdateMetadata(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateMetadataEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_UPDATE_METADATA");
+
+        game::network::NetworkData data = rtype::network::packGameUpdateMetadataEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendGameUpdateScroll(const std::shared_ptr<Handler> &server, const rtype::events::GameUpdateScrollEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_UPDATE_SCROLL");
+
+        game::network::NetworkData data = rtype::network::packGameUpdateScrollEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendGameFinished(const std::shared_ptr<Handler> &server, const rtype::events::GameFinishedEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " GAME_FINISHED");
+
+        game::network::NetworkData data = rtype::network::packGameFinishedEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntitySpawn(const std::shared_ptr<Handler> &server, const rtype::events::EntitySpawnEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ENTITY_SPAWN");
+
+        game::network::NetworkData data = rtype::network::packEntitySpawnEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityCollision(const std::shared_ptr<Handler> &server, const rtype::events::EntityCollisionEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_COLLISION");
+
+        game::network::NetworkData data = rtype::network::packEntityCollisionEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityKill(const std::shared_ptr<Handler> &server, const rtype::events::EntityKillEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ENTITY_KILL");
+
+        game::network::NetworkData data = rtype::network::packEntityKillEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityUpdatePosition(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdatePositionEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_POSITION");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdatePositionEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityUpdateVelocity(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateVelocityEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_VELOCITY");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdateVelocityEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
+
+    auto handleSendEntityUpdateRectangle(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateRectangleEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_RED) + " ENTITY_UPDATE_RECTANGLE");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdateRectangleEvent(event);
 
         server->broadcast(data.getPacket());
     }

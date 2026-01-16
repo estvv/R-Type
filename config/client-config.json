@@ -1,0 +1,62 @@
+{
+    "game": "./config/game/client-rtype.json",
+    "scenes": {
+        "level_2": {
+            "id": 2,
+            "path": "./config/scenes/maps/level_2-client.json"
+        },
+        "home": {
+            "id": 10,
+            "path": "./config/scenes/menus/home.json"
+        },
+        "lobby_browser": {
+            "id": 11,
+            "path": "./config/scenes/menus/lobby_browser.json"
+        },
+        "lobby_create": {
+            "id": 12,
+            "path": "./config/scenes/menus/lobby_create.json"
+        },
+        "lobby_room": {
+            "id": 13,
+            "path": "./config/scenes/menus/lobby_room.json"
+        },
+        "tests_bit_unit": {
+            "id": 20,
+            "path": "./config/scenes/maps/tests/bit_unit-client.json"
+        },
+        "tests_boss": {
+            "id": 21,
+            "path": "./config/scenes/maps/tests/boss-client.json"
+        },
+        "tests_manx": {
+            "id": 22,
+            "path": "./config/scenes/maps/tests/manx-client.json"
+        },
+        "tests_rocker": {
+            "id": 23,
+            "path": "./config/scenes/maps/tests/rocker-client.json"
+        },
+        "tests_suotron": {
+            "id": 24,
+            "path": "./config/scenes/maps/tests/suotron-client.json"
+        },
+        "tests_zipp": {
+            "id": 25,
+            "path": "./config/scenes/maps/tests/zipp-client.json"
+        },
+        "tests_powerups": {
+            "id": 26,
+            "path": "./config/scenes/maps/tests/power_up-client.json"
+        }
+    },
+    "firstScene": 10,
+    "devFirstScene": 21,
+    "keybinds": {
+        "MOVE_UP": "KEY_Z",
+        "MOVE_LEFT": "KEY_Q",
+        "MOVE_DOWN": "KEY_S",
+        "MOVE_RIGHT": "KEY_D",
+        "SHOOT": "SPACE"
+    }
+}

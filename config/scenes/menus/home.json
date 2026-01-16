@@ -1,0 +1,108 @@
+{
+    "game": "config/scenes/menus/menu.json",
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "sprites": {
+    },
+    "entities": [
+        {
+            "ref": 100,
+            "id": 0,
+            "text": {
+                "value": "R-TYPE",
+                "size": 80
+            },
+            "position": {
+                "x": 820,
+                "y": 100
+            }
+        },
+        {
+            "ref": 101,
+            "id": 1,
+            "text": {
+                "value": "Play",
+                "size": 35
+            },
+            "position": {
+                "x": 850,
+                "y": 300
+            },
+            "rectangle": {
+                "w": 230,
+                "h": 100
+            },
+            "callback": {
+                "action": "GOTO_LOBBY_BROWSER"
+            }
+        },
+        {
+            "ref": 101,
+            "id": 2,
+            "text": {
+                "value": "Settings",
+                "size": 35
+            },
+            "position": {
+                "x": 850,
+                "y": 450
+            },
+            "rectangle": {
+                "w": 230,
+                "h": 100
+            },
+            "callback": {
+                "action": "GOTO_SETTINGS"
+            }
+        },
+        {
+            "ref": 101,
+            "id": 3,
+            "text": {
+                "value": "Exit",
+                "size": 35
+            },
+            "position": {
+                "x": 850,
+                "y": 600
+            },
+            "rectangle": {
+                "w": 230,
+                "h": 100
+            },
+            "callback": {
+                "action": "EXIT_GAME"
+            }
+        },
+        {
+            "ref": 102,
+            "id": 4,
+            "position": {
+                "x": 50,
+                "y": 990
+            },
+            "rectangle": {
+                "w": 400,
+                "h": 50
+            },
+            "text_input": {
+                "maxLen": 32,
+                "defaults": [
+                    "Chichi",
+                    "Mimi",
+                    "Gogo",
+                    "Tonio",
+                    "Steve"
+                ]
+            }
+        }
+    ]
+}

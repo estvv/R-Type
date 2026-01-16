@@ -1,0 +1,86 @@
+{
+    "game": "config/scenes/menus/menu.json",
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "sprites": {
+    },
+    "entities": [
+        {
+            "ref": 100,
+            "id": 1,
+            "text": {
+                "value": "LOBBY BROWSER",
+                "size": 80
+            },
+            "position": {
+                "x": 650,
+                "y": 50
+            }
+        },
+        {
+            "ref": 101,
+            "id": 2,
+            "text": {
+                "value": "Back",
+                "size": 30
+            },
+            "position": {
+                "x": 50,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75
+            },
+            "callback": {
+                "action": "GOTO_HOME"
+            }
+        },
+        {
+            "ref": 101,
+            "id": 3,
+            "text": {
+                "value": "Reload",
+                "size": 30
+            },
+            "position": {
+                "x": 1670,
+                "y": 150
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75
+            },
+            "callback": {
+                "action": "REFRESH_LOBBY_LIST"
+            }
+        },
+        {
+            "ref": 101,
+            "id": 4,
+            "text": {
+                "value": "Create",
+                "size": 30
+            },
+            "position": {
+                "x": 1670,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75
+            },
+            "callback": {
+                "action": "CREATE_LOBBY_REQUEST"
+            }
+        }
+    ]
+}

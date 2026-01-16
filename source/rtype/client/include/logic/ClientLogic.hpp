@@ -10,100 +10,264 @@
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
+#include "managers/SceneManager.hpp"
 #include "network/handlers/ClientHandler.hpp"
 
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
-#include "events/ConnectEvent.hpp"
-#include "events/DisconnectEvent.hpp"
-#include "events/KillEntityEvent.hpp"
-#include "events/PingEvent.hpp"
-#include "events/PongEvent.hpp"
-#include "events/SpawnEvent.hpp"
+#include "components/Clickable.hpp"
+#include "components/Controllable.hpp"
+#include "components/Hitbox.hpp"
+#include "components/MenuID.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
+#include "components/Text.hpp"
+#include "components/TextInput.hpp"
+#include "components/Viewport.hpp"
+#include "ecs/Zipper.hpp"
+
+#include "events/Events.hpp"
 
 namespace client::logic
 {
     using Handler = game::network::handlers::ClientHandler;
 
     /**
-     * @brief Handle a received PING event
+     * @brief Handle a NETWORK_CONNECT event
      *
-     * @param engine The game engine
-     * @param event The PingEvent
+     * @param handler The client handler
+     * @param event The NetworkConnectEvent
      */
-    auto onPing(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::PingEvent &event) -> void;
+    auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void;
 
     /**
-     * @brief Handle a received PONG event
+     * @brief Handle a NETWORK_CONNECT_ACK event
+     *
+     * @param handler The client handler
+     * @param event The NetworkConnectAckEvent
+     */
+    auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void;
+
+    /**
+     * @brief Handle a NETWORK_DISCONNECT event
+     *
+     * @param handler The client handler
+     * @param event The NetworkDisconnectEvent
+     */
+    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void;
+
+    /**
+     * @brief Handle a NETWORK_PING event
+     *
+     * @param engine The game engine
+     * @param event The NetworkPingEvent
+     */
+    auto onNetworkPing(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPingEvent &event) -> void;
+
+    /**
+     * @brief Handle a NETWORK_PONG event
      *
      * @param handler The server handler
      * @param event The PongEvent
      */
-    auto onPong(const std::shared_ptr<Handler> &handler, const rtype::events::PongEvent &event) -> void;
+    auto onNetworkPong(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkPongEvent &event) -> void;
 
     /**
-     * @brief Handle a received CONNECT event
+     * @brief Handle a LOBBY_FETCH event
      *
      * @param handler The client handler
-     * @param event The ConnectEvent
+     * @param event The LobbyFetchEvent
      */
-    auto onConnect(const std::shared_ptr<Handler> &handler, const rtype::events::ConnectEvent &event) -> void;
+    auto onLobbyFetch(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyFetchEvent &event) -> void;
 
     /**
-     * @brief Handle a received ACK_CONNECT event
-     *
-     * @param event The AckConnectEvent
-     */
-    auto onAckConnect(const rtype::events::AckConnectEvent &event) -> void;
-
-    /**
-     * @brief Handle a received DISCONNECT event
+     * @brief Handle a LOBBY_DATA event
      *
      * @param handler The client handler
-     * @param event The DisconnectEvent
+     * @param event The LobbyDataEvent
      */
-    auto onDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::DisconnectEvent &event, const std::function<void()> &closeCallback) -> void;
+    auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
-     * @brief Handle a SPAWN_ENTITY event
+     * @brief Handle a LOBBY_CREATE event
+     *
+     * @param handler The client handler
+     * @param event The LobbyCreateEvent
+     */
+    auto onLobbyCreate(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_CREATE_ACK event
+     *
+     * @param handler The client handler
+     * @param event The LobbyCreateAckEvent
+     */
+    auto onLobbyCreateAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateAckEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_DELETE event
+     *
+     * @param handler The client handler
+     * @param event The LobbyDeleteEvent
+     */
+    auto onLobbyDelete(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDeleteEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_DELETE event
+     *
+     * @param handler The client handler
+     * @param event The LobbyDeleteEvent
+     */
+    auto onLobbyJoin(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_JOIN_ACK event
+     *
+     * @param handler The client handler
+     * @param event The LobbyJoinAckEvent
+     */
+    auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_LEAVE event
+     *
+     * @param handler The client handler
+     * @param event The LobbyLeaveEvent
+     */
+    auto onLobbyLeave(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_PLAYER event
+     *
+     * @param handler The client handler
+     * @param event The LobbyPlayerEvent
+     */
+    auto onLobbyPlayer(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyPlayerEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_READY event
+     *
+     * @param handler The client handler
+     * @param event The LobbyReadyEvent
+     */
+    auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
+
+    /**
+     * @brief Handle a LOBBY_READY event
+     *
+     * @param handler The client handler
+     * @param event The LobbyReadyEvent
+     */
+    auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
+
+    auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_START event
+     *
+     * @param handler The client handler
+     * @param event The GameStartEvent
+     * @param sceneManager The scene manager
+     */
+    auto onGameStart(const rtype::events::GameStartEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+
+    /**
+     * @brief Handle a GAME_UPDATE_METADATA event
+     *
+     * @param handler The client handler
+     * @param event The GameUpdateMetadataEvent
+     */
+    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param event The GameUpdateScrollEvent
+     */
+    auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_CLIENT_ACTION event
+     *
+     * @param handler The client handler
+     * @param event The GameClientActionEvent
+     */
+    auto onGameClientAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameClientActionEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_FINISHED event
+     *
+     * @param handler The client handler
+     * @param event The GameFinishedEvent
+     */
+    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_SPAWN event
      *
      * @param engine The game engine
      * @param handler The client handler
-     * @param event The SpawnEvent
+     * @param event The EntitySpawnEvent
      */
-    auto onSpawnEntity(game::core::GameEngine &engine, const rtype::events::SpawnEvent &event, int myNetworkID) -> void;
+    auto onEntitySpawn(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntitySpawnEvent &event) -> void;
 
     /**
-     * @brief Handle a KILL_ENTITY event
+     * @brief Handle a ENTITY_COLLISION event
      *
      * @param engine The game engine
-     * @param event The KillEntityEvent
+     * @param event The EntityCollisionEvent
      */
-    auto onKillEntity(game::core::GameEngine &engine, const rtype::events::KillEntityEvent &event) -> void;
+    auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void;
 
     /**
-     * @brief Handle a MOVE_ENTITY event
+     * @brief Handle a ENTITY_KILL event
      *
      * @param engine The game engine
-     * @param event The MoveEntityEvent
+     * @param event The EntityKillEvent
      */
-    auto onMoveEntity(game::core::GameEngine &engine, const rtype::events::MoveEntityEvent &event) -> void;
+    auto onEntityKill(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityKillEvent &event) -> void;
 
     /**
-     * @brief Handle an INPUT event
+     * @brief Handle a ENTITY_UPDATE_POSITION event
      *
      * @param engine The game engine
+     * @param event The EntityUpdatePositionEvent
+     */
+    auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_VELOCITY event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateVelocityEvent
+     */
+    auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_RECTANGLE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateRectangleEvent
+     */
+    auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
+     * @brief Handle a UI_ACTION event
+     *
+     * @param engine The game engine
+     * @param event The UIActionEvent
+     * @param sceneManager The scene manager
+     */
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+
+    /**
+     * @brief Handle a DEV_DIRECT_CONNECT event
+     *
      * @param handler The client handler
-     * @param event The InputEvent
+     * @param event The DevDirectConnectEvent
      */
-    auto onInput(game::core::GameEngine &engine, const std::shared_ptr<Handler> &handler, const rtype::events::InputEvent &event) -> void;
-
-    /**
-     * @brief Handle a COLLISION event
-     *
-     * @param engine The game engine
-     * @param event The CollisionEvent
-     */
-    auto onCollision(game::core::GameEngine &engine, const rtype::events::CollisionEvent &event) -> void;
+    auto onDevDirectConnect(const std::shared_ptr<Handler> &handler, const rtype::events::DevDirectConnectEvent &event) -> void;
 }

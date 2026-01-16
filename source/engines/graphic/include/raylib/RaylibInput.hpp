@@ -91,6 +91,13 @@ namespace graphic::raylib
              */
             auto getMouseY(void) const -> int override;
 
+            /**
+             * @brief Get the current mouse position as a Vector2D
+             *
+             * @return The current mouse position
+             */
+            auto getMousePosition(void) const -> engine::math::Vector2D<float> override;
+
         private:
             /**
              * @brief Map of keys and their corresponding Raylib key codes

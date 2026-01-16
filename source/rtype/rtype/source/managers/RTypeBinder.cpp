@@ -2,172 +2,202 @@
 ** EPITECH PROJECT, 2025
 ** R-Type
 ** File description:
-** Binder
+** RTypeBinder
 */
 
 #include "managers/RTypeBinder.hpp"
+#include "components/PowerUp.hpp"
+#include "components/Speed.hpp"
 
 namespace rtype::managers
 {
     auto bindRTypeComponents(engine::managers::ComponentFactory &factory) -> void
     {
+        game::managers::bindGameComponents(factory);
+
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Components");
+
         factory.bindComponent(
             "type",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<rtype::components::Type>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int id = (int)config["ref"];
+                int id = static_cast<int>(config["ref"]);
 
                 builder.with<rtype::components::Type>(id);
             });
 
         factory.bindComponent(
-            "position",
+            "hitbox",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Position>();
+                r.registerComponent<rtype::components::Hitbox>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = (float)(config["x"]);
-                float y = (float)(config["y"]);
+                rtype::components::HitboxType hitboxType = rtype::components::HitboxType::NONE;
+                rtype::components::HitboxType mask = rtype::components::HitboxType::NONE;
 
-                builder.with<components::Position>(x, y);
-            });
+                auto type = static_cast<std::string>(config["type"]);
 
-        factory.bindComponent(
-            "velocity",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Velocity>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float x = (float)(config["x"]);
-                float y = (float)(config["y"]);
-
-                builder.with<components::Velocity>(x, y);
-            });
-
-        factory.bindComponent(
-            "collider",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Collider>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string typeStr = (std::string)(config["type"]);
-                HITBOX_TYPE hitboxType = HITBOX_TYPE::NONE;
-
-                if (typeStr == "enemy" || typeStr == "ENEMY") {
-                    hitboxType = HITBOX_TYPE::ENEMY;
-                } else if (typeStr == "ally" || typeStr == "ALLY") {
-                    hitboxType = HITBOX_TYPE::ALLY;
-                } else if (typeStr == "player" || typeStr == "PLAYER") {
-                    hitboxType = HITBOX_TYPE::PLAYER;
-                } else if (typeStr == "bullet" || typeStr == "BULLET") {
-                    hitboxType = HITBOX_TYPE::BULLET;
-                } else if (typeStr == "wall" || typeStr == "WALL") {
-                    hitboxType = HITBOX_TYPE::WALL;
+                if (type == "enemy" || type == "ENEMY") {
+                    hitboxType |= rtype::components::HitboxType::ENEMY;
+                } else if (type == "ally" || type == "ALLY") {
+                    hitboxType |= rtype::components::HitboxType::ALLY;
+                } else if (type == "enemy_bullet" || type == "ENEMY_BULLET") {
+                    hitboxType |= rtype::components::HitboxType::ENEMY_BULLET;
+                } else if (type == "ally_bullet" || type == "ALLY_BULLET") {
+                    hitboxType |= rtype::components::HitboxType::ALLY_BULLET;
+                } else if (type == "wall" || type == "WALL") {
+                    hitboxType |= rtype::components::HitboxType::WALL;
+                } else if (type == "ally_powerup" || type == "ALLY_POWERUP") {
+                    hitboxType |= rtype::components::HitboxType::ALLY_POWERUP;
+                } else if (type == "pickup" || type == "PICKUP") {
+                    hitboxType |= rtype::components::HitboxType::PICKUP;
                 }
 
-                float width = (float)(config["size"]["w"]);
-                float height = (float)(config["size"]["h"]);
-                float xOffset = 0.0F;
-                float yOffset = 0.0F;
+                for (const auto &val : config["mask"].getArray()) {
+                    auto m = static_cast<std::string>(val);
 
-                xOffset = (float)(config["offset"]["x"]);
-                yOffset = (float)(config["offset"]["y"]);
+                    if (m == "enemy" || m == "ENEMY") {
+                        mask |= rtype::components::HitboxType::ENEMY;
+                    } else if (m == "ally" || m == "ALLY") {
+                        mask |= rtype::components::HitboxType::ALLY;
+                    } else if (m == "enemy_bullet" || m == "ENEMY_BULLET") {
+                        mask |= rtype::components::HitboxType::ENEMY_BULLET;
+                    } else if (m == "ally_bullet" || m == "ALLY_BULLET") {
+                        mask |= rtype::components::HitboxType::ALLY_BULLET;
+                    } else if (m == "wall" || m == "WALL") {
+                        mask |= rtype::components::HitboxType::WALL;
+                    } else if (m == "ally_powerup" || m == "ALLY_POWERUP") {
+                        mask |= rtype::components::HitboxType::ALLY_POWERUP;
+                    } else if (m == "pickup" || m == "PICKUP") {
+                        mask |= rtype::components::HitboxType::PICKUP;
+                    }
+                    mask |= rtype::components::HitboxType::NONE;
+                }
 
-                builder.with<components::Collider>(width, height, xOffset, yOffset, hitboxType);
+                float topMargin = static_cast<float>(config["margins"]["top"]);
+                float rightMargin = static_cast<float>(config["margins"]["right"]);
+                float bottomMargin = static_cast<float>(config["margins"]["bottom"]);
+                float leftMargin = static_cast<float>(config["margins"]["left"]);
+
+                builder.with<rtype::components::Hitbox>(topMargin, rightMargin, bottomMargin, leftMargin, hitboxType, mask);
             });
 
         factory.bindComponent(
             "damage",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Damage>();
+                r.registerComponent<rtype::components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = (int)(config["factor"]);
+                int damage = static_cast<int>(config["factor"]);
 
-                builder.with<components::Damage>(damage);
+                builder.with<rtype::components::Damage>(damage);
             });
 
         factory.bindComponent(
             "life",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Life>();
+                r.registerComponent<rtype::components::Life>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float health = (float)(config["health"]);
-                float maxHealth = (float)(config["maxHealth"]);
+                int8_t health = static_cast<int8_t>(config["health"]);
+                int8_t maxHealth = static_cast<int8_t>(config["maxHealth"]);
 
-                builder.with<components::Life>(health, maxHealth);
+                builder.with<rtype::components::Life>(health, maxHealth, 0.0F);
             });
 
         factory.bindComponent(
             "controllable",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Controllable>();
+                r.registerComponent<rtype::components::Controllable>();
             },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float speed = (float)(config["speed"]);
-
-                builder.with<components::Controllable>(speed);
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<rtype::components::Controllable>();
             });
 
         factory.bindComponent(
-            "network",
+            "speed",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<game::components::NetworkID>();
+                r.registerComponent<rtype::components::Speed>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int id = (int)(config["id"]);
+                float speed = static_cast<float>(config["speed"]);
 
-                builder.with<game::components::NetworkID>(id);
+                builder.with<rtype::components::Speed>(speed);
             });
 
         factory.bindComponent(
             "weapon",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Weapon>();
+                r.registerComponent<rtype::components::Weapon>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string projectile = (std::string)config["projectile"];
+                uint8_t projectile_ref = static_cast<uint8_t>(config["projectile_ref"]);
+                float fire_rate = static_cast<float>(config["fire_rate"]);
+                auto vx = static_cast<int16_t>(config["velocity"]["x"]);
+                auto vy = static_cast<int16_t>(config["velocity"]["y"]);
 
-                builder.with<components::Weapon>(projectile);
+                builder.with<rtype::components::Weapon>(projectile_ref, fire_rate, vx, vy);
             });
 
         factory.bindComponent(
-            "scale",
+            "rate",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<game::components::Scale>();
+                r.registerComponent<rtype::components::Rate>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float factor = (float)config["factor"];
+                float rate = static_cast<float>(config["rate"]);
 
-                builder.with<game::components::Scale>(factor);
+                builder.with<rtype::components::Rate>(rate);
             });
 
         factory.bindComponent(
-            "life",
+            "range",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<components::Life>();
+                r.registerComponent<rtype::components::Range>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float health = (float)config["health"];
-                float maxHealth = (float)config["maxHealth"];
-
-                builder.with<components::Life>(health, maxHealth);
+                float range = static_cast<float>(config["range"]);
+                builder.with<rtype::components::Range>(range);
             });
 
         factory.bindComponent(
-            "entity_ai",
+            "powerup",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<rtype::components::EntityAI>();
+                r.registerComponent<rtype::components::PowerUp>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                float minY = (float)(config["min_y"]);
-                float maxY = (float)(config["max_y"]);
-                float freq = (float)(config["frequency"]);
+                std::string typeStr = static_cast<std::string>(config["type"]);
+                float value = static_cast<float>(config["value"]);
+                rtype::components::PowerUpType type = rtype::components::PowerUpType::SPEED_BOOST;
 
-                builder.with<rtype::components::EntityAI>(minY, maxY, freq);
+                if (typeStr == "weapon_upgrade" || typeStr == "WEAPON_UPGRADE") {
+                    type = rtype::components::PowerUpType::WEAPON_UPGRADE;
+                } else if (typeStr == "heal" || typeStr == "HEAL") {
+                    type = rtype::components::PowerUpType::HEAL;
+                } else if (typeStr == "big_weapon" || typeStr == "BIG_WEAPON") {
+                    type = rtype::components::PowerUpType::BIG_WEAPON;
+                } else if (typeStr == "ai_tracking" || typeStr == "AI_TRACKING") {
+                    type = rtype::components::PowerUpType::AI_TRACKING;
+                }
+
+                builder.with<rtype::components::PowerUp>(type, value);
             });
+    }
+
+    auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void
+    {
+        game::managers::bindGameSystems(factory);
+
+        engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
+
+        factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
+        });
+
+        factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<engine::components::Position, rtype::components::Hitbox, engine::components::Scale>(rtype::systems::HitboxSystem(e));
+        });
     }
 }

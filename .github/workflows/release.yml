@@ -1,0 +1,91 @@
+name: Build releases
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+env:
+  MIRROR_REPO: "EpitechPGE3-2025/G-CPP-500-LYN-5-2-rtype-2"
+
+jobs:
+  abort-if-mirror:
+    name: Abort if this is the mirror repo
+    runs-on: self-hosted
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+
+    steps:
+      - id: check
+        run: |
+          if [ "${GITHUB_REPOSITORY}" = "${MIRROR_REPO}" ]; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+            echo "Aborting workflow: this is the mirror repo."
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
+  build-and-release:
+    name: Build & Release
+    needs: abort-if-mirror
+    if: ${{ needs.abort-if-mirror.outputs.skip == 'false' }}
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install System Dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            ninja-build \
+            git \
+            curl \
+            zip \
+            unzip \
+            pkg-config \
+            mingw-w64 \
+            libx11-dev \
+            libxrandr-dev \
+            libxi-dev \
+            libudev-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libxcursor-dev \
+            libxinerama-dev \
+            nodejs \
+            npm
+
+            sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+            sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+
+      - name: Bootstrap vcpkg
+        run: |
+          ./vcpkg/bootstrap-vcpkg.sh
+
+      - name: Make Build Script Executable
+        run: chmod +x ./scripts/build_release.sh
+
+      - name: Run Build Script
+        run: ./scripts/build_release.sh
+
+      - name: Upload Linux Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-Type-Linux-Build-${{ github.run_number }}
+          path: build_linux/*.zip
+
+      - name: Upload Windows Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: R-Type-Windows-Build-${{ github.run_number }}
+          path: build_windows/*.zip
