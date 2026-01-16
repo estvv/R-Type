@@ -179,7 +179,7 @@ namespace server::managers
 
             this->_gameEngine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(mapId)});
 
-            for (auto &[networkId, _] : this->_players) {
+            for (auto &[networkId, playerInfo] : this->_players) {
                 uint32_t playerId = server::logic::getNextNetworkId();
 
                 ids.push_back(playerId);

@@ -305,7 +305,7 @@
                 ]
             },
             "scale": { "factor": 3 },
-            "life": { "health": 1000, "maxHealth": 1000 },
+            "life": { "health": 100000, "maxHealth": 100000 },
             "damage": { "factor": 10000 }
         },
         "HEAL_UP": {
