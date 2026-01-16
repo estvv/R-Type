@@ -14,7 +14,7 @@ namespace server::managers
     class LobbyNetworkHandler : public game::network::handlers::ServerHandler
     {
         public:
-            LobbyNetworkHandler(std::shared_ptr<game::network::handlers::ServerHandler> mainServer);
+            LobbyNetworkHandler(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer);
             ~LobbyNetworkHandler() override = default;
 
             auto sendTo(const game::network::Packet &packet, const game::network::Endpoint &endpoint) -> void override;

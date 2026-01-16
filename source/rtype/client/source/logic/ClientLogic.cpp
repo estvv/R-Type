@@ -298,10 +298,11 @@ namespace client::logic
         if (event.getNetworkId() != g_myPlayerNetworkId) {
             auto &registry = engine->getEngine()->getRegistry();
             auto &netIds = registry.getComponents<game::components::NetworkID>();
+            auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
             for (std::size_t i = 0; i < netIds.size(); i++) {
-                if (netIds[i] && netIds[i]->getID() != g_myPlayerNetworkId) {
-                    engine::logger::Logger::info("Removing controllable component from entity with Network ID: " + std::to_string(g_myPlayerNetworkId));
+                if (netIds[i] && netIds[i]->getID() != g_myPlayerNetworkId && registry.entityHasComponent<rtype::components::Controllable>(controllables, engine::ecs::Entity(i))) {
+                    engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(i) + ")");
                     registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
                     break;
                 }

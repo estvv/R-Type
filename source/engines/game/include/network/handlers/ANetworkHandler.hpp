@@ -85,6 +85,13 @@ namespace game::network::handlers
              */
             virtual auto sendTo(const Packet &packet, const Endpoint &endpoint) -> void = 0; // NOLINT(portability-template-virtual-member-function)
 
+            /**
+             * @brief Get the Context object
+             *
+             * @return The Context object
+             */
+            auto getContext(void) -> Context &;
+
         protected:
             /**
              * @brief Start the reliability update loop

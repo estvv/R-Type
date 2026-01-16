@@ -544,20 +544,21 @@ namespace server::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             float dt = event.getDt();
+
             if (dt > MAX_DT_THRESHOLD) {
                 dt = MAX_DT_THRESHOLD;
             }
 
-            if (!engine->getEngine()->getRegistry().isValidEntity(event.getNetworkId())) {
-                return;
-            }
-
             rtype::events::GameClientActionEvent sanitizedEvent(event.getOrigin(), event.getNetworkId(), event.getAction(), event.getSequenceId(), dt);
 
-            if (event.getAction() != rtype::enums::GameAction::SHOOT) {
-                rtype::logic::onMoveClientAction(engine, sanitizedEvent);
-            } else {
-                server::logic::onShootClientAction(engine, sanitizedEvent);
+            try {
+                if (event.getAction() != rtype::enums::GameAction::SHOOT) {
+                    rtype::logic::onMoveClientAction(engine, sanitizedEvent);
+                } else {
+                    server::logic::onShootClientAction(engine, sanitizedEvent);
+                }
+            } catch (...) {
+                engine::logger::Logger::error("GameClientAction Logic Error");
             }
         }
     }

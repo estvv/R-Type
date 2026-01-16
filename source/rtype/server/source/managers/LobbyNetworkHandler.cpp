@@ -9,8 +9,8 @@
 
 namespace server::managers
 {
-    LobbyNetworkHandler::LobbyNetworkHandler(std::shared_ptr<game::network::handlers::ServerHandler> mainServer) :
-        game::network::handlers::ServerHandler(this->_ioContext), _mainServer(std::move(mainServer))
+    LobbyNetworkHandler::LobbyNetworkHandler(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) :
+        game::network::handlers::ServerHandler(mainServer->getContext()), _mainServer(mainServer)
     {
     }
 
