@@ -16,6 +16,12 @@ namespace engine::logger
         return std::string(COLOR) + msg + MY_RESET;
     }
 
+    static auto stripColor(const std::string &msg) -> std::string
+    {
+        std::regex color_regex("\033\[[0-9;]*m");
+        return std::regex_replace(msg, color_regex, "");
+    }
+
     auto Logger::_getTimestamp(void) -> std::string
     {
         std::ostringstream oss;
@@ -47,10 +53,10 @@ namespace engine::logger
 
     auto Logger::error(const std::string &msg) -> void
     {
-        std::string output = _getTimestamp() + "[ERROR]\t" + msg;
+        std::string output = _getTimestamp() + "[ERROR]\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
-            _ofs << output << "\n";
+            _ofs << output << std::endl; // NOLINT(performance-avoid-endl)
         }
         std::cerr << coloring(_getTimestamp(), MY_GRAY) << coloring("[ERROR]", MY_RED) << "\t" << msg << "\n";
     }
@@ -61,21 +67,23 @@ namespace engine::logger
             _ofs.close();
         }
 
-        std::ios_base::openmode mode = std::ios::trunc;
+        std::string targetFile = filename.empty() ? "logs/default.log" : filename;
+        std::filesystem::path path(targetFile);
 
-        if (filename.empty()) {
-            _ofs.open(filename, mode);
-        } else {
-            _ofs.open("./logs/default.log", mode);
+        if (path.has_parent_path()) {
+            std::filesystem::create_directories(path.parent_path());
         }
+
+        std::ios_base::openmode mode = std::ios::trunc;
+        _ofs.open(targetFile, mode);
     }
 
     auto Logger::_writeLog(const std::string &level, const char *color, const std::string &msg) -> void
     {
-        std::string output = _getTimestamp() + level + "\t" + msg;
+        std::string output = _getTimestamp() + level + "\t" + stripColor(msg);
 
         if (_ofs.is_open()) {
-            _ofs << output << "\n";
+            _ofs << output << std::endl; // NOLINT(performance-avoid-endl)
         }
         std::cout << coloring(_getTimestamp(), MY_GRAY) << coloring(level, color) << "\t" << msg << "\n";
     }

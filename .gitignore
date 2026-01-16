@@ -31,3 +31,4 @@ vcpkg_installed/
 
 # Runtime files
 rtype.db
+logs/

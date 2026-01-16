@@ -21,7 +21,8 @@ auto main(int ac, char **av) -> int
 
         try {
             parser.parseArguments(ac, av);
-        } catch (engine::errors::MissingAttributeError &) {
+        } catch (engine::errors::MissingArgumentError &e) {
+            engine::logger::Logger::error("Error: " + engine::logger::Logger::coloring(e.what(), MY_RED));
             parser.printHelp();
             return 84;
         }
@@ -31,6 +32,7 @@ auto main(int ac, char **av) -> int
             return 0;
         }
 
+        engine::logger::Logger::setFile("logs/client.log");
         bool isDevMode = true;
 
         if (std::any_cast<std::string>(parser.getArgumentValue("-d")) != "true") {
