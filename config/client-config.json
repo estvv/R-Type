@@ -52,6 +52,7 @@
     },
     "firstScene": 10,
     "devFirstScene": 21,
+    "keyboard": "AZERTY",
     "keybinds": {
         "MOVE_UP": "KEY_Z",
         "MOVE_LEFT": "KEY_Q",
