@@ -13,8 +13,8 @@
 
 namespace server::managers
 {
-    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name) :
-        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _isRunning(false)
+    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::string &password) :
+        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _password(password), _isRunning(false), _isFinished(false)
     {
     }
 
@@ -133,6 +133,7 @@ namespace server::managers
             return;
         }
 
+        this->_isFinished = false;
         this->_networkHandler = std::make_shared<LobbyNetworkHandler>(mainServer);
 
         for (const auto &[id, info] : this->_players) {
@@ -145,6 +146,11 @@ namespace server::managers
         server::managers::setup(this->_gameEngine);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr);
+
+        this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
+            this->_isRunning = false;
+            this->_isFinished = true;
+        });
 
         auto driverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
@@ -210,11 +216,9 @@ namespace server::managers
 
     auto Lobby::stopGame(void) -> void
     {
-        if (this->_isRunning) {
-            this->_isRunning = false;
-            if (this->_gameThread.joinable()) {
-                this->_gameThread.join();
-            }
+        this->_isRunning = false;
+        if (this->_gameThread.joinable()) {
+            this->_gameThread.join();
         }
         this->_gameEngine.reset();
         this->_networkHandler.reset();
@@ -228,5 +232,10 @@ namespace server::managers
     auto Lobby::isGameRunning(void) const -> bool
     {
         return this->_isRunning;
+    }
+
+    auto Lobby::isFinished(void) const -> bool
+    {
+        return this->_isFinished;
     }
 }

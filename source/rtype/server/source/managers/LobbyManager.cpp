@@ -46,4 +46,11 @@ namespace server::managers
         }
         return nullptr;
     }
+
+    auto LobbyManager::cleanupFinishedLobbies(void) -> void
+    {
+        std::erase_if(this->_lobbies, [](const auto &pair) -> bool {
+            return pair.second->isFinished();
+        });
+    }
 }
