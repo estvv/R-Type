@@ -234,8 +234,8 @@ namespace client::managers
             client::logic::onEntityUpdateScroll(engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {
-            client::logic::onUIAction(engine, event, sceneManager);
+        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, handler, sceneManager](const rtype::events::UIActionEvent &event) -> void {
+            client::logic::onUIAction(engine, handler, sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {

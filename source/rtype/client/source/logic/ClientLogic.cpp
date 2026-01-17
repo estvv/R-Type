@@ -418,7 +418,7 @@ namespace client::logic
         rtype::logic::onEntityUpdateScroll(engine, event);
     }
 
-    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::UIActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -438,6 +438,8 @@ namespace client::logic
 
             sceneManager->changeScene(10, true);
             g_currentScene = 10;
+
+            engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
 
             return;
         }
