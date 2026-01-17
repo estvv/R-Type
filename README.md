@@ -33,6 +33,69 @@ The game uses a custom binary protocol over UDP, optimized for real-time respons
     *   This allows the sender to detect packet loss and retransmit critical data (like Game Start or Entity Spawns) without the overhead of TCP.
 *   **Flow Control**: RTT (Round Trip Time) is continuously estimated to adjust retransmission timeouts dynamically.
 
+### OpCodes Reference
+
+The protocol uses the following Operation Codes (OpCodes) to identify packet types:
+
+#### Network Management (`0x01` - `0x06`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x01` | `NETWORK_CONNECT` | Initial handshake request from client to server. |
+| `0x02` | `NETWORK_CONNECT_ACK` | Server response confirming successful connection. |
+| `0x03` | `NETWORK_DISCONNECT` | Notification of disconnection (graceful exit). |
+| `0x04` | `NETWORK_PING` | Latency check request (timestamped). |
+| `0x05` | `NETWORK_PONG` | Latency check response (echoes timestamp). |
+| `0x06` | `NETWORK_ALIVE` | Keep-alive heartbeat to prevent timeouts. |
+
+#### Leaderboard (`0x10` - `0x11`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x10` | `LEADERBOARD_FETCH` | Request to retrieve top player scores. |
+| `0x11` | `LEADERBOARD_DATA` | Payload containing the requested leaderboard entries. |
+
+#### Lobby System (`0x20` - `0x2B`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x20` | `LOBBY_FETCH` | Request to list available lobbies. |
+| `0x21` | `LOBBY_DATA` | Payload containing list of lobbies. |
+| `0x22` | `LOBBY_CREATE` | Request to create a new game lobby. |
+| `0x23` | `LOBBY_CREATE_ACK` | Confirmation of lobby creation (contains lobby ID). |
+| `0x24` | `LOBBY_DELETE` | Server notification that a lobby has been closed. |
+| `0x25` | `LOBBY_JOIN` | Request to join an existing lobby. |
+| `0x26` | `LOBBY_JOIN_ACK` | Confirmation of successful join. |
+| `0x27` | `LOBBY_LEAVE` | Request to leave the current lobby. |
+| `0x28` | `LOBBY_KICK` | Request/Notification to remove a player from the lobby. |
+| `0x29` | `LOBBY_PLAYER` | Updates on player status within a lobby (e.g., join/leave events). |
+| `0x2A` | `LOBBY_READY` | Toggles player ready state. |
+| `0x2B` | `LOBBY_MESSAGE` | Chat message payload. |
+
+#### Game Flow (`0x30` - `0x35`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x30` | `GAME_START` | Signals the transition from lobby to game state. |
+| `0x31` | `GAME_UPDATE_METADATA` | Updates non-critical game info (e.g., scores, lives). |
+| `0x32` | `GAME_CLIENT_ACTION` | Client input state (keys pressed) sent to server. |
+| `0x33` | `GAME_FINISHED` | Signals end of match and returns to lobby/menu. |
+| `0x34` | `GAME_UPDATE_SCROLL` | Synchronizes background scroll position. |
+| `0x35` | `GAME_ASSIGN_ID` | Assigns the definitive Player Entity ID to the client. |
+
+#### Entity Management (`0x40` - `0x45`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x40` | `ENTITY_SPAWN` | Creates a new entity (player, enemy, projectile) with initial state. |
+| `0x41` | `ENTITY_COLLISION` | Notifies of a collision event (visual effects/sound). |
+| `0x42` | `ENTITY_KILL` | Removes an entity from the game world. |
+| `0x43` | `ENTITY_UPDATE_POSITION` | Authoritative position update from server. |
+| `0x44` | `ENTITY_UPDATE_VELOCITY` | Updates entity velocity vector. |
+| `0x45` | `ENTITY_UPDATE_RECTANGLE` | Updates sprite clipping/animation frame. |
+
+#### Developer Tools (`0x90` - `0x92`)
+| OpCode | Name | Description |
+| :--- | :--- | :--- |
+| `0x90` | `DEV_DIRECT_CONNECT` | Bypasses lobby to connect directly to a game instance. |
+| `0x91` | `DEV_GOD_MODE` | Toggles invulnerability. |
+| `0x92` | `DEV_FREEZE_GAME` | Pauses/Resumes game logic for debugging. |
+
 ### Directory Structure
 ```
 R-Type/
