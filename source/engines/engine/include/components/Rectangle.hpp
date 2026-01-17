@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "math/ColorRGBA.hpp"
+
 namespace engine::components
 {
     /**
@@ -21,7 +23,7 @@ namespace engine::components
              * @param width Rectangle width
              * @param height Rectangle height
              */
-            Rectangle(float width, float height);
+            Rectangle(float width, float height, engine::math::ColorRGBA color = engine::math::DEFAULT_WHITE);
 
             /**
              * @brief Copy constructor
@@ -73,6 +75,13 @@ namespace engine::components
             auto getWidth(void) const -> float;
 
             /**
+             * @brief Get the Color of the Rectangle
+             *
+             * @return rgba Rectangle color
+             */
+            auto getColor(void) const -> engine::math::ColorRGBA;
+
+            /**
              * @brief Set the Width of the Rectangle
              *
              * @param width New width
@@ -86,6 +95,13 @@ namespace engine::components
              */
             auto setWidth(float width) -> void;
 
+            /**
+             * @brief Set the Color of the Rectangle
+             *
+             * @param color New color
+             */
+            auto setColor(engine::math::ColorRGBA color) -> void;
+
         private:
             /**
              * @brief Rectangle width
@@ -96,5 +112,10 @@ namespace engine::components
              * @brief Rectangle height
              */
             float _height;
+
+            /**
+             * @brief Rectangle color
+             */
+            engine::math::ColorRGBA _color;
     };
 }
