@@ -186,7 +186,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, pkt.score, pkt.latency};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, pkt.score, pkt.latency, static_cast<std::string>(pkt.username)};
     }
 
     auto unpackGameUpdateScrollEvent(const game::network::NetworkData &data) -> events::GameUpdateScrollEvent

@@ -18,6 +18,7 @@
 
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
+#include "components/Drawable.hpp"
 #include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
@@ -179,10 +180,11 @@ namespace client::logic
     /**
      * @brief Handle a GAME_UPDATE_METADATA event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The GameUpdateMetadataEvent
      */
-    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void;
+    auto onGameUpdateMetadata(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateMetadataEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_SCROLL event

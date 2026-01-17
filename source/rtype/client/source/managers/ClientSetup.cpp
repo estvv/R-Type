@@ -192,8 +192,8 @@ namespace client::managers
             client::logic::onGameStart(event, sceneManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([](const rtype::events::GameUpdateMetadataEvent &event) -> void {
-            client::logic::onGameUpdateMetadata(event);
+        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine](const rtype::events::GameUpdateMetadataEvent &event) -> void {
+            client::logic::onGameUpdateMetadata(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {

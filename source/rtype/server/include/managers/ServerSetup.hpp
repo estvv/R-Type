@@ -21,6 +21,7 @@
 
 #include "systems/AISystem.hpp"
 #include "systems/HitboxSystem.hpp"
+#include "systems/MetadataSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/ServerReconciliationSystem.hpp"

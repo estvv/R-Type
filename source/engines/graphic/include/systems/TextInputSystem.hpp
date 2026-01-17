@@ -52,7 +52,7 @@ namespace graphic::systems
              * @param hovers Sparse array of Hoverable components
              * @param focus Sparse array of Focusable components
              */
-            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<graphic::components::Text> &texts,
+            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<engine::components::Text> &texts,
                             engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                             engine::ecs::SparseArray<graphic::components::Hoverable> &hovers, engine::ecs::SparseArray<graphic::components::Focusable> &focus) -> void;
 

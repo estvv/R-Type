@@ -36,6 +36,21 @@ namespace server::logic
         }
     }
 
+    static std::unordered_map<uint32_t, std::string> g_playerNames;
+
+    auto setPlayerName(uint32_t networkId, const std::string &name) -> void
+    {
+        g_playerNames[networkId] = name;
+    }
+
+    auto getPlayerName(uint32_t networkId) -> std::string
+    {
+        if (g_playerNames.find(networkId) != g_playerNames.end()) {
+            return g_playerNames[networkId];
+        }
+        return "Unknown";
+    }
+
     auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry, uint32_t networkId) -> void
     {
         eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});

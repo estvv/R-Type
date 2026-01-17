@@ -109,5 +109,9 @@ namespace server::managers
         factory.bindSystem("PlayerBoundarySystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Controllable>(server::systems::PlayerBoundarySystem());
         });
+
+        factory.bindSystem("MetadataSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<game::components::NetworkID, engine::components::Text>(server::systems::MetadataSystem(e));
+        });
     }
 }

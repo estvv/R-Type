@@ -59,6 +59,22 @@ namespace server::logic
     auto spawnSetupEntities(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnsConfig) -> void;
 
     /**
+     * @brief Set the player name for a given network ID
+     *
+     * @param networkId The network ID
+     * @param name The player name
+     */
+    auto setPlayerName(uint32_t networkId, const std::string &name) -> void;
+
+    /**
+     * @brief Get the player name for a given network ID
+     *
+     * @param networkId The network ID
+     * @return The player name
+     */
+    auto getPlayerName(uint32_t networkId) -> std::string;
+
+    /**
      * @brief Spawn a network entity based on spawn entry configuration
      *
      * @param eventManager The event manager

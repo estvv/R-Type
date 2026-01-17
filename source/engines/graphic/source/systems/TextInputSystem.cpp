@@ -14,7 +14,7 @@ namespace graphic::systems
     {
     }
 
-    auto TextInputSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<graphic::components::Text> &texts,
+    auto TextInputSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<engine::components::Text> &texts,
                                      engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                      engine::ecs::SparseArray<graphic::components::Hoverable> &hovers, engine::ecs::SparseArray<graphic::components::Focusable> &focus) -> void
     {

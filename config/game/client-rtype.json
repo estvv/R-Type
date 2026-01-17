@@ -35,7 +35,6 @@
             }
         },
         "PLAYER": {
-            "text": { "value": "Player1" },
             "render": {
                 "key": "PLAYER",
                 "rect": { "x": 1, "y": 1, "w": 32, "h": 32 }

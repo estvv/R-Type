@@ -167,6 +167,8 @@ namespace server::managers
             for (auto &[networkId, playerInfo] : this->_players) {
                 uint32_t playerId = server::logic::getNextNetworkId();
 
+                server::logic::setPlayerName(playerId, playerInfo.username);
+
                 ids.push_back(playerId);
                 this->_gameEngine->getEngine()->publish<rtype::events::GameAssignIdEvent>({rtype::enums::EventOrigin::LOCAL, networkId, playerId});
             }

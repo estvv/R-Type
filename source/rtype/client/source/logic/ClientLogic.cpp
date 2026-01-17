@@ -84,7 +84,7 @@ namespace client::logic
         }
 
         auto &registry = engine->getEngine()->getRegistry();
-        auto &texts = registry.getComponents<graphic::components::Text>();
+        auto &texts = registry.getComponents<engine::components::Text>();
         auto &types = registry.getComponents<rtype::components::Type>();
         auto &netIds = registry.getComponents<game::components::NetworkID>();
         auto &rects = registry.getComponents<engine::components::Rectangle>();
@@ -179,7 +179,7 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         auto &registry = engine->getEngine()->getRegistry();
-        auto &texts = registry.getComponents<graphic::components::Text>();
+        auto &texts = registry.getComponents<engine::components::Text>();
         auto &types = registry.getComponents<rtype::components::Type>();
         auto &netIds = registry.getComponents<game::components::NetworkID>();
         auto &rects = registry.getComponents<engine::components::Rectangle>();
@@ -285,9 +285,21 @@ namespace client::logic
         }
     }
 
-    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void
+    auto onGameUpdateMetadata(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateMetadataEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
+
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+            auto &texts = registry.getComponents<engine::components::Text>();
+
+            if (entity < texts.size() && texts[entity]) {
+                texts[entity]->setText(event.getUsername());
+            }
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Client Logic: Failed to update metadata: " + std::string(e.what()));
+        }
     }
 
     auto onGameUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateScrollEvent &event) -> void
@@ -331,15 +343,19 @@ namespace client::logic
 
         if (event.getNetworkId() != g_myPlayerNetworkId) {
             auto &registry = engine->getEngine()->getRegistry();
-            auto &netIds = registry.getComponents<game::components::NetworkID>();
-            auto &controllables = registry.getComponents<rtype::components::Controllable>();
+            auto &drawables = registry.getComponents<graphic::components::Drawable>();
 
-            for (std::size_t i = 0; i < netIds.size(); i++) {
-                if (netIds[i] && netIds[i]->getID() != g_myPlayerNetworkId && registry.entityHasComponent<rtype::components::Controllable>(controllables, engine::ecs::Entity(i))) {
-                    engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(i) + ")");
-                    registry.removeComponent<rtype::components::Controllable>(engine::ecs::Entity(i));
-                    break;
+            try {
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &controllables = registry.getComponents<rtype::components::Controllable>();
+
+                if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
+                    engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(entity) + ")");
+                    registry.removeComponent<rtype::components::Controllable>(entity);
+
+                    drawables[entity]->setY(drawables[entity]->getY() + 32.0F);
                 }
+            } catch (...) {
             }
         }
     }

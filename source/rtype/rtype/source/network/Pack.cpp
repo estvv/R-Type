@@ -201,6 +201,8 @@ namespace rtype::network
         packet.playerNetworkId = event.getNetworkId();
         packet.latency = event.getLatency();
         packet.score = event.getScore();
+        std::memset(packet.username, 0, sizeof(packet.username));
+        std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
     }
