@@ -25,10 +25,9 @@ namespace server::managers
              * @param ownerId The network ID of the creator
              * @param maxPlayers The maximum number of players
              * @param name The name of the lobby
-             * @param password The password (optional)
              * @return The unique identifier of the created lobby
              */
-            auto createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password) -> uint32_t;
+            auto createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name) -> uint32_t;
 
             /**
              * @brief Delete a lobby by its unique identifier

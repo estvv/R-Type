@@ -68,7 +68,6 @@ namespace rtype::network
 
         packet.lobbyId = event.getLobbyId();
         packet.ownerId = event.getOwnerId();
-        packet.isPrivate = event.isPrivate() ? 1 : 0;
         packet.currentPlayers = event.getCurrentPlayers();
 
         std::memset(packet.name, 0, sizeof(packet.name));
@@ -85,9 +84,6 @@ namespace rtype::network
 
         std::memset(packet.name, 0, sizeof(packet.name));
         std::memcpy(packet.name, event.getLobbyName().c_str(), std::min(event.getLobbyName().size(), sizeof(packet.name) - 1));
-
-        std::memset(packet.password, 0, sizeof(packet.password));
-        std::memcpy(packet.password, event.getLobbyPassword().c_str(), std::min(event.getLobbyPassword().size(), sizeof(packet.password) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_CREATE), packet, true}};
     }
@@ -115,9 +111,6 @@ namespace rtype::network
         LobbyJoinPacket packet = empty<LobbyJoinPacket>();
 
         packet.lobbyId = event.getLobbyId();
-
-        std::memset(packet.password, 0, sizeof(packet.password));
-        std::memcpy(packet.password, event.getLobbyPassword().c_str(), std::min(event.getLobbyPassword().size(), sizeof(packet.password) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_JOIN), packet, true}};
     }

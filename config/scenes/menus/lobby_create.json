@@ -39,18 +39,6 @@
             }
         },
         {
-            "ref": 104,
-            "id": 3,
-            "text": {
-                "value": "PASSWORD (OPTIONAL)",
-                "size": 30
-            },
-            "position": {
-                "x": 710,
-                "y": 450
-            }
-        },
-        {
             "ref": 101,
             "id": 4,
             "text": {

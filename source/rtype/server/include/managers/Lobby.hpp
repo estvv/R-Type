@@ -44,9 +44,8 @@ namespace server::managers
              * @param ownerId Network ID of the lobby owner
              * @param maxPlayers Maximum number of players
              * @param name Name of the lobby
-             * @param password Password for the lobby (optional)
              */
-            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::string &password = "");
+            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name);
 
             /**
              * @brief Destroy the Lobby object
@@ -166,27 +165,6 @@ namespace server::managers
             auto getName(void) const -> const std::string &;
 
             /**
-             * @brief Set the password of the lobby
-             *
-             * @param password The new password
-             */
-            auto setPassword(const std::string &password) -> void;
-
-            /**
-             * @brief Get the password of the lobby
-             *
-             * @return The password of the lobby
-             */
-            auto getPassword(void) const -> const std::string &;
-
-            /**
-             * @brief Check if the lobby is public (no password)
-             *
-             * @return true if the lobby is public, false otherwise
-             */
-            auto isPublic(void) const -> bool;
-
-            /**
              * @brief Check if the lobby is full
              *
              * @return true if the lobby is full, false otherwise
@@ -201,7 +179,8 @@ namespace server::managers
             auto startGame(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) -> void;
 
             /**
-             * @brief Stop the game in the lobby             */
+             * @brief Stop the game in the lobby
+            */
             auto stopGame(void) -> void;
 
             /**
@@ -238,11 +217,6 @@ namespace server::managers
              * @brief Name of the lobby
              */
             std::string _name;
-
-            /**
-             * @brief Password for the lobby (if any)
-             */
-            std::string _password;
 
             /**
              * @brief Map of NetworkID -> PlayerInfo

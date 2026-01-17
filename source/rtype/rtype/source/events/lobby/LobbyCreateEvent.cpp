@@ -11,12 +11,11 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyCreateEvent &event) -> std::ostream &
     {
-        return os << "LobbyCreateEvent { maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName() << ", lobbyPassword: " << event.getLobbyPassword()
-                  << ", endpoint: " << event.getIssuer() << " }";
+        return os << "LobbyCreateEvent { maxPlayers: " << static_cast<int>(event.getMaxPlayers()) << ", lobbyName: " << event.getLobbyName() << ", endpoint: " << event.getIssuer() << " }";
     }
 
-    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword, const game::network::Endpoint &endpoint) :
-        Event(origin, endpoint), _maxPlayers(maxPlayers), _lobbyName(lobbyName), _lobbyPassword(lobbyPassword)
+    LobbyCreateEvent::LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint), _maxPlayers(maxPlayers), _lobbyName(lobbyName)
     {
     }
 
@@ -28,10 +27,5 @@ namespace rtype::events
     auto LobbyCreateEvent::getLobbyName(void) const -> const std::string &
     {
         return this->_lobbyName;
-    }
-
-    auto LobbyCreateEvent::getLobbyPassword(void) const -> const std::string &
-    {
-        return this->_lobbyPassword;
     }
 }
