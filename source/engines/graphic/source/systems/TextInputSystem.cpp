@@ -9,8 +9,8 @@
 
 namespace graphic::systems
 {
-    TextInputSystem::TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input) :
-        _input(input)
+    TextInputSystem::TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input, bool isAzerty) :
+        _input(input), _isAzerty(isAzerty)
     {
     }
 
@@ -41,15 +41,25 @@ namespace graphic::systems
                     value.pop_back();
                 }
 
-                for (int k = static_cast<int>(engine::enums::Key::A); k <= static_cast<int>(engine::enums::Key::Z); ++k) {
-                    if (this->_input->isKeyPressed(static_cast<engine::enums::Key>(k)) && value.size() < input.getMaxLen()) {
-                        value += static_cast<char>((isShiftDown ? 'A' : 'a') + (k - static_cast<int>(engine::enums::Key::A)));
+                if (this->_input->isKeyPressed(engine::enums::Key::SPACE) && value.size() < input.getMaxLen()) {
+                    value += ' ';
+                }
+
+                for (int k = 32; k <= 96; ++k) {
+                    auto physicalKey = static_cast<engine::enums::Key>(k);
+
+                    if (this->_input->isKeyPressed(physicalKey) && value.size() < input.getMaxLen()) {
+                        engine::enums::Key logicalKey = graphic::utils::keyboard::getKey(physicalKey, this->_isAzerty);
+                        char c = graphic::utils::keyboard::toChar(logicalKey, isShiftDown);
+
+                        if (c != 0) {
+                            value += c;
+                        }
                     }
                 }
 
                 input.setValue(value);
             }
-
             text.setText(input.getValue());
         }
     }

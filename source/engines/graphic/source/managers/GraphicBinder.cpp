@@ -142,7 +142,8 @@ namespace graphic::managers
             });
     }
 
-    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void
+    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input, bool isAzerty)
+        -> void
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
@@ -183,9 +184,9 @@ namespace graphic::managers
             r.addSystem<>(graphic::systems::DrawingEndSystem(graphics));
         });
 
-        factory.bindSystem("TextInputSystem", [input](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+        factory.bindSystem("TextInputSystem", [input, isAzerty](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<graphic::components::TextInput, graphic::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
-                        graphic::components::Focusable>(graphic::systems::TextInputSystem(input));
+                        graphic::components::Focusable>(graphic::systems::TextInputSystem(input, isAzerty));
         });
 
         factory.bindSystem("HighlightRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
