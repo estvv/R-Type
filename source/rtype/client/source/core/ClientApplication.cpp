@@ -31,7 +31,7 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([this](const rtype::events::NetworkConnectAckEvent &event) -> void {
             this->_myNetworkID = event.getNetworkId();
-            client::logic::onNetworkConnectAck(this->_client, event);
+            client::logic::onNetworkConnectAck(this->_gameEngine, this->_client, event, this->_sceneManager);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([this](const rtype::events::EntitySpawnEvent &event) -> void {
