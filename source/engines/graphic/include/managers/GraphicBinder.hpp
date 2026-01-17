@@ -49,6 +49,8 @@ namespace graphic::managers
      *
      * @param factory The system factory
      * @param graphics The graphics rendering interface
+     * @param isAzerty If keyboard is azerty
      */
-    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void;
+    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input, bool isAzerty)
+        -> void;
 }

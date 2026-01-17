@@ -44,6 +44,8 @@ namespace engine::enums
         LEFT = 263,
         RIGHT = 262,
         SPACE = 32,
+        COMMA = 44,
+        PERIOD = 46,
         ENTER = 257,
         ESCAPE = 256,
         BACKSPACE = 259,

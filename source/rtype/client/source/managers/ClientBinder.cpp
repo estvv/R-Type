@@ -22,7 +22,7 @@ namespace client::managers
                            const engine::config::JsonObject &clientConfig) -> void
     {
         engine::managers::bindEngineSystems(factory);
-        graphic::managers::bindGraphicSystems(factory, graphics, input);
+        graphic::managers::bindGraphicSystems(factory, graphics, input, clientConfig.hasKey("keyboard") && static_cast<std::string>(clientConfig["keyboard"]) == "AZERTY");
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Client", MY_YELLOW) + " Systems");

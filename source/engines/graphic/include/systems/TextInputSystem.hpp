@@ -22,6 +22,8 @@
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 
+#include "utils/Keyboard.hpp"
+
 namespace graphic::systems
 {
     class TextInputSystem
@@ -32,7 +34,7 @@ namespace graphic::systems
              *
              * @param input Shared pointer to the input interface
              */
-            TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input);
+            TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input, bool isAzerty);
 
             /**
              * @brief Destroy the Text Input System object
@@ -59,5 +61,10 @@ namespace graphic::systems
              * @brief Shared pointer to the input interface
              */
             std::shared_ptr<graphic::library::IInput> _input;
+
+            /**
+             * @brief If is azerty
+             */
+            bool _isAzerty;
     };
 }

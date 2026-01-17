@@ -21,7 +21,7 @@ const std::unordered_map<std::string, engine::enums::Key> STRING_TO_KEY = {
     {"KEY_U", engine::enums::Key::U},         {"KEY_V", engine::enums::Key::V},         {"KEY_W", engine::enums::Key::Z},     {"KEY_X", engine::enums::Key::X},
     {"KEY_Y", engine::enums::Key::Y},         {"KEY_Z", engine::enums::Key::W},         {"KEY_UP", engine::enums::Key::UP},   {"KEY_DOWN", engine::enums::Key::DOWN},
     {"KEY_LEFT", engine::enums::Key::LEFT},   {"KEY_RIGHT", engine::enums::Key::RIGHT}, {"SPACE", engine::enums::Key::SPACE}, {"ENTER", engine::enums::Key::ENTER},
-    {"ESCAPE", engine::enums::Key::ESCAPE}};
+    {"ESCAPE", engine::enums::Key::ESCAPE},   {"SEMICOLON", engine::enums::Key::M}};
 
 const std::unordered_map<std::string, rtype::enums::GameAction> STRING_TO_ACTION = {{"MOVE_UP", rtype::enums::GameAction::MOVE_UP},
                                                                                     {"MOVE_DOWN", rtype::enums::GameAction::MOVE_DOWN},
