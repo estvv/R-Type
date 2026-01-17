@@ -14,21 +14,6 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Components");
 
         factory.bindComponent(
-            "render",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<graphic::components::Drawable>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string key = (std::string)(config["key"]);
-                float x = static_cast<float>(config["rect"]["x"]);
-                float y = static_cast<float>(config["rect"]["y"]);
-                float w = static_cast<float>(config["rect"]["w"]);
-                float h = static_cast<float>(config["rect"]["h"]);
-
-                builder.with<graphic::components::Drawable>(key, x, y, w, h);
-            });
-
-        factory.bindComponent(
             "animator",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Animation>();
@@ -197,16 +182,16 @@ namespace graphic::managers
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
+        factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<graphic::components::Animation, engine::components::Rectangle, graphic::components::State>(graphic::systems::AnimationSystem(graphics));
         });
 
-    factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-        r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
-    });
+        factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
+        });
 
         factory.bindSystem("BackgroundRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(
+            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(
                 graphic::systems::BackgroundRenderingSystem(graphics));
         });
 

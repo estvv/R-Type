@@ -20,9 +20,8 @@ namespace graphic::systems
                                            engine::ecs::SparseArray<engine::components::Scale> &scales, engine::ecs::SparseArray<graphic::components::Rotation> &rotations) -> void
     {
         for (auto &&[i, pos, spr, rect, rot] : engine::ecs::Zipper(positions, sprites, rectangles, rotations)) {
-        auto backgrounds = registry.getComponents<graphic::components::Background>();
+            auto backgrounds = registry.getComponents<graphic::components::Background>();
 
-        for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
             float scaleFactor = 1.0F;
             static int frameCount = 0;
             frameCount++;
@@ -51,17 +50,12 @@ namespace graphic::systems
 
             auto srcX = spr.getCurrentX();
             auto srcY = spr.getCurrentY();
-            auto width = spr.getWidth();
-            auto height = spr.getHeight();
+            auto srcW = spr.getWidth();
+            auto srcH = spr.getHeight();
 
             if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
                 continue;
             }
-
-            auto srcX = spr.getX();
-            auto srcY = spr.getY();
-            auto srcW = spr.getWidth();
-            auto srcH = spr.getHeight();
 
             auto destW = rect.getWidth() * scaleFactor;
             auto destH = rect.getHeight() * scaleFactor;
@@ -83,8 +77,8 @@ namespace graphic::systems
                     float renderSrcH = renderH / scaleFactor;
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
-                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
-                                                 static_cast<int>(renderH), static_cast<float>(angle));
+                                                static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
+                                                static_cast<int>(renderH), static_cast<float>(angle));
                 }
             }
         }

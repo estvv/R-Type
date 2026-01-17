@@ -15,7 +15,7 @@ namespace graphic::systems
     }
 
     auto BackgroundRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
-                                               engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                                               engine::ecs::SparseArray<graphic::components::Animation> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                                engine::ecs::SparseArray<graphic::components::Background> &backgrounds, engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
         for (auto &&[i, pos, spr, rect, _] : engine::ecs::Zipper(positions, sprites, rectangles, backgrounds)) {
@@ -25,8 +25,8 @@ namespace graphic::systems
                 scaleFactor = scales[i]->getFactor();
             }
 
-            auto srcX = spr.getX();
-            auto srcY = spr.getY();
+            auto srcX = spr.getCurrentX();
+            auto srcY = spr.getCurrentY();
             auto width = spr.getWidth();
             auto height = spr.getHeight();
 
@@ -36,7 +36,7 @@ namespace graphic::systems
             auto destY = static_cast<float>(pos.getY());
 
             this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(width), static_cast<int>(height), static_cast<int>(destX),
-                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH));
+                                         static_cast<int>(destY), static_cast<int>(destW), static_cast<int>(destH), 0.0F);
         }
     }
 }

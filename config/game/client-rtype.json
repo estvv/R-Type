@@ -84,15 +84,10 @@
             }
         },
         "PLAYER_BIG_MISSILE": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "MISSILE",
-                "rect": { "x": 0, "y": 16, "w": 48, "h": 16 }
-            }
-        },
-        "PLAYER_TRACKING_MISSILE": {
-            "render": {
-                "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
                 "states": {
                     "DEFAULT": {
                         "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
@@ -105,10 +100,30 @@
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
-                    }
+                  }
                 }
             }
-
+        },
+        "PLAYER_TRACKING_MISSILE": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
+                "key": "MISSILE",
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 5,
+                        "duration": 0.1
+                    },
+                    "ATTACKING": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                  }
+                }
+            }
         },
         "SUOTRON": {
             "state": { "initialState": 0 },
@@ -147,75 +162,183 @@
             }
         },
         "ROCKER": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "ROCKER",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "ROCKER_MISSILE": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "ROCKER",
-                "rect": { "x": 0, "y": 64, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 64, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "BIT_UNIT": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "BIT_UNIT",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "ZIPP": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "ZIPPER",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "MANX": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "MANX",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "BIG_BOSS": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "BOSS",
-                "rect": { "x": 0, "y": 0, "w": 160, "h": 216 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 160, "h": 216 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "HEAD_BOSS": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "BOSS",
-                "rect": { "x": 0, "y": 216, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 216, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "BOSS_MISSILE": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "BOSS",
-                "rect": { "x": 0, "y": 248, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 248, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "WALL": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "WALL",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "HEAL_UP": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "POWER_UP",
-                "rect": { "x": 64, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 64, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "BIG_WEAPON_UP": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "POWER_UP",
-                "rect": { "x": 32, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 32, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "TRACKING_WEAPON_UP": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "POWER_UP",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         }
     }
