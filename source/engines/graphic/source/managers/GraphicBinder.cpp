@@ -34,17 +34,61 @@ namespace graphic::managers
                 r.registerComponent<graphic::components::Animation>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int frameWidth = (int)config["frameWidth"];
-                int frameHeight = (int)config["frameHeight"];
-                int offsetX = (int)config["offsetX"];
-                int offsetY = (int)config["offsetY"];
-                const auto &animConfig = config["IDLE"]["animation"];
-                int nbFrame = (int)animConfig["frames"];
-                float duration = (float)animConfig["duration"];
-                float speed = (float)nbFrame / duration;
-                bool loop = (bool)config["IDLE"]["loop"];
+                graphic::components::Animation animation;
+                std::string key = static_cast<std::string>(config["key"]);
 
-                builder.with<graphic::components::Animation>(frameWidth, frameHeight, nbFrame, speed, loop, offsetX, offsetY);
+                animation.setKey(key);
+
+                static const std::unordered_map<std::string, graphic::components::STATE_TYPE> stateMap = {{"DEFAULT", graphic::components::STATE_TYPE::DEFAULT},
+                                                                                                          {"STRAIGHT_DEFAULT", graphic::components::STATE_TYPE::STRAIGHT_DEFAULT},
+                                                                                                          {"DIAG_DEFAULT", graphic::components::STATE_TYPE::DIAG_DEFAULT},
+                                                                                                          {"IDLE", graphic::components::STATE_TYPE::IDLE},
+                                                                                                          {"MOVING", graphic::components::STATE_TYPE::MOVING},
+                                                                                                          {"ATTACKING", graphic::components::STATE_TYPE::ATTACKING},
+                                                                                                          {"DYING", graphic::components::STATE_TYPE::DYING},
+                                                                                                          {"INVINCIBLE", graphic::components::STATE_TYPE::INVINCIBLE}};
+
+                auto states = config["states"];
+
+                for (const std::string &key : states.getKeys()) {
+                    if (stateMap.find(key) != stateMap.end()) {
+                        auto data = states[key];
+                        float rectX = static_cast<float>(data["rect"]["x"]);
+                        float rectY = static_cast<float>(data["rect"]["y"]);
+                        float rectW = static_cast<float>(data["rect"]["w"]);
+                        float rectH = static_cast<float>(data["rect"]["h"]);
+                        bool loop = static_cast<bool>(data["loop"]);
+                        int framesCount = static_cast<int>(data["frames_count"]);
+                        float duration = static_cast<float>(data["duration"]);
+
+                        animation.addAnimation(stateMap.at(key), rectX, rectY, rectW, rectH, framesCount, duration, loop);
+                    }
+                }
+                animation.playAnimation(graphic::components::STATE_TYPE::DEFAULT);
+
+                builder.with<graphic::components::Animation>(animation);
+            });
+
+        factory.bindComponent(
+            "state",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::State>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                graphic::components::STATE_TYPE initialState = static_cast<graphic::components::STATE_TYPE>(static_cast<uint8_t>(config["initialState"]));
+
+                builder.with<graphic::components::State>(initialState);
+            });
+
+        factory.bindComponent(
+            "rotation",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Rotation>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float angle = static_cast<float>(config["angle"]);
+
+                builder.with<graphic::components::Rotation>(angle);
             });
 
         factory.bindComponent(
@@ -154,7 +198,7 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
         factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r) -> void {
-            r.addSystem<graphic::components::Animation, graphic::components::Drawable, engine::components::Rectangle>(graphic::systems::AnimationSystem(graphics));
+            r.addSystem<graphic::components::Animation, engine::components::Rectangle, graphic::components::State>(graphic::systems::AnimationSystem(graphics));
         });
 
     factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
@@ -190,7 +234,8 @@ namespace graphic::managers
         });
 
         factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, engine::components::Scale, graphic::components::Rotation>(
+                graphic::systems::SpriteRenderingSystem(graphics));
         });
 
         factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

@@ -12,6 +12,7 @@ namespace rtype::components
     Hitbox::Hitbox(float margingTop, float margingRight, float margingBottom, float margingLeft, HitboxType type, HitboxType mask) :
         _topMargin(margingTop), _rightMargin(margingRight), _bottomMargin(margingBottom), _leftMargin(margingLeft), _type(type), _mask(mask)
     {
+        this->addStateMargins("DEFAULT", margingTop, margingRight, margingBottom, margingLeft);
     }
 
     Hitbox::Hitbox(Hitbox &&other) noexcept :
@@ -56,6 +57,30 @@ namespace rtype::components
             other._mask = HitboxType::NONE;
         }
         return *this;
+    }
+
+    auto Hitbox::addStateMargins(const std::string &state, float topMargin, float rightMargin, float bottomMargin, float leftMargin) -> void
+    {
+        this->_stateMargins[state] = {topMargin, rightMargin, bottomMargin, leftMargin};
+    }
+
+    auto Hitbox::updateStateMargins(const std::string &state) -> void
+    {
+        auto it = this->_stateMargins.find(state);
+
+        if (it == this->_stateMargins.end()) {
+            it = this->_stateMargins.find("DEFAULT");
+        }
+
+        if (it != this->_stateMargins.end()) {
+            const auto &vals = it->second;
+            if (vals.size() >= 4) {
+                this->_topMargin = vals[0];
+                this->_rightMargin = vals[1];
+                this->_bottomMargin = vals[2];
+                this->_leftMargin = vals[3];
+            }
+        }
     }
 
     auto Hitbox::getTopMargin(void) const -> float

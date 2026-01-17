@@ -7,11 +7,22 @@
 
 #pragma once
 
+#include "components/State.hpp"
+
+#include <string>
+#include <unordered_map>
+#include <vector>
+
 namespace graphic::components
 {
     class Animation
     {
         public:
+            /**
+             * @brief Construct a new Animation object
+             */
+            Animation() = default;
+
             /**
              * @brief Construct a new Animation object
              *
@@ -21,7 +32,7 @@ namespace graphic::components
              * @param speed The speed of the animation
              * @param loop Whether the animation should loop
              */
-            Animation(int width, int height, int nbFrame, float speed, bool loop = true, int offsetX = 0, int offsetY = 0);
+            Animation(std::string key, int width, int height, int nbFrame, float speed, bool loop, int offsetX, int offsetY);
 
             /**
              * @brief Construct a new Animation object
@@ -73,6 +84,27 @@ namespace graphic::components
              * @return true if not equal, false otherwise
              */
             auto operator!=(const Animation &other) const noexcept -> bool;
+
+            /**
+             * @brief Add a new animation state
+             *
+             * @param state The state to add
+             * @param x The X position of the animation
+             * @param y The Y position of the animation
+             * @param width The width of the animation
+             * @param height The height of the animation
+             * @param framesCount The number of frames in the animation
+             * @param duration The duration of the animation
+             * @param loop Whether the animation should loop
+             */
+            auto addAnimation(STATE_TYPE state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void;
+
+            /**
+             * @brief Play the animation for the given state
+             *
+             * @param state The state to play
+             */
+            auto playAnimation(STATE_TYPE state) -> void;
 
             /**
              * @brief Get the width of a frame
@@ -143,6 +175,20 @@ namespace graphic::components
              * @return The Y offset of the animation
              */
             auto getOffsetY(void) const -> int;
+
+            /**
+             * @brief Get the key of the animation
+             *
+             * @return The key of the animation
+             */
+            auto getKey(void) const -> std::string;
+
+            /**
+             * @brief Get the current state of the animation
+             *
+             * @return The current state of the animation
+             */
+            auto getCurrentState(void) const -> STATE_TYPE;
 
             /**
              * @brief Check if the animation is looping
@@ -227,60 +273,82 @@ namespace graphic::components
              */
             auto setOffsetY(int offsetY) -> void;
 
+            /**
+             * @brief Set the key of the animation
+             *
+             * @param key The key of the animation
+             */
+            auto setKey(const std::string &key) -> void;
+
         private:
+            /**
+             * @brief The key of the animation
+             */
+            std::string _key;
+
             /**
              * @brief The width of a frame
              */
-            int _width;
+            int _width = 0;
 
             /**
              * @brief The height of a frame
              */
-            int _height;
+            int _height = 0;
 
             /**
              * @brief The number of frames in the animation
              */
-            int _nbFrame;
+            int _nbFrame = 0;
 
             /**
              * @brief The speed of the animation
              */
-            float _speed;
+            float _speed = 0.0F;
 
             /**
              * @brief Whether the animation should loop
              */
-            bool _loop;
+            bool _loop = true;
 
             /**
              * @brief The X offset of the animation
              */
-            int _offsetX;
+            int _offsetX = 0;
 
             /**
              * @brief The Y offset of the animation
              */
-            int _offsetY;
+            int _offsetY = 0;
 
             /**
              * @brief The current frame of the animation
              */
-            int currentFrame = 0;
+            int _currentFrame = 0;
 
             /**
              * @brief The elapsed time of the animation
              */
-            float elapsedTime = 0.0F;
+            float _elapsedTime = 0.0F;
 
             /**
              * @brief The current X position of the animation
              */
-            float currentX = 0.0F;
+            float _currentX = 0.0F;
 
             /**
              * @brief The current Y position of the animation
              */
-            float currentY = 0.0F;
+            float _currentY = 0.0F;
+
+            /**
+             * @brief The current state of the animation
+             */
+            STATE_TYPE _currentState = STATE_TYPE::DEFAULT;
+
+            /**
+             * @brief The animations mapped by state
+             */
+            std::unordered_map<STATE_TYPE, std::vector<float>> _animations;
     };
 }

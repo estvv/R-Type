@@ -18,7 +18,6 @@
 
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
-#include "components/Drawable.hpp"
 #include "components/Text.hpp"
 
 #include "systems/HitboxRenderingSystem.hpp"

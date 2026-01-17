@@ -35,25 +35,52 @@
             }
         },
         "PLAYER": {
-            "render": {
-                "key": "PLAYER",
-                "rect": { "x": 1, "y": 1, "w": 32, "h": 32 }
-            },
+            "text": { "value": "Player1" },
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
             "animator": {
-                "frameWidth": 32,
-                "frameHeight": 32,
-                "offsetX": 0,
-                "offsetY": 64,
-                "IDLE": {
-                    "loop": true,
-                    "animation": { "frames": 5, "duration": 1 }
+                "key": "PLAYER",
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    },
+                    "STRAIGHT_DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    },
+                    "MOVING": {
+                        "rect": { "x": 32, "y": 0, "w": 32, "h": 32 },
+                        "loop": true,
+                        "frames_count": 4,
+                        "duration": 0.5
+                    }
                 }
             }
         },
         "PLAYER_MISSILE": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "MISSILE",
-                "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 5,
+                        "duration": 0.1
+                    },
+                    "ATTACKING": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                  }
+                }
             }
         },
         "PLAYER_BIG_MISSILE": {
@@ -66,26 +93,57 @@
             "render": {
                 "key": "MISSILE",
                 "rect": { "x": 0, "y": 0, "w": 16, "h": 16 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 5,
+                        "duration": 0.1
+                    },
+                    "ATTACKING": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
+
         },
         "SUOTRON": {
-            "render": {
-                "key": "SUOTRON",
-                "rect": { "x": 0, "y": 0, "w": 32, "h": 32 }
-            },
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
             "animator": {
-                "frameWidth": 32,
-                "frameHeight": 32,
-                "IDLE": {
-                    "loop": true,
-                    "animation": { "frames": 4, "duration": 0.2 }
+                "key": "SUOTRON",
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    },
+                    "MOVING": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": true,
+                        "frames_count": 4,
+                        "duration": 0.1
+                    }
                 }
             }
         },
         "SUOTRON_MISSILE": {
-            "render": {
+            "state": { "initialState": 0 },
+            "rotation": { "angle": 0 },
+            "animator": {
                 "key": "SUOTRON",
-                "rect": { "x": 0, "y": 32, "w": 8, "h": 8 }
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 32, "w": 8, "h": 8 },
+                        "loop": true,
+                        "frames_count": 1,
+                        "duration": 0.1
+                    }
+                }
             }
         },
         "ROCKER": {

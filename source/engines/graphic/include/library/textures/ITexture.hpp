@@ -39,6 +39,6 @@ namespace graphic::library::textures
              * @param destW The destination width
              * @param destH The destination height
              */
-            virtual auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void = 0;
+            virtual auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void = 0;
     };
 }

@@ -51,7 +51,7 @@ namespace graphic::raylib::textures
              * @param destW The destination width
              * @param destH The destination height
              */
-            auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void override;
+            auto draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void override;
 
         private:
             Texture2D _texture;

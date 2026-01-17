@@ -113,7 +113,7 @@ namespace graphic::raylib
              * @param destW Destination rectangle width
              * @param destH Destination rectangle height
              */
-            auto drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void override;
+            auto drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void override;
 
             /**
              * @brief Draw text on the window

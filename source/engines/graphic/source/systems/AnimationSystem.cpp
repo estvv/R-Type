@@ -14,21 +14,34 @@ namespace graphic::systems
     {
     }
 
-    auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Drawable> &drawables, SparseArray<Rectangle> &rectangles) -> void
+    auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Rectangle> &rectangles, SparseArray<State> &states) -> void
     {
         float dt = this->_graphics->getFrameTime();
 
-        for (auto &&[i, animation] : engine::ecs::Zipper(animations)) {
+        for (auto &&[i, animation, rect, stateComp] : engine::ecs::Zipper(animations, rectangles, states)) {
+            if (stateComp.getCurrentState() != animation.getCurrentState()) {
+                animation.playAnimation(stateComp.getCurrentState());
+            }
+
             animation.setElapsedTime(animation.getElapsedTime() + dt);
 
-            if (animation.getElapsedTime() >= (1.0F / animation.getSpeed())) {
+            if (animation.getElapsedTime() >= animation.getSpeed()) {
                 animation.setCurrentFrame(animation.getCurrentFrame() + 1);
                 if (animation.getCurrentFrame() >= animation.getNbFrame()) {
                     if (animation.isLooping()) {
                         animation.setCurrentFrame(0);
                     } else {
-                        r.killEntity(r.getEntity(i));
-                        continue;
+                        auto state = animation.getCurrentState();
+
+                        if (state == graphic::components::STATE_TYPE::DYING) {
+                            r.killEntity(engine::ecs::Entity(i));
+                            continue;
+                        }
+                        if (state == graphic::components::STATE_TYPE::ATTACKING) {
+                            animation.playAnimation(graphic::components::STATE_TYPE::DEFAULT);
+                        } else {
+                            animation.setCurrentFrame(animation.getNbFrame() - 1);
+                        }
                     }
                 }
                 float newX = (float)(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
@@ -38,11 +51,6 @@ namespace graphic::systems
                 animation.setCurrentY(newY);
 
                 animation.setElapsedTime(0.0F);
-            }
-
-            if (i < drawables.size() && drawables[i]) {
-                drawables[i]->setX(animation.getCurrentX());
-                drawables[i]->setY(animation.getCurrentY());
             }
 
             if (i < rectangles.size() && rectangles[i]) {
