@@ -6,7 +6,7 @@
 
 A modern, cross-platform implementation of the classic R-Type arcade shooter, built from scratch using C++20. This project features a custom Entity Component System (ECS), a Quake-style reliable UDP network protocol, and data-driven game logic.
 
-> **Full Documentation**: [R-Type GitBook](https://r-type-docs.gitbook.io/r-type/)
+> **Full Documentation**: [R-Type GitBook](https://rtype-lyon.gitbook.io/r-type-developer-doc)
 
 ## Key Features
 
