@@ -595,12 +595,12 @@ namespace server::logic
         }
     }
 
-    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &,
+                        const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-            sceneManager->changeScene(event.getSceneId(), true);
             server::protocol::handleSendGameFinished(handler, event);
         }
     }
@@ -734,42 +734,42 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
-        //     auto &registry = engine->getEngine()->getRegistry();
+            auto &registry = engine->getEngine()->getRegistry();
 
-        //     try {
-        //         auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
-        //         auto &types = registry.getComponents<rtype::components::Type>();
-        //         auto &ais = registry.getComponents<server::components::AIPattern>();
+            try {
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &types = registry.getComponents<rtype::components::Type>();
+                auto &ais = registry.getComponents<server::components::AIPattern>();
 
-        //         engine::logger::Logger::debug("Check Death Logic for NetID: " + std::to_string(event.getNetworkId()) + " EntityID: " + std::to_string(entity));
+                engine::logger::Logger::debug("Check Death Logic for NetID: " + std::to_string(event.getNetworkId()) + " EntityID: " + std::to_string(entity));
 
-        //         if (entity < types.size() && types[entity]) {
-        //             engine::logger::Logger::debug("Entity Type: " + std::to_string(types[entity]->getType()));
-        //             if (entity < ais.size() && ais[entity] && (ais[entity]->getType() & server::components::AIPatternType::BOSS)) {
-        //                 engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, 10});
-        //             }
+                if (entity < types.size() && types[entity]) {
+                    engine::logger::Logger::debug("Entity Type: " + std::to_string(types[entity]->getType()));
+                    if (entity < ais.size() && ais[entity] && (ais[entity]->getType() & server::components::AIPatternType::BOSS)) {
+                        engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL});
+                    }
 
-        //             if (types[entity]->getType() == 10) {
-        //                 std::size_t playerCount = 0;
+                    if (types[entity]->getType() == 10) {
+                        std::size_t playerCount = 0;
 
-        //                 for (auto &&[i, type] : engine::ecs::Zipper(types)) {
-        //                     if (type.getType() == 10) {
-        //                         playerCount++;
-        //                     }
-        //                 }
+                        for (auto &&[i, type] : engine::ecs::Zipper(types)) {
+                            if (type.getType() == 10) {
+                                playerCount++;
+                            }
+                        }
 
-        //                 engine::logger::Logger::debug("Player Count: " + std::to_string(playerCount));
+                        engine::logger::Logger::debug("Player Count: " + std::to_string(playerCount));
 
-        //                 if (playerCount <= 1) {
-        //                     engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, 13});
-        //                 }
-        //             }
-        //         } else {
-        //             engine::logger::Logger::warn("Entity has no Type component or out of bounds.");
-        //         }
-        //     } catch (const std::exception &e) {
-        //         engine::logger::Logger::error("Error in death logic: " + std::string(e.what()));
-        //     }
+                        if (playerCount <= 1) {
+                            engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL});
+                        }
+                    }
+                } else {
+                    engine::logger::Logger::warn("Entity has no Type component or out of bounds.");
+                }
+            } catch (const std::exception &e) {
+                engine::logger::Logger::error("Error in death logic: " + std::string(e.what()));
+            }
             server::protocol::handleSendEntityKill(handler, event);
             rtype::logic::onEntityKill(engine, event);
         }

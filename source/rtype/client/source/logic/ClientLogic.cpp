@@ -330,8 +330,7 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
-            sceneManager->changeScene(event.getSceneId(), true);
-            g_currentScene = event.getSceneId();
+            sceneManager->changeScene(11, true);
         }
     }
 
