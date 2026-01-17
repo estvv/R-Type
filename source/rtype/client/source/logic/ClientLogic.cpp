@@ -22,11 +22,15 @@ namespace client::logic
         }
     }
 
-    auto onNetworkConnectAck(const std::shared_ptr<Handler> &, const rtype::events::NetworkConnectAckEvent &event) -> void
+    auto onNetworkConnectAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::NetworkConnectAckEvent &event,
+                             const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
         rtype::logic::displayEvent(event);
 
         g_myNetworkId = event.getNetworkId();
+
+        sceneManager->changeScene(11, true);
+        engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
     }
 
     auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
@@ -403,9 +407,10 @@ namespace client::logic
                 }
 
                 engine->getEngine()->publish<rtype::events::NetworkConnectEvent>({rtype::enums::EventOrigin::LOCAL, username});
+                return;
             }
 
-            if (action == "GOTO_LOBBY_BROWSER" || action == "GOTO_LOBBY_BROWSER_ONLY") {
+            if (action == "GOTO_LOBBY_BROWSER_ONLY") {
                 sceneManager->changeScene(11, true);
             }
 

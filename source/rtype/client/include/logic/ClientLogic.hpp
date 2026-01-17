@@ -43,12 +43,15 @@ namespace client::logic
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void;
 
     /**
-     * @brief Handle a NETWORK_CONNECT_ACK event
+     * @brief Handle the NetworkConnectAckEvent
      *
+     * @param engine The GameEngine
      * @param handler The client handler
      * @param event The NetworkConnectAckEvent
+     * @param sceneManager The SceneManager
      */
-    auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void;
+    auto onNetworkConnectAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event,
+                             const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a NETWORK_DISCONNECT event
