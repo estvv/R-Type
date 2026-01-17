@@ -76,7 +76,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.maxPlayers, std::string(pkt.name),  data.getEndpoint()};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.maxPlayers, std::string(pkt.name), data.getEndpoint()};
     }
 
     auto unpackLobbyCreateAckEvent(const game::network::NetworkData &data) -> events::LobbyCreateAckEvent

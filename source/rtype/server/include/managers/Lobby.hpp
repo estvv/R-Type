@@ -180,7 +180,7 @@ namespace server::managers
 
             /**
              * @brief Stop the game in the lobby
-            */
+             */
             auto stopGame(void) -> void;
 
             /**

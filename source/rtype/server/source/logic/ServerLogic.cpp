@@ -372,8 +372,7 @@ namespace server::logic
 
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + ": New owner is " + std::to_string(newOwnerId));
 
-                auto ownerPacket =
-                    rtype::network::packLobbyDataEvent({rtype::enums::EventOrigin::LOCAL, 0, lobby->getId(), newOwnerId, lobby->getName(), lobby->getPlayerCount()}).getPacket();
+                auto ownerPacket = rtype::network::packLobbyDataEvent({rtype::enums::EventOrigin::LOCAL, 0, lobby->getId(), newOwnerId, lobby->getName(), lobby->getPlayerCount()}).getPacket();
                 lobby->broadcast(handler, ownerPacket);
             }
         }

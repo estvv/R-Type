@@ -24,8 +24,7 @@ namespace rtype::events
              * @param maxPlayers The maximum number of players
              * @param lobbyName The name of the lobby
              */
-            LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName,
-                             const game::network::Endpoint &endpoint = game::network::Endpoint());
+            LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Lobby Create Event object
