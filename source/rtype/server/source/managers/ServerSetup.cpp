@@ -197,8 +197,8 @@ namespace server::managers
             server::logic::onGameClientAction(engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, handler](const rtype::events::GameFinishedEvent &event) -> void {
-            server::logic::onGameFinished(engine, handler, event);
+        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, handler, sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+            server::logic::onGameFinished(engine, handler, sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([engine, handler](const rtype::events::EntitySpawnEvent &event) -> void {

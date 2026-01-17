@@ -288,7 +288,7 @@ namespace server::logic
      * @param handler The server handler
      * @param event The GameFinishedEvent
      */
-    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void;
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_SPAWN event
