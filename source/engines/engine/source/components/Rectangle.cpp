@@ -15,7 +15,7 @@ namespace engine::components
     }
 
     Rectangle::Rectangle(Rectangle &&other) noexcept :
-        _width(other._width), _height(other._height), _color(other._color)
+        _width(other._width), _height(other._height), _color(std::move(other._color))
     {
         other._width = 0;
         other._height = 0;

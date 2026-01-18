@@ -473,7 +473,7 @@ namespace client::logic
             std::string lobbyName = "Hello World";
 
             for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
-                if (id.getID() == 2 && input.getValue().length() != 0) {
+                if (id.getID() == 2 && !input.getValue().empty()) {
                     lobbyName = input.getValue();
                 }
             }

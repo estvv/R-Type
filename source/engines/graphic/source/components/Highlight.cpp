@@ -15,7 +15,7 @@ namespace graphic::components
     }
 
     Highlight::Highlight(Highlight &&other) noexcept :
-        _enabled(other._enabled), _color(other._color)
+        _enabled(other._enabled), _color(std::move(other._color))
     {
         other._enabled = false;
         other._color = engine::math::DEFAULT_WHITE;
