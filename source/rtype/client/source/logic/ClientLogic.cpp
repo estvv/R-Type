@@ -42,6 +42,7 @@ namespace client::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendNetworkDisconnect(handler, event);
+            handler->resetConnection();
         }
 
         rtype::logic::displayEvent(event);
@@ -415,6 +416,8 @@ namespace client::logic
         }
 
         if (action == "GOTO_HOME") {
+            engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+
             sceneManager->changeScene(10, true);
             g_currentScene = 10;
 

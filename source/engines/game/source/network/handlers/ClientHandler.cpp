@@ -70,6 +70,13 @@ namespace game::network::handlers
         return this->_lastPacketSentTime;
     }
 
+    auto ClientHandler::resetConnection(void) -> void
+    {
+        this->_reliabilityLayer.removePeer(this->_serverEndpoint);
+        std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());
+        this->_incomingPackets.clear();
+    }
+
     auto ClientHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
