@@ -15,6 +15,7 @@ namespace server::managers
         server::managers::bindServerSystems(engine->getSystemFactory());
 
         engine->getEngine()->registerComponent<ServerDriver>();
+        engine->getEngine()->registerComponent<rtype::components::PlayerStats>();
     }
 
     auto setupNetworkSystems(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
@@ -113,6 +114,16 @@ namespace server::managers
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
                           const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
+        auto statsSystem = std::make_shared<server::systems::StatsSystem>(engine->getEngine()->getEventManager());
+
+        engine->getEngine()->subscribe<server::events::BulletFiredEvent>([statsSystem](const server::events::BulletFiredEvent &event) -> void {
+            statsSystem->onBulletFired(event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityCollisionEvent>([statsSystem, engine](const rtype::events::EntityCollisionEvent &event) -> void {
+            statsSystem->onEntityCollision(engine->getEngine()->getRegistry(), event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::NetworkConnectEvent>([engine](const rtype::events::NetworkConnectEvent &event) -> void {
             server::logic::onNetworkConnect(engine, event);
         });

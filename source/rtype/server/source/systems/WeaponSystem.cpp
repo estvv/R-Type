@@ -14,12 +14,15 @@ namespace server::systems
     {
     }
 
-    void WeaponSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
+    auto WeaponSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons)
+        -> void
     {
         float dt = static_cast<float>(this->_timer.getSeconds());
         auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
         auto &rectangles = registry.getComponents<engine::components::Rectangle>();
         auto &scales = registry.getComponents<engine::components::Scale>();
+        auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
 
         this->_timer.restart();
 
@@ -31,6 +34,7 @@ namespace server::systems
                 float y;
                 float velX;
                 float velY;
+                uint32_t ownerId;
         };
         std::vector<SpawnRequest> spawnList;
 
@@ -66,7 +70,16 @@ namespace server::systems
                     spawnY = hitboxStartY + (hitboxHeight / 2.0F) - (2.0F * scale);
                 }
 
-                spawnList.push_back({networkId, weapon.getProjectileRef(), spawnX, spawnY, static_cast<float>(weapon.getVelocity().getX()), static_cast<float>(weapon.getVelocity().getY())});
+                if (registry.entityHasComponent<rtype::components::PlayerStats>(stats, i)) {
+                    stats[i]->bulletsFired++;
+                }
+
+                uint32_t ownerId = 0;
+                if (registry.entityHasComponent<game::components::NetworkID>(netIds, i)) {
+                    ownerId = netIds[i]->getID();
+                }
+
+                spawnList.push_back({networkId, weapon.getProjectileRef(), spawnX, spawnY, static_cast<float>(weapon.getVelocity().getX()), static_cast<float>(weapon.getVelocity().getY()), ownerId});
             }
         }
 
@@ -76,6 +89,10 @@ namespace server::systems
             this->_eventManager->publish<rtype::events::EntityUpdatePositionEvent>({rtype::enums::EventOrigin::LOCAL, req.networkId, static_cast<int16_t>(req.x), static_cast<int16_t>(req.y)});
 
             this->_eventManager->publish<rtype::events::EntityUpdateVelocityEvent>({rtype::enums::EventOrigin::LOCAL, req.networkId, static_cast<int16_t>(req.velX), static_cast<int16_t>(req.velY)});
+
+            if (req.ownerId != 0) {
+                this->_eventManager->publish<server::events::BulletFiredEvent>({req.networkId, req.ownerId});
+            }
         }
     }
 }

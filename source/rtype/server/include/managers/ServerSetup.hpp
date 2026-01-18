@@ -25,6 +25,7 @@
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/ServerReconciliationSystem.hpp"
+#include "systems/StatsSystem.hpp"
 #include "systems/WaveSystem.hpp"
 #include "systems/WeaponSystem.hpp"
 
