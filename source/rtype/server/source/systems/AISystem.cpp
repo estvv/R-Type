@@ -16,10 +16,24 @@ namespace server::systems
 
     auto AISystem::operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, engine::ecs::SparseArray<AIPattern> &ais,
                               engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                              engine::ecs::SparseArray<Hitbox> &hitboxes) -> void
+                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives) -> void
     {
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
+        this->_globalTime += dt;
+
+        bool bossEnraged = false;
+        for (auto &&[i, ai, life] : engine::ecs::Zipper(ais, lives)) {
+            if (ai.getType() & AIPatternType::BOSS) {
+                if (life.getHealth() <= life.getMaxHealth() / 2) {
+                    bossEnraged = true;
+                    break;
+                }
+            }
+        }
+
+        float bossSpeedMultiplier = bossEnraged ? 2.5F : 1.0F;
+        this->_bossPhase += dt * static_cast<double>(bossSpeedMultiplier);
 
         std::vector<VelocityUpdate> updates;
 
@@ -54,8 +68,12 @@ namespace server::systems
                 this->_updateGuardPattern(r, pos, vel, ai, *weapons[i], i, speed, dt);
             }
 
-            if (ai.getType() & AIPatternType::BOSS && r.entityHasComponent<Weapon>(weapons, i)) {
-                this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed);
+            if (ai.getType() & AIPatternType::BOSS) {
+                Weapon *weapon = nullptr;
+                if (r.entityHasComponent<Weapon>(weapons, i)) {
+                    weapon = &(*weapons[i]);
+                }
+                this->_updateBossPattern(r, pos, vel, ai, weapon, i, speed, bossEnraged);
             }
         }
 
@@ -365,8 +383,30 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateBossPattern(Registry &, Position &, Velocity &, AIPattern &, Weapon &weapon, std::size_t, float) -> void
+    auto AISystem::_updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon *weapon, std::size_t entityId, float speed, bool isEnraged) -> void
     {
-        weapon.setShootingRequest(true);
+        if (weapon) {
+            weapon->setShootingRequest(true);
+            weapon->setFireRate(isEnraged ? 0.4F : 1.0F);
+        }
+
+        float effectiveSpeed = isEnraged ? speed * 2.5F : speed;
+        float amplitude = 200.0F;
+        auto &netIds = r.getComponents<NetworkID>();
+
+        float T = 2.0F * amplitude / speed;
+        if (T <= 0)
+            T = 1.0F;
+
+        bool moveDown = (static_cast<int>(this->_bossPhase / static_cast<double>(T)) % 2 == 0);
+        int16_t vy = moveDown ? static_cast<int16_t>(effectiveSpeed) : static_cast<int16_t>(-effectiveSpeed);
+
+        if (vel.getVy() != vy) {
+            vel.setVy(vy);
+
+            if (entityId < netIds.size() && netIds[entityId]) {
+                this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+            }
+        }
     }
 }

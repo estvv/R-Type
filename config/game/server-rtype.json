@@ -49,6 +49,13 @@
                 "patrol_attack"
             ]
         },
+        "BIG_BOSS": {
+            "patterns": [
+                {
+                    "type": "boss"
+                }
+            ]
+        },
         "HEAD_BOSS": {
             "patterns": [
                 {

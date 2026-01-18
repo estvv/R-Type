@@ -37,7 +37,7 @@
     "entities": [
         {
             "ref": 30,
-            "rectangle": { "w": 3000, "h": 300 },
+            "rectangle": { "w": 2000, "h": 300 },
             "position": { "x": 0, "y": 900 }
         },
         {

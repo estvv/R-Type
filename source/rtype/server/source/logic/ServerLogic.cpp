@@ -623,7 +623,12 @@ namespace server::logic
             int damage = damages[attacker]->getDamageAmount();
 
             if (lives[victim]) {
-                lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
+                int16_t oldHealth = lives[victim]->getHealth();
+                lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
+
+                engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
+                                              std::to_string(lives[victim]->getHealth()));
+
                 if (lives[victim]->getHealth() <= 0) {
                     pendingKills.push_back(victimNetId);
                 }
@@ -668,8 +673,8 @@ namespace server::logic
                     }
                 } else if (pu->getType() == rtype::components::PowerUpType::HEAL) {
                     if (lives[playerEnt]) {
-                        int8_t maxHealth = lives[playerEnt]->getMaxHealth();
-                        int8_t newHealth = static_cast<int8_t>(lives[playerEnt]->getHealth() + static_cast<int8_t>(pu->getValue()));
+                        int16_t maxHealth = lives[playerEnt]->getMaxHealth();
+                        int16_t newHealth = static_cast<int16_t>(lives[playerEnt]->getHealth() + static_cast<int16_t>(pu->getValue()));
 
                         if (newHealth > maxHealth)
                             newHealth = maxHealth;
