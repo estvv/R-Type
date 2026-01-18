@@ -14,12 +14,12 @@ namespace server::events
     {
     }
 
-    auto BulletFiredEvent::getBulletId() const -> uint32_t
+    auto BulletFiredEvent::getBulletId(void) const -> uint32_t
     {
         return _bulletId;
     }
 
-    auto BulletFiredEvent::getOwnerId() const -> uint32_t
+    auto BulletFiredEvent::getOwnerId(void) const -> uint32_t
     {
         return _ownerId;
     }

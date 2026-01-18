@@ -36,14 +36,14 @@ namespace server::events
              *
              * @return uint32_t The network ID of the bullet
              */
-            auto getBulletId() const -> uint32_t;
+            auto getBulletId(void) const -> uint32_t;
 
             /**
              * @brief Get the Owner Network ID
              *
              * @return uint32_t The network ID of the owner
              */
-            auto getOwnerId() const -> uint32_t;
+            auto getOwnerId(void) const -> uint32_t;
 
         private:
             /**
