@@ -64,17 +64,25 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed, std::vector<VelocityUpdate> &updates) -> void
+    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float baseSpeed, std::vector<VelocityUpdate> &updates) -> void
     {
         auto &netIds = r.getComponents<NetworkID>();
-        float amplitude = 100.0F;
+        float amplitude = ai.getParam(AIPatternType::VERTICAL, "amplitude", 100.0F);
+        float speed = ai.getParam(AIPatternType::VERTICAL, "speed", baseSpeed);
+        float direction = ai.getParam(AIPatternType::VERTICAL, "direction", -1.0F);
         float currentY = static_cast<float>(pos.getY());
         float startY = ai.getStartY();
 
         bool velocityChanged = false;
 
+        int16_t targetVx = static_cast<int16_t>(-speed);
+        if (vel.getVx() != targetVx) {
+            vel.setVx(targetVx);
+            velocityChanged = true;
+        }
+
         if (vel.getVy() == 0) {
-            vel.setVy(static_cast<int16_t>(speed));
+            vel.setVy(static_cast<int16_t>(-1.0F * direction * speed));
             velocityChanged = true;
         }
 

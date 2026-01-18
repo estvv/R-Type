@@ -5,13 +5,13 @@
             "patterns": [
                 {
                     "type": "vertical",
-                    "amplitude": 200,
+                    "amplitude": 50,
                     "speed": 50
                 },
                 {
                     "type": "shoot_on_sight",
-                    "sight_range": 500,
-                    "sight_tolerance_y": 50
+                    "sight_range": 1000,
+                    "sight_tolerance_y": 200
                 }
             ]
         },

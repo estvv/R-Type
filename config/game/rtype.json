@@ -5,7 +5,7 @@
             "network": { "id": -1 },
             "type": { "ref": 0 },
             "viewport": { "w": 1920, "h": 1080 },
-            "scroll": { "speed": 125, "offset": 0, "stop_x": 500 },
+            "scroll": { "speed": 125, "offset": 0, "stop_x": 2900 },
             "position": { "x": -50, "y": -50 }
         },
         "PLAYER": {
@@ -96,7 +96,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 5 },
+            "speed": { "speed": 10 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
@@ -108,8 +108,8 @@
             "life": { "health": 25, "maxHealth": 25 },
             "weapon": {
                 "projectile_ref": 21,
-                "fire_rate": 0.8,
-                "velocity": { "x": -100, "y": 0 }
+                "fire_rate": 0.5,
+                "velocity": { "x": -300, "y": 0 }
             },
             "scale": { "factor": 2.5 }
         },

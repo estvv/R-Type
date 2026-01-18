@@ -20,12 +20,12 @@
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
 #include "components/Speed.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
-#include "components/Scale.hpp"
-#include "components/Scroll.hpp"
 
 #include "events/Events.hpp"
 
