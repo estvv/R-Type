@@ -439,21 +439,16 @@ namespace client::logic
             auto &ids = registry.getComponents<graphic::components::MenuID>();
 
             std::string lobbyName = "New Lobby";
-            std::string password;
 
             for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
                 if (id.getID() == 2) {
                     lobbyName = input.getValue();
                 }
-
-                if (id.getID() == 3) {
-                    password = input.getValue();
-                }
             }
 
             sceneManager->changeScene(13, true);
 
-            engine->getEngine()->publish<rtype::events::LobbyCreateEvent>({rtype::enums::EventOrigin::LOCAL, 4, lobbyName, password});
+            engine->getEngine()->publish<rtype::events::LobbyCreateEvent>({rtype::enums::EventOrigin::LOCAL, 4, lobbyName});
 
             return;
         }
@@ -465,7 +460,7 @@ namespace client::logic
 
             sceneManager->changeScene(13, true);
 
-            engine->getEngine()->publish<rtype::events::LobbyJoinEvent>({rtype::enums::EventOrigin::LOCAL, id, "", game::network::Endpoint{}});
+            engine->getEngine()->publish<rtype::events::LobbyJoinEvent>({rtype::enums::EventOrigin::LOCAL, id, game::network::Endpoint{}});
 
             return;
         }

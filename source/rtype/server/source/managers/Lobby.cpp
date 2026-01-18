@@ -11,8 +11,8 @@
 
 namespace server::managers
 {
-    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::string &password) :
-        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _password(password), _isRunning(false)
+    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name) :
+        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _isRunning(false)
     {
     }
 
@@ -116,21 +116,6 @@ namespace server::managers
     auto Lobby::getName(void) const -> const std::string &
     {
         return this->_name;
-    }
-
-    auto Lobby::setPassword(const std::string &password) -> void
-    {
-        this->_password = password;
-    }
-
-    auto Lobby::getPassword(void) const -> const std::string &
-    {
-        return this->_password;
-    }
-
-    auto Lobby::isPublic(void) const -> bool
-    {
-        return this->_password.empty();
     }
 
     auto Lobby::isFull(void) const -> bool

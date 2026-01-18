@@ -15,6 +15,5 @@ namespace rtype::network
     {
         public:
             uint32_t lobbyId;
-            char password[32];
     };
 }

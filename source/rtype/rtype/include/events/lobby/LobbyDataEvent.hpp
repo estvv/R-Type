@@ -24,11 +24,13 @@ namespace rtype::events
              * @param lobbyId The ID of the lobby
              * @param ownerId The owner network ID
              * @param name The lobby name
-             * @param isPrivate Is the lobby password protected
              * @param currentPlayers Number of players in lobby
              */
-            LobbyDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, uint32_t lobbyId, uint32_t ownerId, const std::string &name, bool isPrivate, uint8_t currentPlayers);
+            LobbyDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, uint32_t lobbyId, uint32_t ownerId, const std::string &name, uint8_t currentPlayers);
 
+            /**
+             * @brief Destroy the Lobby Data Event object
+             */
             ~LobbyDataEvent() = default;
 
             /**
@@ -60,13 +62,6 @@ namespace rtype::events
             auto getName(void) const -> const std::string &;
 
             /**
-             * @brief Get the Is Private object
-             *
-             * @return true if the lobby is password protected, false otherwise
-             */
-            auto isPrivate(void) const -> bool;
-
-            /**
              * @brief Get the Current Players object
              *
              * @return uint8_t The number of players currently in the lobby
@@ -93,11 +88,6 @@ namespace rtype::events
              * @brief The lobby name
              */
             std::string _name;
-
-            /**
-             * @brief Is the lobby password protected
-             */
-            bool _isPrivate;
 
             /**
              * @brief The number of players currently in the lobby

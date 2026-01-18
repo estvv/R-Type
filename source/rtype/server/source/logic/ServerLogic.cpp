@@ -161,7 +161,7 @@ namespace server::logic
 
         for (const auto &[id, lobby] : lobbies) {
             engine->getEngine()->publish<rtype::events::LobbyDataEvent>(
-                {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), !lobby->isPublic(), lobby->getPlayerCount()});
+                {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), lobby->getPlayerCount()});
         }
     }
 
@@ -195,7 +195,7 @@ namespace server::logic
             return;
         }
 
-        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName(), event.getLobbyPassword());
+        const uint32_t lobbyId = lobbyManager->createLobby(networkId, event.getMaxPlayers(), event.getLobbyName());
         auto lobby = lobbyManager->getLobby(lobbyId);
 
         if (lobby) {
@@ -293,12 +293,6 @@ namespace server::logic
             return;
         }
 
-        if (!lobby->isPublic() && lobby->getPassword() != event.getLobbyPassword()) {
-            engine::logger::Logger::warn("LobbyJoin: Client " + std::to_string(networkId) + " provided wrong password for Lobby " + std::to_string(lobby->getId()) + ".");
-            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 3}); // 3 = WRONG PASSWORD
-            return;
-        }
-
         if (lobby->isFull()) {
             engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(lobby->getId()) + " is full. Client " + std::to_string(networkId) + " cannot join.");
             engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 2}); // 2 = FULL
@@ -378,8 +372,7 @@ namespace server::logic
 
                 engine::logger::Logger::info("Lobby " + std::to_string(lobby->getId()) + ": New owner is " + std::to_string(newOwnerId));
 
-                auto ownerPacket =
-                    rtype::network::packLobbyDataEvent({rtype::enums::EventOrigin::LOCAL, 0, lobby->getId(), newOwnerId, lobby->getName(), !lobby->isPublic(), lobby->getPlayerCount()}).getPacket();
+                auto ownerPacket = rtype::network::packLobbyDataEvent({rtype::enums::EventOrigin::LOCAL, 0, lobby->getId(), newOwnerId, lobby->getName(), lobby->getPlayerCount()}).getPacket();
                 lobby->broadcast(handler, ownerPacket);
             }
         }
