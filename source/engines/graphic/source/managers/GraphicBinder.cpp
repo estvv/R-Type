@@ -56,8 +56,12 @@ namespace graphic::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 std::string text = static_cast<std::string>(config["value"]);
                 float fontSize = config.hasKey("size") ? static_cast<float>(config["size"]) : 20.0F;
+                float r = config.hasKey("color") && config["color"].hasKey("r") ? static_cast<float>(config["color"]["r"]) : 255;
+                float g = config.hasKey("color") && config["color"].hasKey("g") ? static_cast<float>(config["color"]["g"]) : 255;
+                float b = config.hasKey("color") && config["color"].hasKey("b") ? static_cast<float>(config["color"]["b"]) : 255;
+                float a = config.hasKey("color") && config["color"].hasKey("a") ? static_cast<float>(config["color"]["a"]) : 255;
 
-                builder.with<graphic::components::Text>(text, fontSize, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
+                builder.with<graphic::components::Text>(text, fontSize, engine::math::ColorRGBA(r, g, b, a), engine::math::DEFAULT_TRANSPARENT);
             });
 
         factory.bindComponent(
@@ -100,7 +104,13 @@ namespace graphic::managers
                 r.registerComponent<graphic::components::Highlight>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                builder.with<graphic::components::Highlight>(static_cast<bool>(config));
+                bool enabled = config.hasKey("enabled") && static_cast<bool>(config["enabled"]);
+                float r = config.hasKey("color") && config["color"].hasKey("r") ? static_cast<float>(config["color"]["r"]) : 255;
+                float g = config.hasKey("color") && config["color"].hasKey("g") ? static_cast<float>(config["color"]["g"]) : 255;
+                float b = config.hasKey("color") && config["color"].hasKey("b") ? static_cast<float>(config["color"]["b"]) : 255;
+                float a = config.hasKey("color") && config["color"].hasKey("a") ? static_cast<float>(config["color"]["a"]) : 255;
+
+                builder.with<graphic::components::Highlight>(enabled, engine::math::ColorRGBA(r, g, b, a));
             });
 
         factory.bindComponent(
