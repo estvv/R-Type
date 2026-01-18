@@ -418,7 +418,8 @@ namespace client::logic
         rtype::logic::onEntityUpdateScroll(engine, event);
     }
 
-    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::UIActionEvent &event) -> void
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,
+                    const rtype::events::UIActionEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 

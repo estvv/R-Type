@@ -274,7 +274,8 @@ namespace client::logic
      * @param event The UIActionEvent
      * @param sceneManager The scene manager
      */
-    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::UIActionEvent &event) -> void;
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,
+                    const rtype::events::UIActionEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event
