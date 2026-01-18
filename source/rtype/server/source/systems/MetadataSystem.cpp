@@ -23,6 +23,8 @@ namespace server::systems
             return;
         }
 
+        auto events = std::vector<rtype::events::GameUpdateMetadataEvent>{};
+
         for (auto [id, netId] : engine::ecs::Zipper(networkIds)) {
             std::string username = server::logic::getPlayerName(netId.getID());
 
@@ -30,7 +32,11 @@ namespace server::systems
                 continue;
             }
 
-            this->_eventManager->publish<rtype::events::GameUpdateMetadataEvent>(rtype::events::GameUpdateMetadataEvent{rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, 0, username});
+            events.emplace_back(rtype::events::GameUpdateMetadataEvent{rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, 0, username});
+        }
+
+        for (auto &event : events) {
+            this->_eventManager->publish<rtype::events::GameUpdateMetadataEvent>(event);
         }
     }
 }

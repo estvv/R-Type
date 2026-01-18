@@ -511,7 +511,7 @@ namespace client::logic
             sceneManager->changeScene(13, true);
             g_currentScene = 13;
 
-            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &textComps = registry.getComponents<engine::components::Text>();
             auto &idComps = registry.getComponents<graphic::components::MenuID>();
             for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
                 if (menuId.getID() == 3) {
@@ -532,7 +532,7 @@ namespace client::logic
 
             auto &netIds = registry.getComponents<game::components::NetworkID>();
             auto &types = registry.getComponents<rtype::components::Type>();
-            auto &texts = registry.getComponents<graphic::components::Text>();
+            auto &texts = registry.getComponents<engine::components::Text>();
 
             for (auto &&[_, netId, type, txt] : engine::ecs::Zipper(netIds, types, texts)) {
                 if (type.getType() == 105 && netId.getID() == id) {
@@ -549,7 +549,7 @@ namespace client::logic
             sceneManager->changeScene(13, true);
             g_currentScene = 13;
 
-            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &textComps = registry.getComponents<engine::components::Text>();
             auto &idComps = registry.getComponents<graphic::components::MenuID>();
             for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
                 if (menuId.getID() == 3) {
