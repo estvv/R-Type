@@ -301,6 +301,18 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE), packet}};
     }
 
+    auto packEntityUpdateScrollEvent(const events::EntityUpdateScrollEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateScrollPacket packet = empty<EntityUpdateScrollPacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.speed = event.getSpeed();
+        packet.offset = event.getOffset();
+        packet.stopX = event.getStopX();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_SCROLL), packet, true}};
+    }
+
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData
     {
         DevDirectConnectPacket packet = empty<DevDirectConnectPacket>();

@@ -230,6 +230,10 @@ namespace client::managers
             client::logic::onEntityUpdateRectangle(engine, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateScrollEvent>([engine](const rtype::events::EntityUpdateScrollEvent &event) -> void {
+            client::logic::onEntityUpdateScroll(engine, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {
             client::logic::onUIAction(engine, event, sceneManager);
         });

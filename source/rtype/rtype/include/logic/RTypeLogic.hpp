@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <algorithm>
+#include <optional>
+
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 
@@ -21,6 +24,8 @@
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
 
 #include "events/Events.hpp"
 
@@ -91,6 +96,14 @@ namespace rtype::logic
      * @param event The entity update velocity event
      */
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
+
+    /**
+     * @brief Update an entity's scroll based on a EntityUpdateScrollEvent
+     *
+     * @param engine The game engine
+     * @param event The entity update scroll event
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
 
     /**
      * @brief Update an entity's rectangle based on a EntityUpdateRectangleEvent

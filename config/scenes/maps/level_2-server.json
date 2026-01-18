@@ -18,27 +18,40 @@
         {
             "ref": 10,
             "position": { "x": 300, "y": 300 }
+        },
+        {
+            "ref": 10,
+            "position": { "x": 300, "y": 500 }
+        },
+        {
+            "ref": 10,
+            "position": { "x": 300, "y": 700 }
         }
     ],
     "setup_entities": [
         {
             "ref": 0,
-            "position": { "x": 0, "y": 0 }
+            "position": { "x": 0, "y": 0 },
+            "scroll": { "speed": 125, "offset": 0, "stop_x": 1000 }
         }
     ],
     "entities": [
         {
             "ref": 30,
-            "rectangle": { "w": 1500, "h": 300 },
+            "rectangle": { "w": 3000, "h": 300 },
             "position": { "x": 0, "y": 900 }
         },
         {
+            "ref": 20,
+            "position": { "x": 1000, "y": 500 }
+        },
+        {
             "ref": 28,
-            "position": { "x": 2025, "y": 504 }
+            "position": { "x": 3525, "y": 504 }
         },
         {
             "ref": 27,
-            "position": { "x": 1800, "y": 200 }
+            "position": { "x": 2700, "y": 200 }
         }
     ]
 }

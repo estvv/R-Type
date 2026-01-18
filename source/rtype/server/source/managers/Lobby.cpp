@@ -7,6 +7,8 @@
 
 #include "managers/Lobby.hpp"
 #include <algorithm>
+#include <cstdlib>
+#include <ctime>
 #include "managers/ServerSetup.hpp"
 
 namespace server::managers
@@ -149,7 +151,13 @@ namespace server::managers
         this->_gameEngine->getEngine()->getRegistry().addComponent(driverEntity, server::managers::ServerDriver{this->_networkHandler});
 
         try {
-            int mapId = 2; //! todo get from rdm
+            static bool seeded = false;
+            if (!seeded) {
+                std::srand(static_cast<unsigned int>(std::time(nullptr)));
+                seeded = true;
+            }
+            int mapId = std::rand() % 3 + 1;
+
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
             sceneManager->init(serverConfig);

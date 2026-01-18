@@ -269,6 +269,16 @@ namespace rtype::network
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.vx, pkt.vy};
     }
 
+    auto unpackEntityUpdateScrollEvent(const game::network::NetworkData &data) -> events::EntityUpdateScrollEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        EntityUpdateScrollPacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.speed, pkt.offset, pkt.stopX};
+    }
+
     auto unpackEntityUpdateRectangleEvent(const game::network::NetworkData &data) -> events::EntityUpdateRectangleEvent
     {
         game::network::Packet packet = data.getPacket();

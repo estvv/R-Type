@@ -66,6 +66,17 @@
             }
         },
         {
+            "id": 10,
+            "text": {
+                "value": "Map: Random",
+                "size": 30
+            },
+            "position": {
+                "x": 820,
+                "y": 150
+            }
+        },
+        {
             "ref": 101,
             "id": 1,
             "text": {

@@ -75,6 +75,14 @@ namespace server::logic
 
             eventManager->publish<rtype::events::EntityUpdateRectangleEvent>({rtype::enums::EventOrigin::LOCAL, networkId, rectW, rectH});
         }
+
+        if (spawnEntry.hasKey("scroll")) {
+            float speed = static_cast<float>(spawnEntry["scroll"]["speed"]);
+            float offset = static_cast<float>(spawnEntry["scroll"]["offset"]);
+            float stopX = static_cast<float>(spawnEntry["scroll"]["stop_x"]);
+
+            eventManager->publish<rtype::events::EntityUpdateScrollEvent>({rtype::enums::EventOrigin::LOCAL, networkId, speed, offset, stopX});
+        }
     }
 
     auto onNetworkConnect(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::NetworkConnectEvent &event) -> void
@@ -750,6 +758,16 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             rtype::logic::onEntityUpdateRectangle(engine, event);
             server::protocol::handleSendEntityUpdateRectangle(handler, event);
+        }
+    }
+
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateScrollEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            rtype::logic::onEntityUpdateScroll(engine, event);
+            server::protocol::handleSendEntityUpdateScroll(handler, event);
         }
     }
 

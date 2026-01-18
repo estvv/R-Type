@@ -260,6 +260,14 @@ namespace client::logic
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateScrollEvent
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
      * @brief Handle a UI_ACTION event
      *
      * @param engine The game engine
