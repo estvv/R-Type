@@ -32,7 +32,7 @@ namespace server::systems
                 continue;
             }
 
-            events.emplace_back(rtype::events::GameUpdateMetadataEvent{rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, 0, username});
+            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, 0, username);
         }
 
         for (auto &event : events) {
