@@ -24,7 +24,7 @@ namespace graphic::systems
             }
 
             if ((hovers[i] && hovers[i]->isHovered()) || (focus[i] && focus[i]->isFocused())) {
-                this->_graphics->drawRectangleLines(static_cast<float>(pos.getX()), static_cast<float>(pos.getY()), rect.getWidth(), rect.getHeight(), 2.0F, engine::math::DEFAULT_WHITE);
+                this->_graphics->drawRectangleLines(static_cast<float>(pos.getX()), static_cast<float>(pos.getY()), rect.getWidth(), rect.getHeight(), 2.0F, high.getColor());
             }
         }
     }

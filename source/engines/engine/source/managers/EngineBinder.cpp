@@ -81,7 +81,12 @@ namespace engine::managers
                 float w = static_cast<float>(config["w"]);
                 float h = static_cast<float>(config["h"]);
 
-                builder.with<engine::components::Rectangle>(w, h);
+                float r = config.hasKey("color") && config["color"].hasKey("r") ? static_cast<float>(config["color"]["r"]) : 255;
+                float g = config.hasKey("color") && config["color"].hasKey("g") ? static_cast<float>(config["color"]["g"]) : 255;
+                float b = config.hasKey("color") && config["color"].hasKey("b") ? static_cast<float>(config["color"]["b"]) : 255;
+                float a = config.hasKey("color") && config["color"].hasKey("a") ? static_cast<float>(config["color"]["a"]) : 255;
+
+                builder.with<engine::components::Rectangle>(w, h, engine::math::ColorRGBA(r, g, b, a));
             });
     }
 

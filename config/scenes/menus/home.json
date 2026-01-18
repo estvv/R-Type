@@ -1,5 +1,10 @@
 {
     "game": "config/scenes/menus/menu.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -21,8 +26,18 @@
                 "size": 80
             },
             "position": {
-                "x": 820,
-                "y": 100
+                "x": 0,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
             }
         },
         {
@@ -33,12 +48,18 @@
                 "size": 35
             },
             "position": {
-                "x": 850,
+                "x": 840,
                 "y": 300
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "callback": {
                 "action": "GOTO_LOBBY_BROWSER"
@@ -52,12 +73,18 @@
                 "size": 35
             },
             "position": {
-                "x": 850,
+                "x": 840,
                 "y": 450
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "callback": {
                 "action": "GOTO_SETTINGS"
@@ -71,12 +98,18 @@
                 "size": 35
             },
             "position": {
-                "x": 850,
+                "x": 840,
                 "y": 600
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "EXIT_GAME"
@@ -87,11 +120,17 @@
             "id": 4,
             "position": {
                 "x": 50,
-                "y": 990
+                "y": 970
             },
             "rectangle": {
                 "w": 400,
-                "h": 50
+                "h": 70,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "text_input": {
                 "maxLen": 32,

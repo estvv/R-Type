@@ -12,6 +12,7 @@ namespace client::logic
     static uint32_t g_myNetworkId = 0;
     static uint32_t g_myPlayerNetworkId = 0;
     static bool g_isReady = false;
+    static int g_currentScene = 10;
 
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void
     {
@@ -30,6 +31,8 @@ namespace client::logic
         g_myNetworkId = event.getNetworkId();
 
         sceneManager->changeScene(11, true);
+        g_currentScene = 11;
+
         engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
     }
 
@@ -75,15 +78,20 @@ namespace client::logic
 
     auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void
     {
+        if (g_currentScene != 11) {
+            return;
+        }
+
         auto &registry = engine->getEngine()->getRegistry();
         auto &texts = registry.getComponents<graphic::components::Text>();
         auto &types = registry.getComponents<rtype::components::Type>();
         auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &rects = registry.getComponents<engine::components::Rectangle>();
 
         engine::ecs::Entity slotEntity = engine::ecs::Entity(std::numeric_limits<std::size_t>::max());
 
         for (auto &&[i, netId, type] : engine::ecs::Zipper(netIds, types)) {
-            if (type.getType() == 8 && netId.getID() == event.getLobbyId()) {
+            if (type.getType() == 105 && netId.getID() == event.getLobbyId()) {
                 slotEntity = engine::ecs::Entity(i);
 
                 break;
@@ -94,7 +102,7 @@ namespace client::logic
             std::size_t slotCount = 0;
 
             for (auto &&[_, type] : engine::ecs::Zipper(types)) {
-                if (type.getType() == 8) {
+                if (type.getType() == 105) {
                     slotCount++;
                 }
             }
@@ -108,7 +116,11 @@ namespace client::logic
 
             if (slotEntity < positions.size() && positions[slotEntity]) {
                 positions[slotEntity]->setX(static_cast<int16_t>(100 + ((slotCount % 3) * 585)));
-                positions[slotEntity]->setY(static_cast<int16_t>(250 + ((slotCount / 3) * 150)));
+                positions[slotEntity]->setY(static_cast<int16_t>(300 + ((slotCount / 3) * 120)));
+            }
+
+            if (rects[slotEntity]) {
+                rects[slotEntity]->setColor(engine::math::ColorRGBA(0, 0, 0, 150));
             }
         }
 
@@ -169,11 +181,12 @@ namespace client::logic
         auto &texts = registry.getComponents<graphic::components::Text>();
         auto &types = registry.getComponents<rtype::components::Type>();
         auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &rects = registry.getComponents<engine::components::Rectangle>();
 
         engine::ecs::Entity slotEntity = engine::ecs::Entity(std::numeric_limits<std::size_t>::max());
 
         for (auto &&[i, netId, type] : engine::ecs::Zipper(netIds, types)) {
-            if (type.getType() == 30 && netId.getID() == event.getNetworkId()) {
+            if (type.getType() == 105 && netId.getID() == event.getNetworkId()) {
                 slotEntity = engine::ecs::Entity(i);
 
                 break;
@@ -192,7 +205,7 @@ namespace client::logic
             std::size_t slotCount = 0;
 
             for (auto &&[i, type] : engine::ecs::Zipper(types)) {
-                if (type.getType() == 30) {
+                if (type.getType() == 105) {
                     slotCount++;
                 }
             }
@@ -201,10 +214,19 @@ namespace client::logic
             netIds[slotEntity]->setID(event.getNetworkId());
 
             auto &positions = registry.getComponents<engine::components::Position>();
-            positions[slotEntity]->setY(static_cast<int16_t>(250 + (slotCount * 80)));
+            positions[slotEntity]->setX(710);
+            positions[slotEntity]->setY(static_cast<int16_t>(300 + (slotCount * 90)));
         }
 
         texts[slotEntity]->setText(event.getNetworkId() == g_myNetworkId ? event.getUsername() + " (Me)" : event.getUsername());
+
+        if (slotEntity < rects.size() && rects[slotEntity]) {
+            if (event.getStatus() == rtype::enums::LobbyPlayerStatus::READY) {
+                rects[slotEntity]->setColor(engine::math::ColorRGBA(60, 175, 95, 255));
+            } else {
+                rects[slotEntity]->setColor(engine::math::ColorRGBA(240, 60, 60, 255));
+            }
+        }
     }
 
     auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
@@ -213,17 +235,22 @@ namespace client::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendLobbyReady(handler, event);
-        } else {
-            auto &registry = engine->getEngine()->getRegistry();
-            auto &texts = registry.getComponents<graphic::components::Text>();
-            auto &netIds = registry.getComponents<game::components::NetworkID>();
-            auto &types = registry.getComponents<rtype::components::Type>();
+        }
 
-            for (auto &&[i, netId, type, text] : engine::ecs::Zipper(netIds, types, texts)) {
-                if (type.getType() == 30 && netId.getID() == event.getNetworkId()) {
-                    // TODO: Update color
-                    break;
+        auto &registry = engine->getEngine()->getRegistry();
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &types = registry.getComponents<rtype::components::Type>();
+        auto &rects = registry.getComponents<engine::components::Rectangle>();
+
+        for (auto &&[i, netId, type, rect] : engine::ecs::Zipper(netIds, types, rects)) {
+            if (type.getType() == 105 && netId.getID() == event.getNetworkId()) {
+                if (event.getIsReady()) {
+                    rect.setColor(engine::math::ColorRGBA(60, 175, 95, 255));
+                } else {
+                    rect.setColor(engine::math::ColorRGBA(240, 60, 60, 255));
                 }
+
+                break;
             }
         }
     }
@@ -253,6 +280,7 @@ namespace client::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             sceneManager->changeScene(event.getMapId(), true);
+            g_currentScene = event.getMapId();
         }
     }
 
@@ -290,6 +318,7 @@ namespace client::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             sceneManager->changeScene(event.getSceneId(), true);
+            g_currentScene = event.getSceneId();
         }
     }
 
@@ -387,6 +416,7 @@ namespace client::logic
 
         if (action == "GOTO_HOME") {
             sceneManager->changeScene(10, true);
+            g_currentScene = 10;
 
             return;
         }
@@ -412,6 +442,7 @@ namespace client::logic
 
             if (action == "GOTO_LOBBY_BROWSER_ONLY") {
                 sceneManager->changeScene(11, true);
+                g_currentScene = 11;
             }
 
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
@@ -429,6 +460,7 @@ namespace client::logic
             engine::logger::Logger::info("Action: Requesting Lobby Creation");
 
             sceneManager->changeScene(12, true);
+            g_currentScene = 12;
 
             return;
         }
@@ -438,15 +470,24 @@ namespace client::logic
             auto &inputs = registry.getComponents<graphic::components::TextInput>();
             auto &ids = registry.getComponents<graphic::components::MenuID>();
 
-            std::string lobbyName = "New Lobby";
+            std::string lobbyName = "Hello World";
 
             for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
-                if (id.getID() == 2) {
+                if (id.getID() == 2 && !input.getValue().empty()) {
                     lobbyName = input.getValue();
                 }
             }
 
             sceneManager->changeScene(13, true);
+            g_currentScene = 13;
+
+            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &idComps = registry.getComponents<graphic::components::MenuID>();
+            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
+                if (menuId.getID() == 3) {
+                    txt.setText(lobbyName);
+                }
+            }
 
             engine->getEngine()->publish<rtype::events::LobbyCreateEvent>({rtype::enums::EventOrigin::LOCAL, 4, lobbyName});
 
@@ -455,10 +496,36 @@ namespace client::logic
 
         if (action.starts_with("JOIN_LOBBY ")) {
             uint32_t id = std::stoul(action.substr(11));
+            std::string lobbyName = "Lobby";
 
             engine::logger::Logger::info("Action: Joining Lobby " + action.substr(11));
 
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
+            auto &types = registry.getComponents<rtype::components::Type>();
+            auto &texts = registry.getComponents<graphic::components::Text>();
+
+            for (auto &&[_, netId, type, txt] : engine::ecs::Zipper(netIds, types, texts)) {
+                if (type.getType() == 105 && netId.getID() == id) {
+                    size_t pos = txt.getText().find("] ");
+
+                    if (pos != std::string::npos) {
+                        lobbyName = txt.getText().substr(pos + 2);
+                    }
+
+                    break;
+                }
+            }
+
             sceneManager->changeScene(13, true);
+            g_currentScene = 13;
+
+            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &idComps = registry.getComponents<graphic::components::MenuID>();
+            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
+                if (menuId.getID() == 3) {
+                    txt.setText(lobbyName);
+                }
+            }
 
             engine->getEngine()->publish<rtype::events::LobbyJoinEvent>({rtype::enums::EventOrigin::LOCAL, id, game::network::Endpoint{}});
 
@@ -471,6 +538,7 @@ namespace client::logic
             engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
 
             sceneManager->changeScene(11, true);
+            g_currentScene = 11;
 
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
 

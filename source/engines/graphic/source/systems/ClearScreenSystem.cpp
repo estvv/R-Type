@@ -9,13 +9,13 @@
 
 namespace graphic::systems
 {
-    ClearScreenSystem::ClearScreenSystem(const std::shared_ptr<graphic::library::IRender> &graphics) :
-        _graphics(graphics)
+    ClearScreenSystem::ClearScreenSystem(const std::shared_ptr<graphic::library::IRender> &graphics, engine::math::ColorRGBA color) :
+        _graphics(graphics), _color(color)
     {
     }
 
     auto ClearScreenSystem::operator()(engine::ecs::Registry &) -> void
     {
-        this->_graphics->clearBackground(engine::math::DEFAULT_GRAY);
+        this->_graphics->clearBackground(this->_color);
     }
 }

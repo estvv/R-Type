@@ -1,5 +1,10 @@
 {
     "game": "config/game/rtype.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -19,8 +24,45 @@
                 "size": 80
             },
             "position": {
-                "x": 650,
+                "x": 0,
                 "y": 50
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
+            }
+        },
+        {
+            "ref": 100,
+            "id": 3,
+            "text": {
+                "value": "Loading...",
+                "size": 45,
+                "color": {
+                    "r": 200,
+                    "g": 200,
+                    "b": 200
+                }
+            },
+            "position": {
+                "x": 0,
+                "y": 160
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
             }
         },
         {
@@ -28,11 +70,21 @@
             "id": 1,
             "text": {
                 "value": "Ready",
-                "size": 30
+                "size": 35
             },
             "position": {
                 "x": 830,
-                "y": 800
+                "y": 920
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75,
+                "color": {
+                    "r": 60,
+                    "g": 175,
+                    "b": 95,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "TOGGLE_READY"
@@ -43,11 +95,21 @@
             "id": 2,
             "text": {
                 "value": "Leave",
-                "size": 30
+                "size": 35
             },
             "position": {
                 "x": 100,
-                "y": 900
+                "y": 920
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "LEAVE_LOBBY"

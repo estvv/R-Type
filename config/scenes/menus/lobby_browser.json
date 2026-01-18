@@ -1,5 +1,10 @@
 {
     "game": "config/scenes/menus/menu.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",
@@ -21,8 +26,18 @@
                 "size": 80
             },
             "position": {
-                "x": 650,
+                "x": 0,
                 "y": 50
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
             }
         },
         {
@@ -38,7 +53,13 @@
             },
             "rectangle": {
                 "w": 200,
-                "h": 75
+                "h": 75,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "GOTO_HOME"
@@ -57,7 +78,13 @@
             },
             "rectangle": {
                 "w": 200,
-                "h": 75
+                "h": 75,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "callback": {
                 "action": "REFRESH_LOBBY_LIST"
@@ -76,7 +103,13 @@
             },
             "rectangle": {
                 "w": 200,
-                "h": 75
+                "h": 75,
+                "color": {
+                    "r": 60,
+                    "g": 175,
+                    "b": 95,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "CREATE_LOBBY_REQUEST"

@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "math/ColorRGBA.hpp"
+
 namespace graphic::components
 {
     class Highlight
@@ -17,7 +19,7 @@ namespace graphic::components
              *
              * @param enabled initial enabled state (default: true)
              */
-            Highlight(bool enabled = true);
+            Highlight(bool enabled = true, engine::math::ColorRGBA color = engine::math::DEFAULT_WHITE);
 
             /**
              * @brief Copy constructor
@@ -62,16 +64,35 @@ namespace graphic::components
             auto isEnabled(void) const -> bool;
 
             /**
+             * @brief Get the Color of the Highlight
+             *
+             * @return rgba Highlight color
+             */
+            auto getColor(void) const -> engine::math::ColorRGBA;
+
+            /**
              * @brief Set the highlight state
              *
              * @param enabled new highlight state
              */
             auto setEnabled(bool enabled) -> void;
 
+            /**
+             * @brief Set the Color of the Highlight
+             *
+             * @param color New color
+             */
+            auto setColor(engine::math::ColorRGBA color) -> void;
+
         private:
             /**
              * @brief Highlight state
              */
             bool _enabled;
+
+            /**
+             * @brief Highlight color
+             */
+            engine::math::ColorRGBA _color;
     };
 }
