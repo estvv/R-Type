@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 struct EntityUpdateScrollPacket
 {
     public:
