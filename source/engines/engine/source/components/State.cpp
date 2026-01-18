@@ -7,9 +7,9 @@
 
 #include "components/State.hpp"
 
-namespace graphic::components
+namespace engine::components
 {
-    State::State(STATE_TYPE initialState) :
+    State::State(std::uint8_t initialState) :
         _currentState(initialState), _previousState(initialState), _stateTime(0.0F)
     {
     }
@@ -39,7 +39,7 @@ namespace graphic::components
         return *this;
     }
 
-    auto State::setNewState(STATE_TYPE newState) -> void
+    auto State::setNewState(std::uint8_t newState) -> void
     {
         if (this->_currentState != newState) {
             this->_previousState = this->_currentState;
@@ -53,12 +53,12 @@ namespace graphic::components
         this->_stateTime += dt;
     }
 
-    auto State::getCurrentState() const -> STATE_TYPE
+    auto State::getCurrentState() const -> std::uint8_t
     {
         return this->_currentState;
     }
 
-    auto State::getPreviousState() const -> STATE_TYPE
+    auto State::getPreviousState() const -> std::uint8_t
     {
         return this->_previousState;
     }

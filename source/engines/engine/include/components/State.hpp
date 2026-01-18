@@ -9,19 +9,9 @@
 
 #include <cstdint>
 #include <string>
-namespace graphic::components
+
+namespace engine::components
 {
-    enum STATE_TYPE : std::uint8_t
-    {
-        DEFAULT = 0,
-        STRAIGHT_DEFAULT,
-        DIAG_DEFAULT,
-        IDLE,
-        MOVING,
-        ATTACKING,
-        DYING,
-        INVINCIBLE
-    };
     class State
     {
         public:
@@ -30,7 +20,7 @@ namespace graphic::components
              *
              * @param initialState The initial state
              */
-            State(STATE_TYPE initialState);
+            State(std::uint8_t initialState);
 
             /**
              * @brief Copy constructor
@@ -72,7 +62,7 @@ namespace graphic::components
              *
              * @param newState The new state
              */
-            auto setNewState(STATE_TYPE newState) -> void;
+            auto setNewState(std::uint8_t newState) -> void;
 
             /**
              * @brief Add time to the current state
@@ -86,14 +76,14 @@ namespace graphic::components
              *
              * @return The current state
              */
-            auto getCurrentState() const -> STATE_TYPE;
+            auto getCurrentState() const -> std::uint8_t;
 
             /**
              * @brief Get the previous state
              *
              * @return The previous state
              */
-            auto getPreviousState() const -> STATE_TYPE;
+            auto getPreviousState() const -> std::uint8_t;
 
             /**
              * @brief Get the time spent in the current state
@@ -106,12 +96,12 @@ namespace graphic::components
             /**
              * @brief The current state
              */
-            STATE_TYPE _currentState;
+            std::uint8_t _currentState;
 
             /**
              * @brief The previous state
              */
-            STATE_TYPE _previousState;
+            std::uint8_t _previousState;
 
             /**
              * @brief The time spent in the current state
