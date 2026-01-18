@@ -169,11 +169,12 @@ namespace client::logic
         auto &texts = registry.getComponents<graphic::components::Text>();
         auto &types = registry.getComponents<rtype::components::Type>();
         auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &rects = registry.getComponents<engine::components::Rectangle>();
 
         engine::ecs::Entity slotEntity = engine::ecs::Entity(std::numeric_limits<std::size_t>::max());
 
         for (auto &&[i, netId, type] : engine::ecs::Zipper(netIds, types)) {
-            if (type.getType() == 30 && netId.getID() == event.getNetworkId()) {
+            if (type.getType() == 105 && netId.getID() == event.getNetworkId()) {
                 slotEntity = engine::ecs::Entity(i);
 
                 break;
@@ -192,7 +193,7 @@ namespace client::logic
             std::size_t slotCount = 0;
 
             for (auto &&[i, type] : engine::ecs::Zipper(types)) {
-                if (type.getType() == 30) {
+                if (type.getType() == 105) {
                     slotCount++;
                 }
             }
@@ -201,10 +202,19 @@ namespace client::logic
             netIds[slotEntity]->setID(event.getNetworkId());
 
             auto &positions = registry.getComponents<engine::components::Position>();
+            positions[slotEntity]->setX(660);
             positions[slotEntity]->setY(static_cast<int16_t>(250 + (slotCount * 80)));
         }
 
         texts[slotEntity]->setText(event.getNetworkId() == g_myNetworkId ? event.getUsername() + " (Me)" : event.getUsername());
+
+        if (slotEntity < rects.size() && rects[slotEntity]) {
+            if (event.getStatus() == rtype::enums::LobbyPlayerStatus::READY) {
+                rects[slotEntity]->setColor(engine::math::ColorRGBA(60, 175, 95, 255));
+            } else {
+                rects[slotEntity]->setColor(engine::math::ColorRGBA(240, 60, 60, 255));
+            }
+        }
     }
 
     auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void
@@ -213,17 +223,22 @@ namespace client::logic
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendLobbyReady(handler, event);
-        } else {
-            auto &registry = engine->getEngine()->getRegistry();
-            auto &texts = registry.getComponents<graphic::components::Text>();
-            auto &netIds = registry.getComponents<game::components::NetworkID>();
-            auto &types = registry.getComponents<rtype::components::Type>();
+        }
 
-            for (auto &&[i, netId, type, text] : engine::ecs::Zipper(netIds, types, texts)) {
-                if (type.getType() == 30 && netId.getID() == event.getNetworkId()) {
-                    // TODO: Update color
-                    break;
+        auto &registry = engine->getEngine()->getRegistry();
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &types = registry.getComponents<rtype::components::Type>();
+        auto &rects = registry.getComponents<engine::components::Rectangle>();
+
+        for (auto &&[i, netId, type, rect] : engine::ecs::Zipper(netIds, types, rects)) {
+            if (type.getType() == 105 && netId.getID() == event.getNetworkId()) {
+                if (event.getIsReady()) {
+                    rect.setColor(engine::math::ColorRGBA(60, 175, 95, 255));
+                } else {
+                    rect.setColor(engine::math::ColorRGBA(240, 60, 60, 255));
                 }
+
+                break;
             }
         }
     }
