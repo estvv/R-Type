@@ -215,7 +215,7 @@ namespace client::logic
 
             auto &positions = registry.getComponents<engine::components::Position>();
             positions[slotEntity]->setX(710);
-            positions[slotEntity]->setY(static_cast<int16_t>(250 + (slotCount * 80)));
+            positions[slotEntity]->setY(static_cast<int16_t>(300 + (slotCount * 90)));
         }
 
         texts[slotEntity]->setText(event.getNetworkId() == g_myNetworkId ? event.getUsername() + " (Me)" : event.getUsername());
@@ -481,6 +481,14 @@ namespace client::logic
             sceneManager->changeScene(13, true);
             g_currentScene = 13;
 
+            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &idComps = registry.getComponents<graphic::components::MenuID>();
+            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
+                if (menuId.getID() == 3) {
+                    txt.setText(lobbyName);
+                }
+            }
+
             engine->getEngine()->publish<rtype::events::LobbyCreateEvent>({rtype::enums::EventOrigin::LOCAL, 4, lobbyName});
 
             return;
@@ -488,11 +496,36 @@ namespace client::logic
 
         if (action.starts_with("JOIN_LOBBY ")) {
             uint32_t id = std::stoul(action.substr(11));
+            std::string lobbyName = "Lobby";
 
             engine::logger::Logger::info("Action: Joining Lobby " + action.substr(11));
 
+            auto &netIds = registry.getComponents<game::components::NetworkID>();
+            auto &types = registry.getComponents<rtype::components::Type>();
+            auto &texts = registry.getComponents<graphic::components::Text>();
+
+            for (auto &&[_, netId, type, txt] : engine::ecs::Zipper(netIds, types, texts)) {
+                if (type.getType() == 105 && netId.getID() == id) {
+                    size_t pos = txt.getText().find("] ");
+
+                    if (pos != std::string::npos) {
+                        lobbyName = txt.getText().substr(pos + 2);
+                    }
+
+                    break;
+                }
+            }
+
             sceneManager->changeScene(13, true);
             g_currentScene = 13;
+
+            auto &textComps = registry.getComponents<graphic::components::Text>();
+            auto &idComps = registry.getComponents<graphic::components::MenuID>();
+            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
+                if (menuId.getID() == 3) {
+                    txt.setText(lobbyName);
+                }
+            }
 
             engine->getEngine()->publish<rtype::events::LobbyJoinEvent>({rtype::enums::EventOrigin::LOCAL, id, game::network::Endpoint{}});
 
