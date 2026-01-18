@@ -19,7 +19,7 @@
                 "size": 80
             },
             "position": {
-                "x": 650,
+                "x": 660,
                 "y": 50
             }
         },
@@ -33,6 +33,16 @@
             "position": {
                 "x": 830,
                 "y": 800
+            },
+            "rectangle": {
+                "w": 230,
+                "h": 100,
+                "color": {
+                    "r": 60,
+                    "g": 175,
+                    "b": 95,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "TOGGLE_READY"
@@ -48,6 +58,16 @@
             "position": {
                 "x": 100,
                 "y": 900
+            },
+            "rectangle": {
+                "w": 230,
+                "h": 100,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "LEAVE_LOBBY"

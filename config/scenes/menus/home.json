@@ -38,7 +38,13 @@
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "callback": {
                 "action": "GOTO_LOBBY_BROWSER"
@@ -57,7 +63,13 @@
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "callback": {
                 "action": "GOTO_SETTINGS"
@@ -76,7 +88,13 @@
             },
             "rectangle": {
                 "w": 230,
-                "h": 100
+                "h": 100,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "callback": {
                 "action": "EXIT_GAME"
@@ -91,7 +109,13 @@
             },
             "rectangle": {
                 "w": 400,
-                "h": 50
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
             },
             "text_input": {
                 "maxLen": 32,
