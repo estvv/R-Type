@@ -282,6 +282,7 @@ namespace client::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             sceneManager->changeScene(event.getMapId(), true);
             g_currentScene = event.getMapId();
+            g_isReady = false;
         }
     }
 
