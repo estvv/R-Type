@@ -30,7 +30,7 @@ namespace client::systems
             float w = (rect.getWidth() - hitbox.getRightMargin() - hitbox.getLeftMargin()) * scale;
             float h = (rect.getHeight() - hitbox.getBottomMargin() - hitbox.getTopMargin()) * scale;
 
-            this->_graphics->drawRectangle(x, y, w, h, engine::math::ColorRGBA(0, 0, 255, 100));
+            this->_graphics->drawRectangle(x, y, w, h, engine::math::ColorRGBA(0, 128, 0, 100));
         }
     }
 }
