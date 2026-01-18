@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** RTYPE_third
+** R-Type
 ** File description:
 ** States
 */
