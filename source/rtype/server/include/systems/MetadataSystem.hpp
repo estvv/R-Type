@@ -18,7 +18,6 @@
 
 #include "events/game/GameUpdateMetadataEvent.hpp"
 
-#include "ecs/Zipper.hpp"
 #include "logger/Logger.hpp"
 
 namespace server::systems

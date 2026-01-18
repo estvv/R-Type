@@ -344,18 +344,14 @@ namespace client::logic
         if (event.getNetworkId() != g_myPlayerNetworkId) {
             auto &registry = engine->getEngine()->getRegistry();
             auto &drawables = registry.getComponents<graphic::components::Drawable>();
+            auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+            auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
-            try {
-                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
-                auto &controllables = registry.getComponents<rtype::components::Controllable>();
+            if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
+                engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(entity) + ")");
+                registry.removeComponent<rtype::components::Controllable>(entity);
 
-                if (registry.entityHasComponent<rtype::components::Controllable>(controllables, entity)) {
-                    engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(entity) + ")");
-                    registry.removeComponent<rtype::components::Controllable>(entity);
-
-                    drawables[entity]->setY(drawables[entity]->getY() + 32.0F);
-                }
-            } catch (...) {
+                drawables[entity]->setY(drawables[entity]->getY() + 32.0F);
             }
         }
     }
