@@ -229,9 +229,11 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_CLIENT_ACTION), packet, true}};
     }
 
-    auto packGameFinishedEvent(const events::GameFinishedEvent &) -> game::network::NetworkData
+    auto packGameFinishedEvent(const events::GameFinishedEvent &event) -> game::network::NetworkData
     {
         GameFinishedPacket packet = empty<GameFinishedPacket>();
+
+        packet.isWin = event.getIsWin() ? 1 : 0;
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_FINISHED), packet, true}};
     }

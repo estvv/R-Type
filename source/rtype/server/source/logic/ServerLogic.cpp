@@ -7,6 +7,7 @@
 
 #include "logic/ServerLogic.hpp"
 #include <vector>
+#include <algorithm>
 
 namespace server::logic
 {
@@ -723,6 +724,10 @@ namespace server::logic
                     processPowerUp(engine, entA, entB, event.getNetworkIdA(), powerups, hitboxes, speeds, weapons, lives);
                     processPowerUp(engine, entB, entA, event.getNetworkIdB(), powerups, hitboxes, speeds, weapons, lives);
 
+                    std::sort(pendingKills.begin(), pendingKills.end());
+                    auto last = std::unique(pendingKills.begin(), pendingKills.end());
+                    pendingKills.erase(last, pendingKills.end());
+
                     for (auto netId : pendingKills) {
                         engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, netId));
                     }
@@ -751,7 +756,7 @@ namespace server::logic
                 if (entity < types.size() && types[entity]) {
                     engine::logger::Logger::debug("Entity Type: " + std::to_string(types[entity]->getType()));
                     if (entity < ais.size() && ais[entity] && (ais[entity]->getType() & server::components::AIPatternType::BOSS)) {
-                        engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL});
+                        engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, true});
                     }
 
                     if (types[entity]->getType() == 10) {
@@ -766,7 +771,7 @@ namespace server::logic
                         engine::logger::Logger::debug("Player Count: " + std::to_string(playerCount));
 
                         if (playerCount <= 1) {
-                            engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL});
+                            engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, false});
                         }
                     }
                 } else {

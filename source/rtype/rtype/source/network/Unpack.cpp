@@ -216,7 +216,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.isWin != 0};
     }
 
     auto unpackEntitySpawnEvent(const game::network::NetworkData &data) -> events::EntitySpawnEvent

@@ -383,7 +383,7 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon *weapon, std::size_t entityId, float speed, bool isEnraged) -> void
+    auto AISystem::_updateBossPattern(Registry &r, Position &, Velocity &vel, AIPattern &, Weapon *weapon, std::size_t entityId, float speed, bool isEnraged) -> void
     {
         if (weapon) {
             weapon->setShootingRequest(true);
