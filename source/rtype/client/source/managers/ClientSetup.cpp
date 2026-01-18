@@ -189,6 +189,7 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([sceneManager](const rtype::events::GameStartEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameStart(event, sceneManager);
         });
 
@@ -206,6 +207,7 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameFinished(sceneManager, event);
         });
 
