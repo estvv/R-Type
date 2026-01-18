@@ -86,6 +86,11 @@ namespace game::network::handlers
              */
             auto getLastPacketSentTime(void) const -> std::chrono::steady_clock::time_point;
 
+            /**
+             * @brief Reset the connection state (reliability layer)
+             */
+            auto resetConnection(void) -> void;
+
         private:
             /**
              * @brief Asynchronous receive loop
