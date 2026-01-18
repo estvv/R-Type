@@ -9,10 +9,6 @@
             "id": 2,
             "path": "./config/scenes/maps/level_2-server.json"
         },
-        "level_3": {
-            "id": 3,
-            "path": "./config/scenes/maps/level_3-server.json"
-        },
         "tests_bit_unit": {
             "id": 20,
             "path": "./config/scenes/maps/tests/bit_unit-server.json"

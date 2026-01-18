@@ -296,6 +296,18 @@ namespace server::systems
         }
     }
 
+    // auto AISystem::_updatePatrolAttackPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void
+    // {
+    //     auto &netIds = r.getComponents<game::components::NetworkID>();
+
+    //     vel.setVx(static_cast<int16_t>(-speed));
+    //     vel.setVy(0);
+
+    //     if (entityId < netIds.size() && netIds[entityId]) {
+    //         this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+    //     }
+    // }
+
     auto AISystem::_updateGuardPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, double dt) -> void
     {
         auto &netIds = r.getComponents<NetworkID>();

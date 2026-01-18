@@ -9,10 +9,6 @@
             "id": 2,
             "path": "./config/scenes/maps/level_2-client.json"
         },
-        "level_3": {
-            "id": 3,
-            "path": "./config/scenes/maps/level_3-client.json"
-        },
         "home": {
             "id": 10,
             "path": "./config/scenes/menus/home.json"

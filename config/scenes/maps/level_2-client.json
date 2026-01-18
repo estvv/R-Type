@@ -9,8 +9,6 @@
         "DrawingStartSystem",
         "BackgroundRenderingSystem",
         "CameraStartSystem",
-        "HitboxRenderingSystem",
-        "RectRenderingSystem",
         "SpriteRenderingSystem",
         "TextRenderingSystem",
         "CameraEndSystem",

@@ -79,7 +79,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 800 },
-            "rate": { "rate": 0.15 },
+            "rate": { "rate": 1.0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -111,7 +111,7 @@
                 "fire_rate": 0.5,
                 "velocity": { "x": -300, "y": 0 }
             },
-            "scale": { "factor": 2.5 }
+            "scale": { "factor": 4.5 }
         },
         "SUOTRON_MISSILE": {
             "type": { "ref": 21 },
@@ -151,7 +151,7 @@
             "weapon": {
                 "projectile_ref": 23,
                 "fire_rate": 1.5,
-                "velocity": { "x": -100, "y": 0 }
+                "velocity": { "x": -300, "y": 0 }
             },
             "scale": { "factor": 5 }
         },
@@ -218,7 +218,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 125 },
+            "speed": { "speed": 400 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 4, "right": 5, "bottom": 4, "left": 5 },

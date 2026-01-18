@@ -6,6 +6,7 @@
 */
 
 #include "logic/ServerLogic.hpp"
+#include <vector>
 
 namespace server::logic
 {
@@ -613,9 +614,9 @@ namespace server::logic
         }
     }
 
-    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
+    auto processDamage(const std::shared_ptr<game::core::GameEngine> &, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
                        engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
-                       engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes) -> void
+                       engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, std::vector<uint32_t> &pendingKills) -> void
     {
         if (damages[attacker]) {
             int damage = damages[attacker]->getDamageAmount();
@@ -623,17 +624,17 @@ namespace server::logic
             if (lives[victim]) {
                 lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
                 if (lives[victim]->getHealth() <= 0) {
-                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                    pendingKills.push_back(victimNetId);
                 }
             } else {
                 if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
-                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                    pendingKills.push_back(victimNetId);
                 }
             }
 
             if (hitboxes[attacker] && (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
                 uint32_t attackerNetId = (attacker == entA) ? networkIdA : networkIdB;
-                engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
+                pendingKills.push_back(attackerNetId);
             }
         }
     }
@@ -708,11 +709,17 @@ namespace server::logic
                     auto &weapons = registry.getComponents<rtype::components::Weapon>();
                     auto &speeds = registry.getComponents<rtype::components::Speed>();
 
-                    processDamage(engine, entA, entB, event.getNetworkIdB(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
-                    processDamage(engine, entB, entA, event.getNetworkIdA(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
+                    std::vector<uint32_t> pendingKills;
+
+                    processDamage(engine, entA, entB, event.getNetworkIdB(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes, pendingKills);
+                    processDamage(engine, entB, entA, event.getNetworkIdA(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes, pendingKills);
 
                     processPowerUp(engine, entA, entB, event.getNetworkIdA(), powerups, hitboxes, speeds, weapons, lives);
                     processPowerUp(engine, entB, entA, event.getNetworkIdB(), powerups, hitboxes, speeds, weapons, lives);
+
+                    for (auto netId : pendingKills) {
+                        engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, netId));
+                    }
 
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Server Logic Error in onEntityCollision: " + std::string(e.what()));

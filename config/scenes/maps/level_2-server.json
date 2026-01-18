@@ -31,8 +31,7 @@
     "setup_entities": [
         {
             "ref": 0,
-            "position": { "x": 0, "y": 0 },
-            "scroll": { "speed": 125, "offset": 0, "stop_x": 1000 }
+            "position": { "x": 0, "y": 0 }
         }
     ],
     "entities": [
@@ -42,16 +41,76 @@
             "position": { "x": 0, "y": 900 }
         },
         {
-            "ref": 20,
-            "position": { "x": 1000, "y": 500 }
+            "ref": 24,
+            "position": { "x": 1500, "y": 50 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 1600, "y": 150 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 1700, "y": 250 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 1700, "y": 600 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 1600, "y": 700 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 1500, "y": 800 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2000, "y": 300 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2000, "y": 400 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2000, "y": 500 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2500, "y": 300 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2500, "y": 400 }
+        },
+        {
+            "ref": 26,
+            "position": { "x": 2500, "y": 700 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 2700, "y": 800 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 2700, "y": 50 }
+        },
+        {
+            "ref": 24,
+            "position": { "x": 3000, "y": 550 }
+        },
+        {
+            "ref": 92,
+            "position": { "x": 3400, "y": 200 }
         },
         {
             "ref": 28,
-            "position": { "x": 3525, "y": 504 }
+            "position": { "x": 4025, "y": 504 }
         },
         {
             "ref": 27,
-            "position": { "x": 2700, "y": 200 }
+            "position": { "x": 3800, "y": 200 }
         }
     ]
 }

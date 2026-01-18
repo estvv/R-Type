@@ -156,8 +156,8 @@ namespace server::managers
             //     std::srand(static_cast<unsigned int>(std::time(nullptr)));
             //     seeded = true;
             // }
-            // int mapId = std::rand() % 3 + 1;
-            int mapId = 1;
+            // int mapId = std::rand() % 2 + 1;
+            int mapId = 2;
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
