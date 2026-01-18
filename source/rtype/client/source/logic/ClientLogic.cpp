@@ -448,6 +448,21 @@ namespace client::logic
                 g_currentScene = 11;
             }
 
+            if (action == "REFRESH_LOBBY_LIST") {
+                auto &types = registry.getComponents<rtype::components::Type>();
+                std::vector<engine::ecs::Entity> toKill;
+
+                for (size_t i = 0; i < types.size(); i++) {
+                    if (types[i] && types[i]->getType() == 105) {
+                        toKill.emplace_back(i);
+                    }
+                }
+
+                for (const auto &e : toKill) {
+                    registry.killEntity(e);
+                }
+            }
+
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
 
             return;
