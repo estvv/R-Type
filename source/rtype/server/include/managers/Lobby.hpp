@@ -19,6 +19,7 @@
 #include "core/GameEngine.hpp"
 #include "managers/LobbyNetworkHandler.hpp"
 #include "managers/SceneManager.hpp"
+#include "managers/ServerDatabase.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
 namespace server::managers
@@ -44,8 +45,9 @@ namespace server::managers
              * @param ownerId Network ID of the lobby owner
              * @param maxPlayers Maximum number of players
              * @param name Name of the lobby
+             * @param database The server database
              */
-            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name);
+            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::shared_ptr<ServerDatabase> &database);
 
             /**
              * @brief Destroy the Lobby object
@@ -254,5 +256,10 @@ namespace server::managers
              * @brief Flag indicating if the game is finished
              */
             std::atomic<bool> _isFinished;
+
+            /**
+             * @brief The server database
+             */
+            std::shared_ptr<ServerDatabase> _database;
     };
 }

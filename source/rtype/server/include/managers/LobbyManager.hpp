@@ -10,6 +10,7 @@
 #include <map>
 #include <memory>
 #include "managers/Lobby.hpp"
+#include "managers/ServerDatabase.hpp"
 
 namespace server::managers
 {
@@ -17,7 +18,7 @@ namespace server::managers
     class LobbyManager
     {
         public:
-            LobbyManager() = default;
+            LobbyManager(const std::shared_ptr<ServerDatabase> &database);
 
             /**
              * @brief Create a new lobby
@@ -75,5 +76,10 @@ namespace server::managers
              * @brief Map of lobby unique identifiers to Lobby instances
              */
             std::map<uint32_t, std::shared_ptr<Lobby>> _lobbies;
+
+            /**
+             * @brief The server database
+             */
+            std::shared_ptr<ServerDatabase> _database;
     };
 }
