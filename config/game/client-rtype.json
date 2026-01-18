@@ -36,9 +36,8 @@
         },
         "PLAYER": {
             "text": { "value": "Player1" },
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "PLAYER",
                 "states": {
                     "DEFAULT": {
@@ -63,9 +62,8 @@
             }
         },
         "PLAYER_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "MISSILE",
                 "states": {
                     "DEFAULT": {
@@ -84,9 +82,8 @@
             }
         },
         "PLAYER_BIG_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "MISSILE",
                 "states": {
                     "DEFAULT": {
@@ -105,9 +102,8 @@
             }
         },
         "PLAYER_TRACKING_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "MISSILE",
                 "states": {
                     "DEFAULT": {
@@ -126,9 +122,8 @@
             }
         },
         "SUOTRON": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "SUOTRON",
                 "states": {
                     "DEFAULT": {
@@ -147,9 +142,8 @@
             }
         },
         "SUOTRON_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "SUOTRON",
                 "states": {
                     "DEFAULT": {
@@ -162,9 +156,8 @@
             }
         },
         "ROCKER": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "ROCKER",
                 "states": {
                     "DEFAULT": {
@@ -177,9 +170,8 @@
             }
         },
         "ROCKER_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "ROCKER",
                 "states": {
                     "DEFAULT": {
@@ -192,9 +184,8 @@
             }
         },
         "BIT_UNIT": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "BIT_UNIT",
                 "states": {
                     "DEFAULT": {
@@ -207,9 +198,8 @@
             }
         },
         "ZIPP": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "ZIPPER",
                 "states": {
                     "DEFAULT": {
@@ -222,9 +212,8 @@
             }
         },
         "MANX": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "MANX",
                 "states": {
                     "DEFAULT": {
@@ -237,9 +226,8 @@
             }
         },
         "BIG_BOSS": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
@@ -252,9 +240,8 @@
             }
         },
         "HEAD_BOSS": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
@@ -267,9 +254,8 @@
             }
         },
         "BOSS_MISSILE": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
@@ -282,9 +268,8 @@
             }
         },
         "WALL": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "WALL",
                 "states": {
                     "DEFAULT": {
@@ -297,9 +282,8 @@
             }
         },
         "HEAL_UP": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "POWER_UP",
                 "states": {
                     "DEFAULT": {
@@ -312,9 +296,8 @@
             }
         },
         "BIG_WEAPON_UP": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "POWER_UP",
                 "states": {
                     "DEFAULT": {
@@ -327,9 +310,8 @@
             }
         },
         "TRACKING_WEAPON_UP": {
-            "state": { "initialState": 0 },
             "rotation": { "angle": 0 },
-            "animator": {
+            "animation": {
                 "key": "POWER_UP",
                 "states": {
                     "DEFAULT": {

@@ -15,6 +15,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 4 },
             "hitbox": {
                 "type": "ally",
                 "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 },
@@ -43,6 +44,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -62,6 +64,7 @@
             "rectangle": { "w": 48, "h": 16 },
             "range": { "range": 1000 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -80,6 +83,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 800 },
             "rate": { "rate": 1.0 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -97,6 +101,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 10 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
@@ -121,6 +126,7 @@
             "rectangle": { "w": 8, "h": 8 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -139,6 +145,7 @@
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 50 },
             "range": { "range": 500 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 1, "bottom": 1, "left": 0 },
@@ -163,6 +170,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 5, "right": 5, "bottom": 5, "left": 5 },
@@ -180,6 +188,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "speed": { "speed": 0 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 2, "right": 0, "bottom": 2, "left": 0 },
@@ -201,6 +210,7 @@
             "speed": { "speed": 250 },
             "range": { "range": 1300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 4, "right": 0, "bottom": 3, "left": 0 },
@@ -219,6 +229,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 400 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 4, "right": 5, "bottom": 4, "left": 5 },
@@ -237,7 +248,8 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 160, "h": 216 },
-            "speed": { "speed": 100 },
+            "speed": { "speed": 125 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -255,7 +267,8 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 100 },
+            "speed": { "speed": 125 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -281,6 +294,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -297,6 +311,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "wall",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -314,6 +329,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -332,6 +348,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -350,6 +367,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
