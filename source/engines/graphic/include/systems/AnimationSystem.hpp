@@ -14,6 +14,8 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
+#include "enums/States.hpp"
+
 #include "library/IRender.hpp"
 
 namespace graphic::systems
@@ -24,7 +26,7 @@ namespace graphic::systems
             using Registry = engine::ecs::Registry;
             using Animation = graphic::components::Animation;
             using Rectangle = engine::components::Rectangle;
-            using State = graphic::components::State;
+            using State = engine::components::State;
 
             template <typename T>
             using SparseArray = engine::ecs::SparseArray<T>;

@@ -18,6 +18,16 @@ namespace rtype::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Components");
 
         factory.bindComponent(
+            "state",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<engine::components::State>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                uint8_t initial = static_cast<uint8_t>(config["initialState"]);
+                builder.with<engine::components::State>(initial);
+            });
+
+        factory.bindComponent(
             "type",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<rtype::components::Type>();
@@ -193,7 +203,7 @@ namespace rtype::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
 
         factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
+            r.addSystem<engine::components::Position, game::components::Velocity, engine::components::State>(rtype::systems::MovementSystem());
         });
 
         factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {

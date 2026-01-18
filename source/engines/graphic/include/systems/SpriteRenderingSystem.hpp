@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "enums/States.hpp"
+
 #include "components/Animation.hpp"
 #include "components/Background.hpp"
 #include "components/Position.hpp"

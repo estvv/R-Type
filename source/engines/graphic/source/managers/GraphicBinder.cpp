@@ -14,7 +14,7 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Components");
 
         factory.bindComponent(
-            "animator",
+            "animation",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::Animation>();
             },
@@ -24,14 +24,8 @@ namespace graphic::managers
 
                 animation.setKey(key);
 
-                static const std::unordered_map<std::string, graphic::components::STATE_TYPE> stateMap = {{"DEFAULT", graphic::components::STATE_TYPE::DEFAULT},
-                                                                                                          {"STRAIGHT_DEFAULT", graphic::components::STATE_TYPE::STRAIGHT_DEFAULT},
-                                                                                                          {"DIAG_DEFAULT", graphic::components::STATE_TYPE::DIAG_DEFAULT},
-                                                                                                          {"IDLE", graphic::components::STATE_TYPE::IDLE},
-                                                                                                          {"MOVING", graphic::components::STATE_TYPE::MOVING},
-                                                                                                          {"ATTACKING", graphic::components::STATE_TYPE::ATTACKING},
-                                                                                                          {"DYING", graphic::components::STATE_TYPE::DYING},
-                                                                                                          {"INVINCIBLE", graphic::components::STATE_TYPE::INVINCIBLE}};
+                static const std::unordered_map<std::string, std::uint8_t> stateMap = {{"DEFAULT", 0}, {"STRAIGHT_DEFAULT", 1}, {"DIAG_DEFAULT", 2}, {"IDLE", 3},
+                                                                                       {"MOVING", 4},  {"ATTACKING", 5},        {"DYING", 6},        {"INVINCIBLE", 7}};
 
                 auto states = config["states"];
 
@@ -49,20 +43,9 @@ namespace graphic::managers
                         animation.addAnimation(stateMap.at(key), rectX, rectY, rectW, rectH, framesCount, duration, loop);
                     }
                 }
-                animation.playAnimation(graphic::components::STATE_TYPE::DEFAULT);
+                animation.playAnimation(4);
 
                 builder.with<graphic::components::Animation>(animation);
-            });
-
-        factory.bindComponent(
-            "state",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<graphic::components::State>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                graphic::components::STATE_TYPE initialState = static_cast<graphic::components::STATE_TYPE>(static_cast<uint8_t>(config["initialState"]));
-
-                builder.with<graphic::components::State>(initialState);
             });
 
         factory.bindComponent(
@@ -183,7 +166,7 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
 
         factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<graphic::components::Animation, engine::components::Rectangle, graphic::components::State>(graphic::systems::AnimationSystem(graphics));
+            r.addSystem<graphic::components::Animation, engine::components::Rectangle, engine::components::State>(graphic::systems::AnimationSystem(graphics));
         });
 
         factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <random>
 
 #include "logger/Logger.hpp"
@@ -16,16 +17,16 @@
 #include "components/Animation.hpp"
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
-#include "components/MenuID.hpp"
 #include "components/Hitbox.hpp"
+#include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Rotation.hpp"
 #include "components/State.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 
-#include "systems/BackgroundRenderingSystem.hpp"
 #include "systems/AnimationSystem.hpp"
+#include "systems/BackgroundRenderingSystem.hpp"
 #include "systems/CameraEndSystem.hpp"
 #include "systems/CameraStartSystem.hpp"
 #include "systems/ClearScreenSystem.hpp"

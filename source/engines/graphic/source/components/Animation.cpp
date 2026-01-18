@@ -69,7 +69,7 @@ namespace graphic::components
         return !(*this == other);
     }
 
-    auto Animation::addAnimation(STATE_TYPE state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void
+    auto Animation::addAnimation(std::uint8_t state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void
     {
         float finalSpeed = duration / static_cast<float>(framesCount);
 
@@ -78,7 +78,7 @@ namespace graphic::components
         this->_animations[state] = data;
     }
 
-    auto Animation::playAnimation(STATE_TYPE state) -> void
+    auto Animation::playAnimation(std::uint8_t state) -> void
     {
         if (this->_animations.find(state) == this->_animations.end()) {
             return;
@@ -152,7 +152,7 @@ namespace graphic::components
         return this->_key;
     }
 
-    auto Animation::getCurrentState(void) const -> STATE_TYPE
+    auto Animation::getCurrentState(void) const -> std::uint8_t
     {
         return this->_currentState;
     }

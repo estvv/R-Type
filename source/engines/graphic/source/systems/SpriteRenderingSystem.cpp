@@ -38,7 +38,7 @@ namespace graphic::systems
 
             bool isVisible = true;
 
-            if (spr.getCurrentState() == graphic::components::STATE_TYPE::INVINCIBLE) {
+            if (spr.getCurrentState() == rtype::enums::STATE_TYPE::INVINCIBLE) {
                 if ((frameCount / 5) % 2 == 0) {
                     isVisible = false;
                 }
@@ -62,8 +62,8 @@ namespace graphic::systems
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            float tileW = srcW * scaleFactor;
-            float tileH = srcH * scaleFactor;
+            float tileW = static_cast<float>(srcW) * scaleFactor;
+            float tileH = static_cast<float>(srcH) * scaleFactor;
 
             if (tileW <= 0 || tileH <= 0)
                 continue;
@@ -77,8 +77,8 @@ namespace graphic::systems
                     float renderSrcH = renderH / scaleFactor;
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
-                                                static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
-                                                static_cast<int>(renderH), static_cast<float>(angle));
+                                                 static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
+                                                 static_cast<int>(renderH), angle);
                 }
             }
         }

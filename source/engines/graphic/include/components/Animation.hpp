@@ -7,8 +7,9 @@
 
 #pragma once
 
-#include "components/State.hpp"
+// #include "components/State.hpp"
 
+#include <cstdint>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -97,14 +98,14 @@ namespace graphic::components
              * @param duration The duration of the animation
              * @param loop Whether the animation should loop
              */
-            auto addAnimation(STATE_TYPE state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void;
+            auto addAnimation(std::uint8_t state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void;
 
             /**
              * @brief Play the animation for the given state
              *
              * @param state The state to play
              */
-            auto playAnimation(STATE_TYPE state) -> void;
+            auto playAnimation(std::uint8_t state) -> void;
 
             /**
              * @brief Get the width of a frame
@@ -188,7 +189,7 @@ namespace graphic::components
              *
              * @return The current state of the animation
              */
-            auto getCurrentState(void) const -> STATE_TYPE;
+            auto getCurrentState(void) const -> std::uint8_t;
 
             /**
              * @brief Check if the animation is looping
@@ -344,11 +345,11 @@ namespace graphic::components
             /**
              * @brief The current state of the animation
              */
-            STATE_TYPE _currentState = STATE_TYPE::DEFAULT;
+            std::uint8_t _currentState = 0;
 
             /**
              * @brief The animations mapped by state
              */
-            std::unordered_map<STATE_TYPE, std::vector<float>> _animations;
+            std::unordered_map<std::uint8_t, std::vector<float>> _animations;
     };
 }
