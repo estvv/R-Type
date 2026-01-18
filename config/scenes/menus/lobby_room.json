@@ -1,5 +1,10 @@
 {
     "game": "config/game/rtype.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
     "systems": [
         "MenuInteractionSystem",
         "ClearScreenSystem",

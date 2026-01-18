@@ -170,8 +170,19 @@ namespace graphic::managers
             r.addSystem<graphic::components::Camera, engine::components::Position, engine::components::Scroll>(graphic::systems::CameraStartSystem(graphics));
         });
 
-        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<>(graphic::systems::ClearScreenSystem(graphics));
+        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &config) -> void {
+            engine::math::ColorRGBA color = engine::math::DEFAULT_GRAY;
+
+            if (config.hasKey("background")) {
+                float red = config["background"].hasKey("r") ? static_cast<float>(config["background"]["r"]) : 0;
+                float green = config["background"].hasKey("g") ? static_cast<float>(config["background"]["g"]) : 0;
+                float blue = config["background"].hasKey("b") ? static_cast<float>(config["background"]["b"]) : 0;
+                float alpha = config["background"].hasKey("a") ? static_cast<float>(config["background"]["a"]) : 255;
+
+                color = engine::math::ColorRGBA(red, green, blue, alpha);
+            }
+
+            r.addSystem<>(graphic::systems::ClearScreenSystem(graphics, color));
         });
 
         factory.bindSystem("RectRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
