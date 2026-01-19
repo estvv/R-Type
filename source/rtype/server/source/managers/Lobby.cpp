@@ -146,7 +146,7 @@ namespace server::managers
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
         auto sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
 
-        server::managers::setup(this->_gameEngine);
+        server::managers::setup(this->_gameEngine, this->_networkHandler);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 

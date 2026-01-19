@@ -82,7 +82,7 @@ namespace server::managers
             });
     }
 
-    auto bindServerSystems(engine::managers::SystemFactory &factory) -> void
+    auto bindServerSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         engine::managers::bindEngineSystems(factory);
         rtype::managers::bindRTypeSystems(factory);
@@ -110,8 +110,8 @@ namespace server::managers
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Controllable>(server::systems::PlayerBoundarySystem());
         });
 
-        factory.bindSystem("MetadataSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<game::components::NetworkID, engine::components::Text>(server::systems::MetadataSystem(e));
+        factory.bindSystem("MetadataSystem", [handler](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<game::components::NetworkID, engine::components::Text>(server::systems::MetadataSystem(e, handler));
         });
     }
 }

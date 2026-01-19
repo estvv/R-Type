@@ -91,6 +91,12 @@ namespace game::network::handlers
              */
             auto resetConnection(void) -> void;
 
+            /**
+             * @brief Get the RTT to the server
+             * @return double The RTT in milliseconds
+             */
+            auto getRTT(void) -> double;
+
         private:
             /**
              * @brief Asynchronous receive loop

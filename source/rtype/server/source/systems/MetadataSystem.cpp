@@ -10,8 +10,8 @@
 
 namespace server::systems
 {
-    MetadataSystem::MetadataSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager) :
-        _eventManager(eventManager), _tickCount(0)
+    MetadataSystem::MetadataSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager, const std::shared_ptr<game::network::handlers::ServerHandler> &serverHandler) :
+        _eventManager(eventManager), _serverHandler(serverHandler), _tickCount(0)
     {
     }
 
@@ -32,7 +32,12 @@ namespace server::systems
                 continue;
             }
 
-            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, 0, username);
+            double rtt = 0.0;
+            if (this->_serverHandler) {
+                rtt = this->_serverHandler->getRTT(netId.getID());
+            }
+
+            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, static_cast<uint16_t>(rtt), username);
         }
 
         for (auto &event : events) {

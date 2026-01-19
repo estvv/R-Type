@@ -77,6 +77,11 @@ namespace game::network::handlers
         this->_incomingPackets.clear();
     }
 
+    auto ClientHandler::getRTT(void) -> double
+    {
+        return this->_reliabilityLayer.getRTT(this->_serverEndpoint);
+    }
+
     auto ClientHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_senderEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
