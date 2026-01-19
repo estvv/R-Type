@@ -514,7 +514,7 @@ namespace client::logic
                         isBullet = true;
                     }
 
-                    if (type == rtype::components::HitboxType::ALLY_POWERUP) {
+                    if (type == rtype::components::HitboxType::PICKUP) {
                         isPowerUp = true;
                     }
                 }
