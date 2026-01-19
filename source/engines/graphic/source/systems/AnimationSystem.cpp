@@ -16,9 +16,14 @@ namespace graphic::systems
 
     auto AnimationSystem::operator()(Registry &r, SparseArray<Animation> &animations, SparseArray<Rectangle> &rectangles, SparseArray<State> &states) -> void
     {
+        auto &background = r.getComponents<graphic::components::Background>();
         float dt = this->_graphics->getFrameTime();
 
         for (auto &&[i, animation, rect, stateComp] : engine::ecs::Zipper(animations, rectangles, states)) {
+            if (r.entityHasComponent<graphic::components::Background>(background, i)) {
+                continue;
+            }
+
             if (stateComp.getCurrentState() != animation.getCurrentState()) {
                 animation.playAnimation(stateComp.getCurrentState());
             }
@@ -45,14 +50,14 @@ namespace graphic::systems
                         }
                     }
                 }
-                float newX = (float)(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
-                float newY = (float)animation.getOffsetY();
-
-                animation.setCurrentX(newX);
-                animation.setCurrentY(newY);
-
                 animation.setElapsedTime(0.0F);
             }
+
+            float newX = static_cast<float>(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
+            float newY = static_cast<float>(animation.getOffsetY());
+
+            animation.setCurrentX(newX);
+            animation.setCurrentY(newY);
         }
     }
 }

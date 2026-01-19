@@ -19,5 +19,8 @@
     "sprites": {
     },
     "entities": [
+        {
+            "ref": 1
+        }
     ]
 }

@@ -8,6 +8,7 @@
 #pragma once
 
 #include "components/Animation.hpp"
+#include "components/Background.hpp"
 #include "components/Rectangle.hpp"
 #include "components/State.hpp"
 

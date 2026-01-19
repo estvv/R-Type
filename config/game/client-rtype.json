@@ -28,6 +28,7 @@
             "type": { "ref": 1 },
             "position": { "x": 0, "y": 0 },
             "background": {},
+            "rectangle": { "w": 6428, "h": 1080 },
             "animation": {
                 "key": "BACKGROUND",
                 "states": {

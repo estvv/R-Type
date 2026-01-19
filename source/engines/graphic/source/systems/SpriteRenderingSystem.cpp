@@ -6,7 +6,6 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
-#include <algorithm>
 
 namespace graphic::systems
 {

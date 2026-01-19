@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <algorithm>
+#include <ctime>
+
 #include "enums/States.hpp"
 
 #include "components/Animation.hpp"
