@@ -42,6 +42,12 @@ if (BUILD_SERVER)
     add_subdirectory(source/rtype/server)
 endif()
 
+option(BUILD_PONG "Build the Pong POC" ON)
+
+if (BUILD_PONG)
+    add_subdirectory(source/pong/client)
+endif()
+
 option(BUILD_TESTS "Build unit tests" OFF)
 
 if (BUILD_TESTS)
