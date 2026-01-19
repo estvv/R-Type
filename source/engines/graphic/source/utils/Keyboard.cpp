@@ -57,4 +57,33 @@ namespace graphic::utils::keyboard
                 return 0;
         }
     }
+
+    auto toKeyString(engine::enums::Key key) -> std::string
+    {
+        int val = static_cast<int>(key);
+
+        if (val >= 'A' && val <= 'Z') {
+            return "KEY_" + std::string(1, static_cast<char>(val));
+        }
+
+        switch (key) {
+            case engine::enums::Key::SPACE:
+                return "SPACE";
+            case engine::enums::Key::ENTER:
+                return "ENTER";
+            case engine::enums::Key::ESCAPE:
+                return "ESCAPE";
+            case engine::enums::Key::UP:
+                return "KEY_UP";
+            case engine::enums::Key::DOWN:
+                return "KEY_DOWN";
+            case engine::enums::Key::LEFT:
+                return "KEY_LEFT";
+            case engine::enums::Key::RIGHT:
+                return "KEY_RIGHT";
+
+            default:
+                return "";
+        }
+    }
 }
