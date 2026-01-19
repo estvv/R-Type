@@ -14,7 +14,7 @@ namespace client::logic
     static bool g_isReady = false;
     static int g_currentScene = 10;
 
-    static auto saveConfig(nlohmann::json config) -> void
+    static auto saveConfig(const nlohmann::json &config) -> void
     {
         std::ofstream file("config/client-config.json");
 
@@ -40,8 +40,8 @@ namespace client::logic
                 texts[i]->setText("Keyboard: " + currentLayout);
             }
 
-            if (inputs[i] && ACTIONS.find(id) != ACTIONS.end()) {
-                std::string keyVal = config.contains("keybinds") ? config["keybinds"].value(ACTIONS[id], "") : "";
+            if (inputs[i] && ACTIONS.find(static_cast<key_t>(id)) != ACTIONS.end()) {
+                std::string keyVal = config.contains("keybinds") ? config["keybinds"].value(ACTIONS[static_cast<key_t>(id)], "") : "";
 
                 if (!keyVal.empty()) {
                     inputs[i]->setValue(keyVal);
@@ -519,8 +519,8 @@ namespace client::logic
                 bool changed = false;
 
                 for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
-                    if (ACTIONS.find(id.getID()) != ACTIONS.end()) {
-                        config["keybinds"][ACTIONS[id.getID()]] = input.getValue();
+                    if (ACTIONS.find(static_cast<key_t>(id.getID())) != ACTIONS.end()) {
+                        config["keybinds"][ACTIONS[static_cast<key_t>(id.getID())]] = input.getValue();
                         changed = true;
                     }
                 }

@@ -37,7 +37,7 @@ namespace graphic::systems
 
             if ((hovers[i] && hovers[i]->isHovered()) || (focus[i] && focus[i]->isFocused())) {
                 std::string value = input.getValue();
-                int id = menuId.getID();
+                int id = static_cast<int>(menuId.getID());
 
                 if (ACTIONS.contains(id)) {
                     for (int k = 0; k <= 100; ++k) {
