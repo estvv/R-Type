@@ -226,6 +226,11 @@ namespace server::managers
              * @brief Name of the lobby
              */
             std::string _name;
+            
+            /**
+             * @brief The tick rate of the game loop
+             */
+            uint8_t _tickRate = 64;
 
             /**
              * @brief Map of NetworkID -> PlayerInfo
