@@ -45,11 +45,12 @@ namespace server::managers
     using ServerDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
     /**
-     * @brief Setup all server-related components
+     * @brief Setup the server systems
      *
      * @param engine The game engine
+     * @param handler The server handler
      */
-    auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler = nullptr) -> void;
 
     /**
      * @brief Setup all server-related systems

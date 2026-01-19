@@ -136,6 +136,13 @@ namespace game::network::handlers
              */
             auto checkTimeouts(void) -> void;
 
+            /**
+             * @brief Get the RTT of a specific client
+             * @param id The client's Network ID
+             * @return double The RTT in milliseconds
+             */
+            virtual auto getRTT(uint32_t id) -> double;
+
         protected:
             /**
              * @brief Construct a new Server object with a reference to a context

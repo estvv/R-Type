@@ -30,6 +30,8 @@ namespace server::managers
             auto getClientNetworkID(const game::network::Endpoint &endpoint) -> uint32_t override;
             auto getClientUsername(uint32_t id) -> std::string override;
 
+            auto getRTT(uint32_t id) -> double override;
+
             auto pushPacket(const game::network::NetworkData &data) -> void;
 
         private:

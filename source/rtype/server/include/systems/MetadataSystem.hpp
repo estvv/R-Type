@@ -19,6 +19,7 @@
 #include "events/game/GameUpdateMetadataEvent.hpp"
 
 #include "logger/Logger.hpp"
+#include "network/handlers/ServerHandler.hpp"
 
 namespace server::systems
 {
@@ -29,8 +30,9 @@ namespace server::systems
              * @brief Construct a new Metadata System object
              *
              * @param eventManager Shared pointer to the EventManager
+             * @param serverHandler Shared pointer to the ServerHandler
              */
-            MetadataSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager);
+            MetadataSystem(const std::shared_ptr<engine::managers::EventManager> &eventManager, const std::shared_ptr<game::network::handlers::ServerHandler> &serverHandler);
 
             /**
              * @brief Destroy the Metadata System object
@@ -51,6 +53,11 @@ namespace server::systems
              * @brief Shared pointer to the EventManager
              */
             std::shared_ptr<engine::managers::EventManager> _eventManager;
+
+            /**
+             * @brief Shared pointer to the ServerHandler
+             */
+            std::shared_ptr<game::network::handlers::ServerHandler> _serverHandler;
 
             /**
              * @brief Tick counter to control update frequency

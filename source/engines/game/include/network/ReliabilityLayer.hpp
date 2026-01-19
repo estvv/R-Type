@@ -111,6 +111,13 @@ namespace game::network
              */
             static auto unpackBatch(const Packet &packet) -> std::vector<Packet>;
 
+            /**
+             * @brief Get the RTT for a specific endpoint
+             * @param endpoint The endpoint to get the RTT for
+             * @return double The RTT in milliseconds
+             */
+            auto getRTT(const Endpoint &endpoint) -> double;
+
         private:
             /**
              * @brief Send a batch of packets to be resent

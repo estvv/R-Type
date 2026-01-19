@@ -161,6 +161,14 @@ namespace game::network::handlers
         }
     }
 
+    auto ServerHandler::getRTT(uint32_t id) -> double
+    {
+        if (this->_clients.find(id) != this->_clients.end()) {
+            return this->_reliabilityLayer.getRTT(this->_clients.at(id).endpoint);
+        }
+        return 0.0;
+    }
+
     auto ServerHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {

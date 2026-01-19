@@ -9,10 +9,10 @@
 
 namespace server::managers
 {
-    auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         server::managers::bindServerComponents(engine->getComponentFactory());
-        server::managers::bindServerSystems(engine->getSystemFactory());
+        server::managers::bindServerSystems(engine->getSystemFactory(), handler);
 
         engine->getEngine()->registerComponent<ServerDriver>();
         engine->getEngine()->registerComponent<rtype::components::PlayerStats>();
