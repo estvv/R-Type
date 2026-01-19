@@ -15,7 +15,7 @@ namespace rtype::events
                   << ", life: " << event.getLife() << " }";
     }
 
-    GameUpdateMetadataEvent::GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int8_t life) :
+    GameUpdateMetadataEvent::GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int16_t life) :
         Event(origin), _networkId(networkId), _score(score), _latency(latency), _username(username), _life(life)
     {
     }

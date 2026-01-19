@@ -18,7 +18,7 @@ namespace rtype::events
             /**
              * @brief Construct a new Ready Event object
              */
-            GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int8_t life);
+            GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int16_t life);
 
             /**
              * @brief Destroy the Ready Event object
@@ -93,7 +93,7 @@ namespace rtype::events
              *
              * @param life The life
              */
-            auto setLife(int8_t life) -> void = delete;
+            auto setLife(int16_t life) -> void = delete;
 
         private:
             /**
@@ -119,7 +119,7 @@ namespace rtype::events
             /**
              * @brief The life
              */
-            int8_t _life;
+            int16_t _life;
     };
 
     /**

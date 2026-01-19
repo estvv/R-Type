@@ -28,7 +28,7 @@ namespace server::systems
 
         for (auto [id, netId] : engine::ecs::Zipper(networkIds)) {
             std::string username = server::logic::getPlayerName(netId.getID());
-            int8_t life = lives[id].has_value() ? lives[id]->getHealth() : 0;
+            int16_t life = lives[id].has_value() ? lives[id]->getHealth() : 0;
 
             if (username == "Unknown") {
                 continue;
