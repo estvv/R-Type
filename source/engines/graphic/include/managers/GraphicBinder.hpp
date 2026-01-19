@@ -7,19 +7,25 @@
 
 #pragma once
 
+#include <cstdint>
 #include <random>
 
 #include "logger/Logger.hpp"
 
 #include "library/IInput.hpp"
 
+#include "components/Animation.hpp"
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
-#include "components/Drawable.hpp"
+#include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Rotation.hpp"
+#include "components/State.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 
+#include "systems/AnimationSystem.hpp"
 #include "systems/BackgroundRenderingSystem.hpp"
 #include "systems/CameraEndSystem.hpp"
 #include "systems/CameraStartSystem.hpp"

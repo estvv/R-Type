@@ -106,7 +106,7 @@ namespace graphic::library
              * @param destW Destination rectangle width
              * @param destH Destination rectangle height
              */
-            virtual auto drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void = 0;
+            virtual auto drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void = 0;
 
             /**
              * @brief Draw text on the window
@@ -182,5 +182,12 @@ namespace graphic::library
              * @brief End 2D mode
              */
             virtual auto endMode2D(void) -> void = 0;
+
+            /**
+             * @brief Get the frame time (delta time)
+             *
+             * @return float Frame time in seconds
+             */
+            virtual auto getFrameTime(void) const -> float = 0;
     };
 }

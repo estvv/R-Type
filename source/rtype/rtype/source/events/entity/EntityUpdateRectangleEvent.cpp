@@ -22,11 +22,11 @@ namespace rtype::events
 
     auto EntityUpdateRectangleEvent::getNetworkId(void) const -> uint32_t
     {
-        return _networkId;
+        return this->_networkId;
     }
 
     auto EntityUpdateRectangleEvent::getSize(void) const -> engine::math::Point2D<int16_t>
     {
-        return _size;
+        return this->_size;
     }
 }

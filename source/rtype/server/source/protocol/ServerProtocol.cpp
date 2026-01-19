@@ -223,4 +223,13 @@ namespace server::protocol
 
         server->broadcast(data.getPacket());
     }
+
+    auto handleSendEntityUpdateState(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateStateEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " ENTITY_UPDATE_STATE");
+
+        game::network::NetworkData data = rtype::network::packEntityUpdateStateEvent(event);
+
+        server->broadcast(data.getPacket());
+    }
 }

@@ -364,7 +364,7 @@ namespace client::logic
 
         if (event.getNetworkId() != g_myPlayerNetworkId) {
             auto &registry = engine->getEngine()->getRegistry();
-            auto &drawables = registry.getComponents<graphic::components::Drawable>();
+            auto &animations = registry.getComponents<graphic::components::Animation>();
             auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
             auto &controllables = registry.getComponents<rtype::components::Controllable>();
 
@@ -372,7 +372,10 @@ namespace client::logic
                 engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(entity) + ")");
                 registry.removeComponent<rtype::components::Controllable>(entity);
 
-                drawables[entity]->setY(drawables[entity]->getY() + 32.0F);
+                auto anim = animations[entity]->getAnimation(0);
+                anim[1] += 32.0F;
+
+                animations[entity]->addAnimation(0, anim[0], anim[1], anim[2], anim[3], static_cast<int>(anim[4]), anim[5], false);
             }
         }
     }
@@ -438,6 +441,13 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityUpdateScroll(engine, event);
+    }
+
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        rtype::logic::onEntityUpdateState(engine, event);
     }
 
     auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,

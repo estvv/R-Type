@@ -131,6 +131,14 @@ namespace engine::ecs
             auto killEntities(void) -> void;
 
             /**
+             * @brief Get an entity by its index
+             *
+             * @param index index of the entity
+             * @return the entity at the given index
+             */
+            auto getEntity(std::size_t index) const -> Entity;
+
+            /**
              * @brief Check if an entity is valid (exists and not killed)
              *
              * @param e entity to check

@@ -12,6 +12,7 @@
 #include <string>
 
 #include "components/Damage.hpp"
+#include "components/Hitbox.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"

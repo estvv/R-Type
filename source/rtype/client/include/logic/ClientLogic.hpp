@@ -16,9 +16,9 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
+#include "components/Animation.hpp"
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
-#include "components/Drawable.hpp"
 #include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
@@ -282,6 +282,14 @@ namespace client::logic
      * @param event The EntityUpdateScrollEvent
      */
     auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_STATE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateStateEvent
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
 
     /**
      * @brief Handle a UI_ACTION event

@@ -120,6 +120,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>(rtype::network::unpackEntityUpdateVelocityEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_STATE, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdateStateEvent>(rtype::network::unpackEntityUpdateStateEvent(data));
+        });
+
         engine->addSystem<ClientDriver>(receiveSystem, true);
     }
 
@@ -246,6 +250,10 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::EntityUpdateScrollEvent>([engine](const rtype::events::EntityUpdateScrollEvent &event) -> void {
             client::logic::onEntityUpdateScroll(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateStateEvent>([engine](const rtype::events::EntityUpdateStateEvent &event) -> void {
+            client::logic::onEntityUpdateState(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, handler, sceneManager](const rtype::events::UIActionEvent &event) -> void {

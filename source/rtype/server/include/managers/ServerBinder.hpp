@@ -13,6 +13,7 @@
 
 #include "components/AIPattern.hpp"
 #include "components/NetworkID.hpp"
+#include "components/State.hpp"
 
 #include "systems/AISystem.hpp"
 #include "systems/CleanupSystem.hpp"

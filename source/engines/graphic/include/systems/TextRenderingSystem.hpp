@@ -8,7 +8,6 @@
 #pragma once
 
 #include "components/Camera.hpp"
-#include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"

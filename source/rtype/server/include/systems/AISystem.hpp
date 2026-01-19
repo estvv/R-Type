@@ -26,6 +26,7 @@
 #include "components/Rectangle.hpp"
 #include "components/Scroll.hpp"
 #include "components/Speed.hpp"
+#include "components/State.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
@@ -33,6 +34,7 @@
 #include "managers/EventManager.hpp"
 
 #include "events/entity/EntityUpdatePositionEvent.hpp"
+#include "events/entity/EntityUpdateStateEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/game/GameUpdateScrollEvent.hpp"
 
@@ -61,6 +63,7 @@ namespace server::systems
             using NetworkID = game::components::NetworkID;
             using Life = rtype::components::Life;
             using AIPatternType = server::components::AIPatternType;
+            using State = engine::components::State;
 
             /**
              * @brief Construct a new AISystem object
@@ -90,7 +93,7 @@ namespace server::systems
              */
             auto operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, ::engine::ecs::SparseArray<AIPattern> &ais,
                             engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                            engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives) -> void;
+                            engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives, engine::ecs::SparseArray<State> &states) -> void;
 
         private:
             /**
@@ -129,7 +132,7 @@ namespace server::systems
              * @param updates Vector to store velocity updates
              */
             auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
-                                       std::vector<VelocityUpdate> &updates) -> void;
+                                       std::vector<VelocityUpdate> &updates, State &states) -> void;
 
             /**
              * @brief Update patrol attack pattern

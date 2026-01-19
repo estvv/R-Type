@@ -15,6 +15,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 4 },
             "hitbox": {
                 "type": "ally",
                 "margins": { "top": 9, "right": 0, "bottom": 9, "left": 0 },
@@ -28,7 +29,7 @@
             "scale": { "factor": 3 },
             "controllable": {},
             "speed": { "speed": 500 },
-            "life": { "health": 50, "maxHealth": 50 },
+            "life": { "health": 50, "maxHealth": 50, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 11,
                 "fire_rate": 0.1,
@@ -43,6 +44,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -59,9 +61,10 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
-            "rectangle": { "w": 48, "h": 16 },
+            "rectangle": { "w": 32, "h": 32 },
             "range": { "range": 1000 },
-            "rate": { "rate": 0.15 },
+            "rate": { "rate": 2.0 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -70,7 +73,7 @@
                 ]
             },
             "scale": { "factor": 4 },
-            "damage": { "factor": 10 }
+            "damage": { "factor": 50 }
         },
         "PLAYER_TRACKING_MISSILE": {
             "type": { "ref": 13 },
@@ -80,6 +83,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 800 },
             "rate": { "rate": 1.0 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -88,7 +92,7 @@
                 ]
             },
             "scale": { "factor": 4 },
-            "damage": { "factor": 10 }
+            "damage": { "factor": 5 }
         },
         "SUOTRON": {
             "type": { "ref": 20 },
@@ -97,6 +101,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 10 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 4, "bottom": 6, "left": 4 },
@@ -105,7 +110,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 25, "maxHealth": 25 },
+            "life": { "health": 25, "maxHealth": 25, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 21,
                 "fire_rate": 0.5,
@@ -121,6 +126,7 @@
             "rectangle": { "w": 8, "h": 8 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -139,6 +145,7 @@
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 50 },
             "range": { "range": 500 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 6, "right": 1, "bottom": 1, "left": 0 },
@@ -147,7 +154,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 25, "maxHealth": 25 },
+            "life": { "health": 25, "maxHealth": 25, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 23,
                 "fire_rate": 1.5,
@@ -163,6 +170,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 5, "right": 5, "bottom": 5, "left": 5 },
@@ -180,6 +188,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "speed": { "speed": 0 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 2, "right": 0, "bottom": 2, "left": 0 },
@@ -188,7 +197,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000 },
+            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -201,6 +210,7 @@
             "speed": { "speed": 250 },
             "range": { "range": 1300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 4, "right": 0, "bottom": 3, "left": 0 },
@@ -219,6 +229,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
             "speed": { "speed": 400 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 4, "right": 5, "bottom": 4, "left": 5 },
@@ -227,7 +238,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 10, "maxHealth": 10 },
+            "life": { "health": 10, "maxHealth": 10, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -236,8 +247,9 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
-            "rectangle": { "w": 160, "h": 216 },
-            "speed": { "speed": 100 },
+            "rectangle": { "w": 155, "h": 204 },
+            "speed": { "speed": 125 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -245,7 +257,7 @@
                     "ally"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000 },
+            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -255,7 +267,8 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
-            "speed": { "speed": 100 },
+            "speed": { "speed": 125 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -269,9 +282,9 @@
                 "fire_rate": 2.5,
                 "velocity": { "x": -200, "y": 0 }
             },
-            "life": { "health": 500, "maxHealth": 500 },
+            "life": { "health": 200, "maxHealth": 200, "invincible": 0 },
             "damage": { "factor": 0 },
-            "scale": { "factor": 3.2 }
+            "scale": { "factor": 3 }
         },
         "BOSS_MISSILE": {
             "type": { "ref": 29 },
@@ -281,6 +294,7 @@
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
             "rate": { "rate": 0.15 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "enemy_bullet",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -297,6 +311,7 @@
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "wall",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -306,7 +321,7 @@
                 ]
             },
             "scale": { "factor": 3 },
-            "life": { "health": 100000, "maxHealth": 100000 },
+            "life": { "health": 32000, "maxHealth": 32000, "invincible": 1 },
             "damage": { "factor": 10000 }
         },
         "HEAL_UP": {
@@ -314,6 +329,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -332,6 +348,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
@@ -350,6 +367,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "rectangle": { "w": 32, "h": 32 },
+            "state": { "initialState": 0 },
             "hitbox": {
                 "type": "pickup",
                 "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },

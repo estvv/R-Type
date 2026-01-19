@@ -9,8 +9,8 @@
 
 namespace rtype::components
 {
-    Life::Life(int16_t health, int16_t maxHealth, float invincibleTime) :
-        _health(health), _maxHealth(maxHealth), _invincibleTime(invincibleTime)
+    Life::Life(int16_t health, int16_t maxHealth, int8_t invincible) :
+        _health(health), _maxHealth(maxHealth), _invincible(invincible)
     {
     }
 
@@ -24,9 +24,9 @@ namespace rtype::components
         return this->_maxHealth;
     }
 
-    auto Life::getInvincibleTime(void) const -> float
+    auto Life::isInvincible(void) const -> bool
     {
-        return this->_invincibleTime;
+        return this->_invincible > 0;
     }
 
     auto Life::setHealth(int16_t health) -> void
@@ -37,10 +37,5 @@ namespace rtype::components
     auto Life::setMaxHealth(int16_t maxHealth) -> void
     {
         this->_maxHealth = maxHealth;
-    }
-
-    auto Life::setInvincibleTime(float invincibleTime) -> void
-    {
-        this->_invincibleTime = invincibleTime;
     }
 }

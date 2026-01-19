@@ -208,4 +208,12 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendEntityUpdateScroll(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_UPDATE_STATE command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityUpdateState(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateStateEvent &event) -> void;
 }

@@ -13,9 +13,12 @@
 #include "components/Scroll.hpp"
 #include "components/Viewport.hpp"
 
+#include <iostream>
+
 namespace rtype::systems
 {
-    auto MovementSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel) -> void
+    auto MovementSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &pos, engine::ecs::SparseArray<game::components::Velocity> &vel,
+                                    engine::ecs::SparseArray<engine::components::State> &states) -> void
     {
         float dt = static_cast<float>(this->_timer.getSeconds());
         this->_timer.restart();
@@ -47,6 +50,14 @@ namespace rtype::systems
         for (auto &&[i, p, v] : engine::ecs::Zipper(pos, vel)) {
             float newX = static_cast<float>(p.getX()) + (static_cast<float>(v.getVx()) * dt);
             float newY = static_cast<float>(p.getY()) + (static_cast<float>(v.getVy()) * dt);
+
+            if (i < states.size() && states[i]) {
+                if (v.getVx() != 0 || v.getVy() != 0) {
+                    states[i]->setNewState(rtype::enums::STATE_TYPE::MOVING);
+                } else {
+                    states[i]->setNewState(rtype::enums::STATE_TYPE::DEFAULT);
+                }
+            }
 
             if (worldFound && registry.entityHasComponent<rtype::components::Controllable>(controllables, i)) {
                 float scale = 1.0F;

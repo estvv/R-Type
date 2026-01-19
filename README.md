@@ -181,7 +181,7 @@ Server configuration:
 
 ### MISSILE
 - **ID** : 2
-- **Components** : Position, Velocity, Collider, Drawable, NetworkID
+- **Components** : Position, Velocity, Collider, Animation, NetworkID
 - **Role** : Projectile fired by player
 
 ## Development Workflow

@@ -253,6 +253,10 @@ namespace server::managers
             server::logic::onEntityUpdateScroll(engine, handler, event);
         });
 
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateStateEvent>([engine, handler](const rtype::events::EntityUpdateStateEvent &event) -> void {
+            server::logic::onEntityUpdateState(engine, handler, event);
+        });
+
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler, sceneManager](const rtype::events::DevDirectConnectEvent &event) -> void {
             server::logic::onDevDirectConnect(engine, handler, event, sceneManager);
         });

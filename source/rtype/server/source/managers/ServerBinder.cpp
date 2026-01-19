@@ -103,7 +103,7 @@ namespace server::managers
 
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed, rtype::components::Range,
-                        rtype::components::Rate, rtype::components::Hitbox, rtype::components::Life>(server::systems::AISystem(e));
+                        rtype::components::Rate, rtype::components::Hitbox, rtype::components::Life, engine::components::State>(server::systems::AISystem(e));
         });
 
         factory.bindSystem("PlayerBoundarySystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
