@@ -58,12 +58,8 @@ namespace client::managers
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Hitbox, engine::components::Scale>(client::systems::HitboxRenderingSystem(graphics));
         });
 
-        factory.bindSystem("TextInputSystem", [input](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            engine::config::JsonObject config(std::string("config/client-config.json"));
-            bool isAzerty = config.hasKey("keyboard") && static_cast<std::string>(config["keyboard"]) == "AZERTY";
-
-            r.addSystem<graphic::components::TextInput, engine::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
-                        graphic::components::Focusable, graphic::components::MenuID>(graphic::systems::TextInputSystem(input, isAzerty));
+        factory.bindSystem("HUDRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<rtype::components::Life, engine::components::Text, rtype::components::Type, game::components::NetworkID>(client::systems::HUDRenderingSystem(graphics));
         });
     }
 }
