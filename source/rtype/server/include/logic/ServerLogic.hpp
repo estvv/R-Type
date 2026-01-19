@@ -143,6 +143,25 @@ namespace server::logic
     auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
+     * @brief Handle a LEADERBOARD_FETCH event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The LeaderboardFetchEvent
+     * @param database The server database
+     */
+    auto onLeaderboardFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event,
+                            const std::shared_ptr<server::managers::ServerDatabase> &database) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_DATA event
+     *
+     * @param handler The server handler
+     * @param event The LeaderboardDataEvent
+     */
+    auto onLeaderboardData(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardDataEvent &event) -> void;
+
+    /**
      * @brief Handle a LOBBY_CREATE event
      *
      * @param engine The game engine

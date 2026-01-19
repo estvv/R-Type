@@ -54,6 +54,15 @@ namespace server::protocol
         server->sendTo(data.getPacket(), event.getTargetNetworkId());
     }
 
+    auto handleSendLeaderboardData(const std::shared_ptr<Handler> &server, const rtype::events::LeaderboardDataEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LEADERBOARD_DATA");
+
+        auto data = rtype::network::packLeaderboardDataEvent(event);
+
+        server->sendTo(data.getPacket(), event.getTargetNetworkId());
+    }
+
     auto handleSendLobbyCreateAck(const std::shared_ptr<Handler> &server, const rtype::events::LobbyCreateAckEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_CREATE_ACK");

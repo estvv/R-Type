@@ -75,4 +75,24 @@ namespace server::managers
 
         return stats;
     }
+
+    auto ServerDatabase::getAllPlayerStats(void) -> std::vector<PlayerStats>
+    {
+        std::vector<PlayerStats> allStats;
+        std::string sql = "SELECT name, games_played, games_won, games_lost, power_ups_taken, bullets_fired, bullets_hit FROM player_stats;";
+
+        this->_query(sql, [&](sqlite3_stmt *stmt) -> void {
+            PlayerStats stats;
+            stats.name = reinterpret_cast<const char *>(sqlite3_column_text(stmt, 0)); // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
+            stats.gamesPlayed = sqlite3_column_int(stmt, 1);
+            stats.gamesWon = sqlite3_column_int(stmt, 2);
+            stats.gamesLost = sqlite3_column_int(stmt, 3);
+            stats.powerUpsTaken = sqlite3_column_int(stmt, 4);
+            stats.bulletsFired = sqlite3_column_int(stmt, 5);
+            stats.bulletsHit = sqlite3_column_int(stmt, 6);
+            allStats.push_back(stats);
+        });
+
+        return allStats;
+    }
 }
