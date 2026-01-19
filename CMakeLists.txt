@@ -48,6 +48,12 @@ if (BUILD_PONG)
     add_subdirectory(source/pong/client)
 endif()
 
+option(BUILD_WALL_BREAKER "Build the Wall Breaker POC" ON)
+
+if (BUILD_WALL_BREAKER)
+    add_subdirectory(source/wall_breaker/client)
+endif()
+
 option(BUILD_TESTS "Build unit tests" OFF)
 
 if (BUILD_TESTS)
