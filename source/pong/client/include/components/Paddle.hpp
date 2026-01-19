@@ -9,13 +9,16 @@
 
 namespace pong::components
 {
-    enum class PlayerID {
-        PLAYER_1, // Left, ZQSD
-        PLAYER_2  // Right, Arrows
+    enum class PlayerID : uint8_t
+    {
+        PLAYER_1 = 0,
+        PLAYER_2 = 1
     };
 
-    struct Paddle {
-        PlayerID id;
-        float speed;
+    struct Paddle
+    {
+        public:
+            PlayerID id;
+            float speed;
     };
 }

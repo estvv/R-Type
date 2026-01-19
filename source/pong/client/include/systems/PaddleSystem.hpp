@@ -41,7 +41,7 @@ namespace pong::systems
                             pos.setY(pos.getY() + paddle.speed);
                         }
                     }
-                    
+
                     // Simple bounds checking
                     if (pos.getY() < 0) pos.setY(0);
                     if (pos.getY() > 1080 - 100) pos.setY(1080 - 100);
