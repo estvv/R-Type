@@ -28,6 +28,10 @@
 #include "network/packets/lobby/LobbyPlayerPacket.hpp"
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
 
+// Leaderboard Packets
+#include "network/packets/leaderboard/LeaderboardDataPacket.hpp"
+#include "network/packets/leaderboard/LeaderboardFetchPacket.hpp"
+
 // Game Packets
 #include "network/packets/game/GameAssignIdPacket.hpp"
 #include "network/packets/game/GameClientActionPacket.hpp"
