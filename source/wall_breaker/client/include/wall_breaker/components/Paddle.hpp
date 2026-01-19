@@ -9,7 +9,8 @@
 
 namespace wall_breaker::components
 {
-    struct Paddle {
+    struct Paddle
+    {
         float speed;
     };
 }

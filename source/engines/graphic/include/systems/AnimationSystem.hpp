@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2025
+** EPITECH PROJECT, 2026
 ** RTYPE_second
 ** File description:
 ** AnimationSystem

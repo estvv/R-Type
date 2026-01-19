@@ -5,14 +5,15 @@
 ** Main
 */
 
-#include "PongGame.hpp"
+#include "pong/PongGame.hpp"
 #include <exception>
 #include <iostream>
 
-int main()
+auto main(void) -> int
 {
     try {
         pong::PongGame game;
+
         game.init();
         game.run();
     } catch (const std::exception &e) {

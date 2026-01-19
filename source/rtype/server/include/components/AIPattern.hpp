@@ -1,6 +1,6 @@
 
 /*
-** EPITECH PROJECT, 2025
+** EPITECH PROJECT, 2026
 ** R-Type
 ** File description:
 ** AIPattern

@@ -2,14 +2,16 @@
 ** EPITECH PROJECT, 2026
 ** Wall Breaker
 ** File description:
-** Brick
+** Ball
 */
 
 #pragma once
 
 namespace wall_breaker::components
 {
-    struct Brick {
-        bool isDestroyed = false;
+    struct Ball
+    {
+        public:
+            int lives = 3;
     };
 }

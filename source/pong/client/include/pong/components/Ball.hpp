@@ -1,15 +1,16 @@
 /*
 ** EPITECH PROJECT, 2026
-** Wall Breaker
+** Pong
 ** File description:
 ** Ball
 */
 
 #pragma once
 
-namespace wall_breaker::components
+namespace pong::components
 {
-    struct Ball {
-        // Tag
+    struct Ball
+    {
+        public:
     };
 }

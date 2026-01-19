@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 namespace pong::components
 {
     enum class PlayerID : uint8_t

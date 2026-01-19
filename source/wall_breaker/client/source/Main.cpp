@@ -5,14 +5,15 @@
 ** Main
 */
 
-#include "WallBreakerGame.hpp"
+#include "wall_breaker/WallBreakerGame.hpp"
 #include <exception>
 #include <iostream>
 
-int main()
+auto main(void) -> int
 {
     try {
         wall_breaker::WallBreakerGame game;
+
         game.init();
         game.run();
     } catch (const std::exception &e) {
