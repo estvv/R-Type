@@ -65,6 +65,14 @@ namespace client::protocol
     auto handleSendLobbyFetch(const std::shared_ptr<Handler> &client, const rtype::events::LobbyFetchEvent &event) -> void;
 
     /**
+     * @brief Send a LEADERBOARD_FETCH command
+     *
+     * @param client The client handler
+     * @param event The leaderboard fetch event
+     */
+    auto handleSendLeaderboardFetch(const std::shared_ptr<Handler> &client, const rtype::events::LeaderboardFetchEvent &event) -> void;
+
+    /**
      * @brief Send a LOBBY_AVAILABLE command
      *
      * @param client The client handler

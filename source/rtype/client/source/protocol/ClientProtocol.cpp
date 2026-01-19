@@ -54,6 +54,15 @@ namespace client::protocol
         client->sendTo(data);
     }
 
+    auto handleSendLeaderboardFetch(const std::shared_ptr<Handler> &client, const rtype::events::LeaderboardFetchEvent &event) -> void
+    {
+        engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LEADERBOARD_FETCH");
+
+        game::network::NetworkData data = rtype::network::packLeaderboardFetchEvent(event);
+
+        client->sendTo(data);
+    }
+
     auto handleSendLobbyCreate(const std::shared_ptr<Handler> &client, const rtype::events::LobbyCreateEvent &event) -> void
     {
         engine::logger::Logger::debug(engine::logger::Logger::coloring("Sending", MY_MAGENTA) + " LOBBY_CREATE");

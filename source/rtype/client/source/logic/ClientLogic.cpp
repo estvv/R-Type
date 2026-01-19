@@ -77,6 +77,21 @@ namespace client::logic
         }
     }
 
+    auto onLeaderboardFetch(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            client::protocol::handleSendLeaderboardFetch(handler, event);
+        }
+    }
+
+    auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &, const rtype::events::LeaderboardDataEvent &event) -> void
+    {
+        engine::logger::Logger::info("Leaderboard Entry: #" + std::to_string(event.getRank()) + " " + event.getPlayerName() + " - WinRate: " + std::to_string(event.getWinRate()) +
+                                     "% Accuracy: " + std::to_string(event.getAccuracy()) + "% (Won: " + std::to_string(event.getGamesWon()) + "/" + std::to_string(event.getGamesPlayed()) + ")");
+    }
+
     auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void
     {
         if (g_currentScene != 11) {
@@ -448,6 +463,14 @@ namespace client::logic
             g_currentScene = 10;
 
             engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
+
+            return;
+        }
+
+        if (action == "GOTO_LEADERBOARD") {
+            engine::logger::Logger::info("Action: Open Leaderboard");
+
+            engine->getEngine()->publish<rtype::events::LeaderboardFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
 
             return;
         }

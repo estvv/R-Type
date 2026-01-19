@@ -95,6 +95,22 @@ namespace client::logic
     auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
+     * @brief Handle a LEADERBOARD_FETCH event
+     *
+     * @param handler The client handler
+     * @param event The LeaderboardFetchEvent
+     */
+    auto onLeaderboardFetch(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_DATA event
+     *
+     * @param engine The game engine
+     * @param event The LeaderboardDataEvent
+     */
+    auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LeaderboardDataEvent &event) -> void;
+
+    /**
      * @brief Handle a LOBBY_CREATE event
      *
      * @param handler The client handler
