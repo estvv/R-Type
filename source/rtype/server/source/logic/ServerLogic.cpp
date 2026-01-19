@@ -6,8 +6,8 @@
 */
 
 #include "logic/ServerLogic.hpp"
-#include <vector>
 #include <algorithm>
+#include <vector>
 
 namespace server::logic
 {

@@ -18,7 +18,7 @@ namespace rtype::events
         public:
             /**
              * @brief Construct a new Game Finished Event object
-             * 
+             *
              * @param origin The origin of the event
              * @param isWin true if the player won, false otherwise
              */
@@ -31,7 +31,7 @@ namespace rtype::events
 
             /**
              * @brief Get the Is Win object
-             * 
+             *
              * @return true if won, false if lost
              */
             auto getIsWin(void) const -> bool;
