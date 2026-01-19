@@ -27,7 +27,7 @@ namespace server::core
 
         server::managers::setup(this->_gameEngine);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_server, this->_lobbyManager);
-        server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager, this->_lobbyManager);
+        server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager, this->_lobbyManager, this->_database);
 
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 

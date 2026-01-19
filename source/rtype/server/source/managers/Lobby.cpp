@@ -148,7 +148,7 @@ namespace server::managers
 
         server::managers::setup(this->_gameEngine);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
-        server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr);
+        server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
             this->_isRunning = false;
