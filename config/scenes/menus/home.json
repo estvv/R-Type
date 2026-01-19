@@ -142,6 +142,31 @@
                     "Steve"
                 ]
             }
+        },
+        {
+            "ref": 101,
+            "id": 5,
+            "text": {
+                "value": "Leaderboard",
+                "size": 20
+            },
+            "position": {
+                "x": 1700,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 180,
+                "h": 70,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "callback": {
+                "action": "GOTO_LEADERBOARD"
+            }
         }
     ]
 }

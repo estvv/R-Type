@@ -112,6 +112,23 @@
             "highlight": {
                 "enabled": true
             }
+        },
+        "LEADERBOARD_SLOT": {
+            "id": -1,
+            "type": {
+                "ref": 106
+            },
+            "network": {
+                "id": 0
+            },
+            "text": {
+                "value": "-",
+                "size": 25
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            }
         }
     }
 }
