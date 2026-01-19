@@ -40,8 +40,8 @@ namespace client::logic
                 texts[i]->setText("Keyboard: " + currentLayout);
             }
 
-            if (inputs[i] && ACTIONS.find(static_cast<std::size_t>(id)) != ACTIONS.end()) {
-                std::string keyVal = config.contains("keybinds") ? config["keybinds"].value(ACTIONS[static_cast<std::size_t>(id)], "") : "";
+            if (inputs[i] && ACTIONS.find(static_cast<int>(id)) != ACTIONS.end()) {
+                std::string keyVal = config.contains("keybinds") ? config["keybinds"].value(ACTIONS[static_cast<int>(id)], "") : "";
 
                 if (!keyVal.empty()) {
                     inputs[i]->setValue(keyVal);
@@ -519,8 +519,8 @@ namespace client::logic
                 bool changed = false;
 
                 for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
-                    if (ACTIONS.find(static_cast<std::size_t>(id.getID())) != ACTIONS.end()) {
-                        config["keybinds"][ACTIONS[static_cast<std::size_t>(id.getID())]] = input.getValue();
+                    if (ACTIONS.find(static_cast<int>(id.getID())) != ACTIONS.end()) {
+                        config["keybinds"][ACTIONS[static_cast<int>(id.getID())]] = input.getValue();
                         changed = true;
                     }
                 }
