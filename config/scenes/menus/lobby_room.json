@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/scenes/menus/menu.json",
     "background": {
         "r": 42,
         "g": 48,

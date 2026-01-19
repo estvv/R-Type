@@ -25,6 +25,14 @@
             "id": 13,
             "path": "./config/scenes/menus/lobby_room.json"
         },
+        "win": {
+            "id": 14,
+            "path": "./config/scenes/menus/win.json"
+        },
+        "loose": {
+            "id": 15,
+            "path": "./config/scenes/menus/loose.json"
+        },
         "tests_bit_unit": {
             "id": 20,
             "path": "./config/scenes/maps/tests/bit_unit-client.json"
