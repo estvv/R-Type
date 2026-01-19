@@ -12,6 +12,7 @@
 #include "components/NetworkID.hpp"
 #include "components/PlayerStats.hpp"
 #include "components/Position.hpp"
+#include "components/Rate.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Weapon.hpp"
@@ -43,7 +44,7 @@ namespace server::systems
              * @param positions The sparse array of Position components
              * @param weapons The sparse array of Weapon components
              */
-            void operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons);
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<rtype::components::Weapon> &weapons) -> void;
 
         private:
             /**

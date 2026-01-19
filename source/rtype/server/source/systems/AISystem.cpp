@@ -151,12 +151,22 @@ namespace server::systems
     {
         auto &positions = r.getComponents<engine::components::Position>();
         auto &targetHitbox = r.getComponents<rtype::components::Hitbox>();
+        auto &lives = r.getComponents<rtype::components::Life>();
         engine::math::Point2D<int16_t> nearestTarget = {0, 0};
         float minDistSq = std::numeric_limits<float>::max();
         bool found = false;
 
         for (auto &&[j, targetPos, targetHit] : engine::ecs::Zipper(positions, targetHitbox)) {
             if (entityId == j) {
+                continue;
+            }
+
+            auto type = targetHit.getType();
+            if (type == rtype::components::HitboxType::ALLY_BULLET || type == rtype::components::HitboxType::ENEMY_BULLET) {
+                continue;
+            }
+
+            if (j < lives.size() && lives[j] && lives[j]->isInvincible()) {
                 continue;
             }
 
@@ -419,7 +429,7 @@ namespace server::systems
         }
 
         float effectiveSpeed = isEnraged ? speed * 2.5F : speed;
-        float amplitude = 200.0F;
+        float amplitude = 150.0F;
         auto &netIds = r.getComponents<NetworkID>();
 
         float T = 2.0F * amplitude / speed;
