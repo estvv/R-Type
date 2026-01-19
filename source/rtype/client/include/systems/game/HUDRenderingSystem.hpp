@@ -18,6 +18,7 @@
 
 #include "library/IRender.hpp"
 
+#include "components/Latency.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Text.hpp"
@@ -48,9 +49,11 @@ namespace client::systems
              * @param texts Sparse array of Text components (contains player names)
              * @param types Sparse array of Type components (used to filter players)
              * @param netIds Sparse array of NetworkID components
+             * @param latencies Sparse array of Latency components
              */
             void operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<rtype::components::Life> &lives, engine::ecs::SparseArray<engine::components::Text> &texts,
-                            engine::ecs::SparseArray<rtype::components::Type> &types, engine::ecs::SparseArray<game::components::NetworkID> &netIds);
+                            engine::ecs::SparseArray<rtype::components::Type> &types, engine::ecs::SparseArray<game::components::NetworkID> &netIds,
+                            engine::ecs::SparseArray<rtype::components::Latency> &latencies);
 
         private:
             /**

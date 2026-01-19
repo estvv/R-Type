@@ -22,26 +22,26 @@ namespace rtype::events
 
     auto GameUpdateMetadataEvent::getNetworkId(void) const -> uint32_t
     {
-        return _networkId;
+        return this->_networkId;
     }
 
     auto GameUpdateMetadataEvent::getScore(void) const -> uint32_t
     {
-        return _score;
+        return this->_score;
     }
 
     auto GameUpdateMetadataEvent::getLatency(void) const -> uint16_t
     {
-        return _latency;
+        return this->_latency;
     }
 
     auto GameUpdateMetadataEvent::getUsername(void) const -> const std::string &
     {
-        return _username;
+        return this->_username;
     }
 
     auto GameUpdateMetadataEvent::getLife(void) const -> int8_t
     {
-        return _life;
+        return this->_life;
     }
 }
