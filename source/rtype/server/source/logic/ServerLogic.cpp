@@ -696,6 +696,10 @@ namespace server::logic
                     int16_t oldHealth = lives[victim]->getHealth();
                     lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
 
+                    if (oldLife != lives[victim]->getHealth()) {
+                        engine->getEngine()->publish(rtype::events::GameUpdateMetadataEvent(rtype::enums::EventOrigin::LOCAL, victimNetId, 0, 0, getPlayerName(victimNetId), lives[victim]->getHealth()));
+                    }
+
                     engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
                                                   std::to_string(lives[victim]->getHealth()));
 
