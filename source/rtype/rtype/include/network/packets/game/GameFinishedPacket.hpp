@@ -13,6 +13,7 @@ namespace rtype::network
 {
     struct GameFinishedPacket
     {
+        public:
             uint8_t isWin;
     };
 }
