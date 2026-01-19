@@ -6,6 +6,7 @@
 */
 
 #include "systems/StatsSystem.hpp"
+#include "logic/RTypeLogic.hpp"
 
 namespace server::systems
 {
