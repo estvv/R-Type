@@ -30,8 +30,8 @@ namespace graphic::raylib::textures
     auto RaylibTexture::draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void
     {
         Rectangle src = {static_cast<float>(srcX), static_cast<float>(srcY), static_cast<float>(srcW), static_cast<float>(srcH)};
-        Vector2 origin = {static_cast<float>(destW / 2.0F), static_cast<float>(destH / 2.0F)};
-        Rectangle dest = {static_cast<float>(destX + origin.x), static_cast<float>(destY + origin.y), static_cast<float>(destW), static_cast<float>(destH)};
+        Vector2 origin = {static_cast<float>(destW) / 2.0F, static_cast<float>(destH) / 2.0F};
+        Rectangle dest = {static_cast<float>(destX) + origin.x, static_cast<float>(destY) + origin.y, static_cast<float>(destW), static_cast<float>(destH)};
 
         DrawTexturePro(this->_texture, src, dest, origin, rotation, WHITE);
     }
