@@ -12,7 +12,9 @@
         "BIT_UNIT": "assets/sprites/bit_unit.png",
         "BOSS": "assets/sprites/boss.png",
         "WALL": "assets/sprites/wall.png",
-        "EXPLOSION": "assets/sprites/explosion.png"
+        "EXPLOSION": "assets/sprites/explosion.png",
+        "HEART": "assets/sprites/heart.png",
+        "SKULL": "assets/sprites/skull.png"
     },
     "sounds": {
         "shoot": "assets/sounds/shot.mp3",
