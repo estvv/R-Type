@@ -43,7 +43,7 @@ namespace graphic::managers
                         animation.addAnimation(stateMap.at(key), rectX, rectY, rectW, rectH, framesCount, duration, loop);
                     }
                 }
-                animation.playAnimation(4);
+                animation.playAnimation(0);
 
                 builder.with<graphic::components::Animation>(animation);
             });
