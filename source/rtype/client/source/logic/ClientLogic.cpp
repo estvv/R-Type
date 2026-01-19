@@ -78,7 +78,7 @@ namespace client::logic
 
         if (g_targetScene == 11) {
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
-        } else if (g_targetScene == 16) {
+        } else if (g_targetScene == 17) {
             engine->getEngine()->publish<rtype::events::LeaderboardFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
         }
     }
@@ -135,7 +135,7 @@ namespace client::logic
 
     auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LeaderboardDataEvent &event) -> void
     {
-        if (g_currentScene != 16) {
+        if (g_currentScene != 17) {
             return;
         }
 
@@ -601,7 +601,7 @@ namespace client::logic
         if (action == "GOTO_LEADERBOARD") {
             engine::logger::Logger::info("Action: Open Leaderboard");
 
-            g_targetScene = 16;
+            g_targetScene = 17;
 
             auto &inputs = registry.getComponents<graphic::components::TextInput>();
             std::string username = "Anonymous";

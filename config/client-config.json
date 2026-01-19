@@ -1,6 +1,20 @@
 {
+    "devFirstScene": 21,
+    "firstScene": 10,
     "game": "./config/game/client-rtype.json",
+    "keybinds": {
+        "MOVE_DOWN": "",
+        "MOVE_LEFT": "",
+        "MOVE_RIGHT": "",
+        "MOVE_UP": "",
+        "SHOOT": ""
+    },
+    "keyboard": "AZERTY",
     "scenes": {
+        "home": {
+            "id": 10,
+            "path": "./config/scenes/menus/home.json"
+        },
         "level_1": {
             "id": 1,
             "path": "./config/scenes/maps/level_1-client.json"
@@ -8,10 +22,6 @@
         "level_2": {
             "id": 2,
             "path": "./config/scenes/maps/level_2-client.json"
-        },
-        "home": {
-            "id": 10,
-            "path": "./config/scenes/menus/home.json"
         },
         "lobby_browser": {
             "id": 11,
@@ -24,10 +34,6 @@
         "lobby_room": {
             "id": 13,
             "path": "./config/scenes/menus/lobby_room.json"
-        },
-        "win": {
-            "id": 14,
-            "path": "./config/scenes/menus/win.json"
         },
         "loose": {
             "id": 15,
@@ -53,6 +59,10 @@
             "id": 22,
             "path": "./config/scenes/maps/tests/manx-client.json"
         },
+        "tests_powerups": {
+            "id": 26,
+            "path": "./config/scenes/maps/tests/power_up-client.json"
+        },
         "tests_rocker": {
             "id": 23,
             "path": "./config/scenes/maps/tests/rocker-client.json"
@@ -65,19 +75,9 @@
             "id": 25,
             "path": "./config/scenes/maps/tests/zipp-client.json"
         },
-        "tests_powerups": {
-            "id": 26,
-            "path": "./config/scenes/maps/tests/power_up-client.json"
+        "win": {
+            "id": 14,
+            "path": "./config/scenes/menus/win.json"
         }
-    },
-    "firstScene": 10,
-    "devFirstScene": 21,
-    "keyboard": "AZERTY",
-    "keybinds": {
-        "MOVE_UP": "KEY_Z",
-        "MOVE_LEFT": "KEY_Q",
-        "MOVE_DOWN": "KEY_S",
-        "MOVE_RIGHT": "KEY_D",
-        "SHOOT": "SPACE"
     }
 }
