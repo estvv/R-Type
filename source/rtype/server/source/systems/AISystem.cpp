@@ -16,7 +16,7 @@ namespace server::systems
 
     auto AISystem::operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, engine::ecs::SparseArray<AIPattern> &ais,
                               engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives) -> void
+                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives, engine::ecs::SparseArray<State> &states) -> void
     {
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
@@ -57,7 +57,7 @@ namespace server::systems
             }
 
             if (ai.getType() & AIPatternType::TRACKER && r.entityHasComponent<Range>(ranges, i) && r.entityHasComponent<Rate>(rates, i)) {
-                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt, updates);
+                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt, updates, *states[i]);
             }
 
             if (ai.getType() & AIPatternType::PATROL_ATTACK) {
@@ -222,7 +222,7 @@ namespace server::systems
     }
 
     auto AISystem::_updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
-                                         std::vector<VelocityUpdate> &updates) -> void
+                                         std::vector<VelocityUpdate> &updates, State &states) -> void
     {
         float currentTime = ai.getParam(AIPatternType::TRACKER, "current_time");
 
@@ -230,7 +230,7 @@ namespace server::systems
         ai.setParam(AIPatternType::TRACKER, "current_time", currentTime);
 
         if (currentTime >= ai.getParam(AIPatternType::TRACKER, "tracking_delay", 2.0F)) {
-            // CHANGEMENT STATES  ICI POUR PAASSER AU STATE DIE
+            states.setNewState(8);
             return;
         }
 
