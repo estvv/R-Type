@@ -65,4 +65,9 @@ namespace server::core
             std::this_thread::sleep_until(nextTickTime);
         }
     }
+
+    auto ServerApplication::stop(void) -> void
+    {
+        this->_isRunning = false;
+    }
 }
