@@ -30,8 +30,9 @@ namespace graphic::raylib::textures
     auto RaylibTexture::draw(int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void
     {
         Rectangle src = {(float)srcX, (float)srcY, (float)srcW, (float)srcH};
-        Rectangle dest = {(float)destX, (float)destY, (float)destW, (float)destH};
+        Vector2 origin = {(float)destW / 2.0f, (float)destH / 2.0f};
+        Rectangle dest = {(float)destX + origin.x, (float)destY + origin.y, (float)destW, (float)destH};
 
-        DrawTexturePro(this->_texture, src, dest, {0, 0}, rotation, WHITE);
+        DrawTexturePro(this->_texture, src, dest, origin, rotation, WHITE);
     }
 }
