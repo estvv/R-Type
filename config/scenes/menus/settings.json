@@ -1,0 +1,332 @@
+{
+    "game": "config/scenes/menus/menu.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "TextInputSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "entities": [
+        {
+            "ref": 100,
+            "id": 0,
+            "text": {
+                "value": "SETTINGS",
+                "size": 80
+            },
+            "position": {
+                "x": 0,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
+            }
+        },
+        {
+            "ref": 101,
+            "id": 1,
+            "text": {
+                "value": "Keyboard: LOADING...",
+                "size": 35
+            },
+            "position": {
+                "x": 760,
+                "y": 250
+            },
+            "rectangle": {
+                "w": 400,
+                "h": 80,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "callback": {
+                "action": "TOGGLE_KEYBOARD"
+            }
+        },
+        {
+            "ref": 100,
+            "id": 10,
+            "text": {
+                "value": "MOVE UP:",
+                "size": 30
+            },
+            "position": {
+                "x": 600,
+                "y": 400
+            }
+        },
+        {
+            "ref": 102,
+            "id": 11,
+            "text": {
+                "value": "KEY_Z",
+                "size": 30,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 0,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 400
+            },
+            "rectangle": {
+                "w": 300,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "text_input": {
+                "maxLen": 1
+            },
+            "highlight": {
+                "enabled": true
+            },
+            "focusable": {},
+            "hoverable": {}
+        },
+        {
+            "ref": 100,
+            "id": 12,
+            "text": {
+                "value": "MOVE LEFT:",
+                "size": 30
+            },
+            "position": {
+                "x": 600,
+                "y": 480
+            }
+        },
+        {
+            "ref": 102,
+            "id": 13,
+            "text": {
+                "value": "KEY_Q",
+                "size": 30,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 0,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 480
+            },
+            "rectangle": {
+                "w": 300,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "text_input": {
+                "maxLen": 1
+            },
+            "highlight": {
+                "enabled": true
+            },
+            "focusable": {},
+            "hoverable": {}
+        },
+        {
+            "ref": 100,
+            "id": 14,
+            "text": {
+                "value": "MOVE DOWN:",
+                "size": 30
+            },
+            "position": {
+                "x": 600,
+                "y": 560
+            }
+        },
+        {
+            "ref": 102,
+            "id": 15,
+            "text": {
+                "value": "KEY_S",
+                "size": 30,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 0,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 560
+            },
+            "rectangle": {
+                "w": 300,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "text_input": {
+                "maxLen": 1
+            },
+            "highlight": {
+                "enabled": true
+            },
+            "focusable": {},
+            "hoverable": {}
+        },
+        {
+            "ref": 100,
+            "id": 16,
+            "text": {
+                "value": "MOVE RIGHT:",
+                "size": 30
+            },
+            "position": {
+                "x": 600,
+                "y": 640
+            }
+        },
+        {
+            "ref": 102,
+            "id": 17,
+            "text": {
+                "value": "KEY_D",
+                "size": 30,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 0,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 640
+            },
+            "rectangle": {
+                "w": 300,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "text_input": {
+                "maxLen": 1
+            },
+            "highlight": {
+                "enabled": true
+            },
+            "focusable": {},
+            "hoverable": {}
+        },
+        {
+            "ref": 100,
+            "id": 18,
+            "text": {
+                "value": "SHOOT:",
+                "size": 30
+            },
+            "position": {
+                "x": 600,
+                "y": 720
+            }
+        },
+        {
+            "ref": 102,
+            "id": 19,
+            "text": {
+                "value": "SPACE",
+                "size": 30,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 0,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 720
+            },
+            "rectangle": {
+                "w": 300,
+                "h": 50,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "text_input": {
+                "maxLen": 1
+            },
+            "highlight": {
+                "enabled": true
+            },
+            "focusable": {},
+            "hoverable": {}
+        },
+        {
+            "ref": 101,
+            "id": 99,
+            "text": {
+                "value": "BACK",
+                "size": 35
+            },
+            "position": {
+                "x": 50,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
+            },
+            "callback": {
+                "action": "GOTO_HOME"
+            }
+        }
+    ]
+}

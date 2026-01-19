@@ -14,6 +14,48 @@ namespace client::logic
     static bool g_isReady = false;
     static int g_currentScene = 10;
 
+    static auto saveConfig(nlohmann::json config) -> void
+    {
+        std::ofstream file("config/client-config.json");
+
+        if (file.is_open()) {
+            file << config.dump(4);
+            file.close();
+        }
+    }
+
+    static auto updateSettingsText(game::core::GameEngine &gameEngine, nlohmann::json config) -> void
+    {
+        auto &registry = gameEngine.getEngine()->getRegistry();
+        auto &texts = registry.getComponents<engine::components::Text>();
+        auto &inputs = registry.getComponents<graphic::components::TextInput>();
+        auto &menuIds = registry.getComponents<graphic::components::MenuID>();
+
+        std::string currentLayout = config.value("keyboard", "QWERTY");
+
+        for (auto &&[i, menuId] : engine::ecs::Zipper(menuIds)) {
+            uint32_t id = menuId.getID();
+
+            if (id == 1 && texts[i]) {
+                texts[i]->setText("Keyboard: " + currentLayout);
+            }
+
+            if (inputs[i] && ACTIONS.find(id) != ACTIONS.end()) {
+                std::string keyVal = config.contains("keybinds") ? config["keybinds"].value(ACTIONS[id], "") : "";
+
+                if (!keyVal.empty()) {
+                    inputs[i]->setValue(keyVal);
+
+                    if (texts[i]) {
+                        texts[i]->setText(keyVal);
+                    }
+                } else if (texts[i] && inputs[i]->getValue().empty()) {
+                    inputs[i]->setValue(texts[i]->getText());
+                }
+            }
+        }
+    }
+
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
@@ -467,7 +509,26 @@ namespace client::logic
         }
 
         if (action == "GOTO_HOME") {
-            engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+            if (g_currentScene == 16) {
+                std::ifstream f("config/client-config.json");
+                nlohmann::json config = nlohmann::json::parse(f);
+
+                auto &inputs = registry.getComponents<graphic::components::TextInput>();
+                auto &ids = registry.getComponents<graphic::components::MenuID>();
+
+                bool changed = false;
+
+                for (auto &&[_, input, id] : engine::ecs::Zipper(inputs, ids)) {
+                    if (ACTIONS.find(id.getID()) != ACTIONS.end()) {
+                        config["keybinds"][ACTIONS[id.getID()]] = input.getValue();
+                        changed = true;
+                    }
+                }
+
+                if (changed) {
+                    saveConfig(config);
+                }
+            }
 
             sceneManager->changeScene(10, true);
             g_currentScene = 10;
@@ -525,12 +586,6 @@ namespace client::logic
             }
 
             engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
-
-            return;
-        }
-
-        if (action == "GOTO_SETTINGS") {
-            engine::logger::Logger::info("Action: Open settings");
 
             return;
         }
@@ -630,6 +685,35 @@ namespace client::logic
             g_isReady = !g_isReady;
 
             engine->getEngine()->publish<rtype::events::LobbyReadyEvent>({rtype::enums::EventOrigin::LOCAL, g_myNetworkId, g_isReady});
+
+            return;
+        }
+
+        if (action == "GOTO_SETTINGS") {
+            engine::logger::Logger::info("Action: Open settings");
+
+            sceneManager->changeScene(16, true);
+            g_currentScene = 16;
+
+            std::ifstream f("config/client-config.json");
+            nlohmann::json config = nlohmann::json::parse(f);
+
+            updateSettingsText(*engine, config);
+            return;
+        }
+
+        if (action == "TOGGLE_KEYBOARD") {
+            std::ifstream f("config/client-config.json");
+            nlohmann::json config = nlohmann::json::parse(f);
+
+            config["keyboard"] = (config.value("keyboard", "QWERTY") == "AZERTY") ? "QWERTY" : "AZERTY";
+
+            saveConfig(config);
+
+            sceneManager->changeScene(16, true);
+            g_currentScene = 16;
+
+            updateSettingsText(*engine, config);
 
             return;
         }

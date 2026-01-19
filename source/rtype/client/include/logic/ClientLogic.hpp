@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <fstream>
+#include <nlohmann/json.hpp>
+
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
@@ -30,6 +33,9 @@
 #include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"
+
+#include "utils/Keybinds.hpp"
+#include "utils/Keyboard.hpp"
 
 namespace client::logic
 {

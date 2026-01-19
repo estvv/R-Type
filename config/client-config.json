@@ -33,6 +33,10 @@
             "id": 15,
             "path": "./config/scenes/menus/loose.json"
         },
+        "settings": {
+            "id": 16,
+            "path": "./config/scenes/menus/settings.json"
+        },
         "tests_bit_unit": {
             "id": 20,
             "path": "./config/scenes/maps/tests/bit_unit-client.json"
