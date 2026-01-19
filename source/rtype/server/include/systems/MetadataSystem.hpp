@@ -45,9 +45,8 @@ namespace server::systems
              *
              * @param registry The ECS registry
              * @param networkIds Sparse array of NetworkID components
-             * @param texts Sparse array of Text components
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<game::components::NetworkID> &networkIds, engine::ecs::SparseArray<engine::components::Text> &texts) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<game::components::NetworkID> &networkIds) -> void;
 
         private:
             /**

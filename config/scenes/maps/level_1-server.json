@@ -4,6 +4,7 @@
         "ScrollSystem",
         "WaveSystem",
         "AISystem",
+        "MetadataSystem",
         "MovementSystem",
         "HitboxSystem",
         "WeaponSystem",
@@ -12,113 +13,197 @@
     "spawn_points": [
         {
             "ref": 10,
-            "position": { "x": 300, "y": 100 }
+            "position": {
+                "x": 300,
+                "y": 100
+            }
         },
         {
             "ref": 10,
-            "position": { "x": 300, "y": 300 }
+            "position": {
+                "x": 300,
+                "y": 300
+            }
         },
         {
             "ref": 10,
-            "position": { "x": 300, "y": 500 }
+            "position": {
+                "x": 300,
+                "y": 500
+            }
         },
         {
             "ref": 10,
-            "position": { "x": 300, "y": 700 }
+            "position": {
+                "x": 300,
+                "y": 700
+            }
         }
     ],
     "setup_entities": [
         {
             "ref": 0,
-            "position": { "x": 0, "y": 0 }
+            "position": {
+                "x": 0,
+                "y": 0
+            }
         }
     ],
     "entities": [
         {
             "ref": 30,
-            "rectangle": { "w": 1500, "h": 300 },
-            "position": { "x": 0, "y": 900 }
+            "rectangle": {
+                "w": 1500,
+                "h": 300
+            },
+            "position": {
+                "x": 0,
+                "y": 900
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 1500, "y": 50 }
+            "position": {
+                "x": 1500,
+                "y": 50
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 1600, "y": 150 }
+            "position": {
+                "x": 1600,
+                "y": 150
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 1700, "y": 550 }
+            "position": {
+                "x": 1700,
+                "y": 550
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 1600, "y": 650 }
+            "position": {
+                "x": 1600,
+                "y": 650
+            }
         },
         {
             "ref": 25,
-            "position": { "x": 1800, "y": 550 }
+            "position": {
+                "x": 1800,
+                "y": 550
+            }
         },
         {
             "ref": 25,
-            "position": { "x": 1800, "y": 200 }
+            "position": {
+                "x": 1800,
+                "y": 200
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2000, "y": 300 }
+            "position": {
+                "x": 2000,
+                "y": 300
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2000, "y": 400 }
+            "position": {
+                "x": 2000,
+                "y": 400
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2000, "y": 500 }
+            "position": {
+                "x": 2000,
+                "y": 500
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2500, "y": 300 }
+            "position": {
+                "x": 2500,
+                "y": 300
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2500, "y": 400 }
+            "position": {
+                "x": 2500,
+                "y": 400
+            }
         },
         {
             "ref": 24,
-            "position": { "x": 2500, "y": 700 }
+            "position": {
+                "x": 2500,
+                "y": 700
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 2700, "y": 800 }
+            "position": {
+                "x": 2700,
+                "y": 800
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 2700, "y": 50 }
+            "position": {
+                "x": 2700,
+                "y": 50
+            }
         },
         {
             "ref": 20,
-            "position": { "x": 3000, "y": 550 }
+            "position": {
+                "x": 3000,
+                "y": 550
+            }
         },
         {
             "ref": 22,
-            "position": { "x": 2900, "y": 750 }
+            "position": {
+                "x": 2900,
+                "y": 750
+            }
         },
         {
             "ref": 91,
-            "position": { "x": 3400, "y": 200 }
+            "position": {
+                "x": 3400,
+                "y": 200
+            }
         },
         {
             "ref": 28,
-            "position": { "x": 4016, "y": 590 }
+            "position": {
+                "x": 4016,
+                "y": 590
+            }
         },
         {
             "ref": 27,
-            "position": { "x": 3800, "y": 100 }
+            "position": {
+                "x": 3800,
+                "y": 100
+            }
         },
         {
             "ref": 30,
-            "rectangle": { "w": 500, "h": 1500 },
-            "position": { "x": 4350, "y": 0 }
+            "rectangle": {
+                "w": 500,
+                "h": 1500
+            },
+            "position": {
+                "x": 4350,
+                "y": 0
+            }
         }
     ]
 }

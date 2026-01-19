@@ -215,12 +215,10 @@ namespace server::managers
             this->_gameEngine->getEngine()->publish<rtype::events::GameStartEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(mapId)});
 
             for (auto &[networkId, playerInfo] : this->_players) {
-                uint32_t playerId = server::logic::getNextNetworkId();
+                server::logic::setPlayerName(networkId, playerInfo.username);
 
-                server::logic::setPlayerName(playerId, playerInfo.username);
-
-                ids.push_back(playerId);
-                this->_gameEngine->getEngine()->publish<rtype::events::GameAssignIdEvent>({rtype::enums::EventOrigin::LOCAL, networkId, playerId});
+                ids.push_back(networkId);
+                this->_gameEngine->getEngine()->publish<rtype::events::GameAssignIdEvent>({rtype::enums::EventOrigin::LOCAL, networkId, networkId});
             }
 
             for (std::size_t i = 0; i < ids.size(); i++) {

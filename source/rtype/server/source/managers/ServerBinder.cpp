@@ -111,7 +111,7 @@ namespace server::managers
         });
 
         factory.bindSystem("MetadataSystem", [handler](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<game::components::NetworkID, engine::components::Text>(server::systems::MetadataSystem(e, handler));
+            r.addSystem<game::components::NetworkID>(server::systems::MetadataSystem(e, handler));
         });
     }
 }
