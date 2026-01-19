@@ -32,7 +32,7 @@
             "life": { "health": 50, "maxHealth": 50, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 11,
-                "fire_rate": 0.1,
+                "fire_rate": 0.6,
                 "velocity": { "x": 500, "y": 0 }
             }
         },
@@ -43,7 +43,7 @@
             "velocity": { "x": 0, "y": 0 },
             "rectangle": { "w": 16, "h": 16 },
             "range": { "range": 300 },
-            "rate": { "rate": 0.15 },
+            "rate": { "rate": 0.6 },
             "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
@@ -197,7 +197,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
+            "life": { "health": 1, "maxHealth": 1, "invincible": 1 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -212,7 +212,7 @@
             "rate": { "rate": 0.15 },
             "state": { "initialState": 0 },
             "hitbox": {
-                "type": "enemy_bullet",
+                "type": "enemy",
                 "margins": { "top": 4, "right": 0, "bottom": 3, "left": 0 },
                 "mask": [
                     "ally",
@@ -220,6 +220,7 @@
                 ]
             },
             "damage": { "factor": 10 },
+            "life": { "health": 1, "maxHealth": 1, "invincible": 0 },
             "scale": { "factor": 3 }
         },
         "MANX": {
@@ -257,7 +258,7 @@
                     "ally"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
+            "life": { "health": 1, "maxHealth": 1, "invincible": 1 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },

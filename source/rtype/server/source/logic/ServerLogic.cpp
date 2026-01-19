@@ -743,6 +743,12 @@ namespace server::logic
                     }
                 } else {
                     weapons[playerEnt]->setProjectileRef(static_cast<uint8_t>(pu->getValue()));
+                    if (pu->getType() == rtype::components::PowerUpType::BIG_WEAPON)
+                        weapons[playerEnt]->setFireRate(0.5F);
+                    else if (pu->getType() == rtype::components::PowerUpType::AI_TRACKING)
+                        weapons[playerEnt]->setFireRate(0.8F);
+                    else
+                        weapons[playerEnt]->setFireRate(0.3F);
                     consumed = true;
                 }
 

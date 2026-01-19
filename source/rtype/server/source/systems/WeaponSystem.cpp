@@ -28,6 +28,7 @@ namespace server::systems
 
         struct SpawnRequest
         {
+            public:
                 uint32_t networkId;
                 uint8_t projectileRef;
                 float x;

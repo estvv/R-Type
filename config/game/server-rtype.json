@@ -19,7 +19,7 @@
             "patterns": [
                 {
                     "type": "tracker",
-                    "tracking_delay": 2.0
+                    "tracking_delay": 20.0
                 }
             ]
         },
@@ -40,7 +40,7 @@
             "patterns": [
                 {
                     "type": "tracker",
-                    "tracking_delay": 5.0
+                    "tracking_delay": 100.0
                 }
             ]
         },
