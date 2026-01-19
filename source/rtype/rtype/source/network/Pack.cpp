@@ -78,29 +78,26 @@ namespace rtype::network
 
     auto packLeaderboardFetchEvent(const events::LeaderboardFetchEvent &) -> game::network::NetworkData
     {
-        game::network::Packet packet;
-        LeaderboardFetchPacket pkt = empty<LeaderboardFetchPacket>();
+        LeaderboardFetchPacket packet = empty<LeaderboardFetchPacket>();
 
-        packet << pkt;
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_FETCH), packet, true}};
     }
 
     auto packLeaderboardDataEvent(const events::LeaderboardDataEvent &event) -> game::network::NetworkData
     {
-        game::network::Packet packet;
-        LeaderboardDataPacket pkt = empty<LeaderboardDataPacket>();
+        LeaderboardDataPacket packet = empty<LeaderboardDataPacket>();
 
-        strncpy(pkt.playerName, event.getPlayerName().c_str(), sizeof(pkt.playerName) - 1);
-        pkt.gamesPlayed = event.getGamesPlayed();
-        pkt.gamesWon = event.getGamesWon();
-        pkt.gamesLost = event.getGamesLost();
-        pkt.bulletsFired = event.getBulletsFired();
-        pkt.bulletsHit = event.getBulletsHit();
-        pkt.winRate = event.getWinRate();
-        pkt.accuracy = event.getAccuracy();
-        pkt.rank = event.getRank();
+        std::memset(packet.playerName, 0, sizeof(packet.playerName));
+        std::memcpy(packet.playerName, event.getPlayerName().c_str(), std::min(event.getPlayerName().size(), sizeof(packet.playerName) - 1));
+        packet.gamesPlayed = event.getGamesPlayed();
+        packet.gamesWon = event.getGamesWon();
+        packet.gamesLost = event.getGamesLost();
+        packet.bulletsFired = event.getBulletsFired();
+        packet.bulletsHit = event.getBulletsHit();
+        packet.winRate = event.getWinRate();
+        packet.accuracy = event.getAccuracy();
+        packet.rank = event.getRank();
 
-        packet << pkt;
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_DATA), packet, true}};
     }
 
