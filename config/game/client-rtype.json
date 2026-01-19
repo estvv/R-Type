@@ -51,18 +51,6 @@
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
-                    },
-                    "STRAIGHT_DEFAULT": {
-                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
-                    },
-                    "MOVING": {
-                        "rect": { "x": 32, "y": 0, "w": 32, "h": 32 },
-                        "loop": true,
-                        "frames_count": 4,
-                        "duration": 0.5
                     }
                 }
             }
@@ -75,15 +63,9 @@
                     "DEFAULT": {
                         "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
                         "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
-                    },
-                    "ATTACKING": {
-                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
-                  }
+                        "frames_count": 2,
+                        "duration": 0.2
+                    }
                 }
             }
         },
@@ -93,17 +75,11 @@
                 "key": "MISSILE",
                 "states": {
                     "DEFAULT": {
-                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "rect": { "x": 0, "y": 32, "w": 32, "h": 32 },
                         "loop": false,
-                        "frames_count": 5,
-                        "duration": 0.1
-                    },
-                    "ATTACKING": {
-                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
-                  }
+                        "frames_count": 4,
+                        "duration": 0.3
+                    }
                 }
             }
         },
@@ -113,17 +89,11 @@
                 "key": "MISSILE",
                 "states": {
                     "DEFAULT": {
-                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "rect": { "x": 0, "y": 16, "w": 16, "h": 16 },
                         "loop": false,
-                        "frames_count": 5,
-                        "duration": 0.1
-                    },
-                    "ATTACKING": {
-                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
-                  }
+                        "frames_count": 2,
+                        "duration": 0.2
+                    }
                 }
             }
         },
@@ -136,12 +106,6 @@
                         "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
                         "loop": false,
                         "frames_count": 1,
-                        "duration": 0.1
-                    },
-                    "MOVING": {
-                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
-                        "loop": true,
-                        "frames_count": 4,
                         "duration": 0.1
                     }
                 }
@@ -170,7 +134,19 @@
                         "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
                         "loop": false,
                         "frames_count": 1,
-                        "duration": 0.1
+                        "duration": 1
+                    },
+                    "MOVING": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": true,
+                        "frames_count": 6,
+                        "duration": 1
+                    },
+                    "ATTACKING": {
+                        "rect": { "x": 0, "y": 32, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 4,
+                        "duration": 1
                     }
                 }
             }
@@ -196,9 +172,9 @@
                 "states": {
                     "DEFAULT": {
                         "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
+                        "loop": true,
+                        "frames_count": 12,
+                        "duration": 1
                     }
                 }
             }
@@ -213,6 +189,12 @@
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
+                    },
+                    "MOVING": {
+                        "rect": { "x": 0, "y": 0, "w": 16, "h": 16 },
+                        "loop": true,
+                        "frames_count": 4,
+                        "duration": 1
                     }
                 }
             }
@@ -227,6 +209,12 @@
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
+                    },
+                    "MOVING": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": true,
+                        "frames_count": 8,
+                        "duration": 1
                     }
                 }
             }
@@ -237,10 +225,10 @@
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
-                        "rect": { "x": 0, "y": 0, "w": 160, "h": 216 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
+                        "rect": { "x": 0, "y": 0, "w": 155, "h": 204 },
+                        "loop": true,
+                        "frames_count": 3,
+                        "duration": 1
                     }
                 }
             }
@@ -251,10 +239,10 @@
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
-                        "rect": { "x": 0, "y": 216, "w": 32, "h": 32 },
-                        "loop": false,
-                        "frames_count": 1,
-                        "duration": 0.1
+                        "rect": { "x": 0, "y": 204, "w": 32, "h": 32 },
+                        "loop": true,
+                        "frames_count": 3,
+                        "duration": 1
                     }
                 }
             }
@@ -265,7 +253,7 @@
                 "key": "BOSS",
                 "states": {
                     "DEFAULT": {
-                        "rect": { "x": 0, "y": 248, "w": 16, "h": 16 },
+                        "rect": { "x": 0, "y": 236, "w": 16, "h": 16 },
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1

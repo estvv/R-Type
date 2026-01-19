@@ -284,6 +284,14 @@ namespace client::logic
     auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_STATE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateStateEvent
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
+
+    /**
      * @brief Handle a UI_ACTION event
      *
      * @param engine The game engine

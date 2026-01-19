@@ -338,6 +338,16 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_SCROLL), packet, true}};
     }
 
+    auto packEntityUpdateStateEvent(const events::EntityUpdateStateEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateStatePacket packet = empty<EntityUpdateStatePacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.state = static_cast<uint8_t>(event.getState());
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_STATE), packet, true}};
+    }
+
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData
     {
         DevDirectConnectPacket packet = empty<DevDirectConnectPacket>();

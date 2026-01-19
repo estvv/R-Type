@@ -191,7 +191,7 @@ namespace server::managers
             //     seeded = true;
             // }
             // int mapId = std::rand() % 2 + 1;
-            int mapId = 2;
+            int mapId = 1;
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 

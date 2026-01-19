@@ -53,11 +53,6 @@ namespace graphic::systems
 
                 animation.setElapsedTime(0.0F);
             }
-
-            if (i < rectangles.size() && rectangles[i]) {
-                rectangles[i]->setWidth((float)animation.getWidth());
-                rectangles[i]->setHeight((float)animation.getHeight());
-            }
         }
     }
 }

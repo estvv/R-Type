@@ -52,8 +52,7 @@ namespace graphic::systems
              * @param scales Sparse array of Scale components
              */
             void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Animation> &sprites,
-                            engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<engine::components::Scale> &scales,
-                            engine::ecs::SparseArray<graphic::components::Rotation> &rotations);
+                            engine::ecs::SparseArray<engine::components::Rectangle> &rectangles, engine::ecs::SparseArray<engine::components::Scale> &scales);
 
         private:
             /**

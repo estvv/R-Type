@@ -48,6 +48,7 @@
 #include "network/packets/entity/EntityUpdateRectanglePacket.hpp"
 #include "network/packets/entity/EntityUpdateScrollPacket.hpp"
 #include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
+#include "network/packets/entity/EntityUpdateStatePacket.hpp"
 
 // Dev Packets
 #include "network/packets/dev/DevDirectConnectPacket.hpp"

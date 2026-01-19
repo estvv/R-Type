@@ -36,6 +36,7 @@
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/game/GameUpdateScrollEvent.hpp"
+#include "events/entity/EntityUpdateStateEvent.hpp"
 
 namespace server::systems
 {

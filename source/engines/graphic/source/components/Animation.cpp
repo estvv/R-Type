@@ -78,6 +78,15 @@ namespace graphic::components
         this->_animations[state] = data;
     }
 
+    auto Animation::getAnimation(std::uint8_t state) const -> std::vector<float>
+    {
+        if (this->_animations.find(state) == this->_animations.end()) {
+            return {};
+        }
+
+        return this->_animations.at(state);
+    }
+
     auto Animation::playAnimation(std::uint8_t state) -> void
     {
         if (this->_animations.find(state) == this->_animations.end()) {
@@ -95,6 +104,11 @@ namespace graphic::components
         this->_loop = static_cast<bool>(data[7]);
         this->_offsetX = static_cast<int>(data[0]);
         this->_offsetY = static_cast<int>(data[1]);
+
+        this->_currentFrame = 0;
+        this->_elapsedTime = 0.0F;
+        this->_currentX = static_cast<float>(this->_offsetX);
+        this->_currentY = static_cast<float>(this->_offsetY);
     }
 
     auto Animation::getWidth(void) const -> int

@@ -26,6 +26,7 @@
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
+#include "components/State.hpp"
 
 #include "events/Events.hpp"
 
@@ -112,6 +113,14 @@ namespace rtype::logic
      * @param event The entity update rectangle event
      */
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
+     * @brief Update an entity's state based on a EntityUpdateStateEvent
+     *
+     * @param engine The game engine
+     * @param event The entity update state event
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

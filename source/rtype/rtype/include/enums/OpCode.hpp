@@ -50,6 +50,7 @@ namespace rtype::protocol
         ENTITY_UPDATE_VELOCITY = 0x44,
         ENTITY_UPDATE_RECTANGLE = 0x45,
         ENTITY_UPDATE_SCROLL = 0x46,
+        ENTITY_UPDATE_STATE = 0x47,
 
         DEV_DIRECT_CONNECT = 0x90,
         DEV_GOD_MODE = 0x91,

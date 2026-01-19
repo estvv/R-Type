@@ -258,4 +258,17 @@ namespace rtype::logic
             engine::logger::Logger::warn("Logic: Failed to update scroll: " + std::string(e.what()));
         }
     }
+
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void
+    {
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+            auto &states = registry.getComponents<engine::components::State>();
+
+            states[entity]->setNewState(event.getState());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Logic: Failed to update state: " + std::string(e.what()));
+        }
+    }
 }

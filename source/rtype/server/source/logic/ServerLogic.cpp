@@ -680,14 +680,16 @@ namespace server::logic
             int damage = damages[attacker]->getDamageAmount();
 
             if (lives[victim]) {
-                int16_t oldHealth = lives[victim]->getHealth();
-                lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
+                if (!lives[victim]->isInvincible()) {
+                    int16_t oldHealth = lives[victim]->getHealth();
+                    lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
 
-                engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
-                                              std::to_string(lives[victim]->getHealth()));
+                    engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
+                                                std::to_string(lives[victim]->getHealth()));
 
-                if (lives[victim]->getHealth() <= 0) {
-                    pendingKills.push_back(victimNetId);
+                    if (lives[victim]->getHealth() <= 0) {
+                        pendingKills.push_back(victimNetId);
+                    }
                 }
             } else {
                 if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
@@ -878,6 +880,16 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             rtype::logic::onEntityUpdateScroll(engine, event);
             server::protocol::handleSendEntityUpdateScroll(handler, event);
+        }
+    }
+
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateStateEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            rtype::logic::onEntityUpdateState(engine, event);
+            server::protocol::handleSendEntityUpdateState(handler, event);
         }
     }
 

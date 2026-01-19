@@ -247,6 +247,7 @@ namespace server::systems
         auto &rectangles = r.getComponents<engine::components::Rectangle>();
         auto &positions = r.getComponents<engine::components::Position>();
         auto &types = r.getComponents<rtype::components::Type>();
+        auto &states = r.getComponents<engine::components::State>();
 
         bool playerInSight = false;
         float myY = static_cast<float>(pos.getY());
@@ -304,6 +305,17 @@ namespace server::systems
             }
         }
 
+        if (entityId < states.size() && states[entityId]) {
+            auto currentState = states[entityId]->getCurrentState();
+            auto targetState = playerInSight ? rtype::enums::STATE_TYPE::MOVING : rtype::enums::STATE_TYPE::DEFAULT;
+
+            if (currentState != targetState) {
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateStateEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), targetState));
+                }
+            }
+        }
+
         if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
             vel.setVx(targetVx);
             vel.setVy(targetVy);
@@ -331,6 +343,7 @@ namespace server::systems
         auto &netIds = r.getComponents<NetworkID>();
         auto &positions = r.getComponents<engine::components::Position>();
         auto &types = r.getComponents<rtype::components::Type>();
+        auto &states = r.getComponents<engine::components::State>();
         float shootRange = ai.getParam(AIPatternType::GUARD, "range", 500.0F);
         float shootTimer = ai.getParam(AIPatternType::GUARD, "shoot_timer", 0.0F);
         bool playerInRange = false;
@@ -359,19 +372,34 @@ namespace server::systems
 
         ai.setParam(AIPatternType::GUARD, "shoot_timer", shootTimer);
 
+        int16_t targetVy = 0;
+        int16_t targetVx = static_cast<int16_t>(-speed);
+        auto targetState = rtype::enums::STATE_TYPE::MOVING;
+
         if (shootTimer > 0) {
             auto &hitboxes = r.getComponents<Hitbox>();
             auto &ranges = r.getComponents<Range>();
+
+            targetVx = 0;
+            targetState = rtype::enums::STATE_TYPE::ATTACKING;
 
             if (entityId < hitboxes.size() && hitboxes[entityId] && entityId < ranges.size() && ranges[entityId]) {
                 if (this->_findNearestTarget(r, pos, *hitboxes[entityId], *ranges[entityId], entityId) && weapon.getCooldown() <= 0) {
                     weapon.setShootingRequest(true);
                 }
             }
+        } else {
+            targetVx = static_cast<int16_t>(-speed);
+            targetState = rtype::enums::STATE_TYPE::MOVING;
         }
 
-        int16_t targetVy = 0;
-        int16_t targetVx = static_cast<int16_t>(-speed);
+        if (entityId < states.size() && states[entityId]) {
+            if (states[entityId]->getCurrentState() != targetState) {
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateStateEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), targetState));
+                }
+            }
+        }
 
         if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
             vel.setVx(targetVx);

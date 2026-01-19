@@ -20,7 +20,7 @@ namespace engine::components
              *
              * @param initialState The initial state
              */
-            State(std::uint8_t initialState);
+            State(uint8_t initialState);
 
             /**
              * @brief Copy constructor
@@ -62,7 +62,7 @@ namespace engine::components
              *
              * @param newState The new state
              */
-            auto setNewState(std::uint8_t newState) -> void;
+            auto setNewState(uint8_t newState) -> void;
 
             /**
              * @brief Add time to the current state
@@ -76,32 +76,32 @@ namespace engine::components
              *
              * @return The current state
              */
-            auto getCurrentState() const -> std::uint8_t;
+            auto getCurrentState(void) const -> uint8_t;
 
             /**
              * @brief Get the previous state
              *
              * @return The previous state
              */
-            auto getPreviousState() const -> std::uint8_t;
+            auto getPreviousState(void) const -> uint8_t;
 
             /**
              * @brief Get the time spent in the current state
              *
              * @return The time spent in the current state
              */
-            auto getTimeState() const -> float;
+            auto getTimeState(void) const -> float;
 
         private:
             /**
              * @brief The current state
              */
-            std::uint8_t _currentState;
+            uint8_t _currentState;
 
             /**
              * @brief The previous state
              */
-            std::uint8_t _previousState;
+            uint8_t _previousState;
 
             /**
              * @brief The time spent in the current state

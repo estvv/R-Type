@@ -272,6 +272,14 @@ namespace rtype::network
     auto unpackEntityUpdateScrollEvent(const game::network::NetworkData &data) -> events::EntityUpdateScrollEvent;
 
     /**
+     * @brief Unpack NetworkData into a EntityUpdateStateEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityUpdateStateEvent
+     */
+    auto unpackEntityUpdateStateEvent(const game::network::NetworkData &data) -> events::EntityUpdateStateEvent;
+
+    /**
      * @brief Unpack NetworkData into a DevDirectConnectEvent
      *
      * @param data The network data to unpack

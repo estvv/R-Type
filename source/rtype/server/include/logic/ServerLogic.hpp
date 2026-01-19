@@ -374,6 +374,15 @@ namespace server::logic
     auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateScrollEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_STATE event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The EntityUpdateStateEvent
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateStateEvent &event) -> void;
+
+    /**
      * @brief Handle a DEV_DIRECT_CONNECT event
      *
      * @param engine The game engine

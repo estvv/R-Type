@@ -17,10 +17,16 @@ namespace graphic::systems
 
     auto SpriteRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
                                            engine::ecs::SparseArray<graphic::components::Animation> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
-                                           engine::ecs::SparseArray<engine::components::Scale> &scales, engine::ecs::SparseArray<graphic::components::Rotation> &rotations) -> void
+                                           engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
-        for (auto &&[i, pos, spr, rect, rot] : engine::ecs::Zipper(positions, sprites, rectangles, rotations)) {
+        auto &rotations = registry.getComponents<graphic::components::Rotation>();
+
+        for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
             auto backgrounds = registry.getComponents<graphic::components::Background>();
+
+            if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
+                continue;
+            }
 
             float scaleFactor = 1.0F;
             static int frameCount = 0;
@@ -32,10 +38,13 @@ namespace graphic::systems
 
             float angle = 0.0F;
 
-            if (i < rotations.size() && rotations[i]) {
+            if (registry.entityHasComponent<graphic::components::Rotation>(rotations, i)) {
                 angle = rotations[i]->getAngle();
             }
 
+            if (i < rotations.size() && rotations[i]) {
+                angle = rotations[i]->getAngle();
+            }
             bool isVisible = true;
 
             if (spr.getCurrentState() == rtype::enums::STATE_TYPE::INVINCIBLE) {
@@ -52,10 +61,6 @@ namespace graphic::systems
             auto srcY = spr.getCurrentY();
             auto srcW = spr.getWidth();
             auto srcH = spr.getHeight();
-
-            if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
-                continue;
-            }
 
             auto destW = rect.getWidth() * scaleFactor;
             auto destH = rect.getHeight() * scaleFactor;

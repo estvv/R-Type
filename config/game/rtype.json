@@ -29,7 +29,7 @@
             "scale": { "factor": 3 },
             "controllable": {},
             "speed": { "speed": 500 },
-            "life": { "health": 50, "maxHealth": 50 },
+            "life": { "health": 50, "maxHealth": 50, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 11,
                 "fire_rate": 0.1,
@@ -61,9 +61,9 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
-            "rectangle": { "w": 48, "h": 16 },
+            "rectangle": { "w": 32, "h": 32 },
             "range": { "range": 1000 },
-            "rate": { "rate": 0.15 },
+            "rate": { "rate": 2.0 },
             "state": { "initialState": 0 },
             "hitbox": {
                 "type": "ally_bullet",
@@ -73,7 +73,7 @@
                 ]
             },
             "scale": { "factor": 4 },
-            "damage": { "factor": 10 }
+            "damage": { "factor": 50 }
         },
         "PLAYER_TRACKING_MISSILE": {
             "type": { "ref": 13 },
@@ -92,7 +92,7 @@
                 ]
             },
             "scale": { "factor": 4 },
-            "damage": { "factor": 10 }
+            "damage": { "factor": 5 }
         },
         "SUOTRON": {
             "type": { "ref": 20 },
@@ -110,7 +110,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 25, "maxHealth": 25 },
+            "life": { "health": 25, "maxHealth": 25, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 21,
                 "fire_rate": 0.5,
@@ -154,7 +154,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 25, "maxHealth": 25 },
+            "life": { "health": 25, "maxHealth": 25, "invincible": 0 },
             "weapon": {
                 "projectile_ref": 23,
                 "fire_rate": 1.5,
@@ -197,7 +197,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000 },
+            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -238,7 +238,7 @@
                     "ally_bullet"
                 ]
             },
-            "life": { "health": 10, "maxHealth": 10 },
+            "life": { "health": 10, "maxHealth": 10, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -247,7 +247,7 @@
             "network": { "id": -1 },
             "position": { "x": -50, "y": -50 },
             "velocity": { "x": 0, "y": 0 },
-            "rectangle": { "w": 160, "h": 216 },
+            "rectangle": { "w": 155, "h": 204 },
             "speed": { "speed": 125 },
             "state": { "initialState": 0 },
             "hitbox": {
@@ -257,7 +257,7 @@
                     "ally"
                 ]
             },
-            "life": { "health": 1000, "maxHealth": 1000 },
+            "life": { "health": 1000, "maxHealth": 1000, "invincible": 0 },
             "damage": { "factor": 10000 },
             "scale": { "factor": 3 }
         },
@@ -282,9 +282,9 @@
                 "fire_rate": 2.5,
                 "velocity": { "x": -200, "y": 0 }
             },
-            "life": { "health": 500, "maxHealth": 500 },
+            "life": { "health": 200, "maxHealth": 200, "invincible": 0 },
             "damage": { "factor": 0 },
-            "scale": { "factor": 3.2 }
+            "scale": { "factor": 3 }
         },
         "BOSS_MISSILE": {
             "type": { "ref": 29 },
@@ -321,7 +321,7 @@
                 ]
             },
             "scale": { "factor": 3 },
-            "life": { "health": 100000, "maxHealth": 100000 },
+            "life": { "health": 32000, "maxHealth": 32000, "invincible": 1 },
             "damage": { "factor": 10000 }
         },
         "HEAL_UP": {

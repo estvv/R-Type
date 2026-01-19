@@ -101,6 +101,14 @@ namespace graphic::components
             auto addAnimation(std::uint8_t state, float x, float y, float width, float height, int framesCount, float duration, bool loop) -> void;
 
             /**
+             * @brief Get the animation data for the given state
+             *
+             * @param state The state to get
+             * @return The animation data
+             */
+            auto getAnimation(std::uint8_t state) const -> std::vector<float>;
+
+            /**
              * @brief Play the animation for the given state
              *
              * @param state The state to play

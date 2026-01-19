@@ -113,8 +113,9 @@ namespace rtype::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
                 int16_t health = static_cast<int16_t>(config["health"]);
                 int16_t maxHealth = static_cast<int16_t>(config["maxHealth"]);
+                uint8_t invincible = static_cast<uint8_t>(config["invincible"]);
 
-                builder.with<rtype::components::Life>(health, maxHealth, 0.0F);
+                builder.with<rtype::components::Life>(health, maxHealth, invincible);
             });
 
         factory.bindComponent(
