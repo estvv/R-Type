@@ -228,6 +228,11 @@ namespace server::managers
             std::string _name;
 
             /**
+             * @brief The tick rate of the game loop
+             */
+            uint8_t _tickRate = 64;
+
+            /**
              * @brief Map of NetworkID -> PlayerInfo
              */
             std::map<uint32_t, PlayerInfo> _players;

@@ -199,6 +199,8 @@ namespace server::managers
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
+            this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
+
             sceneManager->init(serverConfig);
             sceneManager->changeScene(mapId);
 
