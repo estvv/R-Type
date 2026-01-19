@@ -64,6 +64,14 @@ namespace server::protocol
     auto handleSendLobbyData(const std::shared_ptr<Handler> &server, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
+     * @brief Send a LEADERBOARD_DATA command
+     *
+     * @param server The server network handler
+     * @param event The LeaderboardDataEvent
+     */
+    auto handleSendLeaderboardData(const std::shared_ptr<Handler> &server, const rtype::events::LeaderboardDataEvent &event) -> void;
+
+    /**
      * @brief Send a LOBBY_CREATE_ACK command
      *
      * @param server The server network handler

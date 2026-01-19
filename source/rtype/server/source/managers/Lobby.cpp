@@ -9,18 +9,21 @@
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
+#include "components/Life.hpp"
+#include "components/PlayerStats.hpp"
+#include "managers/ServerDatabase.hpp"
 #include "managers/ServerSetup.hpp"
 
 namespace server::managers
 {
-    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name) :
-        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _isRunning(false), _isFinished(false)
+    Lobby::Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::shared_ptr<ServerDatabase> &database) :
+        _id(id), _ownerId(ownerId), _maxPlayers(maxPlayers), _name(name), _isRunning(false), _isFinished(false), _database(database)
     {
     }
 
     Lobby::~Lobby()
     {
-        stopGame();
+        this->stopGame();
     }
 
     auto Lobby::broadcast(const std::shared_ptr<game::network::handlers::ServerHandler> &handler, const game::network::Packet &packet, uint32_t excludeId) -> void
@@ -56,7 +59,7 @@ namespace server::managers
 
     auto Lobby::getPlayer(uint32_t networkId) const -> PlayerInfo
     {
-        if (hasPlayer(networkId)) {
+        if (this->hasPlayer(networkId)) {
             return this->_players.at(networkId);
         }
         return {};
@@ -69,7 +72,7 @@ namespace server::managers
 
     auto Lobby::setPlayerReady(uint32_t networkId, bool isReady) -> void
     {
-        if (hasPlayer(networkId)) {
+        if (this->hasPlayer(networkId)) {
             this->_players[networkId].isReady = isReady;
         }
     }
@@ -124,7 +127,7 @@ namespace server::managers
 
     {
 
-        return getPlayerCount() >= this->_maxPlayers;
+        return this->getPlayerCount() >= this->_maxPlayers;
     }
 
     auto Lobby::startGame(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) -> void
@@ -145,11 +148,36 @@ namespace server::managers
 
         server::managers::setup(this->_gameEngine);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
-        server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr);
+        server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
             this->_isRunning = false;
             this->_isFinished = true;
+
+            try {
+                auto &registry = this->_gameEngine->getEngine()->getRegistry();
+                auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+                auto &lives = registry.getComponents<rtype::components::Life>();
+
+                for (auto &&[i, stat] : engine::ecs::Zipper(stats)) {
+                    server::managers::MatchStats matchStats = {.isWin = false, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
+                    matchStats.bulletsFired = stat.bulletsFired;
+                    matchStats.bulletsHit = stat.bulletsHit;
+                    matchStats.powerUpsTaken = stat.powerUpsTaken;
+
+                    if (registry.entityHasComponent<rtype::components::Life>(lives, i)) {
+                        if (lives[i]->getHealth() > 0) {
+                            matchStats.isWin = true;
+                        }
+                    }
+
+                    if (this->_database) {
+                        this->_database->registerGameResult(stat.username, matchStats);
+                    }
+                }
+            } catch (const std::exception &e) {
+                engine::logger::Logger::error("Failed to save game stats: " + std::string(e.what()));
+            }
         });
 
         auto driverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
@@ -197,6 +225,23 @@ namespace server::managers
             this->_gameEngine->update();
 
             server::logic::spawnSetupEntities(this->_gameEngine->getEngine()->getEventManager(), mapConfig);
+
+            auto &registry = this->_gameEngine->getEngine()->getRegistry();
+            auto playerIt = this->_players.begin();
+            for (uint32_t playerId : ids) {
+                if (playerIt == this->_players.end())
+                    break;
+                try {
+                    auto entity = rtype::logic::findEntityByNetworkID(registry, playerId);
+                    rtype::components::PlayerStats playerStats;
+                    playerStats.username = playerIt->second.username;
+                    registry.addComponent(entity, std::move(playerStats));
+                } catch (const std::exception &e) {
+                    engine::logger::Logger::error("Failed to add PlayerStats: " + std::string(e.what()));
+                }
+                playerIt++;
+            }
+
         } catch (const std::exception &e) {
             engine::logger::Logger::error("Failed to start lobby game: " + std::string(e.what()));
         }

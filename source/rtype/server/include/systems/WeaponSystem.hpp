@@ -9,10 +9,14 @@
 
 #include "Timer.hpp"
 #include "components/Hitbox.hpp"
+#include "components/NetworkID.hpp"
+#include "components/PlayerStats.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Weapon.hpp"
+
+#include "events/BulletFiredEvent.hpp"
 
 #include "logic/ServerLogic.hpp"
 #include "managers/EventManager.hpp"

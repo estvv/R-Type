@@ -28,6 +28,10 @@
 #include "events/lobby/LobbyPlayerEvent.hpp"
 #include "events/lobby/LobbyReadyEvent.hpp"
 
+// Leaderboard Events
+#include "events/leaderboard/LeaderboardDataEvent.hpp"
+#include "events/leaderboard/LeaderboardFetchEvent.hpp"
+
 // Game Events
 #include "events/game/GameAssignIdEvent.hpp"
 #include "events/game/GameClientActionEvent.hpp"

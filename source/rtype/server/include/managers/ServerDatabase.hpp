@@ -38,6 +38,14 @@ namespace server::managers
                 }
                 return (static_cast<float>(bulletsHit) / static_cast<float>(bulletsFired)) * 100.0F;
             }
+
+            [[nodiscard]] auto getWinRate() const -> float
+            {
+                if (gamesPlayed == 0) {
+                    return 0.0F;
+                }
+                return (static_cast<float>(gamesWon) / static_cast<float>(gamesPlayed)) * 100.0F;
+            }
     };
 
     class ServerDatabase : public ADatabase
@@ -62,6 +70,12 @@ namespace server::managers
              * @return PlayerStats structure containing the stats
              */
             auto getPlayerStats(const std::string &playerName) -> PlayerStats;
+
+            /**
+             * @brief Get stats for all players
+             * @return Vector of PlayerStats structures
+             */
+            auto getAllPlayerStats(void) -> std::vector<PlayerStats>;
 
         private:
             /**

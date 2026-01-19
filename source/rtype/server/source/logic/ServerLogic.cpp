@@ -200,6 +200,61 @@ namespace server::logic
         }
     }
 
+    auto onLeaderboardFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event,
+                            const std::shared_ptr<server::managers::ServerDatabase> &database) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() != rtype::enums::EventOrigin::NETWORK) {
+            return;
+        }
+
+        const auto &endpoint = event.getIssuer();
+        uint32_t requesterId = 0;
+        try {
+            requesterId = handler->getClientNetworkID(endpoint);
+        } catch (...) {
+            engine::logger::Logger::warn("LeaderboardFetch: Unknown client attempted to fetch leaderboard.");
+            return;
+        }
+
+        auto allStats = database->getAllPlayerStats();
+
+        struct CalculatedStats
+        {
+            public:
+                server::managers::PlayerStats stats;
+                float winRate;
+                float accuracy;
+        };
+
+        std::vector<CalculatedStats> leaderboard;
+        leaderboard.reserve(allStats.size());
+        for (const auto &s : allStats) {
+            leaderboard.push_back({s, s.getWinRate(), s.getAccuracy()});
+        }
+
+        std::sort(leaderboard.begin(), leaderboard.end(), [](const CalculatedStats &a, const CalculatedStats &b) -> bool {
+            return a.winRate == b.winRate ? a.accuracy > b.accuracy : a.winRate > b.winRate;
+        });
+
+        for (size_t i = 0; i < leaderboard.size(); ++i) {
+            const auto &entry = leaderboard[i];
+            engine->getEngine()->publish<rtype::events::LeaderboardDataEvent>({rtype::enums::EventOrigin::LOCAL, requesterId, entry.stats.name, entry.stats.gamesPlayed, entry.stats.gamesWon,
+                                                                               entry.stats.gamesLost, entry.stats.bulletsFired, entry.stats.bulletsHit, entry.winRate, entry.accuracy,
+                                                                               static_cast<int>(i + 1)});
+        }
+    }
+
+    auto onLeaderboardData(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardDataEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            server::protocol::handleSendLeaderboardData(handler, event);
+        }
+    }
+
     auto onLobbyCreate(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyCreateEvent &event,
                        const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {

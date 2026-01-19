@@ -9,10 +9,15 @@
 
 namespace server::managers
 {
+    LobbyManager::LobbyManager(const std::shared_ptr<ServerDatabase> &database) :
+        _database(database)
+    {
+    }
+
     auto LobbyManager::createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name) -> uint32_t
     {
         uint32_t id = (this->_nextLobbyId)++;
-        this->_lobbies.emplace(id, std::make_shared<Lobby>(id, ownerId, maxPlayers, name));
+        this->_lobbies.emplace(id, std::make_shared<Lobby>(id, ownerId, maxPlayers, name, this->_database));
         return id;
     }
 

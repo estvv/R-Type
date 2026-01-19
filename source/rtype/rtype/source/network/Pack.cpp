@@ -76,6 +76,31 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DATA), packet, true}};
     }
 
+    auto packLeaderboardFetchEvent(const events::LeaderboardFetchEvent &) -> game::network::NetworkData
+    {
+        LeaderboardFetchPacket packet = empty<LeaderboardFetchPacket>();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_FETCH), packet, true}};
+    }
+
+    auto packLeaderboardDataEvent(const events::LeaderboardDataEvent &event) -> game::network::NetworkData
+    {
+        LeaderboardDataPacket packet = empty<LeaderboardDataPacket>();
+
+        std::memset(packet.playerName, 0, sizeof(packet.playerName));
+        std::memcpy(packet.playerName, event.getPlayerName().c_str(), std::min(event.getPlayerName().size(), sizeof(packet.playerName) - 1));
+        packet.gamesPlayed = event.getGamesPlayed();
+        packet.gamesWon = event.getGamesWon();
+        packet.gamesLost = event.getGamesLost();
+        packet.bulletsFired = event.getBulletsFired();
+        packet.bulletsHit = event.getBulletsHit();
+        packet.winRate = event.getWinRate();
+        packet.accuracy = event.getAccuracy();
+        packet.rank = event.getRank();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_DATA), packet, true}};
+    }
+
     auto packLobbyCreateEvent(const events::LobbyCreateEvent &event) -> game::network::NetworkData
     {
         LobbyCreatePacket packet = empty<LobbyCreatePacket>();
