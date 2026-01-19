@@ -474,10 +474,7 @@ namespace client::logic
                 engine::logger::Logger::info("Removing controllable component from entity of Network ID: (Entity " + std::to_string(entity) + ")");
                 registry.removeComponent<rtype::components::Controllable>(entity);
 
-                auto anim = animations[entity]->getAnimation(0);
-                anim[1] += 32.0F;
-
-                animations[entity]->addAnimation(0, anim[0], anim[1], anim[2], anim[3], static_cast<int>(anim[4]), anim[5], false);
+                animations[entity]->setOffsetX(32);
             }
         }
     }
