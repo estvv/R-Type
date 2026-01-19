@@ -72,8 +72,6 @@ namespace graphic::systems
             if (tileW <= 0 || tileH <= 0)
                 continue;
 
-            // bool isTiling = (destW > tileW || destH > tileH);
-
             for (int currentY = 0; currentY < static_cast<int>(destH); currentY += static_cast<int>(tileH)) {
                 for (int currentX = 0; currentX < static_cast<int>(destW); currentX += static_cast<int>(tileW)) {
                     float renderW = std::min(tileW, destW - static_cast<float>(currentX));
@@ -81,18 +79,6 @@ namespace graphic::systems
 
                     float renderSrcW = renderW / scaleFactor;
                     float renderSrcH = renderH / scaleFactor;
-
-                    // if (isTiling) {
-                    //     static bool seed = false;
-
-                    //     if (!seed) {
-                    //         std::srand(static_cast<unsigned int>(std::time(nullptr)));
-                    //         seed = true;
-                    //     }
-                    //     int variant = std::rand() % 4;
-
-                    //     angle += static_cast<float>(variant * 90);
-                    // }
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
                                                  static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
