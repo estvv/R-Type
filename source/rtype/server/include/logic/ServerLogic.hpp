@@ -103,10 +103,13 @@ namespace server::logic
     /**
      * @brief Handle a NETWORK_DISCONNECT event
      *
+     * @param engine The game engine
      * @param handler The server handler
      * @param event The NetworkDisconnectEvent
+     * @param lobbyManager The lobby manager
      */
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void;
+    auto onNetworkDisconnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a NETWORK_PING event

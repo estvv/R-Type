@@ -50,6 +50,10 @@ namespace server::managers
         if (this->_networkHandler) {
             this->_networkHandler->removeClient(networkId);
         }
+        if (this->_players.empty()) {
+            this->stopGame();
+            this->_isFinished = true;
+        }
     }
 
     auto Lobby::hasPlayer(uint32_t networkId) const -> bool

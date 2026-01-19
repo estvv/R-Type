@@ -115,7 +115,8 @@ namespace server::logic
         }
     }
 
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
+    auto onNetworkDisconnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -136,6 +137,11 @@ namespace server::logic
 
         if (pending.find(networkId) != pending.end()) {
             pending.erase(networkId);
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+        if (lobby) {
+            engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::NETWORK, endpoint});
         }
 
         handler->removeClient(endpoint);
@@ -377,6 +383,12 @@ namespace server::logic
         if (lobby->isFull()) {
             engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(lobby->getId()) + " is full. Client " + std::to_string(networkId) + " cannot join.");
             engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 2}); // 2 = FULL
+            return;
+        }
+
+        if (lobby->isGameRunning()) {
+            engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(lobby->getId()) + " is currently running. Client " + std::to_string(networkId) + " cannot join.");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 3}); // 3 = GAME_RUNNING
             return;
         }
 

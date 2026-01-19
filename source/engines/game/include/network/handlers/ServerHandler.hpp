@@ -133,8 +133,9 @@ namespace game::network::handlers
 
             /**
              * @brief Check for inactive clients and remove them
+             * @return Vector of endpoints of timed out clients
              */
-            auto checkTimeouts(void) -> void;
+            auto checkTimeouts(void) -> std::vector<Endpoint>;
 
             /**
              * @brief Get the RTT of a specific client

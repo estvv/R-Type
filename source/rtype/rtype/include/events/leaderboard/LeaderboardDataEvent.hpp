@@ -110,15 +110,54 @@ namespace rtype::events
             auto getRank(void) const -> int;
 
         private:
+            /**
+             * @brief The target network ID
+             */
             uint32_t _targetNetworkId;
+
+            /**
+             * @brief The player's name
+             */
             std::string _playerName;
+
+            /**
+             * @brief Total games played
+             */
             int _gamesPlayed;
+
+            /**
+             * @brief Total games won
+             */
             int _gamesWon;
+
+            /**
+             * @brief Total games lost
+             */
             int _gamesLost;
+
+            /**
+             * @brief Total bullets fired
+             */
             int _bulletsFired;
+
+            /**
+             * @brief Total bullets hit
+             */
             int _bulletsHit;
+
+            /**
+             * @brief Win rate percentage
+             */
             float _winRate;
+
+            /**
+             * @brief Accuracy percentage
+             */
             float _accuracy;
+
+            /**
+             * @brief Player's rank
+             */
             int _rank;
     };
 
