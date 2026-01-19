@@ -685,7 +685,7 @@ namespace server::logic
                     lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
 
                     engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
-                                                std::to_string(lives[victim]->getHealth()));
+                                                  std::to_string(lives[victim]->getHealth()));
 
                     if (lives[victim]->getHealth() <= 0) {
                         pendingKills.push_back(victimNetId);

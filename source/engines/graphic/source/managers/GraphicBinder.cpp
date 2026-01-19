@@ -202,8 +202,7 @@ namespace graphic::managers
         });
 
         factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, engine::components::Scale>(
-                graphic::systems::SpriteRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
         });
 
         factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

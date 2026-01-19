@@ -373,7 +373,7 @@ namespace server::systems
         ai.setParam(AIPatternType::GUARD, "shoot_timer", shootTimer);
 
         int16_t targetVy = 0;
-        int16_t targetVx = static_cast<int16_t>(-speed);
+        int16_t targetVx = 0;
         auto targetState = rtype::enums::STATE_TYPE::MOVING;
 
         if (shootTimer > 0) {

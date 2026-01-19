@@ -47,8 +47,8 @@
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateRectangleEvent.hpp"
 #include "events/entity/EntityUpdateScrollEvent.hpp"
-#include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/entity/EntityUpdateStateEvent.hpp"
+#include "events/entity/EntityUpdateVelocityEvent.hpp"
 
 // UI Events
 #include "events/ui/UIActionEvent.hpp"

@@ -9,8 +9,8 @@
 
 #include <iostream>
 
-#include "events/Events.hpp"
 #include "enums/States.hpp"
+#include "events/Events.hpp"
 
 namespace rtype::events
 {

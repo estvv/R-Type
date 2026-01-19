@@ -16,9 +16,9 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
+#include "components/Animation.hpp"
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
-#include "components/Animation.hpp"
 #include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"

@@ -23,10 +23,10 @@
 #include "components/Scale.hpp"
 #include "components/Scroll.hpp"
 #include "components/Speed.hpp"
+#include "components/State.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
-#include "components/State.hpp"
 
 #include "events/Events.hpp"
 
