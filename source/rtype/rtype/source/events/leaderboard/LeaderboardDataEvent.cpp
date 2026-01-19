@@ -14,8 +14,19 @@ namespace rtype::events
         return os << "LeaderboardDataEvent { target: " << event.getTargetNetworkId() << ", player: " << event.getPlayerName() << ", rank: " << event.getRank() << " }";
     }
 
-    LeaderboardDataEvent::LeaderboardDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, const std::string &playerName, int gamesPlayed, int gamesWon, int gamesLost, int bulletsFired, int bulletsHit, float winRate, float accuracy, int rank) :
-        Event(origin), _targetNetworkId(targetNetworkId), _playerName(playerName), _gamesPlayed(gamesPlayed), _gamesWon(gamesWon), _gamesLost(gamesLost), _bulletsFired(bulletsFired), _bulletsHit(bulletsHit), _winRate(winRate), _accuracy(accuracy), _rank(rank)
+    LeaderboardDataEvent::LeaderboardDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, const std::string &playerName, int gamesPlayed, int gamesWon, int gamesLost, int bulletsFired,
+                                               int bulletsHit, float winRate, float accuracy, int rank) :
+        Event(origin),
+        _targetNetworkId(targetNetworkId),
+        _playerName(playerName),
+        _gamesPlayed(gamesPlayed),
+        _gamesWon(gamesWon),
+        _gamesLost(gamesLost),
+        _bulletsFired(bulletsFired),
+        _bulletsHit(bulletsHit),
+        _winRate(winRate),
+        _accuracy(accuracy),
+        _rank(rank)
     {
     }
 

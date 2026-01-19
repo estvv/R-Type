@@ -222,9 +222,10 @@ namespace server::logic
 
         struct CalculatedStats
         {
-            server::managers::PlayerStats stats;
-            float winRate;
-            float accuracy;
+            public:
+                server::managers::PlayerStats stats;
+                float winRate;
+                float accuracy;
         };
 
         std::vector<CalculatedStats> leaderboard;
@@ -233,9 +234,8 @@ namespace server::logic
             leaderboard.push_back({s, s.getWinRate(), s.getAccuracy()});
         }
 
-        
         std::sort(leaderboard.begin(), leaderboard.end(), [](const CalculatedStats &a, const CalculatedStats &b) -> bool {
-            return a.winRate > b.winRate;
+            return a.winRate == b.winRate ? a.accuracy > b.accuracy : a.winRate > b.winRate;
         });
 
         for (size_t i = 0; i < leaderboard.size(); ++i) {

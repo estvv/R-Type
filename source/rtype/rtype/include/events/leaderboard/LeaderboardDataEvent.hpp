@@ -31,7 +31,8 @@ namespace rtype::events
              * @param accuracy Accuracy percentage
              * @param rank Player's rank
              */
-            LeaderboardDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, const std::string &playerName, int gamesPlayed, int gamesWon, int gamesLost, int bulletsFired, int bulletsHit, float winRate, float accuracy, int rank);
+            LeaderboardDataEvent(enums::EventOrigin origin, uint32_t targetNetworkId, const std::string &playerName, int gamesPlayed, int gamesWon, int gamesLost, int bulletsFired, int bulletsHit,
+                                 float winRate, float accuracy, int rank);
 
             /**
              * @brief Destroy the Leaderboard Data Event object
