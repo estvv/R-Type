@@ -1,0 +1,158 @@
+{
+    "game": "config/scenes/menus/menu.json",
+    "background": {
+        "r": 42,
+        "g": 48,
+        "b": 101
+    },
+    "systems": [
+        "MenuInteractionSystem",
+        "ClearScreenSystem",
+        "DrawingStartSystem",
+        "RectRenderingSystem",
+        "TextRenderingSystem",
+        "HighlightRenderingSystem",
+        "DrawingEndSystem"
+    ],
+    "sprites": {
+    },
+    "entities": [
+        {
+            "ref": 100,
+            "id": 0,
+            "text": {
+                "value": "Leaderboard",
+                "size": 80
+            },
+            "position": {
+                "x": 0,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
+            }
+        },
+        {
+            "ref": 101,
+            "id": 1,
+            "text": {
+                "value": "Back",
+                "size": 30
+            },
+            "position": {
+                "x": 50,
+                "y": 50
+            },
+            "rectangle": {
+                "w": 200,
+                "h": 75,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
+            },
+            "callback": {
+                "action": "GOTO_HOME"
+            }
+        },
+        {
+            "ref": 102,
+            "id": 2,
+            "text": {
+                "value": "Rank",
+                "size": 30,
+                "color": {
+                    "r": 50,
+                    "g": 50,
+                    "b": 50,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 100,
+                "y": 200
+            }
+        },
+        {
+            "ref": 102,
+            "id": 3,
+            "text": {
+                "value": "Player",
+                "size": 30,
+                "color": {
+                    "r": 50,
+                    "g": 50,
+                    "b": 50,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 300,
+                "y": 200
+            }
+        },
+        {
+            "ref": 102,
+            "id": 4,
+            "text": {
+                "value": "Win Rate",
+                "size": 30,
+                "color": {
+                    "r": 50,
+                    "g": 50,
+                    "b": 50,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 800,
+                "y": 200
+            }
+        },
+        {
+            "ref": 102,
+            "id": 5,
+            "text": {
+                "value": "Accuracy",
+                "size": 30,
+                "color": {
+                    "r": 50,
+                    "g": 50,
+                    "b": 50,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1100,
+                "y": 200
+            }
+        },
+        {
+            "ref": 102,
+            "id": 6,
+            "text": {
+                "value": "W / L (Total)",
+                "size": 30,
+                "color": {
+                    "r": 50,
+                    "g": 50,
+                    "b": 50,
+                    "a": 255
+                }
+            },
+            "position": {
+                "x": 1400,
+                "y": 200
+            }
+        }
+    ]
+}
