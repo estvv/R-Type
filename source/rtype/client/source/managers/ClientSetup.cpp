@@ -189,11 +189,12 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([sceneManager](const rtype::events::GameStartEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameStart(event, sceneManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([](const rtype::events::GameUpdateMetadataEvent &event) -> void {
-            client::logic::onGameUpdateMetadata(event);
+        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine](const rtype::events::GameUpdateMetadataEvent &event) -> void {
+            client::logic::onGameUpdateMetadata(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {
@@ -206,6 +207,7 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameFinished(sceneManager, event);
         });
 
@@ -230,8 +232,12 @@ namespace client::managers
             client::logic::onEntityUpdateRectangle(engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {
-            client::logic::onUIAction(engine, event, sceneManager);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateScrollEvent>([engine](const rtype::events::EntityUpdateScrollEvent &event) -> void {
+            client::logic::onEntityUpdateScroll(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, handler, sceneManager](const rtype::events::UIActionEvent &event) -> void {
+            client::logic::onUIAction(engine, handler, sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {

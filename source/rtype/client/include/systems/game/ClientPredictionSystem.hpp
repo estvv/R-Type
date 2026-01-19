@@ -98,6 +98,11 @@ namespace client::systems
              */
             auto addInput(uint32_t sequenceId, rtype::enums::GameAction action, float dt) -> void;
 
+            /**
+             * @brief Reset the prediction system state
+             */
+            auto resetState(void) -> void;
+
         private:
             /**
              * @brief Event manager for publishing and subscribing to events

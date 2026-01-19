@@ -7,7 +7,7 @@
 
 #include "components/Text.hpp"
 
-namespace graphic::components
+namespace engine::components
 {
     Text::Text(const std::string &text, float fontSize, engine::math::ColorRGBA color, engine::math::ColorRGBA bgColor) :
         _text(text), _fontSize(fontSize), _color(color), _bgColor(bgColor)

@@ -43,10 +43,12 @@ namespace game::network
     {
         auto data = std::make_shared<std::vector<uint8_t>>(packet.serialize());
 
-        this->_socket.async_send_to(asio::buffer(*data), recipient.getInstance(), [data, callback](const std::error_code &ec, std::size_t bytes) -> void {
-            if (callback) {
-                callback(ec, bytes);
-            }
+        asio::post(this->_socket.get_executor(), [this, data, recipient, callback]() -> void {
+            this->_socket.async_send_to(asio::buffer(*data), recipient.getInstance(), [data, callback](const std::error_code &ec, std::size_t bytes) -> void {
+                if (callback) {
+                    callback(ec, bytes);
+                }
+            });
         });
     }
 

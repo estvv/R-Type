@@ -60,6 +60,11 @@ namespace server::managers
              */
             auto getLobbyByPlayer(const game::network::Endpoint &endpoint) -> std::shared_ptr<Lobby>;
 
+            /**
+             * @brief Clean up finished lobbies
+             */
+            auto cleanupFinishedLobbies(void) -> void;
+
         private:
             /**
              * @brief The next unique identifier to assign to a new lobby

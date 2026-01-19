@@ -50,7 +50,8 @@ Checks: >
   -readability-use-std-min-max,
   -readability-function-cognitive-complexity,
   -clang-analyzer-optin.core.EnumCastOutOfRange,
-  -cppcoreguidelines-avoid-non-const-global-variables
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -modernize-use-ranges,
 
 WarningsAsErrors: true
 HeaderFilterRegex: '^include/'

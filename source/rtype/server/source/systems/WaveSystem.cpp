@@ -42,7 +42,6 @@ namespace server::systems
                 const auto &spawnEntry = levelDataArray[i];
                 uint16_t spawnX = static_cast<uint16_t>(spawnEntry["position"]["x"]);
 
-                engine::logger::Logger::debug("WaveSystem: Checking spawn " + std::to_string(i) + " at x=" + std::to_string(spawnX) + " against spawn line " + std::to_string(spawnLine));
                 if (static_cast<float>(spawnX) <= spawnLine) {
                     this->_spawned[i] = true;
                     spawnsToProcess.push_back(i);

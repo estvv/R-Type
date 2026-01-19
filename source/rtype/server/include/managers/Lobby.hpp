@@ -197,6 +197,13 @@ namespace server::managers
              */
             auto isGameRunning(void) const -> bool;
 
+            /**
+             * @brief Check if the game is finished
+             *
+             * @return true if finished, false otherwise
+             */
+            auto isFinished(void) const -> bool;
+
         private:
             /**
              * @brief Unique identifier for the lobby
@@ -242,5 +249,10 @@ namespace server::managers
              * @brief Flag indicating if the game is running
              */
             std::atomic<bool> _isRunning;
+
+            /**
+             * @brief Flag indicating if the game is finished
+             */
+            std::atomic<bool> _isFinished;
     };
 }

@@ -103,4 +103,9 @@ namespace client::systems
     {
         this->_pendingInputs.push_back({sequenceId, action, dt});
     }
+
+    auto ClientPredictionSystem::resetState(void) -> void
+    {
+        this->_pendingInputs.clear();
+    }
 }

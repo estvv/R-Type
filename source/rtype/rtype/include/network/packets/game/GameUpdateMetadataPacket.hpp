@@ -17,5 +17,6 @@ namespace rtype::network
             uint32_t playerNetworkId;
             uint32_t score;
             uint16_t latency;
+            char username[32];
     };
 }

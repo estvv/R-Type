@@ -1,6 +1,10 @@
 {
     "game": "./config/game/client-rtype.json",
     "scenes": {
+        "level_1": {
+            "id": 1,
+            "path": "./config/scenes/maps/level_1-client.json"
+        },
         "level_2": {
             "id": 2,
             "path": "./config/scenes/maps/level_2-client.json"
@@ -20,6 +24,14 @@
         "lobby_room": {
             "id": 13,
             "path": "./config/scenes/menus/lobby_room.json"
+        },
+        "win": {
+            "id": 14,
+            "path": "./config/scenes/menus/win.json"
+        },
+        "loose": {
+            "id": 15,
+            "path": "./config/scenes/menus/loose.json"
         },
         "tests_bit_unit": {
             "id": 20,

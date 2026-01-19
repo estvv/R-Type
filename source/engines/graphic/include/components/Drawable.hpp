@@ -100,6 +100,20 @@ namespace graphic::components
             auto getY(void) const -> float;
 
             /**
+             * @brief Set the X object
+             *
+             * @param x The new x position of the drawable
+             */
+            auto setX(float x) -> void;
+
+            /**
+             * @brief Set the Y object
+             *
+             * @param y The new y position of the drawable
+             */
+            auto setY(float y) -> void;
+
+            /**
              * @brief Set the Texture object
              *
              * @param texture The new texture of the drawable

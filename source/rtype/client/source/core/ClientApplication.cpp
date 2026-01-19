@@ -53,9 +53,11 @@ namespace client::core
     auto ClientApplication::_initConfig(const engine::config::JsonObject &config) -> void
     {
         if (this->_isDevMode) {
-            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(config["firstScene"]), game::network::Endpoint{}});
+            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(config["devFirstScene"]), game::network::Endpoint{}});
+            this->_sceneManager->changeScene(static_cast<int>(config["devFirstScene"]), true);
+        } else {
+            this->_sceneManager->changeScene(static_cast<int>(config["firstScene"]), true);
         }
-        this->_sceneManager->changeScene(static_cast<int>(config["firstScene"]), true);
     }
 
     auto ClientApplication::_loadAssets(const engine::config::JsonObject &clientConfig) -> void

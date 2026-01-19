@@ -19,7 +19,7 @@ namespace rtype::components
              *
              * @param damageAmount The amount of damage
              */
-            Damage(uint8_t damageAmount);
+            Damage(uint16_t damageAmount);
 
             /**
              * @brief Copy constructor
@@ -63,19 +63,19 @@ namespace rtype::components
              *
              * @return The damage amount
              */
-            auto getDamageAmount(void) const -> uint8_t;
+            auto getDamageAmount(void) const -> uint16_t;
 
             /**
              * @brief Set the Damage Amount object
              *
              * @param damageAmount The new damage amount
              */
-            auto setDamageAmount(uint8_t damageAmount) -> void;
+            auto setDamageAmount(uint16_t damageAmount) -> void;
 
         private:
             /**
              * @brief The amount of damage
              */
-            uint8_t _damageAmount;
+            uint16_t _damageAmount;
     };
 }

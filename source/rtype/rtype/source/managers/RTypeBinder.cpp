@@ -90,7 +90,7 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = static_cast<int>(config["factor"]);
+                uint16_t damage = static_cast<uint16_t>(config["factor"]);
 
                 builder.with<rtype::components::Damage>(damage);
             });
@@ -101,8 +101,8 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Life>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int8_t health = static_cast<int8_t>(config["health"]);
-                int8_t maxHealth = static_cast<int8_t>(config["maxHealth"]);
+                int16_t health = static_cast<int16_t>(config["health"]);
+                int16_t maxHealth = static_cast<int16_t>(config["maxHealth"]);
 
                 builder.with<rtype::components::Life>(health, maxHealth, 0.0F);
             });

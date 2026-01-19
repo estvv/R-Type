@@ -22,7 +22,7 @@ namespace rtype::components
              * @param invincibleTime invincible time
              * @param isDead is dead
              */
-            Life(int8_t health, int8_t maxHealth, float invincibleTime);
+            Life(int16_t health, int16_t maxHealth, float invincibleTime);
 
             /**
              * @brief Destroy the Life object
@@ -34,14 +34,14 @@ namespace rtype::components
              *
              * @return health
              */
-            auto getHealth(void) const -> int8_t;
+            auto getHealth(void) const -> int16_t;
 
             /**
              * @brief Get the max health object
              *
              * @return maxHealth
              */
-            auto getMaxHealth(void) const -> int8_t;
+            auto getMaxHealth(void) const -> int16_t;
 
             /**
              * @brief Get the invincible time object
@@ -55,14 +55,14 @@ namespace rtype::components
              *
              * @param health new health
              */
-            auto setHealth(int8_t health) -> void;
+            auto setHealth(int16_t health) -> void;
 
             /**
              * @brief Set the max health object
              *
              * @param maxHealth new health
              */
-            auto setMaxHealth(int8_t maxHealth) -> void;
+            auto setMaxHealth(int16_t maxHealth) -> void;
 
             /**
              * @brief Set the invincible health object
@@ -75,12 +75,12 @@ namespace rtype::components
             /**
              * @brief health element
              */
-            int8_t _health;
+            int16_t _health;
 
             /**
              * @brief max health element
              */
-            int8_t _maxHealth;
+            int16_t _maxHealth;
 
             /**
              * @brief invincible time element

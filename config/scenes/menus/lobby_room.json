@@ -1,5 +1,5 @@
 {
-    "game": "config/game/rtype.json",
+    "game": "config/scenes/menus/menu.json",
     "background": {
         "r": 42,
         "g": 48,
@@ -63,6 +63,17 @@
                     "b": 0,
                     "a": 0
                 }
+            }
+        },
+        {
+            "id": 10,
+            "text": {
+                "value": "Map: Random",
+                "size": 30
+            },
+            "position": {
+                "x": 820,
+                "y": 150
             }
         },
         {

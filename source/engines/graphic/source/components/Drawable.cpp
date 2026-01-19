@@ -65,6 +65,16 @@ namespace graphic::components
         return this->_position.getY();
     }
 
+    auto Drawable::setX(float x) -> void
+    {
+        this->_position.setX(x);
+    }
+
+    auto Drawable::setY(float y) -> void
+    {
+        this->_position.setY(y);
+    }
+
     auto Drawable::getWidth(void) const -> float
     {
         return this->_width;

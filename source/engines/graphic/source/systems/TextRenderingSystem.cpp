@@ -14,8 +14,7 @@ namespace graphic::systems
     {
     }
 
-    auto TextRenderingSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts)
-        -> void
+    auto TextRenderingSystem::operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Text> &texts) -> void
     {
         auto &rects = r.getComponents<engine::components::Rectangle>();
 

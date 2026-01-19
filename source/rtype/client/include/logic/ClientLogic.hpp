@@ -18,6 +18,7 @@
 
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
+#include "components/Drawable.hpp"
 #include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
@@ -179,10 +180,11 @@ namespace client::logic
     /**
      * @brief Handle a GAME_UPDATE_METADATA event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The GameUpdateMetadataEvent
      */
-    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void;
+    auto onGameUpdateMetadata(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateMetadataEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_SCROLL event
@@ -258,13 +260,22 @@ namespace client::logic
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateScrollEvent
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
      * @brief Handle a UI_ACTION event
      *
      * @param engine The game engine
      * @param event The UIActionEvent
      * @param sceneManager The scene manager
      */
-    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,
+                    const rtype::events::UIActionEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

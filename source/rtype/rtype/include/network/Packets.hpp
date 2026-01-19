@@ -42,6 +42,7 @@
 #include "network/packets/entity/EntitySpawnPacket.hpp"
 #include "network/packets/entity/EntityUpdatePositionPacket.hpp"
 #include "network/packets/entity/EntityUpdateRectanglePacket.hpp"
+#include "network/packets/entity/EntityUpdateScrollPacket.hpp"
 #include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
 
 // Dev Packets

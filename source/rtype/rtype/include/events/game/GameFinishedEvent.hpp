@@ -18,8 +18,11 @@ namespace rtype::events
         public:
             /**
              * @brief Construct a new Game Finished Event object
+             *
+             * @param origin The origin of the event
+             * @param isWin true if the player won, false otherwise
              */
-            GameFinishedEvent(enums::EventOrigin origin, uint8_t sceneId);
+            GameFinishedEvent(enums::EventOrigin origin, bool isWin);
 
             /**
              * @brief Destroy the Game Finished Event object
@@ -27,17 +30,17 @@ namespace rtype::events
             ~GameFinishedEvent() = default;
 
             /**
-             * @brief Get the Scene Id
+             * @brief Get the Is Win object
              *
-             * @return The scene id
+             * @return true if won, false if lost
              */
-            auto getSceneId(void) const -> uint8_t;
+            auto getIsWin(void) const -> bool;
 
         private:
             /**
-             * @brief The scene id to switch to after the game ends
+             * @brief is win
              */
-            uint8_t _sceneId;
+            bool _isWin;
     };
 
     /**

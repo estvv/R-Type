@@ -36,6 +36,21 @@ namespace server::logic
         }
     }
 
+    static std::unordered_map<uint32_t, std::string> g_playerNames;
+
+    auto setPlayerName(uint32_t networkId, const std::string &name) -> void
+    {
+        g_playerNames[networkId] = name;
+    }
+
+    auto getPlayerName(uint32_t networkId) -> std::string
+    {
+        if (g_playerNames.find(networkId) != g_playerNames.end()) {
+            return g_playerNames[networkId];
+        }
+        return "Unknown";
+    }
+
     auto spawnNetworkEntity(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnEntry, uint32_t networkId) -> void
     {
         eventManager->publish<rtype::events::EntitySpawnEvent>({rtype::enums::EventOrigin::LOCAL, networkId, static_cast<uint8_t>(spawnEntry["ref"])});
@@ -59,6 +74,14 @@ namespace server::logic
             int16_t rectH = static_cast<int16_t>(spawnEntry["rectangle"]["h"]);
 
             eventManager->publish<rtype::events::EntityUpdateRectangleEvent>({rtype::enums::EventOrigin::LOCAL, networkId, rectW, rectH});
+        }
+
+        if (spawnEntry.hasKey("scroll")) {
+            float speed = static_cast<float>(spawnEntry["scroll"]["speed"]);
+            float offset = static_cast<float>(spawnEntry["scroll"]["offset"]);
+            float stopX = static_cast<float>(spawnEntry["scroll"]["stop_x"]);
+
+            eventManager->publish<rtype::events::EntityUpdateScrollEvent>({rtype::enums::EventOrigin::LOCAL, networkId, speed, offset, stopX});
         }
     }
 
@@ -160,6 +183,9 @@ namespace server::logic
         auto lobbies = lobbyManager->getLobbies();
 
         for (const auto &[id, lobby] : lobbies) {
+            if (lobby->isGameRunning()) {
+                continue;
+            }
             engine->getEngine()->publish<rtype::events::LobbyDataEvent>(
                 {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), lobby->getPlayerCount()});
         }
@@ -571,7 +597,8 @@ namespace server::logic
         }
     }
 
-    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &,
+                        const rtype::events::GameFinishedEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -590,27 +617,32 @@ namespace server::logic
         }
     }
 
-    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
+    auto processDamage(const std::shared_ptr<game::core::GameEngine> &, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
                        engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
-                       engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes) -> void
+                       engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, std::vector<uint32_t> &pendingKills) -> void
     {
         if (damages[attacker]) {
             int damage = damages[attacker]->getDamageAmount();
 
             if (lives[victim]) {
-                lives[victim]->setHealth(static_cast<int8_t>(lives[victim]->getHealth() - damage));
+                int16_t oldHealth = lives[victim]->getHealth();
+                lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
+
+                engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
+                                              std::to_string(lives[victim]->getHealth()));
+
                 if (lives[victim]->getHealth() <= 0) {
-                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                    pendingKills.push_back(victimNetId);
                 }
             } else {
                 if (hitboxes[victim] && hitboxes[victim]->getType() != rtype::components::HitboxType::NONE) {
-                    engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, victimNetId));
+                    pendingKills.push_back(victimNetId);
                 }
             }
 
             if (hitboxes[attacker] && (hitboxes[attacker]->getType() == rtype::components::HitboxType::ALLY_BULLET || hitboxes[attacker]->getType() == rtype::components::HitboxType::ENEMY_BULLET)) {
                 uint32_t attackerNetId = (attacker == entA) ? networkIdA : networkIdB;
-                engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, attackerNetId));
+                pendingKills.push_back(attackerNetId);
             }
         }
     }
@@ -643,8 +675,8 @@ namespace server::logic
                     }
                 } else if (pu->getType() == rtype::components::PowerUpType::HEAL) {
                     if (lives[playerEnt]) {
-                        int8_t maxHealth = lives[playerEnt]->getMaxHealth();
-                        int8_t newHealth = static_cast<int8_t>(lives[playerEnt]->getHealth() + static_cast<int8_t>(pu->getValue()));
+                        int16_t maxHealth = lives[playerEnt]->getMaxHealth();
+                        int16_t newHealth = static_cast<int16_t>(lives[playerEnt]->getHealth() + static_cast<int16_t>(pu->getValue()));
 
                         if (newHealth > maxHealth)
                             newHealth = maxHealth;
@@ -685,11 +717,21 @@ namespace server::logic
                     auto &weapons = registry.getComponents<rtype::components::Weapon>();
                     auto &speeds = registry.getComponents<rtype::components::Speed>();
 
-                    processDamage(engine, entA, entB, event.getNetworkIdB(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
-                    processDamage(engine, entB, entA, event.getNetworkIdA(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes);
+                    std::vector<uint32_t> pendingKills;
+
+                    processDamage(engine, entA, entB, event.getNetworkIdB(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes, pendingKills);
+                    processDamage(engine, entB, entA, event.getNetworkIdA(), event.getNetworkIdA(), event.getNetworkIdB(), entA, damages, lives, hitboxes, pendingKills);
 
                     processPowerUp(engine, entA, entB, event.getNetworkIdA(), powerups, hitboxes, speeds, weapons, lives);
                     processPowerUp(engine, entB, entA, event.getNetworkIdB(), powerups, hitboxes, speeds, weapons, lives);
+
+                    std::sort(pendingKills.begin(), pendingKills.end());
+                    auto last = std::unique(pendingKills.begin(), pendingKills.end());
+                    pendingKills.erase(last, pendingKills.end());
+
+                    for (auto netId : pendingKills) {
+                        engine->getEngine()->publish(rtype::events::EntityKillEvent(rtype::enums::EventOrigin::LOCAL, netId));
+                    }
 
                 } catch (const std::exception &e) {
                     engine::logger::Logger::error("Server Logic Error in onEntityCollision: " + std::string(e.what()));
@@ -703,6 +745,42 @@ namespace server::logic
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            auto &registry = engine->getEngine()->getRegistry();
+
+            try {
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &types = registry.getComponents<rtype::components::Type>();
+                auto &ais = registry.getComponents<server::components::AIPattern>();
+
+                engine::logger::Logger::debug("Check Death Logic for NetID: " + std::to_string(event.getNetworkId()) + " EntityID: " + std::to_string(entity));
+
+                if (entity < types.size() && types[entity]) {
+                    engine::logger::Logger::debug("Entity Type: " + std::to_string(types[entity]->getType()));
+                    if (entity < ais.size() && ais[entity] && (ais[entity]->getType() & server::components::AIPatternType::BOSS)) {
+                        engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, true});
+                    }
+
+                    if (types[entity]->getType() == 10) {
+                        std::size_t playerCount = 0;
+
+                        for (auto &&[i, type] : engine::ecs::Zipper(types)) {
+                            if (type.getType() == 10) {
+                                playerCount++;
+                            }
+                        }
+
+                        engine::logger::Logger::debug("Player Count: " + std::to_string(playerCount));
+
+                        if (playerCount <= 1) {
+                            engine->getEngine()->publish<rtype::events::GameFinishedEvent>({rtype::enums::EventOrigin::LOCAL, false});
+                        }
+                    }
+                } else {
+                    engine::logger::Logger::warn("Entity has no Type component or out of bounds.");
+                }
+            } catch (const std::exception &e) {
+                engine::logger::Logger::error("Error in death logic: " + std::string(e.what()));
+            }
             server::protocol::handleSendEntityKill(handler, event);
             rtype::logic::onEntityKill(engine, event);
         }
@@ -735,6 +813,16 @@ namespace server::logic
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             rtype::logic::onEntityUpdateRectangle(engine, event);
             server::protocol::handleSendEntityUpdateRectangle(handler, event);
+        }
+    }
+
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateScrollEvent &event) -> void
+    {
+        rtype::logic::displayEvent(event);
+
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            rtype::logic::onEntityUpdateScroll(engine, event);
+            server::protocol::handleSendEntityUpdateScroll(handler, event);
         }
     }
 

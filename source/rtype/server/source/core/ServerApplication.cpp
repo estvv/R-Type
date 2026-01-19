@@ -55,6 +55,7 @@ namespace server::core
         while (this->_isRunning) {
             this->_server->checkTimeouts();
             this->_gameEngine->update();
+            this->_lobbyManager->cleanupFinishedLobbies();
 
             nextTickTime += TICK_DURATION;
 

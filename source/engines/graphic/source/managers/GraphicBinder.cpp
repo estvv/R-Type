@@ -49,22 +49,6 @@ namespace graphic::managers
             });
 
         factory.bindComponent(
-            "text",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<graphic::components::Text>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string text = static_cast<std::string>(config["value"]);
-                float fontSize = config.hasKey("size") ? static_cast<float>(config["size"]) : 20.0F;
-                float r = config.hasKey("color") && config["color"].hasKey("r") ? static_cast<float>(config["color"]["r"]) : 255;
-                float g = config.hasKey("color") && config["color"].hasKey("g") ? static_cast<float>(config["color"]["g"]) : 255;
-                float b = config.hasKey("color") && config["color"].hasKey("b") ? static_cast<float>(config["color"]["b"]) : 255;
-                float a = config.hasKey("color") && config["color"].hasKey("a") ? static_cast<float>(config["color"]["a"]) : 255;
-
-                builder.with<graphic::components::Text>(text, fontSize, engine::math::ColorRGBA(r, g, b, a), engine::math::DEFAULT_TRANSPARENT);
-            });
-
-        factory.bindComponent(
             "text_input",
             [](engine::ecs::Registry &r) -> void {
                 r.registerComponent<graphic::components::TextInput>();
@@ -194,7 +178,7 @@ namespace graphic::managers
         });
 
         factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Text>(graphic::systems::TextRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, engine::components::Text>(graphic::systems::TextRenderingSystem(graphics));
         });
 
         factory.bindSystem("CameraEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
@@ -206,7 +190,7 @@ namespace graphic::managers
         });
 
         factory.bindSystem("TextInputSystem", [input, isAzerty](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<graphic::components::TextInput, graphic::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
+            r.addSystem<graphic::components::TextInput, engine::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
                         graphic::components::Focusable>(graphic::systems::TextInputSystem(input, isAzerty));
         });
 

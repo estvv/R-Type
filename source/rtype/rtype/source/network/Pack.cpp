@@ -201,6 +201,8 @@ namespace rtype::network
         packet.playerNetworkId = event.getNetworkId();
         packet.latency = event.getLatency();
         packet.score = event.getScore();
+        std::memset(packet.username, 0, sizeof(packet.username));
+        std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
     }
@@ -231,7 +233,7 @@ namespace rtype::network
     {
         GameFinishedPacket packet = empty<GameFinishedPacket>();
 
-        packet.sceneId = event.getSceneId();
+        packet.isWin = event.getIsWin() ? 1 : 0;
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_FINISHED), packet, true}};
     }
@@ -297,6 +299,18 @@ namespace rtype::network
         packet.h = event.getSize().getY();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_RECTANGLE), packet}};
+    }
+
+    auto packEntityUpdateScrollEvent(const events::EntityUpdateScrollEvent &event) -> game::network::NetworkData
+    {
+        EntityUpdateScrollPacket packet = empty<EntityUpdateScrollPacket>();
+
+        packet.networkId = event.getNetworkId();
+        packet.speed = event.getSpeed();
+        packet.offset = event.getOffset();
+        packet.stopX = event.getStopX();
+
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::ENTITY_UPDATE_SCROLL), packet, true}};
     }
 
     auto packDevDirectConnectEvent(const events::DevDirectConnectEvent &event) -> game::network::NetworkData
