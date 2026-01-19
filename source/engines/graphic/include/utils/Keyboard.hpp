@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <string>
+
 #include "enums/Key.hpp"
 
 namespace graphic::utils::keyboard
@@ -26,4 +28,11 @@ namespace graphic::utils::keyboard
      * @param shift Is shift held down?
      */
     auto toChar(engine::enums::Key key, bool shift = false) -> char;
+
+    /**
+     * @brief Converts a logical key to its string representation
+     *
+     * @param key The logical key
+     */
+    auto toKeyString(engine::enums::Key key) -> std::string;
 }
