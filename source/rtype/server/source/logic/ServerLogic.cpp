@@ -115,7 +115,8 @@ namespace server::logic
         }
     }
 
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
+    auto onNetworkDisconnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void
     {
         rtype::logic::displayEvent(event);
 
@@ -136,6 +137,11 @@ namespace server::logic
 
         if (pending.find(networkId) != pending.end()) {
             pending.erase(networkId);
+        }
+
+        auto lobby = lobbyManager->getLobbyByPlayer(endpoint);
+        if (lobby) {
+            engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::NETWORK, endpoint});
         }
 
         handler->removeClient(endpoint);

@@ -53,7 +53,10 @@ namespace server::core
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 
         while (this->_isRunning) {
-            this->_server->checkTimeouts();
+            auto timedOutClients = this->_server->checkTimeouts();
+            for (const auto &endpoint : timedOutClients) {
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, endpoint});
+            }
             this->_gameEngine->update();
             this->_lobbyManager->cleanupFinishedLobbies();
 

@@ -137,8 +137,8 @@ namespace server::managers
             server::logic::onNetworkConnectAck(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::NetworkDisconnectEvent>([engine, handler](const rtype::events::NetworkDisconnectEvent &event) -> void {
-            server::logic::onNetworkDisconnect(handler, event);
+        engine->getEngine()->subscribe<rtype::events::NetworkDisconnectEvent>([engine, handler, lobbyManager](const rtype::events::NetworkDisconnectEvent &event) -> void {
+            server::logic::onNetworkDisconnect(engine, handler, event, lobbyManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::NetworkPingEvent>([engine, handler](const rtype::events::NetworkPingEvent &event) -> void {
