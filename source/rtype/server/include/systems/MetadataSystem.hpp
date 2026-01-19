@@ -13,6 +13,7 @@
 #include "managers/EventManager.hpp"
 
 #include "components/Controllable.hpp"
+#include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Text.hpp"
 

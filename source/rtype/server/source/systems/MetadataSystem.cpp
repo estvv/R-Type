@@ -15,7 +15,7 @@ namespace server::systems
     {
     }
 
-    auto MetadataSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<game::components::NetworkID> &networkIds, engine::ecs::SparseArray<engine::components::Text> &) -> void
+    auto MetadataSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<game::components::NetworkID> &networkIds, engine::ecs::SparseArray<engine::components::Text> &) -> void
     {
         this->_tickCount++;
 
@@ -24,9 +24,11 @@ namespace server::systems
         }
 
         auto events = std::vector<rtype::events::GameUpdateMetadataEvent>{};
+        auto &lives = registry.getComponents<rtype::components::Life>();
 
         for (auto [id, netId] : engine::ecs::Zipper(networkIds)) {
             std::string username = server::logic::getPlayerName(netId.getID());
+            int8_t life = lives[id].has_value() ? lives[id]->getHealth() : 0;
 
             if (username == "Unknown") {
                 continue;
@@ -37,7 +39,7 @@ namespace server::systems
                 rtt = this->_serverHandler->getRTT(netId.getID());
             }
 
-            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, static_cast<uint16_t>(rtt), username);
+            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, static_cast<uint16_t>(rtt), username, life);
         }
 
         for (auto &event : events) {

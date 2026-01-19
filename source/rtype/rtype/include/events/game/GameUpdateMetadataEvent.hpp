@@ -18,7 +18,7 @@ namespace rtype::events
             /**
              * @brief Construct a new Ready Event object
              */
-            GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username);
+            GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int8_t life);
 
             /**
              * @brief Destroy the Ready Event object
@@ -54,6 +54,13 @@ namespace rtype::events
             auto getUsername(void) const -> const std::string &;
 
             /**
+             * @brief Get the Life object
+             *
+             * @return The life
+             */
+            auto getLife(void) const -> int8_t;
+
+            /**
              * @brief Set the Network ID object
              *
              * @param networkId The network ID
@@ -81,6 +88,13 @@ namespace rtype::events
              */
             auto setUsername(const std::string &username) -> void = delete;
 
+            /**
+             * @brief Set the Life object
+             *
+             * @param life The life
+             */
+            auto setLife(int8_t life) -> void = delete;
+
         private:
             /**
              * @brief The network ID
@@ -101,6 +115,11 @@ namespace rtype::events
              * @brief The username
              */
             std::string _username;
+
+            /**
+             * @brief The life
+             */
+            int8_t _life;
     };
 
     /**
