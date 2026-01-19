@@ -13,6 +13,7 @@ namespace client::logic
     static uint32_t g_myPlayerNetworkId = 0;
     static bool g_isReady = false;
     static int g_currentScene = 10;
+    static int g_targetScene = 11;
 
     static auto saveConfig(const nlohmann::json &config) -> void
     {
@@ -72,10 +73,14 @@ namespace client::logic
 
         g_myNetworkId = event.getNetworkId();
 
-        sceneManager->changeScene(11, true);
-        g_currentScene = 11;
+        sceneManager->changeScene(g_targetScene, true);
+        g_currentScene = g_targetScene;
 
-        engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+        if (g_targetScene == 11) {
+            engine->getEngine()->publish<rtype::events::LobbyFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+        } else if (g_targetScene == 16) {
+            engine->getEngine()->publish<rtype::events::LeaderboardFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+        }
     }
 
     auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void
@@ -128,10 +133,65 @@ namespace client::logic
         }
     }
 
-    auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &, const rtype::events::LeaderboardDataEvent &event) -> void
+    auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LeaderboardDataEvent &event) -> void
     {
-        engine::logger::Logger::info("Leaderboard Entry: #" + std::to_string(event.getRank()) + " " + event.getPlayerName() + " - WinRate: " + std::to_string(event.getWinRate()) +
-                                     "% Accuracy: " + std::to_string(event.getAccuracy()) + "% (Won: " + std::to_string(event.getGamesWon()) + "/" + std::to_string(event.getGamesPlayed()) + ")");
+        if (g_currentScene != 16) {
+            return;
+        }
+
+        auto &registry = engine->getEngine()->getRegistry();
+        const std::array<int, 5> columnX = {290, 460, 990, 1290, 1570};
+        int yPos = 260 + ((event.getRank() - 1) * 60);
+        std::string winRate = client::utils::formatFloat(event.getWinRate()) + "%";
+        std::string accuracy = client::utils::formatFloat(event.getAccuracy()) + "%";
+        std::string ratio = std::to_string(event.getGamesWon()) + " / " + std::to_string(event.getGamesLost()) + " (" + std::to_string(event.getGamesPlayed()) + ")";
+        std::array<std::string, 5> columnContent = {"#" + std::to_string(event.getRank()), event.getPlayerName(), winRate, accuracy, ratio};
+
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &types = registry.getComponents<rtype::components::Type>();
+        auto &texts = registry.getComponents<engine::components::Text>();
+        auto &positions = registry.getComponents<engine::components::Position>();
+
+        for (int col = 0; col < 5; ++col) {
+            uint32_t uniqueCellId = static_cast<uint32_t>((event.getRank() * 100) + col);
+            engine::ecs::Entity cellEntity = engine::ecs::Entity(std::numeric_limits<std::size_t>::max());
+
+            for (auto &&[i, netId, type] : engine::ecs::Zipper(netIds, types)) {
+                if (type.getType() == 106 && netId.getID() == uniqueCellId) {
+                    cellEntity = engine::ecs::Entity(i);
+                    break;
+                }
+            }
+
+            if (!registry.isValidEntity(cellEntity)) {
+                cellEntity = engine->spawnEntity("LEADERBOARD_SLOT");
+
+                if (cellEntity < netIds.size() && netIds[cellEntity]) {
+                    netIds[cellEntity]->setID(uniqueCellId);
+                }
+
+                if (cellEntity < positions.size() && positions[cellEntity]) {
+                    positions[cellEntity]->setX(static_cast<int16_t>(columnX[col]));
+                    positions[cellEntity]->setY(static_cast<int16_t>(yPos));
+                }
+            }
+
+            if (cellEntity < texts.size() && texts[cellEntity]) {
+                texts[cellEntity]->setText(columnContent[col]);
+
+                if (col == 2) {
+                    if (event.getWinRate() >= 75.0F) {
+                        texts[cellEntity]->setColor({0, 255, 0, 255});
+                    } else if (event.getWinRate() >= 50.0F) {
+                        texts[cellEntity]->setColor({255, 255, 0, 255});
+                    } else {
+                        texts[cellEntity]->setColor({255, 0, 0, 255});
+                    }
+                } else {
+                    texts[cellEntity]->setColor({255, 255, 255, 255});
+                }
+            }
+        }
     }
 
     auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void
@@ -541,7 +601,19 @@ namespace client::logic
         if (action == "GOTO_LEADERBOARD") {
             engine::logger::Logger::info("Action: Open Leaderboard");
 
-            engine->getEngine()->publish<rtype::events::LeaderboardFetchEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
+            g_targetScene = 16;
+
+            auto &inputs = registry.getComponents<graphic::components::TextInput>();
+            std::string username = "Anonymous";
+
+            for (auto &&[_, input] : engine::ecs::Zipper(inputs)) {
+                if (!input.getValue().empty()) {
+                    username = input.getValue();
+                    break;
+                }
+            }
+
+            engine->getEngine()->publish<rtype::events::NetworkConnectEvent>({rtype::enums::EventOrigin::LOCAL, username});
 
             return;
         }
@@ -550,6 +622,8 @@ namespace client::logic
             engine::logger::Logger::info("Action: Open Lobby Browser");
 
             if (action == "GOTO_LOBBY_BROWSER") {
+                g_targetScene = 11;
+
                 auto &inputs = registry.getComponents<graphic::components::TextInput>();
                 std::string username = "Anonymous";
 
