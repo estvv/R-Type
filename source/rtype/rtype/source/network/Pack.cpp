@@ -76,6 +76,34 @@ namespace rtype::network
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LOBBY_DATA), packet, true}};
     }
 
+    auto packLeaderboardFetchEvent(const events::LeaderboardFetchEvent &) -> game::network::NetworkData
+    {
+        game::network::Packet packet;
+        LeaderboardFetchPacket pkt = empty<LeaderboardFetchPacket>();
+
+        packet << pkt;
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_FETCH), packet, true}};
+    }
+
+    auto packLeaderboardDataEvent(const events::LeaderboardDataEvent &event) -> game::network::NetworkData
+    {
+        game::network::Packet packet;
+        LeaderboardDataPacket pkt = empty<LeaderboardDataPacket>();
+
+        strncpy(pkt.playerName, event.getPlayerName().c_str(), sizeof(pkt.playerName) - 1);
+        pkt.gamesPlayed = event.getGamesPlayed();
+        pkt.gamesWon = event.getGamesWon();
+        pkt.gamesLost = event.getGamesLost();
+        pkt.bulletsFired = event.getBulletsFired();
+        pkt.bulletsHit = event.getBulletsHit();
+        pkt.winRate = event.getWinRate();
+        pkt.accuracy = event.getAccuracy();
+        pkt.rank = event.getRank();
+
+        packet << pkt;
+        return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::LEADERBOARD_DATA), packet, true}};
+    }
+
     auto packLobbyCreateEvent(const events::LobbyCreateEvent &event) -> game::network::NetworkData
     {
         LobbyCreatePacket packet = empty<LobbyCreatePacket>();

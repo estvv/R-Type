@@ -71,6 +71,22 @@ namespace rtype::network
     auto packLobbyDataEvent(const events::LobbyDataEvent &event) -> game::network::NetworkData;
 
     /**
+     * @brief Pack a LeaderboardFetchEvent into NetworkData
+     *
+     * @param event The LeaderboardFetchEvent to pack
+     * @return The packed network data
+     */
+    auto packLeaderboardFetchEvent(const events::LeaderboardFetchEvent &event) -> game::network::NetworkData;
+
+    /**
+     * @brief Pack a LeaderboardDataEvent into NetworkData
+     *
+     * @param event The LeaderboardDataEvent to pack
+     * @return The packed network data
+     */
+    auto packLeaderboardDataEvent(const events::LeaderboardDataEvent &event) -> game::network::NetworkData;
+
+    /**
      * @brief Pack a LobbyCreateEvent into NetworkData
      *
      * @param event The LobbyCreateEvent to pack

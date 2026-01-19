@@ -61,12 +61,29 @@ namespace rtype::network
 
     auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent
     {
+        LobbyDataPacket pkt = empty<LobbyDataPacket>();
         game::network::Packet packet = data.getPacket();
-        LobbyDataPacket pkt = {};
 
         packet >> pkt;
+        return {enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.currentPlayers};
+    }
 
-        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.currentPlayers};
+    auto unpackLeaderboardFetchEvent(const game::network::NetworkData &data) -> events::LeaderboardFetchEvent
+    {
+        LeaderboardFetchPacket pkt = empty<LeaderboardFetchPacket>();
+        game::network::Packet packet = data.getPacket();
+
+        packet >> pkt;
+        return {enums::EventOrigin::NETWORK, data.getEndpoint()};
+    }
+
+    auto unpackLeaderboardDataEvent(const game::network::NetworkData &data) -> events::LeaderboardDataEvent
+    {
+        LeaderboardDataPacket pkt = empty<LeaderboardDataPacket>();
+        game::network::Packet packet = data.getPacket();
+
+        packet >> pkt;
+        return {enums::EventOrigin::NETWORK, 0, std::string(pkt.playerName), pkt.gamesPlayed, pkt.gamesWon, pkt.gamesLost, pkt.bulletsFired, pkt.bulletsHit, pkt.winRate, pkt.accuracy, pkt.rank};
     }
 
     auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent
