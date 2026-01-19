@@ -185,6 +185,9 @@ namespace server::logic
         auto lobbies = lobbyManager->getLobbies();
 
         for (const auto &[id, lobby] : lobbies) {
+            if (lobby->isGameRunning()) {
+                continue;
+            }
             engine->getEngine()->publish<rtype::events::LobbyDataEvent>(
                 {rtype::enums::EventOrigin::LOCAL, requesterId, lobby->getId(), lobby->getOwnerId(), lobby->getName(), lobby->getPlayerCount()});
         }
