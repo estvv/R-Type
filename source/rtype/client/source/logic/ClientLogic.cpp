@@ -420,6 +420,11 @@ namespace client::logic
             if (entity < lives.size() && lives[entity]) {
                 lives[entity]->setHealth(event.getLife());
             }
+
+            auto &latencies = registry.getComponents<rtype::components::Latency>();
+            if (entity < latencies.size() && latencies[entity]) {
+                latencies[entity]->setLatency(event.getLatency());
+            }
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Client Logic: Failed to update metadata: " + std::string(e.what()));
         }
