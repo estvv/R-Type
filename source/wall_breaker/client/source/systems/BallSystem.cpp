@@ -10,7 +10,8 @@
 
 namespace wall_breaker::systems
 {
-    auto BallSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
+    auto BallSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
     {
         auto &paddles = registry.getComponents<wall_breaker::components::Paddle>();
         auto &bricks = registry.getComponents<wall_breaker::components::Brick>();
@@ -75,8 +76,10 @@ namespace wall_breaker::systems
 
                         if (std::rand() % 5 == 0) {
                             auto powerup = registry.spawnEntity();
-                            wall_breaker::components::PowerUpType type = (std::rand() % 2 == 0) ? wall_breaker::components::PowerUpType::LargerPaddle : wall_breaker::components::PowerUpType::SmallerPaddle;
-                            engine::math::ColorRGBA color = (type == wall_breaker::components::PowerUpType::LargerPaddle) ? engine::math::ColorRGBA(0, 255, 0, 255) : engine::math::ColorRGBA(255, 0, 0, 255);
+                            wall_breaker::components::PowerUpType type =
+                                (std::rand() % 2 == 0) ? wall_breaker::components::PowerUpType::LargerPaddle : wall_breaker::components::PowerUpType::SmallerPaddle;
+                            engine::math::ColorRGBA color =
+                                (type == wall_breaker::components::PowerUpType::LargerPaddle) ? engine::math::ColorRGBA(0, 255, 0, 255) : engine::math::ColorRGBA(255, 0, 0, 255);
 
                             registry.addComponent(powerup, engine::components::Position(brPos->getX() + brRect->getWidth() / 2 - 10, brPos->getY()));
                             registry.addComponent(powerup, engine::components::Rectangle(20, 20, color));

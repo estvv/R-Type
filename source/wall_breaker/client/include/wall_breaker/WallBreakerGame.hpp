@@ -7,31 +7,31 @@
 
 #pragma once
 
-#include <memory>
 #include <cstdlib>
 #include <ctime>
+#include <memory>
 
 #include "core/GameEngine.hpp"
 #include "raylib/RaylibWrapper.hpp"
 
-#include "wall_breaker/components/Paddle.hpp"
-#include "wall_breaker/components/Ball.hpp"
-#include "wall_breaker/components/Brick.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Velocity.hpp"
+#include "wall_breaker/components/Ball.hpp"
+#include "wall_breaker/components/Brick.hpp"
+#include "wall_breaker/components/Paddle.hpp"
 #include "wall_breaker/components/PowerUp.hpp"
 
-#include "wall_breaker/systems/PaddleSystem.hpp"
 #include "wall_breaker/systems/BallSystem.hpp"
-#include "wall_breaker/systems/StageSystem.hpp"
+#include "wall_breaker/systems/PaddleSystem.hpp"
 #include "wall_breaker/systems/PowerUpSystem.hpp"
+#include "wall_breaker/systems/StageSystem.hpp"
 
 #include "systems/ClearScreenSystem.hpp"
+#include "systems/DrawingEndSystem.hpp"
 #include "systems/DrawingStartSystem.hpp"
 #include "systems/RectRenderingSystem.hpp"
-#include "systems/DrawingEndSystem.hpp"
 
 namespace wall_breaker
 {

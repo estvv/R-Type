@@ -11,6 +11,7 @@ namespace wall_breaker::components
 {
     struct Brick
     {
-        bool isDestroyed = false;
+        public:
+            bool isDestroyed = false;
     };
 }

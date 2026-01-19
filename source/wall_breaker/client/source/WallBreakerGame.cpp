@@ -35,8 +35,10 @@ namespace wall_breaker
 
         this->_gameEngine->getEngine()->addSystem<wall_breaker::components::Brick>(wall_breaker::systems::StageSystem(this->_gameEngine));
         this->_gameEngine->getEngine()->addSystem<wall_breaker::components::Paddle, engine::components::Position, engine::components::Rectangle>(wall_breaker::systems::PaddleSystem(this->_wrapper));
-        this->_gameEngine->getEngine()->addSystem<wall_breaker::components::Ball, engine::components::Position, game::components::Velocity, engine::components::Rectangle>(wall_breaker::systems::BallSystem());
-        this->_gameEngine->getEngine()->addSystem<wall_breaker::components::PowerUp, engine::components::Position, game::components::Velocity, engine::components::Rectangle>(wall_breaker::systems::PowerUpSystem());
+        this->_gameEngine->getEngine()->addSystem<wall_breaker::components::Ball, engine::components::Position, game::components::Velocity, engine::components::Rectangle>(
+            wall_breaker::systems::BallSystem());
+        this->_gameEngine->getEngine()->addSystem<wall_breaker::components::PowerUp, engine::components::Position, game::components::Velocity, engine::components::Rectangle>(
+            wall_breaker::systems::PowerUpSystem());
 
         this->_gameEngine->getEngine()->addSystem<>(graphic::systems::ClearScreenSystem(this->_wrapper));
         this->_gameEngine->getEngine()->addSystem<>(graphic::systems::DrawingStartSystem(this->_wrapper));

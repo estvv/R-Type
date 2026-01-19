@@ -61,6 +61,7 @@ namespace wall_breaker::systems
 
         for (int row = 0; row < rows; row++) {
             engine::math::ColorRGBA color(0, 0, 0, 0);
+
             if (row % 4 == 0) {
                 color = engine::math::ColorRGBA(255, 0, 0, 255);
             } else if (row % 4 == 1) {
@@ -71,7 +72,7 @@ namespace wall_breaker::systems
                 color = engine::math::ColorRGBA(0, 255, 0, 255);
             }
 
-            for (int col = 0; col < columns; ++col) {
+            for (int col = 0; col < columns; col++) {
                 auto brick = registry.spawnEntity();
                 int x = col * (brickWidth + gap);
                 int y = startY + row * (brickHeight + gap);

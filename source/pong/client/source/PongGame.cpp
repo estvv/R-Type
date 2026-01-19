@@ -42,26 +42,26 @@ namespace pong
 
         registry.addComponent(p1, engine::components::Position(50, 540 - 50));
         registry.addComponent(p1, engine::components::Rectangle(20, 100, engine::math::ColorRGBA(255, 255, 255, 255)));
-        registry.addComponent(p1, engine::components::Scale(1.0f));
-        registry.addComponent(p1, pong::components::Paddle{pong::components::PlayerID::PLAYER_1, 10.0f});
+        registry.addComponent(p1, engine::components::Scale(1.0F));
+        registry.addComponent(p1, pong::components::Paddle{pong::components::PlayerID::PLAYER_1, 10.0F});
 
         auto p2 = registry.spawnEntity();
 
         registry.addComponent(p2, engine::components::Position(1920 - 70, 540 - 50));
         registry.addComponent(p2, engine::components::Rectangle(20, 100, engine::math::ColorRGBA(255, 255, 255, 255)));
-        registry.addComponent(p2, engine::components::Scale(1.0f));
-        registry.addComponent(p2, pong::components::Paddle{pong::components::PlayerID::PLAYER_2, 10.0f});
+        registry.addComponent(p2, engine::components::Scale(1.0F));
+        registry.addComponent(p2, pong::components::Paddle{pong::components::PlayerID::PLAYER_2, 10.0F});
 
         auto ball = registry.spawnEntity();
 
         registry.addComponent(ball, engine::components::Position(1920 / 2 - 10, 1080 / 2 - 10));
         registry.addComponent(ball, engine::components::Rectangle(20, 20, engine::math::ColorRGBA(255, 0, 0, 255)));
-        registry.addComponent(ball, engine::components::Scale(1.0f));
+        registry.addComponent(ball, engine::components::Scale(1.0F));
         registry.addComponent(ball, game::components::Velocity(5, 5));
         registry.addComponent(ball, pong::components::Ball{});
     }
 
-    void PongGame::run()
+    auto PongGame::run(void) -> void
     {
         while (this->_isRunning && this->_wrapper->windowIsOpen()) {
             this->_gameEngine->update();

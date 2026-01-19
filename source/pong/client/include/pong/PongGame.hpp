@@ -12,20 +12,20 @@
 #include "core/GameEngine.hpp"
 #include "raylib/RaylibWrapper.hpp"
 
-#include "pong/components/Paddle.hpp"
-#include "pong/components/Ball.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Velocity.hpp"
+#include "pong/components/Ball.hpp"
+#include "pong/components/Paddle.hpp"
 
-#include "pong/systems/PaddleSystem.hpp"
 #include "pong/systems/BallSystem.hpp"
+#include "pong/systems/PaddleSystem.hpp"
 
 #include "systems/ClearScreenSystem.hpp"
+#include "systems/DrawingEndSystem.hpp"
 #include "systems/DrawingStartSystem.hpp"
 #include "systems/RectRenderingSystem.hpp"
-#include "systems/DrawingEndSystem.hpp"
 
 namespace pong
 {

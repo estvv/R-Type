@@ -16,8 +16,8 @@
 
 #include "enums/Key.hpp"
 
-#include "pong/components/Paddle.hpp"
 #include "components/Position.hpp"
+#include "pong/components/Paddle.hpp"
 
 namespace pong::systems
 {

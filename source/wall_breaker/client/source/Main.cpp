@@ -5,9 +5,9 @@
 ** Main
 */
 
-#include "wall_breaker/WallBreakerGame.hpp"
 #include <exception>
 #include <iostream>
+#include "wall_breaker/WallBreakerGame.hpp"
 
 auto main(void) -> int
 {

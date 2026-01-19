@@ -5,9 +5,9 @@
 ** Main
 */
 
-#include "pong/PongGame.hpp"
 #include <exception>
 #include <iostream>
+#include "pong/PongGame.hpp"
 
 auto main(void) -> int
 {

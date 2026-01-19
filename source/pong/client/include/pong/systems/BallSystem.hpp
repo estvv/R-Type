@@ -10,11 +10,11 @@
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
 
-#include "pong/components/Ball.hpp"
-#include "pong/components/Paddle.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Velocity.hpp"
+#include "pong/components/Ball.hpp"
+#include "pong/components/Paddle.hpp"
 
 namespace pong::systems
 {
@@ -40,6 +40,7 @@ namespace pong::systems
              * @param velocities Sparse array of Velocity components
              * @param rects Sparse array of Rectangle components
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<pong::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<pong::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
     };
 }

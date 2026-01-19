@@ -20,6 +20,7 @@ namespace wall_breaker::components
 
     struct PowerUp
     {
-        PowerUpType type;
+        public:
+            PowerUpType type;
     };
 }

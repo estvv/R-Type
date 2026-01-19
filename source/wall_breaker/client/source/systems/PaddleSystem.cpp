@@ -14,7 +14,8 @@ namespace wall_breaker::systems
     {
     }
 
-    auto PaddleSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<wall_breaker::components::Paddle> &paddles, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
+    auto PaddleSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<wall_breaker::components::Paddle> &paddles, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                  engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
     {
         for (auto &&[i, paddle, pos, rect] : engine::ecs::Zipper(paddles, positions, rects)) {
             if (this->_input->isKeyDown(engine::enums::Key::LEFT) || this->_input->isKeyDown(engine::enums::Key::Q)) {

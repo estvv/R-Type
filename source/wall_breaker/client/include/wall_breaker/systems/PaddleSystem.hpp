@@ -16,9 +16,9 @@
 
 #include "enums/Key.hpp"
 
-#include "wall_breaker/components/Paddle.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
+#include "wall_breaker/components/Paddle.hpp"
 
 namespace wall_breaker::systems
 {
@@ -45,7 +45,8 @@ namespace wall_breaker::systems
              * @param positions Sparse array of Position components
              * @param rects Sparse array of Rectangle components
              */
-            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<wall_breaker::components::Paddle> &paddles, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
+            auto operator()(engine::ecs::Registry &, engine::ecs::SparseArray<wall_breaker::components::Paddle> &paddles, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
 
         private:
             /**

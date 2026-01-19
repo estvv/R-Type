@@ -9,7 +9,8 @@
 
 namespace pong::systems
 {
-    auto BallSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<pong::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
+    auto BallSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<pong::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions,
+                                engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
     {
         auto &paddles = registry.getComponents<pong::components::Paddle>();
 
@@ -38,8 +39,7 @@ namespace pong::systems
             }
 
             for (auto &&[paddle_idx, paddle] : engine::ecs::Zipper(paddles)) {
-                if (paddle_idx < positions.size() && positions[paddle_idx] &&
-                    paddle_idx < rects.size() && rects[paddle_idx]) {
+                if (paddle_idx < positions.size() && positions[paddle_idx] && paddle_idx < rects.size() && rects[paddle_idx]) {
 
                     auto &pPos = positions[paddle_idx];
                     auto &pRect = rects[paddle_idx];

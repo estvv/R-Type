@@ -9,7 +9,9 @@
 
 namespace wall_breaker::systems
 {
-    void PowerUpSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::PowerUp> &powerups, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects)
+    auto PowerUpSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::PowerUp> &powerups,
+                                   engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities,
+                                   engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
     {
         auto &paddles = registry.getComponents<wall_breaker::components::Paddle>();
         auto &pPositions = registry.getComponents<engine::components::Position>();
@@ -36,7 +38,7 @@ namespace wall_breaker::systems
         }
     }
 
-    void PowerUpSystem::_applyPowerUp(engine::components::Rectangle &pRect, wall_breaker::components::PowerUpType type)
+    auto PowerUpSystem::_applyPowerUp(engine::components::Rectangle &pRect, wall_breaker::components::PowerUpType type) -> void
     {
         if (type == wall_breaker::components::PowerUpType::LargerPaddle) {
             pRect.setWidth(pRect.getWidth() + 50);

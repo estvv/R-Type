@@ -9,18 +9,18 @@
 
 #include <cstdlib>
 
+#include "ecs/Entity.hpp"
 #include "ecs/Registry.hpp"
 #include "ecs/Zipper.hpp"
-#include "ecs/Entity.hpp"
 
+#include "components/Position.hpp"
+#include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Velocity.hpp"
 #include "wall_breaker/components/Ball.hpp"
 #include "wall_breaker/components/Brick.hpp"
 #include "wall_breaker/components/Paddle.hpp"
 #include "wall_breaker/components/PowerUp.hpp"
-#include "components/Position.hpp"
-#include "components/Rectangle.hpp"
-#include "components/Velocity.hpp"
-#include "components/Scale.hpp"
 
 namespace wall_breaker::systems
 {
@@ -46,6 +46,7 @@ namespace wall_breaker::systems
              * @param velocities Sparse array of Velocity components
              * @param rects Sparse array of Rectangle components
              */
-            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
+            auto operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<wall_breaker::components::Ball> &balls, engine::ecs::SparseArray<engine::components::Position> &positions,
+                            engine::ecs::SparseArray<game::components::Velocity> &velocities, engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void;
     };
 }

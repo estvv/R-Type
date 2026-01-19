@@ -12,12 +12,12 @@
 
 #include "core/GameEngine.hpp"
 
-#include "wall_breaker/components/Brick.hpp"
-#include "wall_breaker/components/Ball.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Velocity.hpp"
+#include "wall_breaker/components/Ball.hpp"
+#include "wall_breaker/components/Brick.hpp"
 
 namespace wall_breaker::systems
 {

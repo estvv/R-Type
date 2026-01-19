@@ -11,6 +11,7 @@ namespace wall_breaker::components
 {
     struct Paddle
     {
-        float speed;
+        public:
+            float speed;
     };
 }
