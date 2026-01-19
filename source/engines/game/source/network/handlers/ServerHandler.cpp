@@ -146,21 +146,15 @@ namespace game::network::handlers
     auto ServerHandler::checkTimeouts(void) -> std::vector<Endpoint>
     {
         auto now = std::chrono::steady_clock::now();
-        std::vector<uint32_t> toRemove;
         std::vector<Endpoint> timedOutEndpoints;
 
         for (const auto &client : this->_clients) {
             auto duration = std::chrono::duration_cast<std::chrono::seconds>(now - client.second.lastActivity);
             if (duration.count() > CLIENT_TIMEOUT_SECONDS) {
-                toRemove.push_back(client.first);
                 timedOutEndpoints.push_back(client.second.endpoint);
             }
         }
 
-        for (auto id : toRemove) {
-            engine::logger::Logger::info("Client timed out: " + std::to_string(id));
-            this->removeClient(id);
-        }
         return timedOutEndpoints;
     }
 

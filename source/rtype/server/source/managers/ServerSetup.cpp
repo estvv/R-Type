@@ -23,8 +23,6 @@ namespace server::managers
     {
         auto receiveSystem = ServerReceiveSystem(handler);
 
-        receiveSystem.setAckOpCode(rtype::protocol::OpCode::NETWORK_ALIVE);
-
         receiveSystem.setHandler(rtype::protocol::OpCode::NETWORK_CONNECT, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::NetworkConnectEvent>(rtype::network::unpackNetworkConnectEvent(data));
         });
