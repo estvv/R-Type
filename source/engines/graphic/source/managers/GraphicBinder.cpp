@@ -158,6 +158,20 @@ namespace graphic::managers
 
                 builder.with<graphic::components::MenuID>(id);
             });
+
+        factory.bindComponent(
+            "parallax",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Parallax>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float velocityX = static_cast<float>(config["x"]);
+                float velocityY = static_cast<float>(config["y"]);
+                float limitX = static_cast<float>(config["limitX"]);
+                float limitY = static_cast<float>(config["limitY"]);
+
+                builder.with<graphic::components::Parallax>(velocityX, velocityY, limitX, limitY);
+            });
     }
 
     auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics) -> void
