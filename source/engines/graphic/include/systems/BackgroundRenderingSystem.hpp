@@ -9,7 +9,6 @@
 
 #include "components/Animation.hpp"
 #include "components/Background.hpp"
-#include "components/Parallax.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"

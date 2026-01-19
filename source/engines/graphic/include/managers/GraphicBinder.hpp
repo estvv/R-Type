@@ -19,7 +19,6 @@
 #include "components/Clickable.hpp"
 #include "components/Hitbox.hpp"
 #include "components/MenuID.hpp"
-#include "components/Parallax.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Rotation.hpp"
 #include "components/State.hpp"

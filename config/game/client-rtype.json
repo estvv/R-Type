@@ -29,11 +29,6 @@
             "position": { "x": 0, "y": 0 },
             "background": {},
             "rectangle": { "w": 6428, "h": 1080 },
-            "parallax": {
-                "x": 200,
-                "y": 0,
-                "limitX": 6428
-            },
             "animation": {
                 "key": "BACKGROUND",
                 "states": {
