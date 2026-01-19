@@ -8,6 +8,7 @@
 #pragma once
 
 #include <atomic>
+#include <csignal>
 #include <iostream>
 
 #include "application/IApplication.hpp"
@@ -91,6 +92,11 @@ namespace client::core
              */
             auto init(const std::string &configPath) -> void override;
 
+            /**
+             * @brief Stop the ClientApplication
+             */
+            auto stop(void) -> void;
+
         private:
             /**
              * @brief Initialize configuration from JSON object
@@ -114,7 +120,12 @@ namespace client::core
             /**
              * @brief Flag to indicate if the application is running
              */
-            bool _isRunning;
+            std::atomic<bool> _isRunning;
+
+            /**
+             * @brief Flag to indicate if a stop was requested (e.g. by signal)
+             */
+            std::atomic<bool> _stopRequest;
 
             /**
              * @brief Game is disconnecting flag

@@ -10,7 +10,7 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
-        _myNetworkID(0), _isRunning(true), _isDisconnecting(false), _client(nullptr), _wrapper(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _isDevMode(isDevMode)
+        _myNetworkID(0), _isRunning(true), _stopRequest(false), _isDisconnecting(false), _client(nullptr), _wrapper(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _isDevMode(isDevMode)
     {
         this->_client = std::make_shared<game::network::handlers::ClientHandler>(host, port);
         this->_wrapper = std::make_shared<graphic::raylib::RaylibWrapper>();
@@ -71,6 +71,13 @@ namespace client::core
     auto ClientApplication::run(void) -> void
     {
         while (this->_isRunning) {
+            if (this->_stopRequest) {
+                this->_isDisconnecting = true;
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
+                this->_isRunning = false;
+                continue;
+            }
+
             if (this->_isDisconnecting) {
                 continue;
             }
@@ -93,5 +100,10 @@ namespace client::core
         }
         this->_wrapper->closeWindow();
         this->_wrapper->closeAudioDevice();
+    }
+
+    auto ClientApplication::stop(void) -> void
+    {
+        this->_stopRequest = true;
     }
 }

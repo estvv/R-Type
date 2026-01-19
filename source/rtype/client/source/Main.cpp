@@ -9,6 +9,16 @@
 #include "core/ClientApplication.hpp"
 #include "logger/Logger.hpp"
 
+client::core::ClientApplication *g_clientApp = nullptr;
+
+void signalHandler([[maybe_unused]] int signum)
+{
+    if (g_clientApp) {
+        std::cout << "\nStopping client...\n";
+        g_clientApp->stop();
+    }
+}
+
 auto main(int ac, char **av) -> int
 {
     try {
@@ -40,6 +50,10 @@ auto main(int ac, char **av) -> int
         }
 
         client::core::ClientApplication app(std::any_cast<std::string>(parser.getArgumentValue("-h")), std::any_cast<std::string>(parser.getArgumentValue("-p")), isDevMode);
+
+        g_clientApp = &app;
+        std::signal(SIGINT, signalHandler);
+        std::signal(SIGTERM, signalHandler);
 
         app.init(std::any_cast<std::string>(parser.getArgument("-c").getValue()));
         app.run();
