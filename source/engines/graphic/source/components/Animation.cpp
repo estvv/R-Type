@@ -102,8 +102,8 @@ namespace graphic::components
         this->_nbFrame = static_cast<int>(data[4]);
         this->_speed = data[6];
         this->_loop = static_cast<bool>(data[7]);
-        this->_currentX = static_cast<int>(data[0]);
-        this->_currentY = static_cast<int>(data[1]);
+        this->_currentX = static_cast<float>(data[0]);
+        this->_currentY = static_cast<float>(data[1]);
 
         this->_currentFrame = 0;
         this->_elapsedTime = 0.0F;

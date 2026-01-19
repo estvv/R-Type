@@ -56,8 +56,6 @@ namespace graphic::systems
                 continue;
             }
 
-            std::cout << "Drawing sprite " << spr.getKey() << " with X: " << spr.getCurrentX() << " Y: " << spr.getCurrentY() << " at position X: " << pos.getX() << " Y: " << pos.getY() << std::endl;
-
             auto srcX = spr.getCurrentX();
             auto srcY = spr.getCurrentY();
             auto srcW = spr.getWidth();
