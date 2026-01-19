@@ -380,6 +380,12 @@ namespace server::logic
             return;
         }
 
+        if (lobby->isGameRunning()) {
+            engine::logger::Logger::warn("LobbyJoin: Lobby " + std::to_string(lobby->getId()) + " is currently running. Client " + std::to_string(networkId) + " cannot join.");
+            engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 3}); // 3 = GAME_RUNNING
+            return;
+        }
+
         lobby->addPlayer(networkId, endpoint, handler->getClientUsername(networkId));
 
         engine->getEngine()->publish<rtype::events::LobbyJoinAckEvent>({rtype::enums::EventOrigin::LOCAL, networkId, 0}); // 0 = OK
