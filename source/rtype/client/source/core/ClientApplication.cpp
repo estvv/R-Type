@@ -25,7 +25,7 @@ namespace client::core
 
         client::managers::setup(this->_gameEngine, this->_wrapper, this->_wrapper, clientConfig);
         client::managers::setupNetworkSystems(this->_gameEngine, this->_client);
-        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->_sceneManager);
+        client::managers::setupSubscribers(this->_gameEngine, this->_client, this->_sceneManager, this->_wrapper);
 
         this->_sceneManager->init(clientConfig);
 
