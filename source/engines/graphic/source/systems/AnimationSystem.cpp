@@ -61,8 +61,8 @@ namespace graphic::systems
                 startY = animData[1];
             }
 
-            float newX = static_cast<float>(startX + animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
-            float newY = static_cast<float>(startY + animation.getOffsetY());
+            float newX = startX + static_cast<float>(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
+            float newY = startY + static_cast<float>(animation.getOffsetY());
 
             animation.setCurrentX(newX);
             animation.setCurrentY(newY);
