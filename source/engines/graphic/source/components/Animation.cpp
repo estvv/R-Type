@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** RTYPE_second
+** R-TYPE
 ** File description:
 ** Animation
 */
