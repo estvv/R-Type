@@ -20,6 +20,7 @@ endif()
 
 option(BUILD_CLIENT "Build the R-Type client" ON)
 option(BUILD_SERVER "Build the R-Type server" ON)
+option(BUILD_POC "Build the POCs" OFF)
 
 option(BUILD_SDK "Install development files (.lib, headers)" OFF)
 
@@ -44,15 +45,8 @@ endif()
 
 option(BUILD_POC "Build the POCs" OFF)
 
-option(BUILD_PONG "Build the Pong POC" ${BUILD_POC})
-
-if (BUILD_PONG)
+if (BUILD_POC)
     add_subdirectory(source/pong/client)
-endif()
-
-option(BUILD_WALL_BREAKER "Build the Wall Breaker POC" ${BUILD_POC})
-
-if (BUILD_WALL_BREAKER)
     add_subdirectory(source/wall_breaker/client)
 endif()
 
