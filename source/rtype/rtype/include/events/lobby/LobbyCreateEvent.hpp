@@ -23,10 +23,8 @@ namespace rtype::events
              * @param networkId The network ID of the creator
              * @param maxPlayers The maximum number of players
              * @param lobbyName The name of the lobby
-             * @param lobbyPassword The password of the lobby
              */
-            LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const std::string &lobbyPassword,
-                             const game::network::Endpoint &endpoint = game::network::Endpoint());
+            LobbyCreateEvent(enums::EventOrigin origin, uint8_t maxPlayers, const std::string &lobbyName, const game::network::Endpoint &endpoint = game::network::Endpoint());
 
             /**
              * @brief Destroy the Lobby Create Event object
@@ -48,13 +46,6 @@ namespace rtype::events
             auto getLobbyName(void) const -> const std::string &;
 
             /**
-             * @brief Get the Lobby Password object
-             *
-             * @return The password of the lobby
-             */
-            auto getLobbyPassword(void) const -> const std::string &;
-
-            /**
              * @brief Set the Max Players object
              *
              * @param maxPlayers The maximum number of players
@@ -67,13 +58,6 @@ namespace rtype::events
              * @param lobbyName The name of the lobby
              */
             auto setLobbyName(const std::string &lobbyName) -> void = delete;
-
-            /**
-             * @brief Set the Lobby Password object
-             *
-             * @param lobbyPassword The password of the lobby
-             */
-            auto setLobbyPassword(const std::string &lobbyPassword) -> void = delete;
 
             /**
              * @brief Set the Endpoint object
@@ -92,11 +76,6 @@ namespace rtype::events
              * @brief The name of the lobby
              */
             std::string _lobbyName;
-
-            /**
-             * @brief The password of the lobby
-             */
-            std::string _lobbyPassword;
     };
 
     /**

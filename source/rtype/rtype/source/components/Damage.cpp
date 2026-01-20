@@ -9,7 +9,7 @@
 
 namespace rtype::components
 {
-    Damage::Damage(uint8_t damageAmount) :
+    Damage::Damage(uint16_t damageAmount) :
         _damageAmount(damageAmount)
     {
     }
@@ -38,12 +38,12 @@ namespace rtype::components
         return *this;
     }
 
-    auto Damage::getDamageAmount(void) const -> uint8_t
+    auto Damage::getDamageAmount(void) const -> uint16_t
     {
         return this->_damageAmount;
     }
 
-    auto Damage::setDamageAmount(uint8_t damageAmount) -> void
+    auto Damage::setDamageAmount(uint16_t damageAmount) -> void
     {
         this->_damageAmount = damageAmount;
     }

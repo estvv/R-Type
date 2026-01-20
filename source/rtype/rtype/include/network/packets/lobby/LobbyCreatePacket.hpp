@@ -16,6 +16,5 @@ namespace rtype::network
         public:
             uint8_t maxPlayers;
             char name[32];
-            char password[32];
     };
 }

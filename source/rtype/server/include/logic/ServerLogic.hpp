@@ -10,6 +10,7 @@
 #include <atomic>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "logger/Logger.hpp"
 
@@ -59,6 +60,22 @@ namespace server::logic
     auto spawnSetupEntities(const std::shared_ptr<engine::managers::EventManager> &eventManager, const engine::config::JsonObject &spawnsConfig) -> void;
 
     /**
+     * @brief Set the player name for a given network ID
+     *
+     * @param networkId The network ID
+     * @param name The player name
+     */
+    auto setPlayerName(uint32_t networkId, const std::string &name) -> void;
+
+    /**
+     * @brief Get the player name for a given network ID
+     *
+     * @param networkId The network ID
+     * @return The player name
+     */
+    auto getPlayerName(uint32_t networkId) -> std::string;
+
+    /**
      * @brief Spawn a network entity based on spawn entry configuration
      *
      * @param eventManager The event manager
@@ -86,10 +103,13 @@ namespace server::logic
     /**
      * @brief Handle a NETWORK_DISCONNECT event
      *
+     * @param engine The game engine
      * @param handler The server handler
      * @param event The NetworkDisconnectEvent
+     * @param lobbyManager The lobby manager
      */
-    auto onNetworkDisconnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event) -> void;
+    auto onNetworkDisconnect(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkDisconnectEvent &event,
+                             const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
 
     /**
      * @brief Handle a NETWORK_PING event
@@ -124,6 +144,25 @@ namespace server::logic
      * @param event The LobbyDataEvent
      */
     auto onLobbyData(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyDataEvent &event) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_FETCH event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The LeaderboardFetchEvent
+     * @param database The server database
+     */
+    auto onLeaderboardFetch(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event,
+                            const std::shared_ptr<server::managers::ServerDatabase> &database) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_DATA event
+     *
+     * @param handler The server handler
+     * @param event The LeaderboardDataEvent
+     */
+    auto onLeaderboardData(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event
@@ -272,7 +311,8 @@ namespace server::logic
      * @param handler The server handler
      * @param event The GameFinishedEvent
      */
-    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::GameFinishedEvent &event) -> void;
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,
+                        const rtype::events::GameFinishedEvent &event) -> void;
 
     /**
      * @brief Handle a ENTITY_SPAWN event
@@ -326,6 +366,24 @@ namespace server::logic
      * @param event The EntityUpdateRectangleEvent
      */
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The EntityUpdateScrollEvent
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_STATE event
+     *
+     * @param engine The game engine
+     * @param handler The server handler
+     * @param event The EntityUpdateStateEvent
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::EntityUpdateStateEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

@@ -16,10 +16,24 @@ namespace server::systems
 
     auto AISystem::operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, engine::ecs::SparseArray<AIPattern> &ais,
                               engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                              engine::ecs::SparseArray<Hitbox> &hitboxes) -> void
+                              engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives, engine::ecs::SparseArray<State> &states) -> void
     {
         double dt = this->_timer.getSeconds();
         this->_timer.restart();
+        this->_globalTime += dt;
+
+        bool bossEnraged = false;
+        for (auto &&[i, ai, life] : engine::ecs::Zipper(ais, lives)) {
+            if (ai.getType() & AIPatternType::BOSS) {
+                if (life.getHealth() <= life.getMaxHealth() / 2) {
+                    bossEnraged = true;
+                    break;
+                }
+            }
+        }
+
+        float bossSpeedMultiplier = bossEnraged ? 2.5F : 1.0F;
+        this->_bossPhase += dt * static_cast<double>(bossSpeedMultiplier);
 
         std::vector<VelocityUpdate> updates;
 
@@ -43,7 +57,7 @@ namespace server::systems
             }
 
             if (ai.getType() & AIPatternType::TRACKER && r.entityHasComponent<Range>(ranges, i) && r.entityHasComponent<Rate>(rates, i)) {
-                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt, updates);
+                this->_updateTrackerPattern(r, pos, vel, ai, *ranges[i], *rates[i], *hitboxes[i], i, speed, dt, updates, *states[i]);
             }
 
             if (ai.getType() & AIPatternType::PATROL_ATTACK) {
@@ -54,8 +68,12 @@ namespace server::systems
                 this->_updateGuardPattern(r, pos, vel, ai, *weapons[i], i, speed, dt);
             }
 
-            if (ai.getType() & AIPatternType::BOSS && r.entityHasComponent<Weapon>(weapons, i)) {
-                this->_updateBossPattern(r, pos, vel, ai, *weapons[i], i, speed);
+            if (ai.getType() & AIPatternType::BOSS) {
+                Weapon *weapon = nullptr;
+                if (r.entityHasComponent<Weapon>(weapons, i)) {
+                    weapon = &(*weapons[i]);
+                }
+                this->_updateBossPattern(r, pos, vel, ai, weapon, i, speed, bossEnraged);
             }
         }
 
@@ -64,17 +82,25 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed, std::vector<VelocityUpdate> &updates) -> void
+    auto AISystem::_updateVerticalPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float baseSpeed, std::vector<VelocityUpdate> &updates) -> void
     {
         auto &netIds = r.getComponents<NetworkID>();
-        float amplitude = 100.0F;
+        float amplitude = ai.getParam(AIPatternType::VERTICAL, "amplitude", 100.0F);
+        float speed = ai.getParam(AIPatternType::VERTICAL, "speed", baseSpeed);
+        float direction = ai.getParam(AIPatternType::VERTICAL, "direction", -1.0F);
         float currentY = static_cast<float>(pos.getY());
         float startY = ai.getStartY();
 
         bool velocityChanged = false;
 
+        int16_t targetVx = static_cast<int16_t>(-speed);
+        if (vel.getVx() != targetVx) {
+            vel.setVx(targetVx);
+            velocityChanged = true;
+        }
+
         if (vel.getVy() == 0) {
-            vel.setVy(static_cast<int16_t>(speed));
+            vel.setVy(static_cast<int16_t>(-1.0F * direction * speed));
             velocityChanged = true;
         }
 
@@ -125,12 +151,22 @@ namespace server::systems
     {
         auto &positions = r.getComponents<engine::components::Position>();
         auto &targetHitbox = r.getComponents<rtype::components::Hitbox>();
+        auto &lives = r.getComponents<rtype::components::Life>();
         engine::math::Point2D<int16_t> nearestTarget = {0, 0};
         float minDistSq = std::numeric_limits<float>::max();
         bool found = false;
 
         for (auto &&[j, targetPos, targetHit] : engine::ecs::Zipper(positions, targetHitbox)) {
             if (entityId == j) {
+                continue;
+            }
+
+            auto type = targetHit.getType();
+            if (type == rtype::components::HitboxType::ALLY_BULLET || type == rtype::components::HitboxType::ENEMY_BULLET) {
+                continue;
+            }
+
+            if (j < lives.size() && lives[j] && lives[j]->isInvincible()) {
                 continue;
             }
 
@@ -196,7 +232,7 @@ namespace server::systems
     }
 
     auto AISystem::_updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
-                                         std::vector<VelocityUpdate> &updates) -> void
+                                         std::vector<VelocityUpdate> &updates, State &states) -> void
     {
         float currentTime = ai.getParam(AIPatternType::TRACKER, "current_time");
 
@@ -204,7 +240,7 @@ namespace server::systems
         ai.setParam(AIPatternType::TRACKER, "current_time", currentTime);
 
         if (currentTime >= ai.getParam(AIPatternType::TRACKER, "tracking_delay", 2.0F)) {
-            // CHANGEMENT STATES  ICI POUR PAASSER AU STATE DIE
+            states.setNewState(8);
             return;
         }
 
@@ -221,6 +257,7 @@ namespace server::systems
         auto &rectangles = r.getComponents<engine::components::Rectangle>();
         auto &positions = r.getComponents<engine::components::Position>();
         auto &types = r.getComponents<rtype::components::Type>();
+        auto &states = r.getComponents<engine::components::State>();
 
         bool playerInSight = false;
         float myY = static_cast<float>(pos.getY());
@@ -278,6 +315,17 @@ namespace server::systems
             }
         }
 
+        if (entityId < states.size() && states[entityId]) {
+            auto currentState = states[entityId]->getCurrentState();
+            auto targetState = playerInSight ? rtype::enums::STATE_TYPE::MOVING : rtype::enums::STATE_TYPE::DEFAULT;
+
+            if (currentState != targetState) {
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateStateEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), targetState));
+                }
+            }
+        }
+
         if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
             vel.setVx(targetVx);
             vel.setVy(targetVy);
@@ -288,11 +336,24 @@ namespace server::systems
         }
     }
 
+    // auto AISystem::_updatePatrolAttackPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, std::size_t entityId, float speed) -> void
+    // {
+    //     auto &netIds = r.getComponents<game::components::NetworkID>();
+
+    //     vel.setVx(static_cast<int16_t>(-speed));
+    //     vel.setVy(0);
+
+    //     if (entityId < netIds.size() && netIds[entityId]) {
+    //         this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+    //     }
+    // }
+
     auto AISystem::_updateGuardPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed, double dt) -> void
     {
         auto &netIds = r.getComponents<NetworkID>();
         auto &positions = r.getComponents<engine::components::Position>();
         auto &types = r.getComponents<rtype::components::Type>();
+        auto &states = r.getComponents<engine::components::State>();
         float shootRange = ai.getParam(AIPatternType::GUARD, "range", 500.0F);
         float shootTimer = ai.getParam(AIPatternType::GUARD, "shoot_timer", 0.0F);
         bool playerInRange = false;
@@ -321,19 +382,34 @@ namespace server::systems
 
         ai.setParam(AIPatternType::GUARD, "shoot_timer", shootTimer);
 
+        int16_t targetVy = 0;
+        int16_t targetVx = 0;
+        auto targetState = rtype::enums::STATE_TYPE::MOVING;
+
         if (shootTimer > 0) {
             auto &hitboxes = r.getComponents<Hitbox>();
             auto &ranges = r.getComponents<Range>();
+
+            targetVx = 0;
+            targetState = rtype::enums::STATE_TYPE::ATTACKING;
 
             if (entityId < hitboxes.size() && hitboxes[entityId] && entityId < ranges.size() && ranges[entityId]) {
                 if (this->_findNearestTarget(r, pos, *hitboxes[entityId], *ranges[entityId], entityId) && weapon.getCooldown() <= 0) {
                     weapon.setShootingRequest(true);
                 }
             }
+        } else {
+            targetVx = static_cast<int16_t>(-speed);
+            targetState = rtype::enums::STATE_TYPE::MOVING;
         }
 
-        int16_t targetVy = 0;
-        int16_t targetVx = static_cast<int16_t>(-speed);
+        if (entityId < states.size() && states[entityId]) {
+            if (states[entityId]->getCurrentState() != targetState) {
+                if (entityId < netIds.size() && netIds[entityId]) {
+                    this->_event->publish(rtype::events::EntityUpdateStateEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), targetState));
+                }
+            }
+        }
 
         if (vel.getVx() != targetVx || vel.getVy() != targetVy) {
             vel.setVx(targetVx);
@@ -345,8 +421,30 @@ namespace server::systems
         }
     }
 
-    auto AISystem::_updateBossPattern(Registry &, Position &, Velocity &, AIPattern &, Weapon &weapon, std::size_t, float) -> void
+    auto AISystem::_updateBossPattern(Registry &r, Position &, Velocity &vel, AIPattern &, Weapon *weapon, std::size_t entityId, float speed, bool isEnraged) -> void
     {
-        weapon.setShootingRequest(true);
+        if (weapon) {
+            weapon->setShootingRequest(true);
+            weapon->setFireRate(isEnraged ? 0.4F : 1.0F);
+        }
+
+        float effectiveSpeed = isEnraged ? speed * 2.5F : speed;
+        float amplitude = 150.0F;
+        auto &netIds = r.getComponents<NetworkID>();
+
+        float T = 2.0F * amplitude / speed;
+        if (T <= 0)
+            T = 1.0F;
+
+        bool moveDown = (static_cast<int>(this->_bossPhase / static_cast<double>(T)) % 2 == 0);
+        int16_t vy = moveDown ? static_cast<int16_t>(effectiveSpeed) : static_cast<int16_t>(-effectiveSpeed);
+
+        if (vel.getVy() != vy) {
+            vel.setVy(vy);
+
+            if (entityId < netIds.size() && netIds[entityId]) {
+                this->_event->publish(rtype::events::EntityUpdateVelocityEvent(rtype::enums::EventOrigin::LOCAL, netIds[entityId]->getID(), vel.getVx(), vel.getVy()));
+            }
+        }
     }
 }

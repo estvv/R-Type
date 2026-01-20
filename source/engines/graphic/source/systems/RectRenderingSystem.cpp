@@ -29,7 +29,7 @@ namespace graphic::systems
             float w = rect.getWidth() * scale;
             float h = rect.getHeight() * scale;
 
-            this->_graphics->drawRectangle(x, y, w, h, engine::math::ColorRGBA(255, 0, 0, 100));
+            this->_graphics->drawRectangle(x, y, w, h, rect.getColor());
         }
     }
 }

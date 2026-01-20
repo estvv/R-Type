@@ -11,6 +11,16 @@
 
 using namespace server;
 
+core::ServerApplication *g_serverApp = nullptr;
+
+void signalHandler([[maybe_unused]] int signum)
+{
+    if (g_serverApp) {
+        std::cout << "\nStopping server...\n";
+        g_serverApp->stop();
+    }
+}
+
 auto main(int ac, char **av) -> int
 {
     try {
@@ -33,6 +43,10 @@ auto main(int ac, char **av) -> int
 
         engine::logger::Logger::setFile("logs/server.log");
         core::ServerApplication app(std::any_cast<std::string>(parser.getArgumentValue("-p")));
+
+        g_serverApp = &app;
+        std::signal(SIGINT, signalHandler);
+        std::signal(SIGTERM, signalHandler);
 
         app.init(std::any_cast<std::string>(parser.getArgumentValue("-c")));
         app.run();

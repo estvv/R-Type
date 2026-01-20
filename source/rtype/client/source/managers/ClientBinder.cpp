@@ -19,19 +19,20 @@ namespace client::managers
     }
 
     auto bindClientSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input,
-                           const engine::config::JsonObject &clientConfig) -> void
+                           const engine::config::JsonObject &) -> void
     {
         engine::managers::bindEngineSystems(factory);
-        graphic::managers::bindGraphicSystems(factory, graphics, input);
+        graphic::managers::bindGraphicSystems(factory, graphics);
         rtype::managers::bindRTypeSystems(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Client", MY_YELLOW) + " Systems");
 
-        factory.bindSystem("GameInteractionSystem", [input, clientConfig](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
+        factory.bindSystem("GameInteractionSystem", [input](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             client::systems::GameInteractionSystem gameInteractionSystem(input, e);
+            engine::config::JsonObject config(std::string("config/client-config.json"));
 
-            for (const auto &actionStr : clientConfig["keybinds"].getKeys()) {
-                std::string keyStr = static_cast<std::string>(clientConfig["keybinds"][actionStr]);
+            for (const auto &actionStr : config["keybinds"].getKeys()) {
+                std::string keyStr = static_cast<std::string>(config["keybinds"][actionStr]);
 
                 if (STRING_TO_ACTION.find(actionStr) == STRING_TO_ACTION.end() || STRING_TO_KEY.find(keyStr) == STRING_TO_KEY.end()) {
                     engine::logger::Logger::warn("Invalid keybind: " + actionStr + " -> " + keyStr);
@@ -55,6 +56,19 @@ namespace client::managers
 
         factory.bindSystem("HitboxRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Hitbox, engine::components::Scale>(client::systems::HitboxRenderingSystem(graphics));
+        });
+
+        factory.bindSystem("TextInputSystem", [input](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            engine::config::JsonObject config(std::string("config/client-config.json"));
+            bool isAzerty = config.hasKey("keyboard") && static_cast<std::string>(config["keyboard"]) == "AZERTY";
+
+            r.addSystem<graphic::components::TextInput, engine::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
+                        graphic::components::Focusable, graphic::components::MenuID>(graphic::systems::TextInputSystem(input, isAzerty));
+        });
+
+        factory.bindSystem("HUDRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<rtype::components::Life, engine::components::Text, rtype::components::Type, game::components::NetworkID, rtype::components::Latency>(
+                client::systems::HUDRenderingSystem(graphics));
         });
     }
 }

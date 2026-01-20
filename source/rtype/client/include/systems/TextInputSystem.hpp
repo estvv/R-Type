@@ -17,10 +17,14 @@
 
 #include "components/Focusable.hpp"
 #include "components/Hoverable.hpp"
+#include "components/MenuID.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
+
+#include "utils/Keybinds.hpp"
+#include "utils/Keyboard.hpp"
 
 namespace graphic::systems
 {
@@ -32,7 +36,7 @@ namespace graphic::systems
              *
              * @param input Shared pointer to the input interface
              */
-            TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input);
+            TextInputSystem(const std::shared_ptr<graphic::library::IInput> &input, bool isAzerty);
 
             /**
              * @brief Destroy the Text Input System object
@@ -49,15 +53,22 @@ namespace graphic::systems
              * @param rectangles Sparse array of Rectangle components
              * @param hovers Sparse array of Hoverable components
              * @param focus Sparse array of Focusable components
+             * @param menuIds Sparse array of MenuID components
              */
-            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<graphic::components::Text> &texts,
+            auto operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<graphic::components::TextInput> &inputs, engine::ecs::SparseArray<engine::components::Text> &texts,
                             engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
-                            engine::ecs::SparseArray<graphic::components::Hoverable> &hovers, engine::ecs::SparseArray<graphic::components::Focusable> &focus) -> void;
+                            engine::ecs::SparseArray<graphic::components::Hoverable> &hovers, engine::ecs::SparseArray<graphic::components::Focusable> &focus,
+                            engine::ecs::SparseArray<graphic::components::MenuID> &menuIds) -> void;
 
         private:
             /**
              * @brief Shared pointer to the input interface
              */
             std::shared_ptr<graphic::library::IInput> _input;
+
+            /**
+             * @brief If is azerty
+             */
+            bool _isAzerty;
     };
 }

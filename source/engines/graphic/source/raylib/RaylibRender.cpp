@@ -59,10 +59,10 @@ namespace graphic::raylib
         }
     }
 
-    auto RaylibRender::drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH) -> void
+    auto RaylibRender::drawTexture(const std::string &key, int srcX, int srcY, int srcW, int srcH, int destX, int destY, int destW, int destH, float rotation) -> void
     {
         if (this->_textures.find(key) != this->_textures.end()) {
-            this->_textures[key]->draw(srcX, srcY, srcW, srcH, destX, destY, destW, destH);
+            this->_textures[key]->draw(srcX, srcY, srcW, srcH, destX, destY, destW, destH, rotation);
         } else {
             engine::logger::Logger::warn("Texture with key '" + key + "' not found.");
         }
@@ -138,5 +138,10 @@ namespace graphic::raylib
     auto RaylibRender::endMode2D(void) -> void
     {
         EndMode2D();
+    }
+
+    auto RaylibRender::getFrameTime(void) const -> float
+    {
+        return GetFrameTime();
     }
 }

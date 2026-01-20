@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <fstream>
+#include <nlohmann/json.hpp>
+
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
@@ -16,19 +19,28 @@
 #include "logic/RTypeLogic.hpp"
 #include "protocol/ClientProtocol.hpp"
 
+#include "components/Animation.hpp"
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
 #include "components/Hitbox.hpp"
+#include "components/Latency.hpp"
+#include "components/Layer.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Scroll.hpp"
+#include "components/State.hpp"
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 #include "components/Viewport.hpp"
+
 #include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"
+
+#include "utils/Format.hpp"
+#include "utils/Keybinds.hpp"
+#include "utils/Keyboard.hpp"
 
 namespace client::logic
 {
@@ -43,12 +55,15 @@ namespace client::logic
     auto onNetworkConnect(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectEvent &event) -> void;
 
     /**
-     * @brief Handle a NETWORK_CONNECT_ACK event
+     * @brief Handle the NetworkConnectAckEvent
      *
+     * @param engine The GameEngine
      * @param handler The client handler
      * @param event The NetworkConnectAckEvent
+     * @param sceneManager The SceneManager
      */
-    auto onNetworkConnectAck(const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event) -> void;
+    auto onNetworkConnectAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::NetworkConnectAckEvent &event,
+                             const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a NETWORK_DISCONNECT event
@@ -89,6 +104,22 @@ namespace client::logic
      * @param event The LobbyDataEvent
      */
     auto onLobbyData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LobbyDataEvent &event) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_FETCH event
+     *
+     * @param handler The client handler
+     * @param event The LeaderboardFetchEvent
+     */
+    auto onLeaderboardFetch(const std::shared_ptr<Handler> &handler, const rtype::events::LeaderboardFetchEvent &event) -> void;
+
+    /**
+     * @brief Handle a LEADERBOARD_DATA event
+     *
+     * @param engine The game engine
+     * @param event The LeaderboardDataEvent
+     */
+    auto onLeaderboardData(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::LeaderboardDataEvent &event) -> void;
 
     /**
      * @brief Handle a LOBBY_CREATE event
@@ -176,10 +207,11 @@ namespace client::logic
     /**
      * @brief Handle a GAME_UPDATE_METADATA event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The GameUpdateMetadataEvent
      */
-    auto onGameUpdateMetadata(const rtype::events::GameUpdateMetadataEvent &event) -> void;
+    auto onGameUpdateMetadata(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::GameUpdateMetadataEvent &event) -> void;
 
     /**
      * @brief Handle a GAME_UPDATE_SCROLL event
@@ -255,13 +287,30 @@ namespace client::logic
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
 
     /**
+     * @brief Handle a ENTITY_UPDATE_SCROLL event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateScrollEvent
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Handle a ENTITY_UPDATE_STATE event
+     *
+     * @param engine The game engine
+     * @param event The EntityUpdateStateEvent
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
+
+    /**
      * @brief Handle a UI_ACTION event
      *
      * @param engine The game engine
      * @param event The UIActionEvent
      * @param sceneManager The scene manager
      */
-    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::UIActionEvent &event, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+    auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,
+                    const rtype::events::UIActionEvent &event) -> void;
 
     /**
      * @brief Handle a DEV_DIRECT_CONNECT event

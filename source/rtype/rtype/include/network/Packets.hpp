@@ -28,6 +28,10 @@
 #include "network/packets/lobby/LobbyPlayerPacket.hpp"
 #include "network/packets/lobby/LobbyReadyPacket.hpp"
 
+// Leaderboard Packets
+#include "network/packets/leaderboard/LeaderboardDataPacket.hpp"
+#include "network/packets/leaderboard/LeaderboardFetchPacket.hpp"
+
 // Game Packets
 #include "network/packets/game/GameAssignIdPacket.hpp"
 #include "network/packets/game/GameClientActionPacket.hpp"
@@ -42,6 +46,8 @@
 #include "network/packets/entity/EntitySpawnPacket.hpp"
 #include "network/packets/entity/EntityUpdatePositionPacket.hpp"
 #include "network/packets/entity/EntityUpdateRectanglePacket.hpp"
+#include "network/packets/entity/EntityUpdateScrollPacket.hpp"
+#include "network/packets/entity/EntityUpdateStatePacket.hpp"
 #include "network/packets/entity/EntityUpdateVelocityPacket.hpp"
 
 // Dev Packets

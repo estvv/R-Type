@@ -16,7 +16,7 @@ namespace server::core
         this->_gameEngine = std::make_shared<game::core::GameEngine>();
         this->_sceneManager = std::make_shared<rtype::managers::SceneManager>(this->_gameEngine);
         this->_database = std::make_shared<server::managers::ServerDatabase>();
-        this->_lobbyManager = std::make_shared<server::managers::LobbyManager>();
+        this->_lobbyManager = std::make_shared<server::managers::LobbyManager>(this->_database);
     }
 
     auto ServerApplication::init(const std::string &configPath) -> void
@@ -25,9 +25,9 @@ namespace server::core
 
         this->_tickRate = static_cast<uint8_t>(serverConfig["network"]["ticks"]);
 
-        server::managers::setup(this->_gameEngine);
+        server::managers::setup(this->_gameEngine, this->_server);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_server, this->_lobbyManager);
-        server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager, this->_lobbyManager);
+        server::managers::setupSubscribers(this->_gameEngine, this->_server, this->_sceneManager, this->_lobbyManager, this->_database);
 
         auto serverEntity = this->_gameEngine->getEngine()->getRegistry().spawnEntity();
 
@@ -53,12 +53,21 @@ namespace server::core
         auto nextTickTime = std::chrono::high_resolution_clock::now();
 
         while (this->_isRunning) {
-            this->_server->checkTimeouts();
+            auto timedOutClients = this->_server->checkTimeouts();
+            for (const auto &endpoint : timedOutClients) {
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, endpoint});
+            }
             this->_gameEngine->update();
+            this->_lobbyManager->cleanupFinishedLobbies();
 
             nextTickTime += TICK_DURATION;
 
             std::this_thread::sleep_until(nextTickTime);
         }
+    }
+
+    auto ServerApplication::stop(void) -> void
+    {
+        this->_isRunning = false;
     }
 }

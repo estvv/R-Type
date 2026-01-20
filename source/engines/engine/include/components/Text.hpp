@@ -11,7 +11,7 @@
 
 #include "math/ColorRGBA.hpp"
 
-namespace graphic::components
+namespace engine::components
 {
     class Text
     {

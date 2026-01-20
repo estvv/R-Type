@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <algorithm>
+#include <optional>
+
 #include "core/GameEngine.hpp"
 #include "ecs/Zipper.hpp"
 
@@ -17,7 +20,10 @@
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
+#include "components/Scale.hpp"
+#include "components/Scroll.hpp"
 #include "components/Speed.hpp"
+#include "components/State.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
@@ -93,12 +99,28 @@ namespace rtype::logic
     auto onEntityUpdateVelocity(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateVelocityEvent &event) -> void;
 
     /**
+     * @brief Update an entity's scroll based on a EntityUpdateScrollEvent
+     *
+     * @param engine The game engine
+     * @param event The entity update scroll event
+     */
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
      * @brief Update an entity's rectangle based on a EntityUpdateRectangleEvent
      *
      * @param engine The game engine
      * @param event The entity update rectangle event
      */
     auto onEntityUpdateRectangle(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
+     * @brief Update an entity's state based on a EntityUpdateStateEvent
+     *
+     * @param engine The game engine
+     * @param event The entity update state event
+     */
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
 }
 
 #include "logic/RTypeLogic.tpp"

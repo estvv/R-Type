@@ -6,8 +6,6 @@
 */
 
 #include "managers/RTypeBinder.hpp"
-#include "components/PowerUp.hpp"
-#include "components/Speed.hpp"
 
 namespace rtype::managers
 {
@@ -16,6 +14,16 @@ namespace rtype::managers
         game::managers::bindGameComponents(factory);
 
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Components");
+
+        factory.bindComponent(
+            "state",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<engine::components::State>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                uint8_t initial = static_cast<uint8_t>(config["initialState"]);
+                builder.with<engine::components::State>(initial);
+            });
 
         factory.bindComponent(
             "type",
@@ -90,7 +98,7 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Damage>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int damage = static_cast<int>(config["factor"]);
+                uint16_t damage = static_cast<uint16_t>(config["factor"]);
 
                 builder.with<rtype::components::Damage>(damage);
             });
@@ -101,10 +109,11 @@ namespace rtype::managers
                 r.registerComponent<rtype::components::Life>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                int8_t health = static_cast<int8_t>(config["health"]);
-                int8_t maxHealth = static_cast<int8_t>(config["maxHealth"]);
+                int16_t health = static_cast<int16_t>(config["health"]);
+                int16_t maxHealth = static_cast<int16_t>(config["maxHealth"]);
+                uint8_t invincible = static_cast<uint8_t>(config["invincible"]);
 
-                builder.with<rtype::components::Life>(health, maxHealth, 0.0F);
+                builder.with<rtype::components::Life>(health, maxHealth, invincible);
             });
 
         factory.bindComponent(
@@ -184,6 +193,15 @@ namespace rtype::managers
 
                 builder.with<rtype::components::PowerUp>(type, value);
             });
+
+        factory.bindComponent(
+            "latency",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Latency>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<rtype::components::Latency>();
+            });
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void
@@ -193,7 +211,7 @@ namespace rtype::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("RType", MY_YELLOW) + " Systems");
 
         factory.bindSystem("MovementSystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, game::components::Velocity>(rtype::systems::MovementSystem());
+            r.addSystem<engine::components::Position, game::components::Velocity, engine::components::State>(rtype::systems::MovementSystem());
         });
 
         factory.bindSystem("HitboxSystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {

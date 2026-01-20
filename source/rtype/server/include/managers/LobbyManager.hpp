@@ -10,6 +10,7 @@
 #include <map>
 #include <memory>
 #include "managers/Lobby.hpp"
+#include "managers/ServerDatabase.hpp"
 
 namespace server::managers
 {
@@ -17,7 +18,7 @@ namespace server::managers
     class LobbyManager
     {
         public:
-            LobbyManager() = default;
+            LobbyManager(const std::shared_ptr<ServerDatabase> &database);
 
             /**
              * @brief Create a new lobby
@@ -25,10 +26,9 @@ namespace server::managers
              * @param ownerId The network ID of the creator
              * @param maxPlayers The maximum number of players
              * @param name The name of the lobby
-             * @param password The password (optional)
              * @return The unique identifier of the created lobby
              */
-            auto createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name, const std::string &password) -> uint32_t;
+            auto createLobby(uint32_t ownerId, const uint8_t &maxPlayers, const std::string &name) -> uint32_t;
 
             /**
              * @brief Delete a lobby by its unique identifier
@@ -61,6 +61,11 @@ namespace server::managers
              */
             auto getLobbyByPlayer(const game::network::Endpoint &endpoint) -> std::shared_ptr<Lobby>;
 
+            /**
+             * @brief Clean up finished lobbies
+             */
+            auto cleanupFinishedLobbies(void) -> void;
+
         private:
             /**
              * @brief The next unique identifier to assign to a new lobby
@@ -71,5 +76,10 @@ namespace server::managers
              * @brief Map of lobby unique identifiers to Lobby instances
              */
             std::map<uint32_t, std::shared_ptr<Lobby>> _lobbies;
+
+            /**
+             * @brief The server database
+             */
+            std::shared_ptr<ServerDatabase> _database;
     };
 }

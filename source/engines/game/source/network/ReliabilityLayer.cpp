@@ -210,4 +210,13 @@ namespace game::network
     {
         return PacketBatcher::unpack(packet);
     }
+
+    auto ReliabilityLayer::getRTT(const Endpoint &endpoint) -> double
+    {
+        std::scoped_lock lock(this->_peersMutex);
+        if (this->_peers.find(endpoint) == this->_peers.end()) {
+            return INITIAL_RTT;
+        }
+        return this->_peers[endpoint]._rtt;
+    }
 }

@@ -11,21 +11,16 @@ namespace rtype::events
 {
     auto operator<<(std::ostream &os, const LobbyJoinEvent &event) -> std::ostream &
     {
-        return os << "LobbyJoinEvent { endpoint: " << event.getIssuer() << ", lobbyId: " << static_cast<int>(event.getLobbyId()) << ", lobbyPassword: " << event.getLobbyPassword() << " }";
+        return os << "LobbyJoinEvent { endpoint: " << event.getIssuer() << ", lobbyId: " << static_cast<int>(event.getLobbyId()) << " }";
     }
 
-    LobbyJoinEvent::LobbyJoinEvent(enums::EventOrigin origin, uint32_t lobbyId, const std::string &lobbyPassword, const game::network::Endpoint &endpoint) :
-        Event(origin, endpoint), _lobbyId(lobbyId), _lobbyPassword(lobbyPassword)
+    LobbyJoinEvent::LobbyJoinEvent(enums::EventOrigin origin, uint32_t lobbyId, const game::network::Endpoint &endpoint) :
+        Event(origin, endpoint), _lobbyId(lobbyId)
     {
     }
 
     auto LobbyJoinEvent::getLobbyId(void) const -> uint32_t
     {
         return this->_lobbyId;
-    }
-
-    auto LobbyJoinEvent::getLobbyPassword(void) const -> const std::string &
-    {
-        return this->_lobbyPassword;
     }
 }

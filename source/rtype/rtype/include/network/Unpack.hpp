@@ -72,6 +72,22 @@ namespace rtype::network
     auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent;
 
     /**
+     * @brief Unpack NetworkData into a LeaderboardFetchEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked LeaderboardFetchEvent
+     */
+    auto unpackLeaderboardFetchEvent(const game::network::NetworkData &data) -> events::LeaderboardFetchEvent;
+
+    /**
+     * @brief Unpack NetworkData into a LeaderboardDataEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked LeaderboardDataEvent
+     */
+    auto unpackLeaderboardDataEvent(const game::network::NetworkData &data) -> events::LeaderboardDataEvent;
+
+    /**
      * @brief Unpack NetworkData into a LobbyCreateEvent
      *
      * @param data The network data to unpack
@@ -246,6 +262,22 @@ namespace rtype::network
      * @return The unpacked EntityUpdateRectangleEvent
      */
     auto unpackEntityUpdateRectangleEvent(const game::network::NetworkData &data) -> events::EntityUpdateRectangleEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntityUpdateScrollEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityUpdateScrollEvent
+     */
+    auto unpackEntityUpdateScrollEvent(const game::network::NetworkData &data) -> events::EntityUpdateScrollEvent;
+
+    /**
+     * @brief Unpack NetworkData into a EntityUpdateStateEvent
+     *
+     * @param data The network data to unpack
+     * @return The unpacked EntityUpdateStateEvent
+     */
+    auto unpackEntityUpdateStateEvent(const game::network::NetworkData &data) -> events::EntityUpdateStateEvent;
 
     /**
      * @brief Unpack NetworkData into a DevDirectConnectEvent

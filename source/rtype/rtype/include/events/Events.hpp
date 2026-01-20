@@ -28,6 +28,10 @@
 #include "events/lobby/LobbyPlayerEvent.hpp"
 #include "events/lobby/LobbyReadyEvent.hpp"
 
+// Leaderboard Events
+#include "events/leaderboard/LeaderboardDataEvent.hpp"
+#include "events/leaderboard/LeaderboardFetchEvent.hpp"
+
 // Game Events
 #include "events/game/GameAssignIdEvent.hpp"
 #include "events/game/GameClientActionEvent.hpp"
@@ -42,6 +46,8 @@
 #include "events/entity/EntitySpawnEvent.hpp"
 #include "events/entity/EntityUpdatePositionEvent.hpp"
 #include "events/entity/EntityUpdateRectangleEvent.hpp"
+#include "events/entity/EntityUpdateScrollEvent.hpp"
+#include "events/entity/EntityUpdateStateEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 
 // UI Events

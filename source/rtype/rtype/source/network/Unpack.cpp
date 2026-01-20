@@ -61,12 +61,29 @@ namespace rtype::network
 
     auto unpackLobbyDataEvent(const game::network::NetworkData &data) -> events::LobbyDataEvent
     {
+        LobbyDataPacket pkt = empty<LobbyDataPacket>();
         game::network::Packet packet = data.getPacket();
-        LobbyDataPacket pkt = {};
 
         packet >> pkt;
+        return {enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.currentPlayers};
+    }
 
-        return {rtype::enums::EventOrigin::NETWORK, 0, pkt.lobbyId, pkt.ownerId, std::string(pkt.name), pkt.isPrivate != 0, pkt.currentPlayers};
+    auto unpackLeaderboardFetchEvent(const game::network::NetworkData &data) -> events::LeaderboardFetchEvent
+    {
+        LeaderboardFetchPacket pkt = empty<LeaderboardFetchPacket>();
+        game::network::Packet packet = data.getPacket();
+
+        packet >> pkt;
+        return {enums::EventOrigin::NETWORK, data.getEndpoint()};
+    }
+
+    auto unpackLeaderboardDataEvent(const game::network::NetworkData &data) -> events::LeaderboardDataEvent
+    {
+        LeaderboardDataPacket pkt = empty<LeaderboardDataPacket>();
+        game::network::Packet packet = data.getPacket();
+
+        packet >> pkt;
+        return {enums::EventOrigin::NETWORK, 0, std::string(pkt.playerName), pkt.gamesPlayed, pkt.gamesWon, pkt.gamesLost, pkt.bulletsFired, pkt.bulletsHit, pkt.winRate, pkt.accuracy, pkt.rank};
     }
 
     auto unpackLobbyCreateEvent(const game::network::NetworkData &data) -> events::LobbyCreateEvent
@@ -76,7 +93,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.maxPlayers, std::string(pkt.name), std::string(pkt.password), data.getEndpoint()};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.maxPlayers, std::string(pkt.name), data.getEndpoint()};
     }
 
     auto unpackLobbyCreateAckEvent(const game::network::NetworkData &data) -> events::LobbyCreateAckEvent
@@ -101,7 +118,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, static_cast<std::string>(pkt.password), data.getEndpoint()};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.lobbyId, data.getEndpoint()};
     }
 
     auto unpackLobbyJoinAckEvent(const game::network::NetworkData &data) -> events::LobbyJoinAckEvent
@@ -186,7 +203,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, pkt.score, pkt.latency};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.playerNetworkId, pkt.score, pkt.latency, static_cast<std::string>(pkt.username), pkt.life};
     }
 
     auto unpackGameUpdateScrollEvent(const game::network::NetworkData &data) -> events::GameUpdateScrollEvent
@@ -216,7 +233,7 @@ namespace rtype::network
 
         packet >> pkt;
 
-        return {rtype::enums::EventOrigin::NETWORK, pkt.sceneId};
+        return {rtype::enums::EventOrigin::NETWORK, pkt.isWin != 0};
     }
 
     auto unpackEntitySpawnEvent(const game::network::NetworkData &data) -> events::EntitySpawnEvent
@@ -267,6 +284,26 @@ namespace rtype::network
         packet >> pkt;
 
         return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.vx, pkt.vy};
+    }
+
+    auto unpackEntityUpdateScrollEvent(const game::network::NetworkData &data) -> events::EntityUpdateScrollEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        EntityUpdateScrollPacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, pkt.speed, pkt.offset, pkt.stopX};
+    }
+
+    auto unpackEntityUpdateStateEvent(const game::network::NetworkData &data) -> events::EntityUpdateStateEvent
+    {
+        game::network::Packet packet = data.getPacket();
+        EntityUpdateStatePacket pkt = {};
+
+        packet >> pkt;
+
+        return {rtype::enums::EventOrigin::NETWORK, pkt.networkId, static_cast<enums::STATE_TYPE>(pkt.state)};
     }
 
     auto unpackEntityUpdateRectangleEvent(const game::network::NetworkData &data) -> events::EntityUpdateRectangleEvent

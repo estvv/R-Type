@@ -19,10 +19,9 @@ namespace rtype::components
              *
              * @param health heath
              * @param maxHealth max health
-             * @param invincibleTime invincible time
-             * @param isDead is dead
+             * @param invincible invincible time
              */
-            Life(int8_t health, int8_t maxHealth, float invincibleTime);
+            Life(int16_t health, int16_t maxHealth, int8_t invincible);
 
             /**
              * @brief Destroy the Life object
@@ -34,57 +33,50 @@ namespace rtype::components
              *
              * @return health
              */
-            auto getHealth(void) const -> int8_t;
+            auto getHealth(void) const -> int16_t;
 
             /**
              * @brief Get the max health object
              *
              * @return maxHealth
              */
-            auto getMaxHealth(void) const -> int8_t;
+            auto getMaxHealth(void) const -> int16_t;
 
             /**
              * @brief Get the invincible time object
              *
-             * @return invincibleTime
+             * @return invincible time
              */
-            auto getInvincibleTime(void) const -> float;
+            auto isInvincible(void) const -> bool;
 
             /**
              * @brief Set the health object
              *
              * @param health new health
              */
-            auto setHealth(int8_t health) -> void;
+            auto setHealth(int16_t health) -> void;
 
             /**
              * @brief Set the max health object
              *
              * @param maxHealth new health
              */
-            auto setMaxHealth(int8_t maxHealth) -> void;
-
-            /**
-             * @brief Set the invincible health object
-             *
-             * @param invincibleTime new invincible time
-             */
-            auto setInvincibleTime(float invincibleTime) -> void;
+            auto setMaxHealth(int16_t maxHealth) -> void;
 
         private:
             /**
              * @brief health element
              */
-            int8_t _health;
+            int16_t _health;
 
             /**
              * @brief max health element
              */
-            int8_t _maxHealth;
+            int16_t _maxHealth;
 
             /**
              * @brief invincible time element
              */
-            float _invincibleTime;
+            int8_t _invincible;
     };
 }

@@ -6,10 +6,6 @@
 */
 
 #include "logic/RTypeLogic.hpp"
-#include <algorithm>
-#include <optional>
-#include "components/Scale.hpp"
-#include "components/Speed.hpp"
 
 namespace rtype::logic
 {
@@ -245,6 +241,34 @@ namespace rtype::logic
             rectangles[entity]->setHeight(static_cast<float>(event.getSize().getY()));
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Logic: Failed to update rectangle: " + std::string(e.what()));
+        }
+    }
+
+    auto onEntityUpdateScroll(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateScrollEvent &event) -> void
+    {
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+            auto &scrolls = registry.getComponents<engine::components::Scroll>();
+
+            scrolls[entity]->setSpeed(event.getSpeed());
+            scrolls[entity]->setOffset(event.getOffset());
+            scrolls[entity]->setStopX(event.getStopX());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Logic: Failed to update scroll: " + std::string(e.what()));
+        }
+    }
+
+    auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void
+    {
+        try {
+            auto &registry = engine->getEngine()->getRegistry();
+            auto entity = findEntityByNetworkID(registry, event.getNetworkId());
+            auto &states = registry.getComponents<engine::components::State>();
+
+            states[entity]->setNewState(event.getState());
+        } catch (const std::exception &e) {
+            engine::logger::Logger::warn("Logic: Failed to update state: " + std::string(e.what()));
         }
     }
 }

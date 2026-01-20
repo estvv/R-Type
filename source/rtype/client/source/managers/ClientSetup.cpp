@@ -44,6 +44,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::LobbyDataEvent>(rtype::network::unpackLobbyDataEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::LEADERBOARD_DATA, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::LeaderboardDataEvent>(rtype::network::unpackLeaderboardDataEvent(data));
+        });
+
         receiveSystem.setHandler(rtype::protocol::OpCode::LOBBY_CREATE_ACK, [engine](game::network::NetworkData &data) -> void {
             engine->getEngine()->publish<rtype::events::LobbyCreateAckEvent>(rtype::network::unpackLobbyCreateAckEvent(data));
         });
@@ -116,6 +120,10 @@ namespace client::managers
             engine->getEngine()->publish<rtype::events::EntityUpdateVelocityEvent>(rtype::network::unpackEntityUpdateVelocityEvent(data));
         });
 
+        receiveSystem.setHandler(rtype::protocol::OpCode::ENTITY_UPDATE_STATE, [engine](game::network::NetworkData &data) -> void {
+            engine->getEngine()->publish<rtype::events::EntityUpdateStateEvent>(rtype::network::unpackEntityUpdateStateEvent(data));
+        });
+
         engine->addSystem<ClientDriver>(receiveSystem, true);
     }
 
@@ -146,6 +154,14 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::LobbyDataEvent>([engine](const rtype::events::LobbyDataEvent &event) -> void {
             client::logic::onLobbyData(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::LeaderboardFetchEvent>([handler](const rtype::events::LeaderboardFetchEvent &event) -> void {
+            client::logic::onLeaderboardFetch(handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::LeaderboardDataEvent>([engine](const rtype::events::LeaderboardDataEvent &event) -> void {
+            client::logic::onLeaderboardData(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyCreateEvent>([engine, handler](const rtype::events::LobbyCreateEvent &event) -> void {
@@ -189,11 +205,12 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameStartEvent>([sceneManager](const rtype::events::GameStartEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameStart(event, sceneManager);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([](const rtype::events::GameUpdateMetadataEvent &event) -> void {
-            client::logic::onGameUpdateMetadata(event);
+        engine->getEngine()->subscribe<rtype::events::GameUpdateMetadataEvent>([engine](const rtype::events::GameUpdateMetadataEvent &event) -> void {
+            client::logic::onGameUpdateMetadata(engine, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameUpdateScrollEvent>([engine](const rtype::events::GameUpdateScrollEvent &event) -> void {
@@ -206,6 +223,7 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+            predictionSystem->resetState();
             client::logic::onGameFinished(sceneManager, event);
         });
 
@@ -230,8 +248,16 @@ namespace client::managers
             client::logic::onEntityUpdateRectangle(engine, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, sceneManager](const rtype::events::UIActionEvent &event) -> void {
-            client::logic::onUIAction(engine, event, sceneManager);
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateScrollEvent>([engine](const rtype::events::EntityUpdateScrollEvent &event) -> void {
+            client::logic::onEntityUpdateScroll(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::EntityUpdateStateEvent>([engine](const rtype::events::EntityUpdateStateEvent &event) -> void {
+            client::logic::onEntityUpdateState(engine, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::UIActionEvent>([engine, handler, sceneManager](const rtype::events::UIActionEvent &event) -> void {
+            client::logic::onUIAction(engine, handler, sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {

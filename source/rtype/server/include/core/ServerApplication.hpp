@@ -7,11 +7,14 @@
 
 #pragma once
 
+#include <atomic>
+#include <csignal>
 #include <cstdint>
 #include <iostream>
 #include <string>
 
 #include "components/Damage.hpp"
+#include "components/Hitbox.hpp"
 #include "components/NetworkDriver.hpp"
 #include "components/Position.hpp"
 #include "components/Scale.hpp"
@@ -72,6 +75,11 @@ namespace server::core
              */
             auto init(const std::string &configPath) -> void override;
 
+            /**
+             * @brief Stop the server application
+             */
+            auto stop(void) -> void;
+
         private:
             /**
              * @brief Initialize configuration from JSON object
@@ -83,7 +91,7 @@ namespace server::core
             /**
              * @brief Is the server running
              */
-            bool _isRunning;
+            std::atomic<bool> _isRunning;
 
             /**
              * @brief The tick rate of the server

@@ -8,7 +8,6 @@
 #pragma once
 
 #include "components/Camera.hpp"
-#include "components/Drawable.hpp"
 #include "components/Position.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
@@ -45,7 +44,7 @@ namespace graphic::systems
              * @param positions Sparse array of Position components
              * @param texts Sparse array of Text components
              */
-            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<graphic::components::Text> &texts);
+            void operator()(engine::ecs::Registry &r, engine::ecs::SparseArray<engine::components::Position> &positions, engine::ecs::SparseArray<engine::components::Text> &texts);
 
         private:
             /**

@@ -10,7 +10,7 @@
 namespace client::core
 {
     ClientApplication::ClientApplication(const std::string &host, const std::string &port, bool isDevMode) :
-        _myNetworkID(0), _isRunning(true), _isDisconnecting(false), _client(nullptr), _wrapper(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _isDevMode(isDevMode)
+        _myNetworkID(0), _isRunning(true), _stopRequest(false), _isDisconnecting(false), _client(nullptr), _wrapper(nullptr), _gameEngine(nullptr), _sceneManager(nullptr), _isDevMode(isDevMode)
     {
         this->_client = std::make_shared<game::network::handlers::ClientHandler>(host, port);
         this->_wrapper = std::make_shared<graphic::raylib::RaylibWrapper>();
@@ -31,7 +31,7 @@ namespace client::core
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::NetworkConnectAckEvent>([this](const rtype::events::NetworkConnectAckEvent &event) -> void {
             this->_myNetworkID = event.getNetworkId();
-            client::logic::onNetworkConnectAck(this->_client, event);
+            client::logic::onNetworkConnectAck(this->_gameEngine, this->_client, event, this->_sceneManager);
         });
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::EntitySpawnEvent>([this](const rtype::events::EntitySpawnEvent &event) -> void {
@@ -53,9 +53,11 @@ namespace client::core
     auto ClientApplication::_initConfig(const engine::config::JsonObject &config) -> void
     {
         if (this->_isDevMode) {
-            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(config["firstScene"]), game::network::Endpoint{}});
+            this->_gameEngine->getEngine()->publish<rtype::events::DevDirectConnectEvent>({rtype::enums::EventOrigin::LOCAL, static_cast<uint8_t>(config["devFirstScene"]), game::network::Endpoint{}});
+            this->_sceneManager->changeScene(static_cast<int>(config["devFirstScene"]), true);
+        } else {
+            this->_sceneManager->changeScene(static_cast<int>(config["firstScene"]), true);
         }
-        this->_sceneManager->changeScene(static_cast<int>(config["firstScene"]), true);
     }
 
     auto ClientApplication::_loadAssets(const engine::config::JsonObject &clientConfig) -> void
@@ -69,6 +71,13 @@ namespace client::core
     auto ClientApplication::run(void) -> void
     {
         while (this->_isRunning) {
+            if (this->_stopRequest) {
+                this->_isDisconnecting = true;
+                this->_gameEngine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, this->_client->getClientEndpoint()});
+                this->_isRunning = false;
+                continue;
+            }
+
             if (this->_isDisconnecting) {
                 continue;
             }
@@ -91,5 +100,10 @@ namespace client::core
         }
         this->_wrapper->closeWindow();
         this->_wrapper->closeAudioDevice();
+    }
+
+    auto ClientApplication::stop(void) -> void
+    {
+        this->_stopRequest = true;
     }
 }

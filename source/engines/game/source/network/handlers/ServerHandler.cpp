@@ -143,28 +143,38 @@ namespace game::network::handlers
         }
     }
 
-    auto ServerHandler::checkTimeouts(void) -> void
+    auto ServerHandler::checkTimeouts(void) -> std::vector<Endpoint>
     {
         auto now = std::chrono::steady_clock::now();
-        std::vector<uint32_t> toRemove;
+        std::vector<Endpoint> timedOutEndpoints;
 
         for (const auto &client : this->_clients) {
             auto duration = std::chrono::duration_cast<std::chrono::seconds>(now - client.second.lastActivity);
             if (duration.count() > CLIENT_TIMEOUT_SECONDS) {
-                toRemove.push_back(client.first);
+                timedOutEndpoints.push_back(client.second.endpoint);
             }
         }
 
-        for (auto id : toRemove) {
-            engine::logger::Logger::info("Client timed out: " + std::to_string(id));
-            this->removeClient(id);
+        return timedOutEndpoints;
+    }
+
+    auto ServerHandler::getRTT(uint32_t id) -> double
+    {
+        if (this->_clients.find(id) != this->_clients.end()) {
+            return this->_reliabilityLayer.getRTT(this->_clients.at(id).endpoint);
         }
+        return 0.0;
     }
 
     auto ServerHandler::_startReceive(void) -> void
     {
         this->_socket.asyncReceiveFrom(asio::buffer(this->_recvBuffer), this->_remoteEndpoint, [this](const std::error_code &error, std::size_t bytes_transferred) -> void {
             if (!error) {
+                if (this->_suspiciousClients.count(this->_remoteEndpoint) && this->_suspiciousClients[this->_remoteEndpoint] >= MAX_GARBAGE_PACKETS) {
+                    this->_startReceive();
+                    return;
+                }
+
                 try {
                     std::vector<uint8_t> data(bytes_transferred);
                     std::copy_n(this->_recvBuffer.begin(), bytes_transferred, data.begin());
@@ -173,7 +183,13 @@ namespace game::network::handlers
                     this->_handlePacket(packet);
 
                 } catch (const std::exception &e) {
-                    engine::logger::Logger::error("Server receive invalid packet: " + engine::logger::Logger::coloring(e.what(), MY_RED));
+                    this->_suspiciousClients[this->_remoteEndpoint]++;
+                    if (this->_suspiciousClients[this->_remoteEndpoint] == MAX_GARBAGE_PACKETS) {
+                        engine::logger::Logger::warn("Server: Banning client " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
+                                                     " for sending too many garbage packets");
+                    } else if (this->_suspiciousClients[this->_remoteEndpoint] < MAX_GARBAGE_PACKETS) {
+                        engine::logger::Logger::error("Server receive invalid packet: " + engine::logger::Logger::coloring(e.what(), MY_RED));
+                    }
                 }
             } else {
                 if (error != asio::error::operation_aborted && error != asio::error::connection_reset) {

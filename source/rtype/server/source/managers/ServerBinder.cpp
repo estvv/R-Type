@@ -82,7 +82,7 @@ namespace server::managers
             });
     }
 
-    auto bindServerSystems(engine::managers::SystemFactory &factory) -> void
+    auto bindServerSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<game::network::handlers::ServerHandler> &handler) -> void
     {
         engine::managers::bindEngineSystems(factory);
         rtype::managers::bindRTypeSystems(factory);
@@ -103,11 +103,15 @@ namespace server::managers
 
         factory.bindSystem("AISystem", [](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, game::components::Velocity, server::components::AIPattern, rtype::components::Weapon, rtype::components::Speed, rtype::components::Range,
-                        rtype::components::Rate, rtype::components::Hitbox>(server::systems::AISystem(e));
+                        rtype::components::Rate, rtype::components::Hitbox, rtype::components::Life, engine::components::State>(server::systems::AISystem(e));
         });
 
         factory.bindSystem("PlayerBoundarySystem", [](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<engine::components::Position, engine::components::Rectangle, rtype::components::Controllable>(server::systems::PlayerBoundarySystem());
+        });
+
+        factory.bindSystem("MetadataSystem", [handler](const auto &e, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<game::components::NetworkID>(server::systems::MetadataSystem(e, handler));
         });
     }
 }

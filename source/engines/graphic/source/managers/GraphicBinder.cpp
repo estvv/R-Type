@@ -14,25 +14,49 @@ namespace graphic::managers
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Components");
 
         factory.bindComponent(
-            "render",
+            "animation",
             [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<graphic::components::Drawable>();
+                r.registerComponent<graphic::components::Animation>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string key = (std::string)(config["key"]);
-                float x = static_cast<float>(config["rect"]["x"]);
-                float y = static_cast<float>(config["rect"]["y"]);
-                float w = static_cast<float>(config["rect"]["w"]);
-                float h = static_cast<float>(config["rect"]["h"]);
+                graphic::components::Animation animation;
+                std::string key = static_cast<std::string>(config["key"]);
 
-                builder.with<graphic::components::Drawable>(key, x, y, w, h);
+                animation.setKey(key);
+
+                static const std::unordered_map<std::string, std::uint8_t> stateMap = {{"DEFAULT", 0}, {"STRAIGHT_DEFAULT", 1}, {"DIAG_DEFAULT", 2}, {"IDLE", 3},
+                                                                                       {"MOVING", 4},  {"ATTACKING", 5},        {"DYING", 6},        {"INVINCIBLE", 7}};
+
+                auto states = config["states"];
+
+                for (const std::string &key : states.getKeys()) {
+                    if (stateMap.find(key) != stateMap.end()) {
+                        auto data = states[key];
+                        float rectX = static_cast<float>(data["rect"]["x"]);
+                        float rectY = static_cast<float>(data["rect"]["y"]);
+                        float rectW = static_cast<float>(data["rect"]["w"]);
+                        float rectH = static_cast<float>(data["rect"]["h"]);
+                        bool loop = static_cast<bool>(data["loop"]);
+                        int framesCount = static_cast<int>(data["frames_count"]);
+                        float duration = static_cast<float>(data["duration"]);
+
+                        animation.addAnimation(stateMap.at(key), rectX, rectY, rectW, rectH, framesCount, duration, loop);
+                    }
+                }
+                animation.playAnimation(0);
+
+                builder.with<graphic::components::Animation>(animation);
             });
 
         factory.bindComponent(
-            "animator",
-            [](engine::ecs::Registry &) -> void {
+            "rotation",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<graphic::components::Rotation>();
             },
-            [](engine::managers::EntityBuilder &, const engine::config::JsonObject &) -> void {
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
+                float angle = static_cast<float>(config["angle"]);
+
+                builder.with<graphic::components::Rotation>(angle);
             });
 
         factory.bindComponent(
@@ -46,18 +70,6 @@ namespace graphic::managers
                 float offsetY = static_cast<float>(config["offset"]["y"]);
 
                 builder.with<graphic::components::Camera>(zoom, offsetX, offsetY);
-            });
-
-        factory.bindComponent(
-            "text",
-            [](engine::ecs::Registry &r) -> void {
-                r.registerComponent<graphic::components::Text>();
-            },
-            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                std::string text = static_cast<std::string>(config["value"]);
-                float fontSize = config.hasKey("size") ? static_cast<float>(config["size"]) : 20.0F;
-
-                builder.with<graphic::components::Text>(text, fontSize, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
             });
 
         factory.bindComponent(
@@ -100,7 +112,13 @@ namespace graphic::managers
                 r.registerComponent<graphic::components::Highlight>();
             },
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &config) -> void {
-                builder.with<graphic::components::Highlight>(static_cast<bool>(config));
+                bool enabled = config.hasKey("enabled") && static_cast<bool>(config["enabled"]);
+                float r = config.hasKey("color") && config["color"].hasKey("r") ? static_cast<float>(config["color"]["r"]) : 255;
+                float g = config.hasKey("color") && config["color"].hasKey("g") ? static_cast<float>(config["color"]["g"]) : 255;
+                float b = config.hasKey("color") && config["color"].hasKey("b") ? static_cast<float>(config["color"]["b"]) : 255;
+                float a = config.hasKey("color") && config["color"].hasKey("a") ? static_cast<float>(config["color"]["a"]) : 255;
+
+                builder.with<graphic::components::Highlight>(enabled, engine::math::ColorRGBA(r, g, b, a));
             });
 
         factory.bindComponent(
@@ -142,16 +160,20 @@ namespace graphic::managers
             });
     }
 
-    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input) -> void
+    auto bindGraphicSystems(engine::managers::SystemFactory &factory, const std::shared_ptr<graphic::library::IRender> &graphics) -> void
     {
         engine::logger::Logger::info("Binding " + engine::logger::Logger::coloring("Graphic", MY_YELLOW) + " Systems");
+
+        factory.bindSystem("AnimationSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<graphic::components::Animation, engine::components::Rectangle, engine::components::State>(graphic::systems::AnimationSystem(graphics));
+        });
 
         factory.bindSystem("DrawingStartSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingStartSystem(graphics));
         });
 
         factory.bindSystem("BackgroundRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(
+            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, graphic::components::Background, engine::components::Scale>(
                 graphic::systems::BackgroundRenderingSystem(graphics));
         });
 
@@ -159,8 +181,19 @@ namespace graphic::managers
             r.addSystem<graphic::components::Camera, engine::components::Position, engine::components::Scroll>(graphic::systems::CameraStartSystem(graphics));
         });
 
-        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<>(graphic::systems::ClearScreenSystem(graphics));
+        factory.bindSystem("ClearScreenSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &config) -> void {
+            engine::math::ColorRGBA color = engine::math::DEFAULT_GRAY;
+
+            if (config.hasKey("background")) {
+                float red = config["background"].hasKey("r") ? static_cast<float>(config["background"]["r"]) : 0;
+                float green = config["background"].hasKey("g") ? static_cast<float>(config["background"]["g"]) : 0;
+                float blue = config["background"].hasKey("b") ? static_cast<float>(config["background"]["b"]) : 0;
+                float alpha = config["background"].hasKey("a") ? static_cast<float>(config["background"]["a"]) : 255;
+
+                color = engine::math::ColorRGBA(red, green, blue, alpha);
+            }
+
+            r.addSystem<>(graphic::systems::ClearScreenSystem(graphics, color));
         });
 
         factory.bindSystem("RectRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
@@ -168,11 +201,11 @@ namespace graphic::managers
         });
 
         factory.bindSystem("SpriteRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Drawable, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, graphic::components::Animation, engine::components::Rectangle, engine::components::Scale>(graphic::systems::SpriteRenderingSystem(graphics));
         });
 
         factory.bindSystem("TextRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<engine::components::Position, graphic::components::Text>(graphic::systems::TextRenderingSystem(graphics));
+            r.addSystem<engine::components::Position, engine::components::Text>(graphic::systems::TextRenderingSystem(graphics));
         });
 
         factory.bindSystem("CameraEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
@@ -181,11 +214,6 @@ namespace graphic::managers
 
         factory.bindSystem("DrawingEndSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
             r.addSystem<>(graphic::systems::DrawingEndSystem(graphics));
-        });
-
-        factory.bindSystem("TextInputSystem", [input](const auto &, engine::ecs::Registry &r, const auto &) -> void {
-            r.addSystem<graphic::components::TextInput, graphic::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
-                        graphic::components::Focusable>(graphic::systems::TextInputSystem(input));
         });
 
         factory.bindSystem("HighlightRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {

@@ -19,6 +19,7 @@
 #include "core/GameEngine.hpp"
 #include "managers/LobbyNetworkHandler.hpp"
 #include "managers/SceneManager.hpp"
+#include "managers/ServerDatabase.hpp"
 #include "network/handlers/ServerHandler.hpp"
 
 namespace server::managers
@@ -44,9 +45,9 @@ namespace server::managers
              * @param ownerId Network ID of the lobby owner
              * @param maxPlayers Maximum number of players
              * @param name Name of the lobby
-             * @param password Password for the lobby (optional)
+             * @param database The server database
              */
-            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::string &password = "");
+            Lobby(uint32_t id, uint32_t ownerId, uint8_t maxPlayers, const std::string &name, const std::shared_ptr<ServerDatabase> &database);
 
             /**
              * @brief Destroy the Lobby object
@@ -166,27 +167,6 @@ namespace server::managers
             auto getName(void) const -> const std::string &;
 
             /**
-             * @brief Set the password of the lobby
-             *
-             * @param password The new password
-             */
-            auto setPassword(const std::string &password) -> void;
-
-            /**
-             * @brief Get the password of the lobby
-             *
-             * @return The password of the lobby
-             */
-            auto getPassword(void) const -> const std::string &;
-
-            /**
-             * @brief Check if the lobby is public (no password)
-             *
-             * @return true if the lobby is public, false otherwise
-             */
-            auto isPublic(void) const -> bool;
-
-            /**
              * @brief Check if the lobby is full
              *
              * @return true if the lobby is full, false otherwise
@@ -201,7 +181,8 @@ namespace server::managers
             auto startGame(const std::shared_ptr<game::network::handlers::ServerHandler> &mainServer) -> void;
 
             /**
-             * @brief Stop the game in the lobby             */
+             * @brief Stop the game in the lobby
+             */
             auto stopGame(void) -> void;
 
             /**
@@ -217,6 +198,13 @@ namespace server::managers
              * @return true if running, false otherwise
              */
             auto isGameRunning(void) const -> bool;
+
+            /**
+             * @brief Check if the game is finished
+             *
+             * @return true if finished, false otherwise
+             */
+            auto isFinished(void) const -> bool;
 
         private:
             /**
@@ -240,9 +228,9 @@ namespace server::managers
             std::string _name;
 
             /**
-             * @brief Password for the lobby (if any)
+             * @brief The tick rate of the game loop
              */
-            std::string _password;
+            uint8_t _tickRate = 64;
 
             /**
              * @brief Map of NetworkID -> PlayerInfo
@@ -268,5 +256,15 @@ namespace server::managers
              * @brief Flag indicating if the game is running
              */
             std::atomic<bool> _isRunning;
+
+            /**
+             * @brief Flag indicating if the game is finished
+             */
+            std::atomic<bool> _isFinished;
+
+            /**
+             * @brief The server database
+             */
+            std::shared_ptr<ServerDatabase> _database;
     };
 }

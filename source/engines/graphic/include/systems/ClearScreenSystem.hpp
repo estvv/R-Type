@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include "math/ColorRGBA.hpp"
+
 #include "ecs/Registry.hpp"
 #include "ecs/SparseArray.hpp"
 #include "ecs/Zipper.hpp"
@@ -26,7 +28,7 @@ namespace graphic::systems
              *
              * @param graphics Shared pointer to the IRender interface
              */
-            ClearScreenSystem(const std::shared_ptr<graphic::library::IRender> &graphics);
+            ClearScreenSystem(const std::shared_ptr<graphic::library::IRender> &graphics, engine::math::ColorRGBA color = engine::math::DEFAULT_GRAY);
 
             /**
              * @brief Destroy the Clear Screen System objec²t
@@ -45,5 +47,10 @@ namespace graphic::systems
              * @brief Shared pointer to the IRender interface
              */
             std::shared_ptr<graphic::library::IRender> _graphics;
+
+            /**
+             * @brief Color for background
+             */
+            engine::math::ColorRGBA _color;
     };
 }

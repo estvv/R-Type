@@ -18,6 +18,7 @@
 
 #include "components/AIPattern.hpp"
 #include "components/Hitbox.hpp"
+#include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
 #include "components/Range.hpp"
@@ -25,6 +26,7 @@
 #include "components/Rectangle.hpp"
 #include "components/Scroll.hpp"
 #include "components/Speed.hpp"
+#include "components/State.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
 #include "components/Weapon.hpp"
@@ -32,6 +34,7 @@
 #include "managers/EventManager.hpp"
 
 #include "events/entity/EntityUpdatePositionEvent.hpp"
+#include "events/entity/EntityUpdateStateEvent.hpp"
 #include "events/entity/EntityUpdateVelocityEvent.hpp"
 #include "events/game/GameUpdateScrollEvent.hpp"
 
@@ -58,7 +61,9 @@ namespace server::systems
             using Hitbox = rtype::components::Hitbox;
             using Scroll = engine::components::Scroll;
             using NetworkID = game::components::NetworkID;
+            using Life = rtype::components::Life;
             using AIPatternType = server::components::AIPatternType;
+            using State = engine::components::State;
 
             /**
              * @brief Construct a new AISystem object
@@ -84,11 +89,11 @@ namespace server::systems
              * @param ranges Sparse array of ranges
              * @param rates Sparse array of rates
              * @param hitboxes Sparse array of hitboxes
-             * @param scrolls Sparse array of scrolls
+             * @param lives Sparse array of lives
              */
             auto operator()(Registry &r, engine::ecs::SparseArray<Position> &positions, engine::ecs::SparseArray<Velocity> &velocities, ::engine::ecs::SparseArray<AIPattern> &ais,
                             engine::ecs::SparseArray<Weapon> &weapons, engine::ecs::SparseArray<Speed> &speeds, engine::ecs::SparseArray<Range> &ranges, engine::ecs::SparseArray<Rate> &rates,
-                            engine::ecs::SparseArray<Hitbox> &hitboxes) -> void;
+                            engine::ecs::SparseArray<Hitbox> &hitboxes, engine::ecs::SparseArray<Life> &lives, engine::ecs::SparseArray<State> &states) -> void;
 
         private:
             /**
@@ -127,7 +132,7 @@ namespace server::systems
              * @param updates Vector to store velocity updates
              */
             auto _updateTrackerPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Range &range, Rate &rate, Hitbox &hitbox, std::size_t entityId, float speed, double dt,
-                                       std::vector<VelocityUpdate> &updates) -> void;
+                                       std::vector<VelocityUpdate> &updates, State &states) -> void;
 
             /**
              * @brief Update patrol attack pattern
@@ -164,9 +169,9 @@ namespace server::systems
              * @param weapon The weapon component
              * @param entityId The ID of the entity
              * @param speed The speed of the entity
-             * @param scrolls Sparse array of scrolls
+             * @param isEnraged Whether the boss is in enraged mode
              */
-            auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon &weapon, std::size_t entityId, float speed) -> void;
+            auto _updateBossPattern(Registry &r, Position &pos, Velocity &vel, AIPattern &ai, Weapon *weapon, std::size_t entityId, float speed, bool isEnraged) -> void;
 
             /**
              * @brief Find the nearest target within range
@@ -204,5 +209,15 @@ namespace server::systems
              * @brief Timer for managing AI updates
              */
             engine::Timer _timer;
+
+            /**
+             * @brief Global accumulated time for synchronized patterns
+             */
+            double _globalTime = 0.0;
+
+            /**
+             * @brief Boss movement phase
+             */
+            double _bossPhase = 0.0;
     };
 }

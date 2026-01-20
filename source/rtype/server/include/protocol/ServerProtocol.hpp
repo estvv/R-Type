@@ -64,6 +64,14 @@ namespace server::protocol
     auto handleSendLobbyData(const std::shared_ptr<Handler> &server, const rtype::events::LobbyDataEvent &event) -> void;
 
     /**
+     * @brief Send a LEADERBOARD_DATA command
+     *
+     * @param server The server network handler
+     * @param event The LeaderboardDataEvent
+     */
+    auto handleSendLeaderboardData(const std::shared_ptr<Handler> &server, const rtype::events::LeaderboardDataEvent &event) -> void;
+
+    /**
      * @brief Send a LOBBY_CREATE_ACK command
      *
      * @param server The server network handler
@@ -192,4 +200,20 @@ namespace server::protocol
      * @param data The network data
      */
     auto handleSendEntityUpdateRectangle(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateRectangleEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_UPDATE_SCROLL command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityUpdateScroll(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateScrollEvent &event) -> void;
+
+    /**
+     * @brief Send a ENTITY_UPDATE_STATE command
+     *
+     * @param server The server network handler
+     * @param data The network data
+     */
+    auto handleSendEntityUpdateState(const std::shared_ptr<Handler> &server, const rtype::events::EntityUpdateStateEvent &event) -> void;
 }

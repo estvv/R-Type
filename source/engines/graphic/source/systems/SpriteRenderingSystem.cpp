@@ -6,7 +6,6 @@
 */
 
 #include "systems/SpriteRenderingSystem.hpp"
-#include <algorithm>
 
 namespace graphic::systems
 {
@@ -16,24 +15,49 @@ namespace graphic::systems
     }
 
     auto SpriteRenderingSystem::operator()(engine::ecs::Registry &registry, engine::ecs::SparseArray<engine::components::Position> &positions,
-                                           engine::ecs::SparseArray<graphic::components::Drawable> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
+                                           engine::ecs::SparseArray<graphic::components::Animation> &sprites, engine::ecs::SparseArray<engine::components::Rectangle> &rectangles,
                                            engine::ecs::SparseArray<engine::components::Scale> &scales) -> void
     {
-        auto backgrounds = registry.getComponents<graphic::components::Background>();
+        auto &rotations = registry.getComponents<graphic::components::Rotation>();
 
         for (auto &&[i, pos, spr, rect] : engine::ecs::Zipper(positions, sprites, rectangles)) {
-            float scaleFactor = 1.0F;
-
-            if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
-                scaleFactor = scales[i]->getFactor();
-            }
+            auto backgrounds = registry.getComponents<graphic::components::Background>();
 
             if (registry.entityHasComponent<graphic::components::Background>(backgrounds, i)) {
                 continue;
             }
 
-            auto srcX = spr.getX();
-            auto srcY = spr.getY();
+            float scaleFactor = 1.0F;
+            static int frameCount = 0;
+            frameCount++;
+
+            if (registry.entityHasComponent<engine::components::Scale>(scales, i)) {
+                scaleFactor = scales[i]->getFactor();
+            }
+
+            float angle = 0.0F;
+
+            if (registry.entityHasComponent<graphic::components::Rotation>(rotations, i)) {
+                angle = rotations[i]->getAngle();
+            }
+
+            if (i < rotations.size() && rotations[i]) {
+                angle = rotations[i]->getAngle();
+            }
+            bool isVisible = true;
+
+            if (spr.getCurrentState() == rtype::enums::STATE_TYPE::INVINCIBLE) {
+                if ((frameCount / 5) % 2 == 0) {
+                    isVisible = false;
+                }
+            }
+
+            if (!isVisible) {
+                continue;
+            }
+
+            auto srcX = spr.getCurrentX();
+            auto srcY = spr.getCurrentY();
             auto srcW = spr.getWidth();
             auto srcH = spr.getHeight();
 
@@ -42,8 +66,8 @@ namespace graphic::systems
             auto destX = static_cast<float>(pos.getX());
             auto destY = static_cast<float>(pos.getY());
 
-            float tileW = srcW * scaleFactor;
-            float tileH = srcH * scaleFactor;
+            float tileW = static_cast<float>(srcW) * scaleFactor;
+            float tileH = static_cast<float>(srcH) * scaleFactor;
 
             if (tileW <= 0 || tileH <= 0)
                 continue;
@@ -58,7 +82,7 @@ namespace graphic::systems
 
                     this->_graphics->drawTexture(spr.getKey(), static_cast<int>(srcX), static_cast<int>(srcY), static_cast<int>(renderSrcW), static_cast<int>(renderSrcH),
                                                  static_cast<int>(destX + static_cast<float>(currentX)), static_cast<int>(destY + static_cast<float>(currentY)), static_cast<int>(renderW),
-                                                 static_cast<int>(renderH));
+                                                 static_cast<int>(renderH), angle);
                 }
             }
         }

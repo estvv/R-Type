@@ -35,7 +35,12 @@ namespace engine::ecs
         }
 
         this->_freeIds.clear();
-        this->_nextId = 0;
+        this->_nextId = 1;
+    }
+
+    auto Registry::getEntity(std::size_t index) const -> Entity
+    {
+        return Entity(index);
     }
 
     auto Registry::isValidEntity(const Entity &e) const -> bool

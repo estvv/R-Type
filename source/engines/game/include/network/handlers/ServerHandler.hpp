@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <deque>
 #include <iostream>
+#include <map>
 #include <string>
 #include <unordered_map>
 
@@ -32,6 +33,11 @@ namespace game::network::handlers
      * @brief Timeout in seconds before a client is considered disconnected
      */
     constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
+
+    /**
+     * @brief Maximum number of garbage packets before banning a client
+     */
+    constexpr size_t MAX_GARBAGE_PACKETS = 100;
 
     /**
      * @brief Structure representing a connected client
@@ -133,8 +139,16 @@ namespace game::network::handlers
 
             /**
              * @brief Check for inactive clients and remove them
+             * @return Vector of endpoints of timed out clients
              */
-            auto checkTimeouts(void) -> void;
+            auto checkTimeouts(void) -> std::vector<Endpoint>;
+
+            /**
+             * @brief Get the RTT of a specific client
+             * @param id The client's Network ID
+             * @return double The RTT in milliseconds
+             */
+            virtual auto getRTT(uint32_t id) -> double;
 
         protected:
             /**
@@ -163,5 +177,10 @@ namespace game::network::handlers
              * @brief Map of known clients (ID -> Client Info)
              */
             std::unordered_map<uint32_t, Client> _clients;
+
+            /**
+             * @brief Map of suspicious clients (Endpoint -> Bad Packet Count)
+             */
+            std::map<Endpoint, std::size_t> _suspiciousClients;
     };
 }

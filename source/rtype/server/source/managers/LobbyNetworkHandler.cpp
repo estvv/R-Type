@@ -90,6 +90,11 @@ namespace server::managers
         return this->_mainServer->getClientUsername(id);
     }
 
+    auto LobbyNetworkHandler::getRTT(uint32_t id) -> double
+    {
+        return this->_mainServer->getRTT(id);
+    }
+
     auto LobbyNetworkHandler::pushPacket(const game::network::NetworkData &data) -> void
     {
         std::scoped_lock<std::mutex> lock(this->_queueMutex.getInstance());

@@ -21,9 +21,11 @@
 
 #include "systems/AISystem.hpp"
 #include "systems/HitboxSystem.hpp"
+#include "systems/MetadataSystem.hpp"
 #include "systems/MovementSystem.hpp"
 #include "systems/NetworkReceiveSystem.hpp"
 #include "systems/ServerReconciliationSystem.hpp"
+#include "systems/StatsSystem.hpp"
 #include "systems/WaveSystem.hpp"
 #include "systems/WeaponSystem.hpp"
 
@@ -43,11 +45,12 @@ namespace server::managers
     using ServerDriver = game::components::NetworkDriver<game::network::PACKET_MAX_SIZE>;
 
     /**
-     * @brief Setup all server-related components
+     * @brief Setup the server systems
      *
      * @param engine The game engine
+     * @param handler The server handler
      */
-    auto setup(const std::shared_ptr<game::core::GameEngine> &engine) -> void;
+    auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler = nullptr) -> void;
 
     /**
      * @brief Setup all server-related systems
@@ -64,7 +67,11 @@ namespace server::managers
      *
      * @param engine The game engine
      * @param handler The server network handler
+     * @param sceneManager The scene manager
+     * @param lobbyManager The lobby manager
+     * @param database The server database
      */
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ServerHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager) -> void;
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<server::managers::LobbyManager> &lobbyManager,
+                          const std::shared_ptr<server::managers::ServerDatabase> &database) -> void;
 }

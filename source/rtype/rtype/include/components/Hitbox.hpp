@@ -9,6 +9,9 @@
 
 #include <cmath>
 #include <cstdint>
+#include <string>
+#include <unordered_map>
+#include <vector>
 #include "math/Vector2D.hpp"
 
 namespace rtype::components
@@ -98,6 +101,24 @@ namespace rtype::components
              * @return The updated Hitbox
              */
             auto operator=(Hitbox &&other) noexcept -> Hitbox &;
+
+            /**
+             * @brief Add margins for a specific state
+             *
+             * @param state The state identifier
+             * @param topMargin The top margin for the state
+             * @param rightMargin The right margin for the state
+             * @param bottomMargin The bottom margin for the state
+             * @param leftMargin The left margin for the state
+             */
+            auto addStateMargins(const std::string &state, float topMargin, float rightMargin, float bottomMargin, float leftMargin) -> void;
+
+            /**
+             * @brief Update margins based on the current state
+             *
+             * @param state The current state identifier
+             */
+            auto updateStateMargins(const std::string &state) -> void;
 
             /**
              * @brief Get the Top Margin object
@@ -221,5 +242,10 @@ namespace rtype::components
              * @brief collision mask
              */
             HitboxType _mask;
+
+            /**
+             * @brief state-specific margins
+             */
+            std::unordered_map<std::string, std::vector<float>> _stateMargins;
     };
 }
