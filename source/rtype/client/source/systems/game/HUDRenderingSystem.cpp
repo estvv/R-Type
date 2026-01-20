@@ -18,8 +18,8 @@ namespace client::systems
                                         engine::ecs::SparseArray<rtype::components::Type> &types, engine::ecs::SparseArray<game::components::NetworkID> &netIds,
                                         engine::ecs::SparseArray<rtype::components::Latency> &latencies)
     {
-        float height = 40.0f;
-        float width = 350.0f;
+        float height = 40.0F;
+        float width = 350.0F;
         int count = 0;
 
         for (auto &&[_, life, text, type, netId, latency] : engine::ecs::Zipper(lives, texts, types, netIds, latencies)) {
@@ -27,29 +27,31 @@ namespace client::systems
                 continue;
             }
 
-            float y = 10 + (count * (height + 5));
-            float usernameY = y + (height / 2.0f) - 10;
+            float y = 10.0F + (static_cast<float>(count) * (height + 5.0F));
+            float usernameY = y + (height / 2.0F) - 10.0F;
 
             this->_graphics->drawRectangle(10, y, width, height, engine::math::ColorRGBA(0, 0, 0, 150));
-            this->_graphics->drawText(text.getText() + ":", 20, static_cast<int>(usernameY), 20, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
+            this->_graphics->drawText(text.getText() + ":", 20, static_cast<int>(usernameY), 20.0F, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
 
-            float textX = 20 + this->_graphics->getTextSize(text.getText(), 20).getX() + 15.0f;
+            float textX = 20 + this->_graphics->getTextSize(text.getText(), 20).getX() + 15.0F;
 
             if (life.getHealth() <= 0) {
-                this->_graphics->drawText("DEAD", static_cast<int>(textX), static_cast<int>(usernameY), 20, engine::math::ColorRGBA(150, 150, 150, 255), engine::math::DEFAULT_TRANSPARENT);
-                this->_graphics->drawTexture("SKULL", static_cast<int>(textX + this->_graphics->getTextSize("DEAD", 20).getX() + 10.0f), static_cast<int>(y + 8), 24, 24);
+                this->_graphics->drawText("DEAD", static_cast<int>(textX), static_cast<int>(usernameY), 20.0F, engine::math::ColorRGBA(150, 150, 150, 255), engine::math::DEFAULT_TRANSPARENT);
+                this->_graphics->drawTexture("SKULL", static_cast<int>(textX + this->_graphics->getTextSize("DEAD", 20).getX() + 10.0F), static_cast<int>(y + 8), 24, 24);
             } else {
-                engine::math::ColorRGBA color = life.getHealth() < life.getMaxHealth() * 0.3f ? engine::math::ColorRGBA(255, 50, 50, 255) : engine::math::DEFAULT_WHITE;
-                this->_graphics->drawText(std::to_string(life.getHealth()), static_cast<int>(textX), static_cast<int>(usernameY), 20, color, engine::math::DEFAULT_TRANSPARENT);
+                engine::math::ColorRGBA color =
+                    static_cast<float>(life.getHealth()) < (static_cast<float>(life.getMaxHealth()) * 0.3F) ? engine::math::ColorRGBA(255, 50, 50, 255) : engine::math::DEFAULT_WHITE;
 
-                float heartX = textX + this->_graphics->getTextSize(std::to_string(life.getHealth()), 20).getX() + 10.0f;
+                this->_graphics->drawText(std::to_string(life.getHealth()), static_cast<int>(textX), static_cast<int>(usernameY), 20.0F, color, engine::math::DEFAULT_TRANSPARENT);
+
+                float heartX = textX + this->_graphics->getTextSize(std::to_string(life.getHealth()), 20).getX() + 10.0F;
                 this->_graphics->drawTexture("HEART", static_cast<int>(heartX), static_cast<int>(y + 8), 24, 24);
 
-                float pingX = heartX + 40.0f;
+                float pingX = heartX + 40.0F;
                 std::string pingStr = std::to_string(latency.getLatency()) + "ms";
 
-                this->_graphics->drawText(pingStr, static_cast<int>(pingX), static_cast<int>(usernameY), 20, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
-                this->_graphics->drawTexture("PING", static_cast<int>(pingX + this->_graphics->getTextSize(pingStr, 20).getX() + 8.0f), static_cast<int>(y + 8), 24, 24);
+                this->_graphics->drawText(pingStr, static_cast<int>(pingX), static_cast<int>(usernameY), 20.0F, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
+                this->_graphics->drawTexture("PING", static_cast<int>(pingX + this->_graphics->getTextSize(pingStr, 20).getX() + 8.0F), static_cast<int>(y + 8.0F), 24, 24);
             }
 
             count++;

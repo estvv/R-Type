@@ -58,7 +58,7 @@ namespace rtype::events
              *
              * @return The life
              */
-            auto getLife(void) const -> int8_t;
+            auto getLife(void) const -> int16_t;
 
             /**
              * @brief Set the Network ID object

@@ -12,7 +12,7 @@ namespace rtype::events
     auto operator<<(std::ostream &os, const GameUpdateMetadataEvent &event) -> std::ostream &
     {
         return os << "GameUpdateMetadataEvent { networkId: " << event.getNetworkId() << ", score: " << event.getScore() << ", latency: " << event.getLatency() << ", username: " << event.getUsername()
-                  << ", life: " << event.getLife() << " }";
+                  << ", life: " << static_cast<int>(event.getLife()) << " }";
     }
 
     GameUpdateMetadataEvent::GameUpdateMetadataEvent(enums::EventOrigin origin, uint32_t networkId, uint32_t score, uint16_t latency, const std::string &username, int16_t life) :
@@ -40,7 +40,7 @@ namespace rtype::events
         return this->_username;
     }
 
-    auto GameUpdateMetadataEvent::getLife(void) const -> int8_t
+    auto GameUpdateMetadataEvent::getLife(void) const -> int16_t
     {
         return this->_life;
     }

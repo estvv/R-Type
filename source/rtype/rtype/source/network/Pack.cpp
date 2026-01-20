@@ -6,7 +6,6 @@
 */
 
 #include "network/Pack.hpp"
-#include <cmath>
 
 namespace rtype::network
 {
