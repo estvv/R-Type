@@ -180,8 +180,8 @@ namespace client::managers
             client::logic::onLobbyJoin(handler, event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::LobbyJoinAckEvent>([handler](const rtype::events::LobbyJoinAckEvent &event) -> void {
-            client::logic::onLobbyJoinAck(handler, event);
+        engine->getEngine()->subscribe<rtype::events::LobbyJoinAckEvent>([engine, handler, sceneManager](const rtype::events::LobbyJoinAckEvent &event) -> void {
+            client::logic::onLobbyJoinAck(engine, handler, event, sceneManager);
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyLeaveEvent>([engine, handler](const rtype::events::LobbyLeaveEvent &event) -> void {

@@ -160,10 +160,13 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_JOIN_ACK event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyJoinAckEvent
+     * @param sceneManager The SceneManager
      */
-    auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void;
+    auto onLobbyJoinAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event,
+                        const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a LOBBY_LEAVE event
