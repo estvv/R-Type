@@ -11,6 +11,7 @@
 #include <ctime>
 #include "components/Life.hpp"
 #include "components/PlayerStats.hpp"
+#include "logic/RTypeLogic.hpp"
 #include "managers/ServerDatabase.hpp"
 #include "managers/ServerSetup.hpp"
 
@@ -152,6 +153,24 @@ namespace server::managers
 
         server::managers::setup(this->_gameEngine, this->_networkHandler);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
+
+        this->_deadPlayersStats.clear();
+        this->_gameEngine->getEngine()->subscribe<rtype::events::EntityKillEvent>([this](const rtype::events::EntityKillEvent &event) -> void {
+            try {
+                auto &registry = this->_gameEngine->getEngine()->getRegistry();
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+
+                if (entity < stats.size() && stats[entity]) {
+                    server::managers::MatchStats matchStats = {
+                        .isWin = false, .powerUpsTaken = stats[entity]->powerUpsTaken, .bulletsFired = stats[entity]->bulletsFired, .bulletsHit = stats[entity]->bulletsHit};
+                    this->_deadPlayersStats.emplace_back(stats[entity]->username, matchStats);
+                }
+            } catch (...) {
+                engine::logger::Logger::error("Failed to handle EntityKillEvent");
+            }
+        });
+
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 
         this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
@@ -177,6 +196,12 @@ namespace server::managers
 
                     if (this->_database) {
                         this->_database->registerGameResult(stat.username, matchStats);
+                    }
+                }
+
+                for (const auto &[username, stat] : this->_deadPlayersStats) {
+                    if (this->_database) {
+                        this->_database->registerGameResult(username, stat);
                     }
                 }
             } catch (const std::exception &e) {

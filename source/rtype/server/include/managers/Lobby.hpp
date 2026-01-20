@@ -266,5 +266,10 @@ namespace server::managers
              * @brief The server database
              */
             std::shared_ptr<ServerDatabase> _database;
+
+            /**
+             * @brief Stats of players who died during the game
+             */
+            std::vector<std::pair<std::string, MatchStats>> _deadPlayersStats;
     };
 }
