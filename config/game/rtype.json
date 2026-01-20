@@ -732,7 +732,8 @@
                     "left": 0
                 },
                 "mask": [
-                    "ally"
+                    "ally",
+                    "ally_bullet"
                 ]
             },
             "life": {
