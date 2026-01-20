@@ -486,6 +486,13 @@ namespace client::logic
                 lives[entity]->setHealth(event.getLife());
             }
 
+            auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+
+            if (entity < stats.size() && stats[entity]) {
+                stats[entity]->bulletsHit = static_cast<int>(event.getScore());
+                stats[entity]->username = event.getUsername();
+            }
+
             auto &latencies = registry.getComponents<rtype::components::Latency>();
             if (entity < latencies.size() && latencies[entity]) {
                 latencies[entity]->setLatency(event.getLatency());
