@@ -70,5 +70,9 @@ namespace client::managers
             r.addSystem<rtype::components::Life, engine::components::Text, rtype::components::Type, game::components::NetworkID, rtype::components::Latency>(
                 client::systems::HUDRenderingSystem(graphics));
         });
+
+        factory.bindSystem("ScoreboardRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<rtype::components::PlayerStats, rtype::components::Type>(client::systems::ScoreboardRenderingSystem(graphics));
+        });
     }
 }
