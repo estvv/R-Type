@@ -173,33 +173,28 @@ namespace server::managers
 
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
+        this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &event) -> void {
             this->_isRunning = false;
             this->_isFinished = true;
 
             try {
                 auto &registry = this->_gameEngine->getEngine()->getRegistry();
                 auto &stats = registry.getComponents<rtype::components::PlayerStats>();
-                auto &lives = registry.getComponents<rtype::components::Life>();
+                bool isWin = event.getIsWin();
 
                 for (auto &&[i, stat] : engine::ecs::Zipper(stats)) {
-                    server::managers::MatchStats matchStats = {.isWin = false, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
+                    server::managers::MatchStats matchStats = {.isWin = isWin, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
                     matchStats.bulletsFired = stat.bulletsFired;
                     matchStats.bulletsHit = stat.bulletsHit;
                     matchStats.powerUpsTaken = stat.powerUpsTaken;
-
-                    if (registry.entityHasComponent<rtype::components::Life>(lives, i)) {
-                        if (lives[i]->getHealth() > 0) {
-                            matchStats.isWin = true;
-                        }
-                    }
 
                     if (this->_database) {
                         this->_database->registerGameResult(stat.username, matchStats);
                     }
                 }
 
-                for (const auto &[username, stat] : this->_deadPlayersStats) {
+                for (auto &[username, stat] : this->_deadPlayersStats) {
+                    stat.isWin = isWin;
                     if (this->_database) {
                         this->_database->registerGameResult(username, stat);
                     }
