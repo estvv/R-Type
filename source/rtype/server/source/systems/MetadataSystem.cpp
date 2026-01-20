@@ -25,6 +25,7 @@ namespace server::systems
 
         auto events = std::vector<rtype::events::GameUpdateMetadataEvent>{};
         auto &lives = registry.getComponents<rtype::components::Life>();
+        auto &stats = registry.getComponents<rtype::components::PlayerStats>();
 
         for (auto [id, netId] : engine::ecs::Zipper(networkIds)) {
             std::string username = server::logic::getPlayerName(netId.getID());
@@ -33,10 +34,11 @@ namespace server::systems
                 continue;
             }
 
+            uint32_t score = stats[id].has_value() ? stats[id]->bulletsHit : 0;
             int16_t life = lives[id].has_value() ? lives[id]->getHealth() : static_cast<int16_t>(0);
             double rtt = this->_serverHandler ? this->_serverHandler->getRTT(netId.getID()) : 0.0;
 
-            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), 0, static_cast<uint16_t>(rtt), username, life);
+            events.emplace_back(rtype::enums::EventOrigin::LOCAL, netId.getID(), score, static_cast<uint16_t>(rtt), username, life);
         }
 
         for (auto &event : events) {
