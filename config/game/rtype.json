@@ -737,9 +737,9 @@
                 ]
             },
             "life": {
-                "health": 1,
-                "maxHealth": 1,
-                "invincible": 1
+                "health": 200,
+                "maxHealth": 200,
+                "invincible": 0
             },
             "damage": {
                 "factor": 10000
