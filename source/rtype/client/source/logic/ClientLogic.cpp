@@ -535,6 +535,10 @@ namespace client::logic
                 animations[entity]->setOffsetX(32);
             }
         }
+
+        if (event.getRef() == 27) {
+            engine->getEngine()->publish<rtype::events::GameSoundEvent>({rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::BOSS});
+        }
     }
 
     auto onEntityCollision(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityCollisionEvent &event) -> void
@@ -600,7 +604,6 @@ namespace client::logic
                 engine::logger::Logger::info("Spawned explosion entity at (" + std::to_string(posX) + ", " + std::to_string(posY) + ")");
             }
         }
-        engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
     auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void

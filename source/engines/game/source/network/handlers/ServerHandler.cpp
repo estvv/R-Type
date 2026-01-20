@@ -115,8 +115,8 @@ namespace game::network::handlers
 
     auto ServerHandler::_handlePacket(const Packet &packet) -> void
     {
-        engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
-                                      " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
+        // engine::logger::Logger::debug("Server received packet from " + this->_remoteEndpoint.getAddress() + ":" + std::to_string(this->_remoteEndpoint.getPort()) +
+        //                               " [Seq: " + std::to_string(packet.getSequenceId()) + ", Ack: " + std::to_string(packet.getAckId()) + "]");
 
         for (auto &[id, client] : this->_clients) {
             if (client.endpoint == this->_remoteEndpoint) {
