@@ -34,9 +34,12 @@ namespace graphic::managers
             auto keys = soundsSection.getKeys();
 
             for (const auto &key : keys) {
-                std::string path = static_cast<std::string>(soundsSection[key]);
+                auto soundConfig = soundsSection[key];
+                std::string path = static_cast<std::string>(soundConfig["path"]);
+                bool loop = static_cast<bool>(soundConfig["loop"]);
 
                 audio->loadSound(key, path);
+                audio->setSoundLoop(key, loop);
 
                 engine::logger::Logger::debug("Sound loaded: " + key + " (" + path + ")");
             }

@@ -42,5 +42,13 @@ namespace graphic::library
              * @param id The ID of the sound to play
              */
             virtual auto playSound(const std::string &id) -> void = 0;
+
+            /**
+             * @brief Set whether a sound should loop
+             *
+             * @param id The ID of the sound
+             * @param loop True to set the sound to loop, false otherwise
+             */
+            virtual auto setSoundLoop(const std::string &key, bool loop) -> void = 0;
     };
 }
