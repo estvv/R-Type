@@ -15,6 +15,7 @@
 #include "components/Controllable.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
+#include "components/PlayerStats.hpp"
 #include "components/Text.hpp"
 
 #include "events/game/GameUpdateMetadataEvent.hpp"

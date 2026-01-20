@@ -29,9 +29,9 @@ namespace graphic::managers
 
                 auto states = config["states"];
 
-                for (const std::string &key : states.getKeys()) {
-                    if (stateMap.find(key) != stateMap.end()) {
-                        auto data = states[key];
+                for (const std::string &stateKey : states.getKeys()) {
+                    if (stateMap.find(stateKey) != stateMap.end()) {
+                        auto data = states[stateKey];
                         float rectX = static_cast<float>(data["rect"]["x"]);
                         float rectY = static_cast<float>(data["rect"]["y"]);
                         float rectW = static_cast<float>(data["rect"]["w"]);
@@ -40,7 +40,7 @@ namespace graphic::managers
                         int framesCount = static_cast<int>(data["frames_count"]);
                         float duration = static_cast<float>(data["duration"]);
 
-                        animation.addAnimation(stateMap.at(key), rectX, rectY, rectW, rectH, framesCount, duration, loop);
+                        animation.addAnimation(stateMap.at(stateKey), rectX, rectY, rectW, rectH, framesCount, duration, loop);
                     }
                 }
                 animation.playAnimation(0);

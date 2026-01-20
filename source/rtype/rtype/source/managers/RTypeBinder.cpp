@@ -202,6 +202,15 @@ namespace rtype::managers
             [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
                 builder.with<rtype::components::Latency>();
             });
+
+        factory.bindComponent(
+            "player_stats",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::PlayerStats>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<rtype::components::PlayerStats>();
+            });
     }
 
     auto bindRTypeSystems(engine::managers::SystemFactory &factory) -> void

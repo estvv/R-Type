@@ -18,12 +18,14 @@
 
 #include "components/Camera.hpp"
 #include "components/Clickable.hpp"
+#include "components/PlayerStats.hpp"
 #include "components/Text.hpp"
 
 #include "systems/HitboxRenderingSystem.hpp"
 #include "systems/TextInputSystem.hpp"
 #include "systems/game/GameInteractionSystem.hpp"
 #include "systems/game/HUDRenderingSystem.hpp"
+#include "systems/game/ScoreboardRenderingSystem.hpp"
 #include "systems/menu/MenuInteractionSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"

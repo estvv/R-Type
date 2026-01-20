@@ -12,6 +12,7 @@
 #include "components/Latency.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
+#include "components/PlayerStats.hpp"
 #include "components/Position.hpp"
 #include "components/PowerUp.hpp"
 #include "components/Range.hpp"

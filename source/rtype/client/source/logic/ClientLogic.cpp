@@ -14,6 +14,7 @@ namespace client::logic
     static bool g_isReady = false;
     static int g_currentScene = 10;
     static int g_targetScene = 11;
+    static std::string g_pendingLobbyName;
 
     static auto saveConfig(const nlohmann::json &config) -> void
     {
@@ -277,9 +278,28 @@ namespace client::logic
         }
     }
 
-    auto onLobbyJoinAck(const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinAckEvent &event) -> void
+    auto onLobbyJoinAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &, const rtype::events::LobbyJoinAckEvent &event,
+                        const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
     {
         rtype::logic::displayEvent(event);
+
+        if (event.getStatus() == 0) {
+            engine::logger::Logger::info("Lobby Join Success: Moving to Lobby Room");
+
+            sceneManager->changeScene(13, true);
+            g_currentScene = 13;
+
+            auto &registry = engine->getEngine()->getRegistry();
+            auto &textComps = registry.getComponents<engine::components::Text>();
+            auto &idComps = registry.getComponents<graphic::components::MenuID>();
+
+            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
+                if (menuId.getID() == 3) {
+                    txt.setText(g_pendingLobbyName);
+                    break;
+                }
+            }
+        }
     }
 
     auto onLobbyLeave(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyLeaveEvent &event) -> void
@@ -464,6 +484,13 @@ namespace client::logic
             auto &lives = registry.getComponents<rtype::components::Life>();
             if (entity < lives.size() && lives[entity]) {
                 lives[entity]->setHealth(event.getLife());
+            }
+
+            auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+
+            if (entity < stats.size() && stats[entity]) {
+                stats[entity]->bulletsHit = static_cast<int>(event.getScore());
+                stats[entity]->username = event.getUsername();
             }
 
             auto &latencies = registry.getComponents<rtype::components::Latency>();
@@ -709,10 +736,12 @@ namespace client::logic
                 }
             }
 
+            if (g_currentScene != 16 && g_currentScene != 10) {
+                engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
+            }
+
             sceneManager->changeScene(10, true);
             g_currentScene = 10;
-
-            engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
 
             return;
         }
@@ -823,7 +852,7 @@ namespace client::logic
 
         if (action.starts_with("JOIN_LOBBY ")) {
             uint32_t id = std::stoul(action.substr(11));
-            std::string lobbyName = "Lobby";
+            g_pendingLobbyName = "Hello World";
 
             engine::logger::Logger::info("Action: Joining Lobby " + action.substr(11));
 
@@ -836,21 +865,10 @@ namespace client::logic
                     size_t pos = txt.getText().find("] ");
 
                     if (pos != std::string::npos) {
-                        lobbyName = txt.getText().substr(pos + 2);
+                        g_pendingLobbyName = txt.getText().substr(pos + 2);
                     }
 
                     break;
-                }
-            }
-
-            sceneManager->changeScene(13, true);
-            g_currentScene = 13;
-
-            auto &textComps = registry.getComponents<engine::components::Text>();
-            auto &idComps = registry.getComponents<graphic::components::MenuID>();
-            for (auto &&[_, txt, menuId] : engine::ecs::Zipper(textComps, idComps)) {
-                if (menuId.getID() == 3) {
-                    txt.setText(lobbyName);
                 }
             }
 

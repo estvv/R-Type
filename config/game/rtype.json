@@ -66,6 +66,7 @@
                 "factor": 3
             },
             "controllable": {},
+            "player_stats": {},
             "speed": {
                 "speed": 500
             },
@@ -732,13 +733,14 @@
                     "left": 0
                 },
                 "mask": [
-                    "ally"
+                    "ally",
+                    "ally_bullet"
                 ]
             },
             "life": {
-                "health": 1,
-                "maxHealth": 1,
-                "invincible": 1
+                "health": 200,
+                "maxHealth": 200,
+                "invincible": 0
             },
             "damage": {
                 "factor": 10000

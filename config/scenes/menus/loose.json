@@ -21,11 +21,44 @@
             "id": 0,
             "text": {
                 "value": "YOU LOOSE !",
-                "size": 80
+                "size": 80,
+                "color": {
+                    "r": 240,
+                    "g": 60,
+                    "b": 60,
+                    "a": 255
+                }
             },
             "position": {
                 "x": 0,
-                "y": 300
+                "y": 260
+            },
+            "rectangle": {
+                "w": 1920,
+                "h": 100,
+                "color": {
+                    "r": 250,
+                    "g": 0,
+                    "b": 0,
+                    "a": 0
+                }
+            }
+        },
+        {
+            "ref": 100,
+            "id": 0,
+            "text": {
+                "value": "Rip bozo",
+                "size": 50,
+                "color": {
+                    "r": 200,
+                    "g": 200,
+                    "b": 200
+                }
+            },
+            "position": {
+                "x": 0,
+                "y": 360
             },
             "rectangle": {
                 "w": 1920,
@@ -42,21 +75,21 @@
             "ref": 101,
             "id": 2,
             "text": {
-                "value": "CONTINUE",
+                "value": "Go to lobby",
                 "size": 35
             },
             "position": {
-                "x": 810,
-                "y": 540
+                "x": 835,
+                "y": 600
             },
             "rectangle": {
-                "w": 200,
+                "w": 260,
                 "h": 75,
                 "color": {
-                    "r": 240,
-                    "g": 60,
-                    "b": 60,
-                    "a": 255
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
                 }
             },
             "callback": {
