@@ -698,6 +698,107 @@
                 "factor": 3
             }
         },
+        "BIG_BOSS2": {
+            "type": {
+                "ref": 31
+            },
+            "network": {
+                "id": -1
+            },
+            "position": {
+                "x": -50,
+                "y": -50
+            },
+            "velocity": {
+                "x": 0,
+                "y": 0
+            },
+            "rectangle": {
+                "w": 176,
+                "h": 144
+            },
+            "speed": {
+                "speed": 125
+            },
+            "state": {
+                "initialState": 0
+            },
+            "hitbox": {
+                "type": "enemy",
+                "margins": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "life": {
+                "health": 1,
+                "maxHealth": 1,
+                "invincible": 1
+            },
+            "damage": {
+                "factor": 10000
+            },
+            "scale": {
+                "factor": 3
+            },
+            "weapon": {
+                "projectile_ref": 32,
+                "fire_rate": 2.5,
+                "velocity": {
+                    "x": -200,
+                    "y": 0
+                }
+            }
+        },
+        "BOSS2_MISSILE": {
+            "type": {
+                "ref": 32
+            },
+            "network": {
+                "id": -1
+            },
+            "position": {
+                "x": -50,
+                "y": -50
+            },
+            "velocity": {
+                "x": 0,
+                "y": 0
+            },
+            "rectangle": {
+                "w": 64,
+                "h": 64
+            },
+            "range": {
+                "range": 300
+            },
+            "rate": {
+                "rate": 0.15
+            },
+            "state": {
+                "initialState": 0
+            },
+            "hitbox": {
+                "type": "enemy_bullet",
+                "margins": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                },
+                "mask": [
+                    "ally"
+                ]
+            },
+            "damage": {
+                "factor": 25
+            }
+        },
         "BOSS_MISSILE": {
             "type": {
                 "ref": 29

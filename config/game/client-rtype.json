@@ -11,6 +11,8 @@
         "MANX": "assets/sprites/manx.png",
         "BIT_UNIT": "assets/sprites/bit_unit.png",
         "BOSS": "assets/sprites/boss.png",
+        "BOSS2": "assets/sprites/boss2.png",
+        "BOSS2_MISSILE": "assets/sprites/boss2_missile.png",
         "WALL": "assets/sprites/wall.png",
         "EXPLOSION": "assets/sprites/explosion.png",
         "HEART": "assets/sprites/heart.png",
@@ -375,6 +377,48 @@
                         "loop": true,
                         "frames_count": 3,
                         "duration": 1
+                    }
+                }
+            }
+        },
+        "BIG_BOSS2": {
+            "rotation": {
+                "angle": 0
+            },
+            "animation": {
+                "key": "BOSS2",
+                "states": {
+                    "DEFAULT": {
+                        "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "w": 176,
+                            "h": 144
+                        },
+                        "loop": true,
+                        "frames_count": 1,
+                        "duration": 1
+                    }
+                }
+            }
+        },
+        "BOSS2_MISSILE": {
+            "rotation": {
+                "angle": 0
+            },
+            "animation": {
+                "key": "BOSS2_MISSILE",
+                "states": {
+                    "DEFAULT": {
+                        "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "w": 64,
+                            "h": 64
+                        },
+                        "loop": false,
+                        "frames_count": 5,
+                        "duration": 0.5
                     }
                 }
             }
