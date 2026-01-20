@@ -138,8 +138,8 @@
                     "b": 255
                 }
             },
-            "textInput": {
-                "maxLen": 100
+            "text_input": {
+                "maxLen": 30
             },
             "position": {
                 "x": 1300,
