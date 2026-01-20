@@ -109,6 +109,14 @@ The default configuration is optimized for **ZQSD** (AZERTY) layouts but can be 
     *   Ensure all new features are covered by unit tests.
 4.  **Submit a Pull Request**.
 
+## Contributors
+
+*   [**Achille**](https://github.com/0xsharkboy)
+*   [**Antoine**](https://github.com/Antwooo)
+*   [**Estève**](https://github.com/estvv)
+*   [**Hugo**](https://github.com/chaipasdutou)
+*   [**Milène**](https://github.com/m1lenee)
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
