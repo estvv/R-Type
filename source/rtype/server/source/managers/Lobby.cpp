@@ -209,15 +209,12 @@ namespace server::managers
         this->_gameEngine->getEngine()->getRegistry().addComponent(driverEntity, server::managers::ServerDriver{this->_networkHandler});
 
         try {
-            // static bool seeded = false;
-
-            // if (!seeded) {
-            //     std::srand(static_cast<unsigned int>(std::time(nullptr)));
-            //     seeded = true;
-            // }
-
-            // int mapId = (std::rand() % 2) + 1;
-            int mapId = 2;
+            static bool seeded = false;
+            if (!seeded) {
+                std::srand(static_cast<unsigned int>(std::time(nullptr)));
+                seeded = true;
+            }
+            int mapId = std::rand() % 2 + 1;
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 
