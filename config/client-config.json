@@ -3,17 +3,21 @@
     "firstScene": 10,
     "game": "./config/game/client-rtype.json",
     "keybinds": {
-        "MOVE_DOWN": "",
-        "MOVE_LEFT": "",
-        "MOVE_RIGHT": "",
-        "MOVE_UP": "",
-        "SHOOT": ""
+        "MOVE_DOWN": "KEY_S",
+        "MOVE_LEFT": "KEY_Q",
+        "MOVE_RIGHT": "KEY_D",
+        "MOVE_UP": "KEY_Z",
+        "SHOOT": "SPACE"
     },
     "keyboard": "AZERTY",
     "scenes": {
         "home": {
             "id": 10,
             "path": "./config/scenes/menus/home.json"
+        },
+        "leaderboard": {
+            "id": 17,
+            "path": "./config/scenes/menus/leaderboard.json"
         },
         "level_1": {
             "id": 1,
@@ -42,10 +46,6 @@
         "settings": {
             "id": 16,
             "path": "./config/scenes/menus/settings.json"
-        },
-        "leaderboard": {
-            "id": 17,
-            "path": "./config/scenes/menus/leaderboard.json"
         },
         "tests_bit_unit": {
             "id": 20,

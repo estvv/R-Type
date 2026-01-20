@@ -52,9 +52,17 @@ namespace graphic::systems
                 }
                 animation.setElapsedTime(0.0F);
             }
+            auto animData = animation.getAnimation(animation.getCurrentState());
+            float startX = 0.0F;
+            float startY = 0.0F;
 
-            float newX = static_cast<float>(animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
-            float newY = static_cast<float>(animation.getOffsetY());
+            if (animData.size() >= 2) {
+                startX = animData[0];
+                startY = animData[1];
+            }
+
+            float newX = static_cast<float>(startX + animation.getOffsetX() + (animation.getCurrentFrame() * animation.getWidth()));
+            float newY = static_cast<float>(startY + animation.getOffsetY());
 
             animation.setCurrentX(newX);
             animation.setCurrentY(newY);
