@@ -709,10 +709,12 @@ namespace client::logic
                 }
             }
 
+            if (g_currentScene != 16 && g_currentScene != 10) {
+                engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
+            }
+
             sceneManager->changeScene(10, true);
             g_currentScene = 10;
-
-            engine->getEngine()->publish<rtype::events::NetworkDisconnectEvent>({rtype::enums::EventOrigin::LOCAL, handler->getClientEndpoint()});
 
             return;
         }
