@@ -11,9 +11,9 @@
 #include <ctime>
 #include "components/Life.hpp"
 #include "components/PlayerStats.hpp"
+#include "logic/RTypeLogic.hpp"
 #include "managers/ServerDatabase.hpp"
 #include "managers/ServerSetup.hpp"
-#include "logic/RTypeLogic.hpp"
 
 namespace server::managers
 {
@@ -163,13 +163,11 @@ namespace server::managers
 
                 if (entity < stats.size() && stats[entity]) {
                     server::managers::MatchStats matchStats = {
-                        .isWin = false,
-                        .powerUpsTaken = stats[entity]->powerUpsTaken,
-                        .bulletsFired = stats[entity]->bulletsFired,
-                        .bulletsHit = stats[entity]->bulletsHit};
+                        .isWin = false, .powerUpsTaken = stats[entity]->powerUpsTaken, .bulletsFired = stats[entity]->bulletsFired, .bulletsHit = stats[entity]->bulletsHit};
                     this->_deadPlayersStats.emplace_back(stats[entity]->username, matchStats);
                 }
             } catch (...) {
+                engine::logger::Logger::error("Failed to handle EntityKillEvent");
             }
         });
 
