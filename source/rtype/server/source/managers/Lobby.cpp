@@ -11,6 +11,7 @@
 #include <ctime>
 #include "components/Life.hpp"
 #include "components/PlayerStats.hpp"
+#include "logic/RTypeLogic.hpp"
 #include "managers/ServerDatabase.hpp"
 #include "managers/ServerSetup.hpp"
 
@@ -152,31 +153,50 @@ namespace server::managers
 
         server::managers::setup(this->_gameEngine, this->_networkHandler);
         server::managers::setupNetworkSystems(this->_gameEngine, this->_networkHandler);
+
+        this->_deadPlayersStats.clear();
+        this->_gameEngine->getEngine()->subscribe<rtype::events::EntityKillEvent>([this](const rtype::events::EntityKillEvent &event) -> void {
+            try {
+                auto &registry = this->_gameEngine->getEngine()->getRegistry();
+                auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
+                auto &stats = registry.getComponents<rtype::components::PlayerStats>();
+
+                if (entity < stats.size() && stats[entity]) {
+                    server::managers::MatchStats matchStats = {
+                        .isWin = false, .powerUpsTaken = stats[entity]->powerUpsTaken, .bulletsFired = stats[entity]->bulletsFired, .bulletsHit = stats[entity]->bulletsHit};
+                    this->_deadPlayersStats.emplace_back(stats[entity]->username, matchStats);
+                }
+            } catch (...) {
+                engine::logger::Logger::error("Failed to handle EntityKillEvent");
+            }
+        });
+
         server::managers::setupSubscribers(this->_gameEngine, this->_networkHandler, sceneManager, nullptr, this->_database);
 
-        this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &) -> void {
+        this->_gameEngine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([this](const rtype::events::GameFinishedEvent &event) -> void {
             this->_isRunning = false;
             this->_isFinished = true;
 
             try {
                 auto &registry = this->_gameEngine->getEngine()->getRegistry();
                 auto &stats = registry.getComponents<rtype::components::PlayerStats>();
-                auto &lives = registry.getComponents<rtype::components::Life>();
+                bool isWin = event.getIsWin();
 
                 for (auto &&[i, stat] : engine::ecs::Zipper(stats)) {
-                    server::managers::MatchStats matchStats = {.isWin = false, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
+                    server::managers::MatchStats matchStats = {.isWin = isWin, .powerUpsTaken = 0, .bulletsFired = 0, .bulletsHit = 0};
                     matchStats.bulletsFired = stat.bulletsFired;
                     matchStats.bulletsHit = stat.bulletsHit;
                     matchStats.powerUpsTaken = stat.powerUpsTaken;
 
-                    if (registry.entityHasComponent<rtype::components::Life>(lives, i)) {
-                        if (lives[i]->getHealth() > 0) {
-                            matchStats.isWin = true;
-                        }
-                    }
-
                     if (this->_database) {
                         this->_database->registerGameResult(stat.username, matchStats);
+                    }
+                }
+
+                for (auto &[username, stat] : this->_deadPlayersStats) {
+                    stat.isWin = isWin;
+                    if (this->_database) {
+                        this->_database->registerGameResult(username, stat);
                     }
                 }
             } catch (const std::exception &e) {
@@ -189,14 +209,15 @@ namespace server::managers
         this->_gameEngine->getEngine()->getRegistry().addComponent(driverEntity, server::managers::ServerDriver{this->_networkHandler});
 
         try {
-            static bool seeded = false;
+            // static bool seeded = false;
 
-            if (!seeded) {
-                std::srand(static_cast<unsigned int>(std::time(nullptr)));
-                seeded = true;
-            }
+            // if (!seeded) {
+            //     std::srand(static_cast<unsigned int>(std::time(nullptr)));
+            //     seeded = true;
+            // }
 
-            int mapId = (std::rand() % 2) + 1;
+            // int mapId = (std::rand() % 2) + 1;
+            int mapId = 2;
 
             engine::config::JsonObject serverConfig(std::string("config/server-config.json"));
 

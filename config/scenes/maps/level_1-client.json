@@ -10,11 +10,11 @@
         "DrawingStartSystem",
         "BackgroundRenderingSystem",
         "CameraStartSystem",
-        "HitboxRenderingSystem",
         "SpriteRenderingSystem",
         "TextRenderingSystem",
         "CameraEndSystem",
         "HUDRenderingSystem",
+        "ScoreboardRenderingSystem",
         "DrawingEndSystem"
     ],
     "sprites": {

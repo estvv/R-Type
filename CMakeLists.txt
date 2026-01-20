@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-set(RTYPE_VERSION "0.2")
+set(RTYPE_VERSION "1.0")
 project(RTypeProject VERSION ${RTYPE_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -33,18 +33,18 @@ add_subdirectory(source/engines/engine)
 add_subdirectory(source/engines/game)
 add_subdirectory(source/rtype/rtype)
 
-if (BUILD_CLIENT)
+if(BUILD_CLIENT)
     add_subdirectory(source/engines/graphic)
     add_subdirectory(source/rtype/client)
 endif()
 
-if (BUILD_SERVER)
+if(BUILD_SERVER)
     add_subdirectory(source/rtype/server)
 endif()
 
 option(BUILD_TESTS "Build unit tests" OFF)
 
-if (BUILD_TESTS)
+if(BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
@@ -138,27 +138,27 @@ if(MINGW)
 
     set(FOUND_DEPENDENCY_DLLS "")
 
-    foreach(DLL_NAME ${REQUIRED_MINGW_DLLS})
+    foreach (DLL_NAME ${REQUIRED_MINGW_DLLS})
         find_file(PATH_${DLL_NAME}
             NAMES ${DLL_NAME}
             HINTS
-                "${MINGW_GCC_LIB_DIR}"
+            "${MINGW_GCC_LIB_DIR}"
 
-                "${MINGW_SYS_ROOT}/lib"
-                "${MINGW_SYS_ROOT}/bin"
+            "${MINGW_SYS_ROOT}/lib"
+            "${MINGW_SYS_ROOT}/bin"
 
-                "/usr/lib"
-                "/usr/bin"
+            "/usr/lib"
+            "/usr/bin"
             NO_DEFAULT_PATH
         )
 
-        if (PATH_${DLL_NAME})
+        if(PATH_${DLL_NAME})
             message(STATUS "Found MinGW DLL: ${PATH_${DLL_NAME}}")
             list(APPEND FOUND_DEPENDENCY_DLLS "${PATH_${DLL_NAME}}")
         endif()
 
         unset(PATH_${DLL_NAME} CACHE)
-    endforeach()
+    endforeach ()
 
     if(NOT DEFINED VCPKG_TARGET_TRIPLET)
         set(VCPKG_TARGET_TRIPLET "x64-mingw-dynamic")
@@ -179,8 +179,8 @@ if(MINGW)
 
     add_custom_target(copy_windows_dependencies ALL
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            ${FOUND_DEPENDENCY_DLLS}
-            "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+        ${FOUND_DEPENDENCY_DLLS}
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
         COMMENT "Copying Runtime Dependencies (MinGW + Vcpkg) to bin/..."
     )
 

@@ -29,8 +29,11 @@ namespace graphic::raylib
     {
         auto it = this->_sounds.find(id);
 
-        if (it != this->_sounds.end()) {
-            it->second->play();
-        }
+        it->second->play();
+    }
+
+    auto RaylibAudio::setSoundLoop(const std::string &key, bool loop) -> void
+    {
+        this->_soundLoop[key] = loop;
     }
 }

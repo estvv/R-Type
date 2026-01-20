@@ -1,269 +1,122 @@
-# R-Type - Multiplayer Arcade Shooter
+# R-Type
 
-A modern C++ implementation of the classic arcade shooter R-Type, featuring a client-server architecture with multiplayer support, an Entity Component System (ECS) for game logic, and cross-platform rendering.
+![C++](https://img.shields.io/badge/language-C%2B%2B20-blue.svg)
+![Build](https://img.shields.io/badge/build-CMake-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## Project Overview
+A modern, cross-platform implementation of the classic R-Type arcade shooter, built from scratch using C++20. This project features a custom Entity Component System (ECS), a reliable UDP-based network protocol for multiplayer support, and data-driven game logic.
 
-R-Type is a horizontal-scrolling shoot-em-up game implemented with:
-- **Custom ECS Framework** : Flexible entity-component-system engine for game objects and logic
-- **Networking** : UDP-based client-server communication for multiplayer gameplay
-- **Graphics Rendering** : Cross-platform rendering using Raylib
-- **Configuration System** : JSON-based entity and component templates
-- **Modular Architecture** : Separated concerns across engine, game, graphics, and application layers
+> **Full Documentation**: [R-Type GitBook](https://rtype-lyon.gitbook.io/r-type-developer-doc)
 
-## Prerequisites
+## Key Features
 
-- **C++20** compiler (GCC 10+, Clang 10+, or MSVC 2019+)
-- **CMake** 3.10+
-- **vcpkg** (for dependency management)
-- **Raylib** (handled by vcpkg)
-- **ASIO** (for networking; handled by vcpkg)
+*   **Custom ECS Engine**: High-performance Entity Component System handling all game logic, physics, and state management.
+*   **Multiplayer Networking**:
+    *   **Reliable UDP**: Implements a reliability layer inspired by the Quake network model, featuring Sequence IDs, ACKs, and a 32-bit ACK bitfield for packet history.
+    *   **Packet Fragmentation & Compression**: Efficient data transmission using LZ4 compression.
+    *   **Lobby System**: Supports multi-instance games, persistent lobbies, and dynamic player management.
+    *   **Authoritative Server**: The server maintains the master game state, ensuring fairness and consistency.
+*   **Cross-Platform Rendering**: Powered by **Raylib**, ensuring smooth performance on Linux, Windows, and macOS.
+*   **Data-Driven Design**:
+    *   Entities, scenes, and configurations are defined in JSON, allowing rapid content iteration.
+    *   **SQLite Database**: Stores player statistics (wins, losses, accuracy) and global leaderboards.
+*   **Developer Tools**:
+    *   Map Editor (submodule)
+    *   Debug mode with collision bounding boxes.
 
-## Building the Project
+## Documentation
 
-### 1. Install Dependencies via vcpkg
+For deep technical details, please refer to our Developer Documentation:
 
-```sh
-./vcpkg/vcpkg install
-./vcpkg/bootstrap-vcpkg.sh
-```
+*   [**Architecture Overview**](https://rtype-lyon.gitbook.io/r-type-developer-doc/system-architecture/architecture-overview): Understand the Core, Game, and Graphic engines.
+*   [**Network Protocol**](https://rtype-lyon.gitbook.io/r-type-developer-doc/game-implementation/protocol-reference): Detailed reference of all OpCodes and packet structures.
+*   [**Developer Guides**](https://rtype-lyon.gitbook.io/r-type-developer-doc/developer-guides/adding-new-entities): Learn how to add new entities, components, and systems.
 
-### 2. Configure and Build
-
-```sh
-mkdir build
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
-cmake --build . --parallel
-```
-
-### 3. Run the Application
-
-**Server** (runs on port 4242 by default):
-```sh
-./source/rtype/server/r-type_server -p 4242 -c ../assets/configs/server.json
-```
-
-**Client** (connects to server at localhost:4242):
-```sh
-./source/rtype/client/r-type_client -h 127.0.0.1 -p 4242 -c ../assets/configs/client.json
-```
-
-Launch multiple clients to test multiplayer functionality.
-
-## Project Structure
+## Directory Structure
 
 ```
 R-Type/
 ├── source/
-│   ├── engines/             # Core engine layers, utilities, ECS
-│   │   ├── engine/          # Core ECS framework
-│   │   ├── game/            # Game engine and networking
-│   │   └── graphic/         # Rendering and input systems
-│   ├── rtype/               # Game logic and components
-│   │   ├── rtype/           # Shared game logic and events
-│   │   ├── client/          # Client application (game client)
-│   │   └── server/          # Server application (game server)
-├── assets/
-│   ├── configs/             # JSON configurations (entities, templates, sprites)
-│   └── sprites/             # Game sprite assets
-├── vcpkg/                   # Dependency manager
-├── build/                   # Build output directory
-├── CMakeLists.txt           # Main build configuration
-└── README.md               # This file
+│   ├── engines/              # Core libraries (ECS, Network, Graphics)
+│   └── rtype/                # Game logic (Client, Server, Shared)
+├── config/
+│   ├── game/                 # Entity templates (rtype.json)
+│   ├── scenes/               # Scene definitions (maps, menus)
+│   └── *.json                # Application configs
+├── assets/                   # Binary assets (Sprites, Sounds)
+├── tools/
+│   └── map-editor/           # External Map Editor Tool
+└── tests/                    # Unit Tests (GTest)
 ```
 
-### Key Components
+## Build & Run
 
-#### Engine Layer
-- **ECS Registry** : Manages entities, components, and systems
-- **SparseArray** : Efficient component storage
-- **Configuration Parser** : Loads entity templates from JSON
-- **Component Factory** : Creates components dynamically from configuration
+### Prerequisites
+*   **C++ Compiler**: GCC 10+, Clang 10+, or MSVC 2019+ (C++20 support required)
+*   **CMake**: 3.10 or newer
+*   **Git**: To handle submodules
 
-#### Game Layer
-- **Game Engine** : Orchestrates ECS and template management
-- **Network Handlers** : Client/Server UDP communication
-- **Network Packets** : Protocol message serialization
+### Installation
 
-#### Graphics Layer
-- **Input System** : Keyboard/mouse input handling
-- **Rendering System** : Entity rendering with textures and layers
-- **Raylib Wrapper** : Cross-platform graphics abstraction
-- **Asset Loader** : Sprite texture management
+1.  **Clone & Setup Dependencies**
+    The project uses `vcpkg` as a submodule for dependency management.
+    ```bash
+    git clone --recursive <repository-url>
+    cd R-Type
+    # If already cloned without --recursive:
+    # git submodule update --init --recursive
+    
+    ./vcpkg/bootstrap-vcpkg.sh  # (or .bat on Windows)
+    ```
 
-#### Game Logic
-- **Events** : Game events (PING, PONG, SPAWN_ENTITY, SHOOT)
-- **Protocol** : Network message handling and packing/unpacking
-- **Logic** : Authoritative game logic (entity spawning, physics)
-- **Components** : Game-specific components (Position, Velocity, Controllable, etc.)
+2.  **Build Project**
+    ```bash
+    cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=./vcpkg/scripts/buildsystems/vcpkg.cmake
+    cmake --build build --parallel
+    ```
+
+### Usage
+
+**Start the Server:**
+```bash
+./build/source/rtype/server/r-type_server -p 4242 -c config/server-config.json
+```
+
+**Start the Client:**
+```bash
+./build/source/rtype/client/r-type_client -h 127.0.0.1 -p 4242 -c config/client-config.json
+```
 
 ## Controls
 
-- **Arrow Keys / ZQSD** : Move player ship
-- **SPACE** : Fire missiles
-- **ESC** : Exit game
+The default configuration is optimized for **ZQSD** (AZERTY) layouts but can be remapped in `config/client-config.json`.
 
-## Network Protocol
-
-The game uses a custom UDP protocol with the following operations:
-
-| OpCode | Name | Direction | Purpose |
-|--------|------|-----------|---------|
-| 0x01 | CONNECT | Client → Server | Initial connection |
-| 0x02 | CONNECT_ACK | Server → Client | Connection acknowledgment |
-| 0x03 | DISCONNECT | Bidirectional | Disconnect notification |
-| 0x04 | PING | Client → Server | Latency check |
-| 0x05 | PONG | Server → Client | Latency response |
-| 0x06 | SPAWN_ENTITY | Server → Client | Create entity on clients |
-| 0x07 | SHOOT | Client → Server | Missile fire request |
-
-### Network Flow Example: Missile Spawning
-
-```
-Client 1 (SPACE pressed)
-  ↓ (local render)
-InputSystem spawns missile locally
-  ↓
-Publishes ShootRequestEvent
-  ↓
-ClientApplication → handleSendShoot()
-  ↓
-Sends OpCode::SHOOT to server
-  ↓
-Server receives SHOOT
-  ↓
-Unpacks position (x, y)
-  ↓
-Creates SpawnEvent(networkID, missileTemplateID, x, y)
-  ↓
-logicSpawnEntity() spawns missile on server
-  ↓
-Broadcasts OpCode::SPAWN_ENTITY to all clients
-  ↓
-Client 1 & Client 2 receive
-  ↓
-logicSpawnEntity() spawns missile on each client (authoritative)
-  ↓
-RenderingSystem displays missile on all clients
-```
-
-## Configuration Files
-
-### rtype.json
-Defines entity templates (BACKGROUND, PLAYER, MISSILE) with:
-- Component data (position, velocity, collider, etc.)
-- Entity ID (used for network synchronization)
-
-### client.json
-Client-specific configuration:
-- Sprite asset mappings (key → file path)
-- Rendering overrides
-- UI spawns
-
-### server.json
-Server configuration:
-- Network settings (host, port)
-- Game configuration reference
-- Entity spawns
-
-## Game Entities
-
-### BACKGROUND
-- **ID** : 0
-- **Components** : Position, Velocity, ParallaxLayer
-- **Role** : Scrolling background (visual only)
-
-### PLAYER
-- **ID** : 1
-- **Components** : Position, Velocity, Collider, Controllable, NetworkID
-- **Role** : Player-controlled ship
-
-### MISSILE
-- **ID** : 2
-- **Components** : Position, Velocity, Collider, Animation, NetworkID
-- **Role** : Projectile fired by player
-
-## Development Workflow
-
-### Code Quality
-
-Run linter (clang-tidy):
-```sh
-cd build
-cmake --build . --target linter
-```
-
-Run formatter (clang-format):
-```sh
-cd build
-cmake --build . --target format
-```
-
-### Debug Build
-
-```sh
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
-cmake --build . --parallel
-```
-
-## Architecture Highlights
-
-### Event-Driven Design
-- Entities publish events (ShootRequestEvent, SpawnEvent, PingEvent, etc.)
-- Subscribers react to events (network transmission, local logic, rendering)
-- Decouples game logic from network communication
-
-### Authoritative Server Model
-- Server is the source of truth for game state
-- Clients render immediately for responsiveness
-- Server validates and broadcasts state to all players
-- Prevents cheating and keeps players synchronized
-
-### Modular Networking
-- Packet serialization/deserialization abstraction
-- Opcode-based handler routing
-- Generic pack/unpack functions for each event type
-- Easy to add new network messages
-
-### Flexible Configuration
-- JSON-based entity templates
-- Component factory dynamically creates components
-- Entity builders construct entities from templates
-- No code changes needed to add new entity types or components
-
-## Future Enhancements
-
-- Player accounts and authentication
-- Persistent game state (database)
-- More enemy types and boss encounters
-- Sound effects and music
-- Mobile platform support
-- Server-side physics optimization
-- Client-side input prediction
-- Leaderboard system
-- Power-ups and special weapons
-
-## Dependencies
-
-- **Raylib** : Graphics and windowing
-- **ASIO** : Asynchronous I/O for networking
-- **nlohmann/json** : JSON parsing
-- **vcpkg** : Package management
+*   **Move Up**: Z
+*   **Move Left**: Q
+*   **Move Down**: S
+*   **Move Right**: D
+*   **Shoot**: Space
+*   **Exit**: ESC
 
 ## Contributing
 
-1. Create a feature branch from develop
-2. Make changes and test thoroughly
-3. Run linter and formatter
-4. Submit a pull request with detailed description
+1.  **Fork the repository** and create your branch from `develop`.
+2.  **Follow the coding standards**:
+    *   Use trailing return types (`auto func() -> void`).
+    *   Prefix private members with `_`.
+3.  **Ensure code quality**:
+    *   Run `clang-format` on your changes.
+    *   Ensure all new features are covered by unit tests.
+4.  **Submit a Pull Request**.
+
+## Contributors
+
+*   [**Achille**](https://github.com/0xsharkboy)
+*   [**Antoine**](https://github.com/Antwooo)
+*   [**Estève**](https://github.com/estvv)
+*   [**Hugo**](https://github.com/chaipasdutou)
+*   [**Milène**](https://github.com/m1lenee)
 
 ## License
 
-This project is part of the EPITECH curriculum.
-
-## Authors
-
-Developed as a team project at EPITECH.
-
----
+This project is licensed under the [MIT License](LICENSE).

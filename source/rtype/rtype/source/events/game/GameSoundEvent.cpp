@@ -31,10 +31,14 @@ namespace rtype::events
                 return "shoot";
             case rtype::enums::SoundType::EXPLOSION:
                 return "explosion";
-            case rtype::enums::SoundType::GAME_START:
-                return "game_start";
-            case rtype::enums::SoundType::BUTTON_CLICK:
-                return "button_click";
+            case rtype::enums::SoundType::POWER_UP:
+                return "power_up";
+            case rtype::enums::SoundType::LOSE:
+                return "lose";
+            case rtype::enums::SoundType::WIN:
+                return "win";
+            case rtype::enums::SoundType::BOSS:
+                return "boss";
             default:
                 return "none";
         }

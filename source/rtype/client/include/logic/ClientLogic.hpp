@@ -12,6 +12,8 @@
 
 #include "logger/Logger.hpp"
 
+#include "library/IAudio.hpp"
+
 #include "core/GameEngine.hpp"
 #include "managers/SceneManager.hpp"
 #include "network/handlers/ClientHandler.hpp"
@@ -26,6 +28,7 @@
 #include "components/Latency.hpp"
 #include "components/Layer.hpp"
 #include "components/MenuID.hpp"
+#include "components/PlayerStats.hpp"
 #include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
 #include "components/Scroll.hpp"
@@ -37,6 +40,8 @@
 #include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"
+
+#include "enums/SoundType.hpp"
 
 #include "utils/Format.hpp"
 #include "utils/Keybinds.hpp"
@@ -156,10 +161,13 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_JOIN_ACK event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyJoinAckEvent
+     * @param sceneManager The SceneManager
      */
-    auto onLobbyJoinAck(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event) -> void;
+    auto onLobbyJoinAck(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyJoinAckEvent &event,
+                        const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
 
     /**
      * @brief Handle a LOBBY_LEAVE event
@@ -172,6 +180,7 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_PLAYER event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyPlayerEvent
      */
@@ -180,19 +189,26 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_READY event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyReadyEvent
      */
     auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
 
     /**
-     * @brief Handle a LOBBY_READY event
+     * @brief Handle a LOBBY_MESSAGE event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyReadyEvent
      */
-    auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
 
+    /**
+     * @brief Handle a GAME_ASSIGN event
+     *
+     * @param event The LobbyReadyEvent
+     */
     auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void;
 
     /**
@@ -232,10 +248,12 @@ namespace client::logic
     /**
      * @brief Handle a GAME_FINISHED event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The GameFinishedEvent
      */
-    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void;
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event)
+        -> void;
 
     /**
      * @brief Handle a ENTITY_SPAWN event
@@ -301,6 +319,14 @@ namespace client::logic
      * @param event The EntityUpdateStateEvent
      */
     auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_SOUND event
+     *
+     * @param audio The audio manager
+     * @param event The GameSoundEvent
+     */
+    auto onGameSound(const std::shared_ptr<graphic::library::IAudio> &audio, const rtype::events::GameSoundEvent &event) -> void;
 
     /**
      * @brief Handle a UI_ACTION event

@@ -47,6 +47,7 @@ namespace client::managers
      * @param engine The game engine
      * @param graphics The graphics interface
      * @param input The input interface
+     * @param clientConfig The client configuration
      */
     auto setup(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<graphic::library::IRender> &graphics, const std::shared_ptr<graphic::library::IInput> &input,
                const engine::config::JsonObject &clientConfig) -> void;
@@ -66,7 +67,7 @@ namespace client::managers
      * @param handler The client network handler
      */
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void;
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<graphic::library::IAudio> &audio) -> void;
 
     /**
      * @brief Setup the keybinds for inputs events

@@ -62,6 +62,14 @@
                     "type": "boss"
                 }
             ]
+        },
+        "BIG_BOSS2": {
+            "patterns": [
+                {
+                    "type": "boss"
+                },
+                "patrol_attack"
+            ]
         }
     }
 }

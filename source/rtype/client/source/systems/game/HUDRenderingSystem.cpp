@@ -47,10 +47,19 @@ namespace client::systems
                 float heartX = textX + this->_graphics->getTextSize(std::to_string(life.getHealth()), 20).getX() + 10.0F;
                 this->_graphics->drawTexture("HEART", static_cast<int>(heartX), static_cast<int>(y + 8), 24, 24);
 
+                engine::math::ColorRGBA colorPing = {0, 255, 0, 255};
+                uint16_t pingValue = latency.getLatency();
+
+                if (pingValue > 50 && pingValue < 100) {
+                    colorPing = {255, 165, 0, 255};
+                } else if (pingValue >= 100) {
+                    colorPing = {255, 0, 0, 255};
+                }
+
                 float pingX = heartX + 40.0F;
                 std::string pingStr = std::to_string(latency.getLatency()) + "ms";
 
-                this->_graphics->drawText(pingStr, static_cast<int>(pingX), static_cast<int>(usernameY), 20.0F, engine::math::DEFAULT_WHITE, engine::math::DEFAULT_TRANSPARENT);
+                this->_graphics->drawText(pingStr, static_cast<int>(pingX), static_cast<int>(usernameY), 20.0F, colorPing, engine::math::DEFAULT_TRANSPARENT);
                 this->_graphics->drawTexture("PING", static_cast<int>(pingX + this->_graphics->getTextSize(pingStr, 20).getX() + 8.0F), static_cast<int>(y + 8.0F), 24, 24);
             }
 

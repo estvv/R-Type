@@ -84,7 +84,7 @@
                 "size": 35
             },
             "position": {
-                "x": 830,
+                "x": 870,
                 "y": 920
             },
             "rectangle": {
@@ -124,6 +124,62 @@
             },
             "callback": {
                 "action": "LEAVE_LOBBY"
+            }
+        },
+        {
+            "ref": 103,
+            "id": 210,
+            "text": {
+                "value": "",
+                "size": 25,
+                "color": {
+                    "r": 255,
+                    "g": 255,
+                    "b": 255
+                }
+            },
+            "text_input": {
+                "maxLen": 30
+            },
+            "position": {
+                "x": 1300,
+                "y": 925
+            },
+            "rectangle": {
+                "w": 380,
+                "h": 60,
+                "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0,
+                    "a": 150
+                }
+            },
+            "focusable": {}
+        },
+        {
+            "ref": 101,
+            "id": 211,
+            "text": {
+                "value": "Send",
+                "size": 30
+            },
+            "position": {
+                "x": 1700,
+                "y": 925
+            },
+            "rectangle": {
+                "w": 150,
+                "h": 60,
+                "color": {
+                    "r": 87,
+                    "g": 101,
+                    "b": 242,
+                    "a": 255
+                }
+            },
+            "callback": {
+                "action": "SEND_MESSAGE"
             }
         }
     ]

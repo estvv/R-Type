@@ -11,6 +11,8 @@
         "MANX": "assets/sprites/manx.png",
         "BIT_UNIT": "assets/sprites/bit_unit.png",
         "BOSS": "assets/sprites/boss.png",
+        "BOSS2": "assets/sprites/boss2.png",
+        "BOSS2_MISSILE": "assets/sprites/boss2_missile.png",
         "WALL": "assets/sprites/wall.png",
         "EXPLOSION": "assets/sprites/explosion.png",
         "HEART": "assets/sprites/heart.png",
@@ -18,8 +20,30 @@
         "PING": "assets/sprites/ping.png"
     },
     "sounds": {
-        "shoot": "assets/sounds/shot.mp3",
-        "explosion": "assets/sounds/explosion.mp3"
+        "shoot": {
+            "path": "assets/sounds/shoot.mp3",
+            "loop": false
+        },
+        "explosion": {
+            "path": "assets/sounds/explosion.mp3",
+            "loop": false
+        },
+        "win": {
+            "path": "assets/sounds/win.mp3",
+            "loop": false
+        },
+        "lose": {
+            "path": "assets/sounds/lose.mp3",
+            "loop": false
+        },
+        "boss": {
+            "path": "assets/sounds/boss.mp3",
+            "loop": true
+        },
+        "power_up": {
+            "path": "assets/sounds/power_up.mp3",
+            "loop": false
+        }
     },
     "entities": {
         "WORLD": {
@@ -353,6 +377,48 @@
                         "loop": true,
                         "frames_count": 3,
                         "duration": 1
+                    }
+                }
+            }
+        },
+        "BIG_BOSS2": {
+            "rotation": {
+                "angle": 0
+            },
+            "animation": {
+                "key": "BOSS2",
+                "states": {
+                    "DEFAULT": {
+                        "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "w": 176,
+                            "h": 144
+                        },
+                        "loop": true,
+                        "frames_count": 1,
+                        "duration": 1
+                    }
+                }
+            }
+        },
+        "BOSS2_MISSILE": {
+            "rotation": {
+                "angle": 0
+            },
+            "animation": {
+                "key": "BOSS2_MISSILE",
+                "states": {
+                    "DEFAULT": {
+                        "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "w": 64,
+                            "h": 64
+                        },
+                        "loop": false,
+                        "frames_count": 5,
+                        "duration": 0.5
                     }
                 }
             }

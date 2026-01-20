@@ -52,6 +52,8 @@
 
 #include "utils/Keybinds.hpp"
 
+#include "library/IAudio.hpp"
+
 #define W_WIDTH 1920
 #define W_HEIGHT 1080
 #define MAX_FPS 60
