@@ -31,8 +31,10 @@ namespace game::network
         if constexpr (std::integral<T> || std::floating_point<T>) {
             T temp = data;
             if constexpr (std::endian::native == std::endian::big) {
-                auto *ptr = reinterpret_cast<uint8_t *>(&temp);
-                std::reverse(ptr, ptr + sizeof(T));
+                std::array<uint8_t, sizeof(T)> bytes{};
+                std::memcpy(bytes.data(), &temp, sizeof(T));
+                std::reverse(bytes.begin(), bytes.end());
+                std::memcpy(&temp, bytes.data(), sizeof(T));
             }
             std::memcpy(&this->_payload[currentSize], &temp, sizeof(T));
         } else {
@@ -55,8 +57,10 @@ namespace game::network
             T temp;
             std::memcpy(&temp, std::next(this->_payload.data(), static_cast<std::ptrdiff_t>(this->_extractOffset)), sizeof(T));
             if constexpr (std::endian::native == std::endian::big) {
-                auto *ptr = reinterpret_cast<uint8_t *>(&temp);
-                std::reverse(ptr, ptr + sizeof(T));
+                std::array<uint8_t, sizeof(T)> bytes{};
+                std::memcpy(bytes.data(), &temp, sizeof(T));
+                std::reverse(bytes.begin(), bytes.end());
+                std::memcpy(&temp, bytes.data(), sizeof(T));
             }
             data = temp;
         } else {
