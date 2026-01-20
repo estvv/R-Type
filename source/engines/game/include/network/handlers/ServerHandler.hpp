@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <deque>
 #include <iostream>
+#include <map>
 #include <string>
 #include <unordered_map>
 
@@ -32,6 +33,11 @@ namespace game::network::handlers
      * @brief Timeout in seconds before a client is considered disconnected
      */
     constexpr uint8_t CLIENT_TIMEOUT_SECONDS = 10;
+
+    /**
+     * @brief Maximum number of garbage packets before banning a client
+     */
+    constexpr size_t MAX_GARBAGE_PACKETS = 100;
 
     /**
      * @brief Structure representing a connected client
@@ -171,5 +177,10 @@ namespace game::network::handlers
              * @brief Map of known clients (ID -> Client Info)
              */
             std::unordered_map<uint32_t, Client> _clients;
+
+            /**
+             * @brief Map of suspicious clients (Endpoint -> Bad Packet Count)
+             */
+            std::map<Endpoint, std::size_t> _suspiciousClients;
     };
 }
