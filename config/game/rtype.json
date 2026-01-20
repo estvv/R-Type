@@ -66,6 +66,7 @@
                 "factor": 3
             },
             "controllable": {},
+            "player_stats": {},
             "speed": {
                 "speed": 500
             },

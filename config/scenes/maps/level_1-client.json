@@ -15,6 +15,7 @@
         "TextRenderingSystem",
         "CameraEndSystem",
         "HUDRenderingSystem",
+        "ScoreboardRenderingSystem",
         "DrawingEndSystem"
     ],
     "sprites": {
