@@ -17,7 +17,7 @@ namespace client::systems
     void ScoreboardRenderingSystem::operator()(engine::ecs::Registry &, engine::ecs::SparseArray<rtype::components::PlayerStats> &stats, engine::ecs::SparseArray<rtype::components::Type> &types)
     {
         float x = 1680.0F;
-        float y = 400.0F;
+        float y = 20.0F;
 
         int playerCount = 0;
         for (auto &&[_, playerStat, type] : engine::ecs::Zipper(stats, types)) {
