@@ -11,7 +11,8 @@
         "MANX": "assets/sprites/manx.png",
         "BIT_UNIT": "assets/sprites/bit_unit.png",
         "BOSS": "assets/sprites/boss.png",
-        "WALL": "assets/sprites/wall.png"
+        "WALL": "assets/sprites/wall.png",
+        "EXPLOSION": "assets/sprites/explosion.png"
     },
     "sounds": {
         "shoot": "assets/sounds/shot.mp3",
@@ -314,6 +315,40 @@
                         "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
+                    }
+                }
+            }
+        },
+        "EXPLOSION": {
+            "position": { "x": 0, "y": 0 },
+            "scale": { "factor": 2 },
+            "rotation": { "angle": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "animation": {
+                "key": "EXPLOSION",
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 32, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 4,
+                        "duration": 1
+                    }
+                }
+            }
+        },
+        "BIG_EXPLOSION": {
+            "position": { "x": 0, "y": 0 },
+            "scale": { "factor": 2 },
+            "rotation": { "angle": 0 },
+            "rectangle": { "w": 32, "h": 32 },
+            "animation": {
+                "key": "EXPLOSION",
+                "states": {
+                    "DEFAULT": {
+                        "rect": { "x": 0, "y": 0, "w": 32, "h": 32 },
+                        "loop": false,
+                        "frames_count": 6,
+                        "duration": 1
                     }
                 }
             }

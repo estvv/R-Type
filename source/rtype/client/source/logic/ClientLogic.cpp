@@ -490,9 +490,58 @@ namespace client::logic
     {
         rtype::logic::displayEvent(event);
 
+        auto &registry = engine->getEngine()->getRegistry();
+        auto &positions = registry.getComponents<engine::components::Position>();
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &hitboxes = registry.getComponents<rtype::components::Hitbox>();
+
+        int16_t posX = 0;
+        int16_t posY = 0;
+        bool found = false;
+        bool isBullet = false;
+        bool isPowerUp = false;
+
+        for (auto &&[i, pos, netId] : engine::ecs::Zipper(positions, netIds)) {
+            if (netId.getID() == event.getNetworkId()) {
+                posX = pos.getX();
+                posY = pos.getY();
+                found = true;
+
+                if (i < hitboxes.size() && hitboxes[i]) {
+                    auto type = hitboxes[i]->getType();
+
+                    if (type == rtype::components::HitboxType::ALLY_BULLET || type == rtype::components::HitboxType::ENEMY_BULLET) {
+                        isBullet = true;
+                    }
+
+                    if (type == rtype::components::HitboxType::PICKUP) {
+                        isPowerUp = true;
+                    }
+                }
+                break;
+            }
+        }
+
         rtype::logic::onEntityKill(engine, event);
 
-        // engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
+        if (found && !isPowerUp) {
+            engine::ecs::Entity entity(0);
+
+            if (isBullet) {
+                entity = engine->spawnEntity("EXPLOSION");
+            } else {
+                entity = engine->spawnEntity("BIG_EXPLOSION");
+            }
+            registry.addComponent(entity, engine::components::State(0));
+
+            auto &newPositions = registry.getComponents<engine::components::Position>();
+
+            if (entity < newPositions.size() && newPositions[entity]) {
+                newPositions[entity]->setX(posX);
+                newPositions[entity]->setY(posY);
+                engine::logger::Logger::info("Spawned explosion entity at (" + std::to_string(posX) + ", " + std::to_string(posY) + ")");
+            }
+        }
     }
 
     auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void

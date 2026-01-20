@@ -38,14 +38,14 @@ namespace graphic::systems
                     } else {
                         auto state = animation.getCurrentState();
 
-                        if (state == rtype::enums::STATE_TYPE::DYING) {
-                            r.killEntity(engine::ecs::Entity(i));
-                            continue;
-                        }
                         if (state == rtype::enums::STATE_TYPE::ATTACKING) {
                             animation.playAnimation(rtype::enums::STATE_TYPE::ATTACKING);
                             stateComp.setNewState(rtype::enums::STATE_TYPE::DEFAULT);
                         } else {
+                            if (animation.getKey() == "EXPLOSION") {
+                                r.killEntity(engine::ecs::Entity(i)); //! ça casse peut-être windows
+                                continue;
+                            }
                             animation.setCurrentFrame(animation.getNbFrame() - 1);
                         }
                     }
