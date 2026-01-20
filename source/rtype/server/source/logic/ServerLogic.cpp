@@ -684,7 +684,7 @@ namespace server::logic
         }
     }
 
-    auto processDamage(const std::shared_ptr<game::core::GameEngine> &, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
+    auto processDamage(const std::shared_ptr<game::core::GameEngine> &engine, engine::ecs::Entity attacker, engine::ecs::Entity victim, uint32_t victimNetId, uint32_t networkIdA, uint32_t networkIdB,
                        engine::ecs::Entity entA, engine::ecs::SparseArray<rtype::components::Damage> &damages, engine::ecs::SparseArray<rtype::components::Life> &lives,
                        engine::ecs::SparseArray<rtype::components::Hitbox> &hitboxes, std::vector<uint32_t> &pendingKills) -> void
     {
@@ -695,6 +695,11 @@ namespace server::logic
                 if (!lives[victim]->isInvincible()) {
                     int16_t oldHealth = lives[victim]->getHealth();
                     lives[victim]->setHealth(static_cast<int16_t>(lives[victim]->getHealth() - damage));
+
+                    if (oldHealth != lives[victim]->getHealth()) {
+                        engine->getEngine()->publish(
+                            rtype::events::GameUpdateMetadataEvent(rtype::enums::EventOrigin::LOCAL, victimNetId, 0, 0, getPlayerName(victimNetId), lives[victim]->getHealth()));
+                    }
 
                     engine::logger::Logger::debug("Damage applied: " + std::to_string(damage) + " to NetID: " + std::to_string(victimNetId) + " Health: " + std::to_string(oldHealth) + " -> " +
                                                   std::to_string(lives[victim]->getHealth()));

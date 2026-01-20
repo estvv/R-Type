@@ -6,8 +6,6 @@
 */
 
 #include "managers/RTypeBinder.hpp"
-#include "components/PowerUp.hpp"
-#include "components/Speed.hpp"
 
 namespace rtype::managers
 {
@@ -194,6 +192,15 @@ namespace rtype::managers
                 }
 
                 builder.with<rtype::components::PowerUp>(type, value);
+            });
+
+        factory.bindComponent(
+            "latency",
+            [](engine::ecs::Registry &r) -> void {
+                r.registerComponent<rtype::components::Latency>();
+            },
+            [](engine::managers::EntityBuilder &builder, const engine::config::JsonObject &) -> void {
+                builder.with<rtype::components::Latency>();
             });
     }
 

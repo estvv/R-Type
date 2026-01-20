@@ -10,7 +10,6 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 
-#include "ecs/Zipper.hpp"
 #include "logger/Logger.hpp"
 
 #include "core/GameEngine.hpp"
@@ -24,6 +23,7 @@
 #include "components/Clickable.hpp"
 #include "components/Controllable.hpp"
 #include "components/Hitbox.hpp"
+#include "components/Latency.hpp"
 #include "components/Layer.hpp"
 #include "components/MenuID.hpp"
 #include "components/Rectangle.hpp"
@@ -33,6 +33,8 @@
 #include "components/Text.hpp"
 #include "components/TextInput.hpp"
 #include "components/Viewport.hpp"
+
+#include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"
 

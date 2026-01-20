@@ -9,15 +9,16 @@
 
 #include "components/Controllable.hpp"
 #include "components/Damage.hpp"
-#include "components/Rectangle.hpp"
-#include "managers/GameBinder.hpp"
-// #include "components/AIPattern.hpp"
+#include "components/Latency.hpp"
 #include "components/Life.hpp"
 #include "components/NetworkID.hpp"
 #include "components/Position.hpp"
+#include "components/PowerUp.hpp"
 #include "components/Range.hpp"
 #include "components/Rate.hpp"
+#include "components/Rectangle.hpp"
 #include "components/Scale.hpp"
+#include "components/Speed.hpp"
 #include "components/State.hpp"
 #include "components/Type.hpp"
 #include "components/Velocity.hpp"
@@ -26,9 +27,11 @@
 #include "systems/HitboxSystem.hpp"
 #include "systems/MovementSystem.hpp"
 
-#include "config/JsonObjectIterator.hpp"
 #include "managers/ComponentFactory.hpp"
+#include "managers/GameBinder.hpp"
 #include "managers/SystemFactory.hpp"
+
+#include "config/JsonObjectIterator.hpp"
 
 namespace rtype::managers
 {

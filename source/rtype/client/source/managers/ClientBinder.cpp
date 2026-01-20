@@ -65,5 +65,10 @@ namespace client::managers
             r.addSystem<graphic::components::TextInput, engine::components::Text, engine::components::Position, engine::components::Rectangle, graphic::components::Hoverable,
                         graphic::components::Focusable, graphic::components::MenuID>(graphic::systems::TextInputSystem(input, isAzerty));
         });
+
+        factory.bindSystem("HUDRenderingSystem", [graphics](const auto &, engine::ecs::Registry &r, const auto &) -> void {
+            r.addSystem<rtype::components::Life, engine::components::Text, rtype::components::Type, game::components::NetworkID, rtype::components::Latency>(
+                client::systems::HUDRenderingSystem(graphics));
+        });
     }
 }

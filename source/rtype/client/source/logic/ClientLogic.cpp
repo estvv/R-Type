@@ -410,10 +410,20 @@ namespace client::logic
         try {
             auto &registry = engine->getEngine()->getRegistry();
             auto entity = rtype::logic::findEntityByNetworkID(registry, event.getNetworkId());
-            auto &texts = registry.getComponents<engine::components::Text>();
 
+            auto &texts = registry.getComponents<engine::components::Text>();
             if (entity < texts.size() && texts[entity]) {
                 texts[entity]->setText(event.getUsername());
+            }
+
+            auto &lives = registry.getComponents<rtype::components::Life>();
+            if (entity < lives.size() && lives[entity]) {
+                lives[entity]->setHealth(event.getLife());
+            }
+
+            auto &latencies = registry.getComponents<rtype::components::Latency>();
+            if (entity < latencies.size() && latencies[entity]) {
+                latencies[entity]->setLatency(event.getLatency());
             }
         } catch (const std::exception &e) {
             engine::logger::Logger::warn("Client Logic: Failed to update metadata: " + std::string(e.what()));

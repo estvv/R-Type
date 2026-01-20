@@ -6,7 +6,6 @@
 */
 
 #include "network/Pack.hpp"
-#include <cmath>
 
 namespace rtype::network
 {
@@ -228,6 +227,7 @@ namespace rtype::network
         packet.score = event.getScore();
         std::memset(packet.username, 0, sizeof(packet.username));
         std::memcpy(packet.username, event.getUsername().c_str(), std::min(event.getUsername().size(), sizeof(packet.username) - 1));
+        packet.life = event.getLife();
 
         return {{}, {static_cast<uint8_t>(rtype::protocol::OpCode::GAME_UPDATE_METADATA), packet}};
     }

@@ -23,6 +23,7 @@
 #include "systems/HitboxRenderingSystem.hpp"
 #include "systems/TextInputSystem.hpp"
 #include "systems/game/GameInteractionSystem.hpp"
+#include "systems/game/HUDRenderingSystem.hpp"
 #include "systems/menu/MenuInteractionSystem.hpp"
 
 #include "managers/ComponentFactory.hpp"
