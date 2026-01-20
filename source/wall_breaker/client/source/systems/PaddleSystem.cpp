@@ -18,7 +18,7 @@ namespace wall_breaker::systems
                                   engine::ecs::SparseArray<engine::components::Rectangle> &rects) -> void
     {
         for (auto &&[i, paddle, pos, rect] : engine::ecs::Zipper(paddles, positions, rects)) {
-            if (this->_input->isKeyDown(engine::enums::Key::LEFT) || this->_input->isKeyDown(engine::enums::Key::Q)) {
+            if (this->_input->isKeyDown(engine::enums::Key::LEFT) || this->_input->isKeyDown(engine::enums::Key::A)) {
                 pos.setX(pos.getX() - static_cast<int16_t>(paddle.speed));
             }
             if (this->_input->isKeyDown(engine::enums::Key::RIGHT) || this->_input->isKeyDown(engine::enums::Key::D)) {

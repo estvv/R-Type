@@ -42,13 +42,15 @@ if (BUILD_SERVER)
     add_subdirectory(source/rtype/server)
 endif()
 
-option(BUILD_PONG "Build the Pong POC" ON)
+option(BUILD_POC "Build the POCs" OFF)
+
+option(BUILD_PONG "Build the Pong POC" ${BUILD_POC})
 
 if (BUILD_PONG)
     add_subdirectory(source/pong/client)
 endif()
 
-option(BUILD_WALL_BREAKER "Build the Wall Breaker POC" ON)
+option(BUILD_WALL_BREAKER "Build the Wall Breaker POC" ${BUILD_POC})
 
 if (BUILD_WALL_BREAKER)
     add_subdirectory(source/wall_breaker/client)
