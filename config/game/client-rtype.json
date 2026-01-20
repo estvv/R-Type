@@ -18,8 +18,30 @@
         "PING": "assets/sprites/ping.png"
     },
     "sounds": {
-        "shoot": "assets/sounds/shot.mp3",
-        "explosion": "assets/sounds/explosion.mp3"
+        "shoot": {
+            "path": "assets/sounds/shoot.mp3",
+            "loop": false
+        },
+        "explosion": {
+            "path": "assets/sounds/explosion.mp3",
+            "loop": false
+        },
+        "win": {
+            "path": "assets/sounds/win.mp3",
+            "loop": false
+        },
+        "lose": {
+            "path": "assets/sounds/lose.mp3",
+            "loop": false
+        },
+        "boss": {
+            "path": "assets/sounds/boss.mp3",
+            "loop": true
+        },
+        "power_up": {
+            "path": "assets/sounds/power_up.mp3",
+            "loop": false
+        }
     },
     "entities": {
         "WORLD": {

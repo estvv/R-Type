@@ -128,7 +128,7 @@ namespace client::managers
     }
 
     auto setupSubscribers(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<game::network::handlers::ClientHandler> &handler,
-                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager) -> void
+                          const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const std::shared_ptr<graphic::library::IAudio> &audio) -> void
     {
         static auto predictionSystem = std::make_shared<client::systems::ClientPredictionSystem>(engine->getEngine()->getEventManager());
 
@@ -222,9 +222,9 @@ namespace client::managers
             predictionSystem->onGameClientAction(event);
         });
 
-        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
+        engine->getEngine()->subscribe<rtype::events::GameFinishedEvent>([engine, sceneManager](const rtype::events::GameFinishedEvent &event) -> void {
             predictionSystem->resetState();
-            client::logic::onGameFinished(sceneManager, event);
+            client::logic::onGameFinished(engine, sceneManager, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::EntityKillEvent>([engine](const rtype::events::EntityKillEvent &event) -> void {
@@ -262,6 +262,10 @@ namespace client::managers
 
         engine->getEngine()->subscribe<rtype::events::DevDirectConnectEvent>([engine, handler](const rtype::events::DevDirectConnectEvent &event) -> void {
             client::logic::onDevDirectConnect(handler, event);
+        });
+
+        engine->getEngine()->subscribe<rtype::events::GameSoundEvent>([audio](const rtype::events::GameSoundEvent &event) -> void {
+            client::logic::onGameSound(audio, event);
         });
     }
 }

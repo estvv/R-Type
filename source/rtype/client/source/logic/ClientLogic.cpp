@@ -453,15 +453,18 @@ namespace client::logic
         }
     }
 
-    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event)
+        -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::NETWORK) {
             if (event.getIsWin()) {
+                engine->getEngine()->publish<rtype::events::GameSoundEvent>({rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::WIN});
                 sceneManager->changeScene(14, true);
                 g_currentScene = 14;
             } else {
+                engine->getEngine()->publish<rtype::events::GameSoundEvent>({rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::LOSE});
                 sceneManager->changeScene(15, true);
                 g_currentScene = 15;
             }
@@ -552,6 +555,7 @@ namespace client::logic
                 engine::logger::Logger::info("Spawned explosion entity at (" + std::to_string(posX) + ", " + std::to_string(posY) + ")");
             }
         }
+        engine->getEngine()->publish(rtype::events::GameSoundEvent(rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::EXPLOSION));
     }
 
     auto onEntityUpdatePosition(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdatePositionEvent &event) -> void
@@ -606,6 +610,17 @@ namespace client::logic
         rtype::logic::displayEvent(event);
 
         rtype::logic::onEntityUpdateState(engine, event);
+
+        if (event.getState() == rtype::enums::STATE_TYPE::ATTACKING) {
+            engine->getEngine()->publish<rtype::events::GameSoundEvent>({rtype::enums::EventOrigin::LOCAL, rtype::enums::SoundType::SHOOT});
+        }
+    }
+
+    auto onGameSound(const std::shared_ptr<graphic::library::IAudio> &audio, const rtype::events::GameSoundEvent &event) -> void
+    {
+        if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
+            audio->playSound(event.getSoundKey());
+        }
     }
 
     auto onUIAction(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager,

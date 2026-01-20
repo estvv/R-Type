@@ -12,6 +12,8 @@
 
 #include "logger/Logger.hpp"
 
+#include "library/IAudio.hpp"
+
 #include "core/GameEngine.hpp"
 #include "managers/SceneManager.hpp"
 #include "network/handlers/ClientHandler.hpp"
@@ -37,6 +39,8 @@
 #include "ecs/Zipper.hpp"
 
 #include "events/Events.hpp"
+
+#include "enums/SoundType.hpp"
 
 #include "utils/Format.hpp"
 #include "utils/Keybinds.hpp"
@@ -232,10 +236,12 @@ namespace client::logic
     /**
      * @brief Handle a GAME_FINISHED event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The GameFinishedEvent
      */
-    auto onGameFinished(const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event) -> void;
+    auto onGameFinished(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<rtype::managers::SceneManager> &sceneManager, const rtype::events::GameFinishedEvent &event)
+        -> void;
 
     /**
      * @brief Handle a ENTITY_SPAWN event
@@ -301,6 +307,14 @@ namespace client::logic
      * @param event The EntityUpdateStateEvent
      */
     auto onEntityUpdateState(const std::shared_ptr<game::core::GameEngine> &engine, const rtype::events::EntityUpdateStateEvent &event) -> void;
+
+    /**
+     * @brief Handle a GAME_SOUND event
+     *
+     * @param audio The audio manager
+     * @param event The GameSoundEvent
+     */
+    auto onGameSound(const std::shared_ptr<graphic::library::IAudio> &audio, const rtype::events::GameSoundEvent &event) -> void;
 
     /**
      * @brief Handle a UI_ACTION event

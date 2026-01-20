@@ -49,10 +49,23 @@ namespace graphic::raylib
              */
             auto playSound(const std::string &id) -> void override;
 
+            /**
+             * @brief Set whether a sound should loop
+             *
+             * @param id The ID of the sound
+             * @param loop True to set the sound to loop, false otherwise
+             */
+            auto setSoundLoop(const std::string &key, bool loop) -> void override;
+
         private:
             /**
              * @brief A map of loaded sounds
              */
             std::unordered_map<std::string, std::shared_ptr<audio::RaylibSound>> _sounds;
+
+            /**
+             * @brief A map to track if a sound is set to loop
+             */
+            std::unordered_map<std::string, bool> _soundLoop;
     };
 }

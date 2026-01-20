@@ -14,8 +14,10 @@ namespace rtype::enums
     {
         SHOOT = 0,
         EXPLOSION = 1,
-        GAME_START = 2,
-        BUTTON_CLICK = 3,
-        NONE = 4
+        POWER_UP = 2,
+        LOSE = 3,
+        WIN = 4,
+        BOSS = 5,
+        NONE = 6
     };
 }
