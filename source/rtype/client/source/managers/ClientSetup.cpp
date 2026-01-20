@@ -197,7 +197,7 @@ namespace client::managers
         });
 
         engine->getEngine()->subscribe<rtype::events::LobbyMessageEvent>([engine, handler](const rtype::events::LobbyMessageEvent &event) -> void {
-            client::logic::onLobbyMessage(handler, event);
+            client::logic::onLobbyMessage(engine, handler, event);
         });
 
         engine->getEngine()->subscribe<rtype::events::GameAssignIdEvent>([](const rtype::events::GameAssignIdEvent &event) -> void {

@@ -176,6 +176,7 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_PLAYER event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyPlayerEvent
      */
@@ -184,19 +185,26 @@ namespace client::logic
     /**
      * @brief Handle a LOBBY_READY event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyReadyEvent
      */
     auto onLobbyReady(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyReadyEvent &event) -> void;
 
     /**
-     * @brief Handle a LOBBY_READY event
+     * @brief Handle a LOBBY_MESSAGE event
      *
+     * @param engine The game engine
      * @param handler The client handler
      * @param event The LobbyReadyEvent
      */
-    auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void;
 
+    /**
+     * @brief Handle a GAME_ASSIGN event
+     *
+     * @param event The LobbyReadyEvent
+     */
     auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void;
 
     /**

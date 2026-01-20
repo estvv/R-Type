@@ -373,14 +373,59 @@ namespace client::logic
         }
     }
 
-    auto onLobbyMessage(const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void
+    auto onLobbyMessage(const std::shared_ptr<game::core::GameEngine> &engine, const std::shared_ptr<Handler> &handler, const rtype::events::LobbyMessageEvent &event) -> void
     {
         rtype::logic::displayEvent(event);
 
         if (event.getOrigin() == rtype::enums::EventOrigin::LOCAL) {
             client::protocol::handleSendLobbyMessage(handler, event);
+            return;
         }
-        // update UI with the new message
+
+        if (g_currentScene != 13) {
+            return;
+        }
+
+        auto &registry = engine->getEngine()->getRegistry();
+        auto &types = registry.getComponents<rtype::components::Type>();
+        auto &positions = registry.getComponents<engine::components::Position>();
+        std::vector<engine::ecs::Entity> toKill;
+
+        for (auto &&[i, type, pos] : engine::ecs::Zipper(types, positions)) {
+            if (type.getType() == 110) {
+                pos.setY(static_cast<int16_t>(pos.getY() - 30));
+
+                if (pos.getY() < 260) {
+                    toKill.emplace_back(i);
+                }
+            }
+        }
+
+        for (auto e : toKill) {
+            registry.killEntity(e);
+        }
+
+        std::string senderName = "Unknown";
+        auto &netIds = registry.getComponents<game::components::NetworkID>();
+        auto &texts = registry.getComponents<engine::components::Text>();
+
+        for (auto &&[_, type, netId, txt] : engine::ecs::Zipper(types, netIds, texts)) {
+            if (type.getType() == 105 && netId.getID() == event.getSenderNetworkId()) {
+                senderName = txt.getText();
+                size_t pos = senderName.find(" (Me)");
+
+                if (pos != std::string::npos) {
+                    senderName = senderName.substr(0, pos);
+                }
+
+                break;
+            }
+        }
+
+        auto newEntity = registry.spawnEntity();
+        registry.addComponent(newEntity, rtype::components::Type(110));
+        registry.addComponent(newEntity, engine::components::Position(1300, 875));
+        registry.addComponent(newEntity, engine::components::Text(senderName + ": " + event.getMessage(), 20, {255, 255, 255, 255}));
     }
 
     auto onGameAssignId(const rtype::events::GameAssignIdEvent &event) -> void
@@ -816,6 +861,19 @@ namespace client::logic
 
             engine->getEngine()->publish<rtype::events::LobbyLeaveEvent>({rtype::enums::EventOrigin::LOCAL, game::network::Endpoint{}});
 
+            auto &types = registry.getComponents<rtype::components::Type>();
+            std::vector<engine::ecs::Entity> toKill;
+
+            for (size_t i = 0; i < types.size(); i++) {
+                if (types[i] && types[i]->getType() == 110) {
+                    toKill.emplace_back(i);
+                }
+            }
+
+            for (auto e : toKill) {
+                registry.killEntity(e);
+            }
+
             sceneManager->changeScene(11, true);
             g_currentScene = 11;
 
@@ -830,6 +888,32 @@ namespace client::logic
             g_isReady = !g_isReady;
 
             engine->getEngine()->publish<rtype::events::LobbyReadyEvent>({rtype::enums::EventOrigin::LOCAL, g_myNetworkId, g_isReady});
+
+            return;
+        }
+
+        if (action == "SEND_MESSAGE") {
+            auto &inputs = registry.getComponents<graphic::components::TextInput>();
+            auto &ids = registry.getComponents<graphic::components::MenuID>();
+            auto &texts = registry.getComponents<engine::components::Text>();
+
+            for (auto &&[i, input, id] : engine::ecs::Zipper(inputs, ids)) {
+                if (id.getID() == 210) {
+                    std::string msg = input.getValue();
+
+                    if (!msg.empty()) {
+                        engine->getEngine()->publish<rtype::events::LobbyMessageEvent>({rtype::enums::EventOrigin::LOCAL, g_myNetworkId, msg});
+
+                        input.setValue("");
+
+                        if (i < texts.size() && texts[i]) {
+                            texts[i]->setText("");
+                        }
+                    }
+
+                    break;
+                }
+            }
 
             return;
         }
