@@ -120,7 +120,7 @@
                 "states": {
                     "DEFAULT": {
                         "rect": { "x": 0, "y": 32, "w": 8, "h": 8 },
-                        "loop": true,
+                        "loop": false,
                         "frames_count": 1,
                         "duration": 0.1
                     }
